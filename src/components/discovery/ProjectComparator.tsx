@@ -25,6 +25,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
     'px4-autopilot',
     'ardupilot'
   ]);
+  const [highlightDiffs, setHighlightDiffs] = useState(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -123,18 +124,33 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-slate-500">Presets:</span>
-          {COMPARISON_PRESETS.map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => setSelectedSlugs(preset.slugs)}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-800"
-            >
-              {preset.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-slate-500">Presets:</span>
+            {COMPARISON_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setSelectedSlugs(preset.slugs)}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-800"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={highlightDiffs}
+            onClick={() => setHighlightDiffs((v) => !v)}
+            className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              highlightDiffs
+                ? 'border-blue-600 bg-blue-50 text-blue-800'
+                : 'border-slate-200 bg-white text-slate-600'
+            }`}
+          >
+            {highlightDiffs ? 'Diffs Highlighted' : 'Highlight Differences'}
+          </button>
         </div>
       </div>
 
@@ -177,16 +193,32 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {rows.map((row) => (
-                <tr key={row.label} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 font-semibold text-slate-700 align-top">{row.label}</td>
-                  {selectedResources.map((r) => (
-                    <td key={`${r.slug}-${row.label}`} className="px-4 py-3 text-slate-700 align-top">
-                      {row.render(r)}
+              {rows.map((row) => {
+                const values = selectedResources.map((r) => row.render(r));
+                const hasDiff = selectedResources.length > 1 && new Set(values).size > 1;
+                return (
+                  <tr
+                    key={row.label}
+                    className={highlightDiffs && hasDiff ? 'bg-blue-50/35 hover:bg-blue-50/60' : 'hover:bg-slate-50/70'}
+                  >
+                    <td className="px-4 py-3 font-semibold text-slate-700 align-top">
+                      <div className="flex items-center gap-1.5">
+                        <span>{row.label}</span>
+                        {highlightDiffs && hasDiff && (
+                          <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase text-blue-700">
+                            Diff
+                          </span>
+                        )}
+                      </div>
                     </td>
-                  ))}
-                </tr>
-              ))}
+                    {selectedResources.map((r, idx) => (
+                      <td key={`${r.slug}-${row.label}`} className="px-4 py-3 text-slate-700 align-top">
+                        {values[idx]}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-700">Links</td>
                 {selectedResources.map((r) => (

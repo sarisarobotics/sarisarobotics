@@ -372,6 +372,42 @@ const jsonLd = {
           )}
         </div>
 
+        <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-5 text-xs space-y-2.5">
+          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-blue-700">
+            Browser Engineering Tools
+          </p>
+          <p class="font-semibold text-navy-950">Run Local Calculations for This Stack</p>
+          <div class="flex flex-col gap-1.5 pt-0.5">
+            {(resource.resource_type === 'sensor' ||
+              resource.primary_domain === 'hardware_sensors' ||
+              resource.resource_type === 'dataset') && (
+              <a
+                href="/workbench?tool=bandwidth"
+                class="rounded-lg border border-blue-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-blue-500 transition-colors"
+              >
+                Estimate Sensor / rosbag2 Bandwidth &rarr;
+              </a>
+            )}
+            {(resource.simulators.length > 0 ||
+              resource.primary_domain === 'manipulators' ||
+              resource.resource_type === 'simulator' ||
+              resource.resource_type === 'project') && (
+              <a
+                href="/workbench?tool=urdf"
+                class="rounded-lg border border-blue-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-blue-500 transition-colors"
+              >
+                Calculate URDF Inertia Tensor &rarr;
+              </a>
+            )}
+            <a
+              href="/workbench?tool=quaternion"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-navy-950 hover:border-blue-500 transition-colors"
+            >
+              Convert TF Quaternions ↔ Euler RPY &rarr;
+            </a>
+          </div>
+        </div>
+
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs text-slate-600">
           <p class="font-semibold text-navy-900">Data Integrity Policy</p>
           <p class="mt-1.5 leading-relaxed">

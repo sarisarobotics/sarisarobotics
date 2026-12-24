@@ -5,7 +5,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page).toHaveTitle(/SARISA Robotics/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /sarisarobotics\.pages\.dev/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /SARISA Robotics/);
@@ -14,20 +14,23 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: 'Explore Robotics Categories' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Aerial Robotics & UAS Ecosystem' })).toBeVisible();
 
-    // Interactive 3D Robotics Viewport tabs
+    // Interactive 3D Robotics Viewport tabs & instrument controls
     await page.getByRole('tab', { name: '6-DOF Arm' }).click();
     await expect(page.getByText(/MoveIt 2 · ros2_control/)).toBeVisible();
     await page.getByRole('tab', { name: 'AMR Rover' }).click();
     await expect(page.getByText(/Nav2 · SLAM Toolbox/)).toBeVisible();
+    await page.getByRole('button', { name: /Pause 3D simulation motion/i }).click();
+    await expect(page.getByRole('button', { name: /Resume 3D simulation motion/i })).toBeVisible();
 
-    // Interactive Hugging-Face-style Robotics Hub Registry Switcher tabs
+    // Interactive Hugging-Face-style Robotics Hub Registry Switcher + Verified OSI Only toggle
     await page.getByRole('tab', { name: /Models & VLA/i }).click();
     await expect(page.getByRole('link', { name: /openvla\/openvla/i })).toBeVisible();
+    await page.getByRole('button', { name: /Verified OSI Only/i }).click();
     await page.getByRole('tab', { name: /Simulators/i }).click();
     await expect(page.getByRole('link', { name: /Genesis-Embodied-AI\/genesis-world/i })).toBeVisible();
 
     await page.getByPlaceholder('Search robotics projects, tools, frameworks, simulators...').fill('Nav2');
-    await page.getByRole('button', { name: 'Search Hub' }).click();
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
     await expect(page).toHaveURL(/\/explore\/?\?q=Nav2/);
     await expect(page.getByRole('link', { name: /Nav2 \(ROS 2 Navigation Framework\)/i })).toBeVisible();
     expect(errors).toEqual([]);
@@ -87,6 +90,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
     await page.goto('/compare', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: /Robotics Project & Stack Comparator/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Diffs Highlighted/i })).toBeVisible();
     await page.getByRole('button', { name: 'Simulators (Gazebo vs MuJoCo vs Webots vs Isaac Sim)' }).click();
     await expect(page.getByRole('link', { name: 'MuJoCo', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Webots', exact: true })).toBeVisible();
@@ -139,8 +143,10 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   });
 
   test('mobile viewport renders responsive navigation drawer', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    expect(hasOverflow).toBe(false);
     const menuBtn = page.getByRole('button', { name: 'Open navigation menu' });
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();

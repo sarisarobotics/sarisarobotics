@@ -2,12 +2,12 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-slate-200 bg-navy-950 text-slate-300 mt-16">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-8 md:grid-cols-4">
-      <div class="md:col-span-2">
+<footer class="border-t border-slate-800 bg-navy-950 text-slate-300 mt-12">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5 text-white">
-          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <svg class="h-7 w-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect width="64" height="64" rx="12" fill="#0F233F" />
             <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round" />
             <circle cx="32" cy="32" r="4" fill="#F8FAFC" />
@@ -17,60 +17,68 @@ const year = new Date().getFullYear();
             <p class="font-mono text-[11px] text-slate-400">Discover. Learn. Build.</p>
           </div>
         </div>
-        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-          The Open Robotics Engineering Ecosystem — a curated, verification-driven discovery catalogue for open-source robotics projects, middleware, simulation environments, UAV autonomy, perception stacks, hardware, datasets, and engineering guides.
+        <p class="mt-3.5 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+          An open, verification-driven engineering hub for robotics systems, VLA &amp; RL policies, ROS 2 software, physics simulators, aerial UAV stacks, hardware drivers, and browser-local tools.
         </p>
-        <p class="mt-3 text-xs font-mono text-slate-500">
-          No fabricated metrics. Every resource distinguishes verified licenses from unverified or unavailable metadata.
-        </p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-navy-900/90 px-3 py-1.5 font-mono text-[11px] text-emerald-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          Explicit SPDX license audits · Zero fabricated metrics
+        </div>
       </div>
 
-      <div>
-        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Ecosystem</h3>
-        <ul class="mt-3 space-y-2 text-sm">
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Discover</h3>
+        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
           <li><a href="/explore" class="hover:text-white transition-colors">Universal Explorer</a></li>
-          <li><a href="/projects" class="hover:text-white transition-colors">Robotics Projects</a></li>
-          <li><a href="/software" class="hover:text-white transition-colors">Software &amp; Frameworks</a></li>
-          <li><a href="/simulators" class="hover:text-white transition-colors">Simulation &amp; Digital Twins</a></li>
-          <li><a href="/aerial-robotics" class="hover:text-white transition-colors">Aerial Robotics &amp; UAS</a></li>
-          <li><a href="/hardware" class="hover:text-white transition-colors">Hardware &amp; Sensors</a></li>
+          <li><a href="/projects" class="hover:text-white transition-colors">Robot Systems</a></li>
+          <li><a href="/software" class="hover:text-white transition-colors">ROS 2 &amp; Software</a></li>
+          <li><a href="/ai-robotics" class="hover:text-white transition-colors">VLA &amp; AI Models</a></li>
+          <li><a href="/simulators" class="hover:text-white transition-colors">Simulators &amp; Twins</a></li>
+          <li><a href="/aerial-robotics" class="hover:text-white transition-colors">Aerial UAS</a></li>
         </ul>
       </div>
 
-      <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Knowledge &amp; Platform</h3>
-        <ul class="mt-3 space-y-2 text-sm">
-          <li><a href="/about" class="hover:text-white transition-colors">About SARISA Robotics</a></li>
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tools &amp; Learn</h3>
+        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
           <li><a href="/workbench" class="hover:text-white transition-colors">Robotics Workbench</a></li>
-          <li><a href="/docs" class="hover:text-white transition-colors">Documentation</a></li>
+          <li><a href="/compare" class="hover:text-white transition-colors">Compare Stacks</a></li>
+          <li><a href="/discover" class="hover:text-white transition-colors">Smart Discovery</a></li>
           <li><a href="/learning-paths" class="hover:text-white transition-colors">Learning Paths</a></li>
-          <li><a href="/collections" class="hover:text-white transition-colors">Curated Collections</a></li>
-          <li><a href="/discover" class="hover:text-white transition-colors">Smart Discovery &amp; Roadmaps</a></li>
-          <li><a href="/compare" class="hover:text-white transition-colors">Compare Technologies</a></li>
-          <li><a href="/community" class="hover:text-white transition-colors">Community &amp; Profiles</a></li>
-          <li><a href="/account" class="hover:text-white transition-colors">Bookmarks &amp; Account</a></li>
+          <li><a href="/tutorials" class="hover:text-white transition-colors">Engineering Guides</a></li>
+          <li><a href="/collections" class="hover:text-white transition-colors">Collections</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Platform</h3>
+        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
+          <li><a href="/about" class="hover:text-white transition-colors">About &amp; License Policy</a></li>
           <li><a href="/submit" class="hover:text-white transition-colors">Submit Resource</a></li>
+          <li><a href="/account" class="hover:text-white transition-colors">Bookmarks &amp; Account</a></li>
+          <li><a href="/community" class="hover:text-white transition-colors">Community</a></li>
+          <li><a href="/docs" class="hover:text-white transition-colors">Documentation</a></li>
           <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Attribution</a></li>
           <li>
             <a
               href="https://github.com/sarisarobotics"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-white transition-colors"
+              class="font-mono text-blue-300 hover:text-white transition-colors"
             >
-              GitHub (sarisarobotics)
+              github.com/sarisarobotics
             </a>
           </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-      <p>&copy; {year} SARISA Robotics · Founded by Sarisa Sai Dinesh. Built for students, engineers, researchers, and makers.</p>
-      <div class="flex items-center gap-4">
+    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <p>&copy; {year} SARISA Robotics · Founded &amp; curated by <a href="/about" class="text-slate-300 hover:text-white underline underline-offset-2">Sarisa Sai Dinesh</a>.</p>
+      <div class="flex items-center gap-4 font-mono">
         <a href="/llms.txt" class="hover:text-slate-300">llms.txt</a>
+        <a href="/hub-index.json" class="hover:text-slate-300">hub-index.json</a>
         <a href="/sitemap-index.xml" class="hover:text-slate-300">Sitemap</a>
-        <a href="/robots.txt" class="hover:text-slate-300">Robots</a>
         <a href="/admin" class="hover:text-slate-300">Admin</a>
       </div>
     </div>

@@ -411,6 +411,25 @@ export default function ResourceExplorer({
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </button>
 
+            <button
+              type="button"
+              aria-pressed={filters.licenseStatus === 'verified_osi'}
+              onClick={() =>
+                updateFilter(
+                  'licenseStatus',
+                  filters.licenseStatus === 'verified_osi' ? '' : 'verified_osi'
+                )
+              }
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
+                filters.licenseStatus === 'verified_osi'
+                  ? 'border-emerald-600 bg-emerald-600 text-white'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              OSI Verified
+            </button>
+
             <div className="flex items-center gap-2">
               <label htmlFor="explorer-sort" className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
                 Sort by
@@ -470,9 +489,9 @@ export default function ResourceExplorer({
           </aside>
         )}
 
-        {/* Desktop Filter Sidebar */}
+        {/* Desktop Filter Sidebar (scrollable inside viewport so tall filter groups never clip) */}
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="sr-card sticky top-28 p-5">
+          <div className="sr-card lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto p-5">
             {filterSidebar}
           </div>
         </aside>
@@ -568,7 +587,7 @@ export default function ResourceExplorer({
                         {r.programming_languages.slice(0, 1).map((lang) => (
                           <span
                             key={lang}
-                            className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700"
+                            className="max-w-36 truncate rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700"
                           >
                             {lang}
                           </span>
@@ -576,7 +595,7 @@ export default function ResourceExplorer({
                         {r.frameworks.slice(0, 1).map((fw) => (
                           <span
                             key={fw}
-                            className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-blue-800"
+                            className="max-w-36 truncate rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-blue-800"
                           >
                             {fw}
                           </span>
@@ -584,7 +603,7 @@ export default function ResourceExplorer({
                         {r.supported_ros_distributions.slice(0, 1).map((distro) => (
                           <span
                             key={distro}
-                            className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] text-slate-700"
+                            className="max-w-36 truncate rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] text-slate-700"
                           >
                             ROS {distro}
                           </span>
@@ -609,12 +628,20 @@ export default function ResourceExplorer({
                         </span>
                       )}
 
-                      <a
-                        href={`/resources/${r.slug}`}
-                        className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800"
-                      >
-                        Inspect <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-                      </a>
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={`/compare?items=${encodeURIComponent(r.slug)}`}
+                          className="font-mono text-[11px] font-medium text-slate-500 hover:text-navy-950"
+                        >
+                          + Compare
+                        </a>
+                        <a
+                          href={`/resources/${r.slug}`}
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 hover:text-blue-800"
+                        >
+                          View card <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
                     </div>
                   </article>
                 ))}

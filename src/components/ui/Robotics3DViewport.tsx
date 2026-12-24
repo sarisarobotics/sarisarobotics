@@ -8,6 +8,7 @@ const MODE_META: Record<
   {
     label: string;
     stack: string;
+    href: string;
     frameLabel: string;
     fallbackImg: string;
     fallbackAlt: string;
@@ -16,6 +17,7 @@ const MODE_META: Record<
   uav: {
     label: 'UAV Quadrotor',
     stack: 'PX4 · ArduPilot · MAVLink',
+    href: '/resources/px4-autopilot',
     frameLabel: 'TF: map → base_link (PX4 SITL)',
     fallbackImg: '/images/robotics/drone.jpg',
     fallbackAlt: 'Autonomous multi-rotor UAV 3D render'
@@ -23,6 +25,7 @@ const MODE_META: Record<
   arm: {
     label: '6-DOF Arm',
     stack: 'MoveIt 2 · ros2_control',
+    href: '/resources/moveit-2',
     frameLabel: 'TF: world → tool0 (6-DOF IK)',
     fallbackImg: '/images/robotics/arm.jpg',
     fallbackAlt: 'Articulated 6-DOF collaborative robotic arm 3D render'
@@ -30,6 +33,7 @@ const MODE_META: Record<
   rover: {
     label: 'AMR Rover',
     stack: 'Nav2 · SLAM Toolbox',
+    href: '/resources/nav2',
     frameLabel: 'TF: odom → lidar_link (360° Scan)',
     fallbackImg: '/images/robotics/rover.jpg',
     fallbackAlt: 'Autonomous mobile rover with LiDAR perception dome 3D render'
@@ -40,9 +44,13 @@ export default function Robotics3DViewport() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<RobotModelMode>('uav');
   const [webglReady, setWebglReady] = useState(true);
+  const [paused, setPaused] = useState(false);
   const [simReadout, setSimReadout] = useState('SIM ACTIVE · DRAG TO ORBIT');
   const modeRef = useRef<RobotModelMode>(mode);
+  const pausedRef = useRef<boolean>(paused);
+  const resetCamRef = useRef<(() => void) | null>(null);
   modeRef.current = mode;
+  pausedRef.current = paused;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -297,6 +305,11 @@ export default function Robotics3DViewport() {
     let currentYaw = 0.55;
     let currentPitch = 0.28;
 
+    resetCamRef.current = () => {
+      targetYaw = 0.55;
+      targetPitch = 0.28;
+    };
+
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
       prevX = e.clientX;
@@ -337,14 +350,15 @@ export default function Robotics3DViewport() {
 
     const animate = () => {
       frameId = requestAnimationFrame(animate);
-      const t = reducedMotion ? 0 : (performance.now() - startTimeMs) / 1000;
+      const isPaused = pausedRef.current || reducedMotion;
+      const t = isPaused ? 0 : (performance.now() - startTimeMs) / 1000;
 
       const active = modeRef.current;
       uavGroup.visible = active === 'uav';
       armGroup.visible = active === 'arm';
       roverGroup.visible = active === 'rover';
 
-      if (!isDragging && !reducedMotion) {
+      if (!isDragging && !isPaused) {
         targetYaw += 0.0032;
       }
 
@@ -415,17 +429,21 @@ export default function Robotics3DViewport() {
   const currentMeta = MODE_META[mode];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-navy-900 shadow-2xl">
-      {/* Top Viewport Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-navy-950/90 px-4 py-3">
+    <div className="sr-reticle relative overflow-hidden rounded-2xl border border-slate-700/80 bg-navy-900 shadow-2xl">
+      {/* Top Viewport Toolbar with Prominent Segmented Twin Selector */}
+      <div className="flex flex-col gap-2.5 border-b border-slate-800/90 bg-navy-950/95 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" aria-hidden="true"></span>
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
-            Interactive 3D Kinematics
+            3D Kinematics Lab
           </span>
         </div>
 
-        <div className="flex items-center gap-1" role="tablist" aria-label="Select 3D robotics model">
+        <div
+          className="inline-flex rounded-lg border border-slate-800 bg-navy-900 p-0.5"
+          role="tablist"
+          aria-label="Select 3D robotics model"
+        >
           {(Object.keys(MODE_META) as RobotModelMode[]).map((key) => (
             <button
               key={key}
@@ -433,9 +451,9 @@ export default function Robotics3DViewport() {
               role="tab"
               aria-selected={mode === key}
               onClick={() => setMode(key)}
-              className={`rounded-md px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+              className={`rounded-md px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 mode === key
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -446,7 +464,7 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Interactive 3D Canvas Area */}
-      <div className="relative h-72 sm:h-80 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.2),rgba(10,22,40,0.96)_72%)]">
+      <div className="relative h-60 sm:h-80 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.22),rgba(10,22,40,0.97)_72%)]">
         {webglReady ? (
           <div ref={mountRef} className="h-full w-full" aria-label={`${currentMeta.label} interactive 3D viewport`} />
         ) : (
@@ -457,16 +475,45 @@ export default function Robotics3DViewport() {
           />
         )}
 
-        {/* Top-left ROS Frame Overlay */}
-        <div className="pointer-events-none absolute left-3.5 top-3 rounded-md border border-slate-700/80 bg-navy-950/75 px-2.5 py-1 font-mono text-[10px] text-blue-300 backdrop-blur-xs">
-          {currentMeta.frameLabel}
+        {/* Top Telemetry & Camera Control Row (non-overlapping at 375px mobile) */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+          <div className="min-w-0 truncate rounded-md border border-slate-700/80 bg-navy-950/85 px-2.5 py-1 font-mono text-[10px] sm:text-[10.5px] font-medium text-blue-300 backdrop-blur-xs">
+            {currentMeta.frameLabel}
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Resume 3D simulation motion' : 'Pause 3D simulation motion'}
+              className="rounded-md border border-slate-700 bg-navy-950/85 px-2 py-1 font-mono text-[10px] sm:text-[10.5px] font-semibold text-slate-200 hover:border-blue-400 hover:text-white transition-colors"
+            >
+              {paused ? 'Resume' : 'Pause'}
+            </button>
+            <button
+              type="button"
+              onClick={() => resetCamRef.current?.()}
+              className="rounded-md border border-slate-700 bg-navy-950/85 px-2 py-1 font-mono text-[10px] sm:text-[10.5px] font-semibold text-slate-200 hover:border-blue-400 hover:text-white transition-colors"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute bottom-2.5 left-3 rounded border border-slate-800/80 bg-navy-950/75 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+          {simReadout}
         </div>
       </div>
 
-      {/* Bottom Viewport Telemetry Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 bg-navy-950/90 px-4 py-2.5 text-[11px]">
-        <span className="font-mono text-slate-300">{currentMeta.stack}</span>
-        <span className="font-mono text-[10px] text-slate-400">{simReadout}</span>
+      {/* Bottom Viewport Telemetry Footer with Direct Stack Link */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 bg-navy-950/95 px-4 py-2.5 text-xs">
+        <span className="font-mono text-[11.5px] font-medium text-slate-200">{currentMeta.stack}</span>
+        <a
+          href={currentMeta.href}
+          className="font-mono text-[11px] font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+        >
+          View stack card &rarr;
+        </a>
       </div>
     </div>
   );
