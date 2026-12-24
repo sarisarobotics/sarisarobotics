@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'simulator' ||
+    r.primary_domain === 'simulation' ||
+    r.categories.includes('simulators')
+);
+---
+
+<BaseLayout
+  title="Robotics Simulation & Digital Twins"
+  description="Compare Gazebo, NVIDIA Isaac Sim, Webots, MuJoCo, CoppeliaSim, Cosys-AirSim, and Drake across physics accuracy, ROS 2 bridges, hardware requirements, and licensing."
+  canonicalPath="/simulators"
+>
+  <CategoryDirectoryShell
+    eyebrow="Physics Engines & Virtual Worlds"
+    title="Simulation & Digital Twins"
+    description="Verify autonomy stacks safely before hardware testing using Gazebo, MuJoCo, Webots, NVIDIA Isaac Sim, Cosys-AirSim, CoppeliaSim, and Drake."
+    resources={scoped}
+    initialFilters={{ category: 'simulators' }}
+    presetScopeLabel="Simulation & Digital Twins"
+  />
+</BaseLayout>

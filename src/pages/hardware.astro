@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'hardware' ||
+    r.resource_type === 'sensor' ||
+    r.primary_domain === 'hardware_sensors' ||
+    r.categories.includes('hardware')
+);
+---
+
+<BaseLayout
+  title="Hardware, Sensors & Edge Compute"
+  description="Robotics sensors, 2D/3D LiDARs, depth & stereo cameras, Pixhawk flight controllers, open actuators, and Jetson Orin edge compute platforms with ROS 2 drivers."
+  canonicalPath="/hardware"
+>
+  <CategoryDirectoryShell
+    eyebrow="Sensors, Actuators & Compute"
+    title="Hardware & Robotics Components"
+    description="Verified drivers, open-hardware CAD/schematics, interfaces, and compute stacks for LiDARs, RGB-D and stereo cameras, flight controllers, smart servo arms, and NVIDIA Jetson platforms."
+    resources={scoped}
+    initialFilters={{ category: 'hardware' }}
+    presetScopeLabel="Hardware & Components"
+  />
+</BaseLayout>

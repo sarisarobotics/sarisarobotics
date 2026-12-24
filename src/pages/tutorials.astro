@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import {
+  getEngineeringGuides,
+  getLearningPaths,
+  getPublishedResources
+} from '../services/catalog';
+import { DOMAIN_LABELS } from '../types/robotics';
+
+const [allResources, guides, paths] = await Promise.all([
+  getPublishedResources(),
+  getEngineeringGuides(),
+  getLearningPaths()
+]);
+
+const learningResources = allResources.filter(
+  (r) =>
+    r.resource_type === 'documentation' ||
+    r.resource_type === 'tutorial' ||
+    r.resource_type === 'course' ||
+    r.categories.includes('tutorials')
+);
+---
+
+<BaseLayout
+  title="Learning & Engineering Guides"
+  description="Practical robotics engineering guides, ROS 2 and PX4 architecture walkthroughs, structured learning paths, and verified documentation."
+  canonicalPath="/tutorials"
+>
+  <!-- Editorial Engineering Guides -->
+  <section class="border-b border-slate-200 bg-white py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Technical Knowledge Base</p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-navy-900">Engineering Guides &amp; Tutorials</h1>
+          <p class="mt-2 max-w-3xl text-base text-slate-600">
+            Implementation-focused articles on ROS 2 architecture, coordinate conventions, Nav2 tuning, PX4 offboard autonomy, VIO calibration, simulator selection, and 3D perception.
+          </p>
+        </div>
+        <a
+          href="/learning-paths"
+          class="rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+        >
+          View {paths.length} Structured Learning Paths &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {guides.map((g) => (
+          <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 hover:border-blue-500 hover:bg-white transition-all">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-slate-500">
+                <span>{DOMAIN_LABELS[g.domain]}</span>
+                <span>{g.estimated_minutes} min · {g.difficulty_level}</span>
+              </div>
+              <h2 class="mt-2 text-lg font-bold text-navy-900">
+                <a href={`/guides/${g.slug}`} class="hover:text-blue-700">{g.title}</a>
+              </h2>
+              <p class="mt-2 text-sm text-slate-600">{g.summary}</p>
+            </div>
+            <a href={`/guides/${g.slug}`} class="mt-4 text-xs font-semibold text-blue-700 hover:underline">
+              Read engineering guide &rarr;
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Documentation, Courses & Tutorial Repositories -->
+  <CategoryDirectoryShell
+    eyebrow="External Courses & Official Manuals"
+    title="Curated Documentation, Courses & Tutorials"
+    description="Filter verified official documentation hubs, robotics university courses, and hands-on build series."
+    resources={learningResources}
+    initialFilters={{ category: 'tutorials' }}
+    presetScopeLabel="Learning & Guides"
+  />
+</BaseLayout>

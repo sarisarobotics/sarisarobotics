@@ -1,0 +1,133 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('SARISA Robotics Platform E2E Verification', () => {
+  test('homepage renders hero, search, categories, aerial spotlight, SEO metadata, and zero console errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/');
+    await expect(page).toHaveTitle(/SARISA Robotics/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /sarisarobotics\.pages\.dev/);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /SARISA Robotics/);
+
+    await expect(page.getByRole('heading', { name: 'Discover. Learn. Build.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Explore Robotics Categories' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Aerial Robotics & UAS Ecosystem' })).toBeVisible();
+
+    await page.getByPlaceholder('Search robotics projects, tools, frameworks, simulators...').fill('Nav2');
+    await page.getByRole('button', { name: 'Search Ecosystem' }).click();
+    await expect(page).toHaveURL(/\/explore\/?\?q=Nav2/);
+    await expect(page.getByRole('link', { name: /Nav2 \(ROS 2 Navigation Framework\)/i })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('multi-filter search and natural-language intent detection work on /explore', async ({ page }) => {
+    await page.goto('/explore', { waitUntil: 'networkidle' });
+    await page.locator('#explorer-search-query').fill('open source mobile robot ROS2 Jazzy Gazebo');
+    await expect(page.getByRole('button', { name: 'Apply Smart Filters' })).toBeVisible();
+    await page.getByRole('button', { name: 'Apply Smart Filters' }).click();
+    await expect(page.getByText(/verified resource/i)).toBeVisible();
+
+    await page.locator('#explorer-search-query').fill('nonexistent-robot-package-xyz');
+    await expect(page.getByText('No matching robotics resources found')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear all filters' }).click();
+    await expect(page.getByText('No matching robotics resources found')).toBeHidden();
+  });
+
+  test('resource detail page shows verified metadata, AI brief disclaimer, bookmarks, and complementary stacks', async ({ page }) => {
+    await page.goto('/resources/px4-autopilot', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1, name: 'PX4 Autopilot', exact: true })).toBeVisible();
+    await expect(page.getByText('Verified BSD-3-Clause').first()).toBeVisible();
+    await expect(page.getByText('Generated Engineering Summary (derived from verified metadata)')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Complementary Stack Pairings' })).toBeVisible();
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+
+    // Bookmark persistence across /resources -> /account
+    const bookmarkBtn = page.getByRole('button', { name: 'Bookmark PX4 Autopilot' });
+    await expect(bookmarkBtn).toHaveAttribute('data-hydrated', 'true');
+    await bookmarkBtn.click();
+    await expect(page.getByRole('button', { name: 'Remove PX4 Autopilot from bookmarks' })).toBeVisible();
+
+    await page.goto('/account', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Saved Bookmarks \(1\)/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'PX4 Autopilot' })).toBeVisible();
+
+    // Create and verify local personal collection
+    await page.getByPlaceholder('Collection title (e.g., My Quadrotor Autonomy Stack)').fill('UAV Test Stack');
+    await page.getByRole('button', { name: 'Save Collection' }).click();
+    await expect(page.getByRole('heading', { name: 'UAV Test Stack' })).toBeVisible();
+
+    // Unverified license case clearly distinguished
+    await page.goto('/resources/pixhawk-hardware');
+    await expect(page.getByText('No license specified — not verified as open source').first()).toBeVisible();
+  });
+
+  test('Phase 5 intelligent discovery (/discover) and comparator (/compare) work end-to-end', async ({ page }) => {
+    await page.goto('/discover', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Intelligent Discovery/i })).toBeVisible();
+    await expect(page.getByText(/Interpreted Technical Constraints/i)).toBeVisible();
+
+    await page.getByRole('button', { name: 'Technology Compatibility Finder' }).click();
+    await expect(page.getByRole('heading', { name: /Autonomy, Navigation & Flight Control/i })).toBeVisible();
+
+    await page.getByRole('button', { name: 'AI-Assisted Learning Roadmap' }).click();
+    await expect(page.getByText(/Generated Learning Roadmap/i)).toBeVisible();
+
+    await page.goto('/compare', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Robotics Project & Stack Comparator/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Simulators (Gazebo vs MuJoCo vs Webots vs Isaac Sim)' }).click();
+    await expect(page.getByRole('link', { name: 'MuJoCo', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Webots', exact: true })).toBeVisible();
+  });
+
+  test('all directory, community, guide, collection, and SEO routes return 200', async ({ page }) => {
+    for (const path of [
+      '/projects',
+      '/software',
+      '/simulators',
+      '/ai-robotics',
+      '/aerial-robotics',
+      '/hardware',
+      '/datasets',
+      '/research',
+      '/tutorials',
+      '/learning-paths',
+      '/collections',
+      '/collections/open-source-uav-software-stack',
+      '/guides/px4-offboard-ros2-architecture',
+      '/community',
+      '/account',
+      '/discover',
+      '/compare',
+      '/about',
+      '/docs',
+      '/contact',
+      '/robots.txt',
+      '/sitemap-index.xml',
+      '/favicon.ico'
+    ]) {
+      const resp = await page.goto(path);
+      expect(resp?.status(), `Route ${path} returned non-200`).toBe(200);
+    }
+  });
+
+  test('submit validation blocks invalid forms and admin protects unauthenticated access', async ({ page }) => {
+    await page.goto('/submit', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Submit for Moderation' }).click();
+    await expect(page.getByText('Please fix the highlighted validation errors.')).toBeVisible();
+
+    await page.goto('/admin', { waitUntil: 'networkidle' });
+    await expect(
+      page.getByText(/Supabase Backend Not Configured|Administrator Sign-In/i)
+    ).toBeVisible();
+  });
+
+  test('mobile viewport renders responsive navigation drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const menuBtn = page.getByRole('button', { name: 'Open navigation menu' });
+    await expect(menuBtn).toBeVisible();
+    await menuBtn.click();
+    await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
+  });
+});

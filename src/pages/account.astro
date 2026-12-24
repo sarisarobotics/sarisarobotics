@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccountPortal from '../components/community/AccountPortal';
+import { getPublishedResources } from '../services/catalog';
+
+const resources = await getPublishedResources();
+---
+
+<BaseLayout
+  title="My Account, Bookmarks & Collections"
+  description="Manage saved robotics bookmarks, personal engineering collections, developer profile, and submitted resource status on SARISA Robotics."
+  canonicalPath="/account"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Community Workspace</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-navy-900">
+        Account, Bookmarks &amp; Personal Collections
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm text-slate-600">
+        Save verified robotics resources, organize personal stacks, maintain your developer profile, and track community submissions.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <AccountPortal client:load allResources={resources} />
+  </section>
+</BaseLayout>

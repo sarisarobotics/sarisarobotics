@@ -1,0 +1,39 @@
+---
+import type { LicenseVerificationStatus } from '../../types/robotics';
+
+interface Props {
+  status: LicenseVerificationStatus;
+  spdx?: string | null;
+  compact?: boolean;
+}
+
+const { status, spdx, compact = false } = Astro.props;
+
+const config = {
+  verified_osi: {
+    classes: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    dot: 'bg-emerald-600',
+    label: spdx ? `Verified ${spdx}` : 'Verified Open Source'
+  },
+  verified_non_commercial_or_custom: {
+    classes: 'border-sky-200 bg-sky-50 text-sky-800',
+    dot: 'bg-sky-600',
+    label: spdx ? `${spdx} (Custom/NC)` : 'Custom / Non-Commercial'
+  },
+  unverified_no_license: {
+    classes: 'border-amber-300 bg-amber-50 text-amber-900',
+    dot: 'bg-amber-600',
+    label: compact ? 'No license verified' : 'No license specified — not verified as open source'
+  },
+  unverified_pending: {
+    classes: 'border-slate-300 bg-slate-100 text-slate-700',
+    dot: 'bg-slate-500',
+    label: spdx ? `${spdx} (Pending review)` : 'License review pending'
+  }
+}[status];
+---
+
+<span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${config.classes}`}>
+  <span class={`h-1.5 w-1.5 rounded-full ${config.dot}`} aria-hidden="true"></span>
+  <span>{config.label}</span>
+</span>

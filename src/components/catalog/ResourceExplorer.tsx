@@ -1,0 +1,660 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Filter,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Star,
+  ExternalLink,
+  BookOpen,
+  ShieldCheck,
+  AlertTriangle
+} from 'lucide-react';
+import {
+  DIFFICULTY_LABELS,
+  DOMAIN_LABELS,
+  LICENSE_STATUS_LABELS,
+  RESOURCE_TYPE_LABELS,
+  type DifficultyLevel,
+  type LicenseVerificationStatus,
+  type MaintenanceStatus,
+  type ResourceType,
+  type RoboticsDomain,
+  type RoboticsResource,
+  type SearchFilters,
+  type SortOption
+} from '../../types/robotics';
+import { extractFacetOptions, filterAndSortResources } from '../../lib/search';
+import { parseNaturalLanguageQuery } from '../../lib/nl-search';
+import { getSupabaseClient } from '../../lib/supabase';
+
+interface ResourceExplorerProps {
+  initialResources: RoboticsResource[];
+  initialFilters?: SearchFilters;
+  presetScopeLabel?: string;
+}
+
+const PAGE_SIZE = 12;
+
+const QUICK_SEARCH_PRESETS = [
+  'ROS2 navigation',
+  'Gazebo PX4',
+  'SLAM C++',
+  'robotic arm',
+  'LiDAR',
+  'VIO'
+];
+
+function computeUpdatedAfterIso(windowKey: string): string | undefined {
+  const now = Date.now();
+  if (windowKey === '30d') return new Date(now - 30 * 86400_000).toISOString();
+  if (windowKey === '90d') return new Date(now - 90 * 86400_000).toISOString();
+  if (windowKey === '1y') return new Date(now - 365 * 86400_000).toISOString();
+  return undefined;
+}
+
+export default function ResourceExplorer({
+  initialResources,
+  initialFilters = {},
+  presetScopeLabel
+}: ResourceExplorerProps) {
+  const [resources, setResources] = useState<RoboticsResource[]>(initialResources);
+  const [filters, setFilters] = useState<SearchFilters>({
+    sort: 'relevant',
+    ...initialFilters
+  });
+  const [updatedWindow, setUpdatedWindow] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
+
+  // Sync URL query params on mount (only when query params exist) & refresh live Supabase rows
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.search) {
+      const sp = new URLSearchParams(window.location.search);
+      const next: SearchFilters = { ...initialFilters, sort: initialFilters.sort || 'relevant' };
+      if (sp.get('q')) next.query = sp.get('q') || '';
+      if (sp.get('type')) next.resourceType = sp.get('type') as ResourceType;
+      if (sp.get('domain')) next.domain = sp.get('domain') as RoboticsDomain;
+      if (sp.get('lang')) next.language = sp.get('lang') || '';
+      if (sp.get('fw')) next.framework = sp.get('fw') || '';
+      if (sp.get('ros')) next.rosDistro = sp.get('ros') || '';
+      if (sp.get('sim')) next.simulator = sp.get('sim') || '';
+      if (sp.get('hw')) next.hardware = sp.get('hw') || '';
+      if (sp.get('os')) next.operatingSystem = sp.get('os') || '';
+      if (sp.get('diff')) next.difficulty = sp.get('diff') as DifficultyLevel;
+      if (sp.get('lic')) next.licenseStatus = sp.get('lic') as LicenseVerificationStatus;
+      if (sp.get('maint')) next.maintenanceStatus = sp.get('maint') as MaintenanceStatus;
+      if (sp.get('tag')) next.tag = sp.get('tag') || '';
+      if (sp.get('sort')) next.sort = sp.get('sort') as SortOption;
+      if (sp.get('updated')) {
+        setUpdatedWindow(sp.get('updated') || '');
+        next.updatedAfter = computeUpdatedAfterIso(sp.get('updated') || '');
+      }
+      setFilters(next);
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    supabase
+      .from('resources')
+      .select('*, resource_categories(categories(slug)), resource_tags(tags(slug))')
+      .eq('publication_status', 'published')
+      .then(({ data, error }) => {
+        if (error || !data || data.length === 0) return;
+        const mapped: RoboticsResource[] = data.map((row: Record<string, unknown>) => ({
+          ...(row as unknown as RoboticsResource),
+          categories: ((row.resource_categories as Array<{ categories?: { slug?: string } }>) || [])
+            .map((x) => x.categories?.slug)
+            .filter((x): x is string => Boolean(x)),
+          tags: ((row.resource_tags as Array<{ tags?: { slug?: string } }>) || [])
+            .map((x) => x.tags?.slug)
+            .filter((x): x is string => Boolean(x)),
+          secondary_domains: (row.secondary_domains as RoboticsDomain[]) || [],
+          main_features: (row.main_features as string[]) || [],
+          programming_languages: (row.programming_languages as string[]) || [],
+          frameworks: (row.frameworks as string[]) || [],
+          dependencies: (row.dependencies as string[]) || [],
+          supported_ros_distributions: (row.supported_ros_distributions as string[]) || [],
+          simulators: (row.simulators as string[]) || [],
+          supported_platforms: (row.supported_platforms as string[]) || [],
+          supported_operating_systems: (row.supported_operating_systems as string[]) || [],
+          hardware_requirements: (row.hardware_requirements as string[]) || []
+        }));
+        setResources(mapped);
+      });
+  }, []);
+
+  // Update URL search query cleanly on filter updates
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams();
+    if (filters.query) sp.set('q', filters.query);
+    if (filters.resourceType && !initialFilters.resourceType) sp.set('type', filters.resourceType);
+    if (filters.domain && !initialFilters.domain) sp.set('domain', filters.domain);
+    if (filters.language) sp.set('lang', filters.language);
+    if (filters.framework) sp.set('fw', filters.framework);
+    if (filters.rosDistro) sp.set('ros', filters.rosDistro);
+    if (filters.simulator) sp.set('sim', filters.simulator);
+    if (filters.hardware) sp.set('hw', filters.hardware);
+    if (filters.operatingSystem) sp.set('os', filters.operatingSystem);
+    if (filters.difficulty) sp.set('diff', filters.difficulty);
+    if (filters.licenseStatus) sp.set('lic', filters.licenseStatus);
+    if (filters.maintenanceStatus) sp.set('maint', filters.maintenanceStatus);
+    if (filters.tag) sp.set('tag', filters.tag);
+    if (updatedWindow) sp.set('updated', updatedWindow);
+    if (filters.sort && filters.sort !== 'relevant') sp.set('sort', filters.sort);
+
+    const qs = sp.toString();
+    const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState({}, '', targetUrl);
+  }, [filters, updatedWindow]);
+
+  const facets = useMemo(() => extractFacetOptions(resources), [resources]);
+  const nlSuggestion = useMemo(() => {
+    const q = (filters.query || '').trim();
+    if (q.split(/\s+/).length < 3) return null;
+    const parsed = parseNaturalLanguageQuery(q);
+    return parsed.inferredReasons.length > 0 ? parsed : null;
+  }, [filters.query]);
+
+  const applyNaturalLanguageFilters = () => {
+    if (!nlSuggestion) return;
+    setVisibleCount(PAGE_SIZE);
+    setFilters((prev) => ({
+      ...prev,
+      ...nlSuggestion.extractedFilters
+    }));
+  };
+
+  const filteredResources = useMemo(
+    () => filterAndSortResources(resources, filters),
+    [resources, filters]
+  );
+
+  const visibleResources = filteredResources.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredResources.length;
+
+  const updateFilter = <K extends keyof SearchFilters>(key: K, value: SearchFilters[K]) => {
+    setVisibleCount(PAGE_SIZE);
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilters = () => {
+    setVisibleCount(PAGE_SIZE);
+    setUpdatedWindow('');
+    setFilters({
+      ...initialFilters,
+      query: '',
+      sort: 'relevant'
+    });
+  };
+
+  const activeFilterCount = [
+    filters.query,
+    !initialFilters.resourceType ? filters.resourceType : undefined,
+    !initialFilters.domain ? filters.domain : undefined,
+    filters.language,
+    filters.framework,
+    filters.rosDistro,
+    filters.simulator,
+    filters.hardware,
+    filters.operatingSystem,
+    filters.difficulty,
+    filters.licenseStatus,
+    filters.maintenanceStatus,
+    filters.tag,
+    updatedWindow
+  ].filter(Boolean).length;
+
+  const renderFilterSelect = (
+    id: string,
+    label: string,
+    value: string | undefined,
+    onChange: (val: string) => void,
+    options: Array<{ value: string; label: string }>
+  ) => (
+    <div>
+      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value || ''}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+      >
+        <option value="">All</option>
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  const filterSidebar = (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="flex items-center gap-2 text-sm font-semibold text-navy-900">
+          <Filter className="h-4 w-4 text-blue-700" aria-hidden="true" />
+          <span>Technical Filters</span>
+          {activeFilterCount > 0 && (
+            <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white">
+              {activeFilterCount}
+            </span>
+          )}
+        </div>
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
+          >
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            Reset
+          </button>
+        )}
+      </div>
+
+      {!initialFilters.resourceType &&
+        renderFilterSelect(
+          'filter-type',
+          'Resource Type',
+          filters.resourceType,
+          (v) => updateFilter('resourceType', v as ResourceType | ''),
+          Object.entries(RESOURCE_TYPE_LABELS).map(([value, label]) => ({ value, label }))
+        )}
+
+      {!initialFilters.domain &&
+        renderFilterSelect(
+          'filter-domain',
+          'Robotics Domain',
+          filters.domain,
+          (v) => updateFilter('domain', v as RoboticsDomain | ''),
+          Object.entries(DOMAIN_LABELS).map(([value, label]) => ({ value, label }))
+        )}
+
+      {renderFilterSelect(
+        'filter-language',
+        'Programming Language',
+        filters.language,
+        (v) => updateFilter('language', v),
+        facets.languages.map((l) => ({ value: l, label: l }))
+      )}
+
+      {renderFilterSelect(
+        'filter-framework',
+        'Framework / Stack',
+        filters.framework,
+        (v) => updateFilter('framework', v),
+        facets.frameworks.map((f) => ({ value: f, label: f }))
+      )}
+
+      {renderFilterSelect(
+        'filter-ros',
+        'ROS Distribution',
+        filters.rosDistro,
+        (v) => updateFilter('rosDistro', v),
+        facets.rosDistributions.map((r) => ({ value: r, label: r }))
+      )}
+
+      {renderFilterSelect(
+        'filter-simulator',
+        'Simulator',
+        filters.simulator,
+        (v) => updateFilter('simulator', v),
+        facets.simulators.map((s) => ({ value: s, label: s }))
+      )}
+
+      {renderFilterSelect(
+        'filter-hardware',
+        'Hardware Requirement',
+        filters.hardware,
+        (v) => updateFilter('hardware', v),
+        facets.hardware.map((h) => ({ value: h, label: h }))
+      )}
+
+      {renderFilterSelect(
+        'filter-os',
+        'Operating System',
+        filters.operatingSystem,
+        (v) => updateFilter('operatingSystem', v),
+        facets.operatingSystems.map((o) => ({ value: o, label: o }))
+      )}
+
+      {renderFilterSelect(
+        'filter-difficulty',
+        'Difficulty Level',
+        filters.difficulty,
+        (v) => updateFilter('difficulty', v as DifficultyLevel | ''),
+        Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ value, label }))
+      )}
+
+      {renderFilterSelect(
+        'filter-license',
+        'License Verification',
+        filters.licenseStatus,
+        (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
+        Object.entries(LICENSE_STATUS_LABELS).map(([value, label]) => ({ value, label }))
+      )}
+
+      {renderFilterSelect(
+        'filter-maintenance',
+        'Maintenance Status',
+        filters.maintenanceStatus,
+        (v) => updateFilter('maintenanceStatus', v as MaintenanceStatus | ''),
+        [
+          { value: 'active', label: 'Active (updated <= 6 mo)' },
+          { value: 'maintained', label: 'Maintained (updated <= 18 mo)' },
+          { value: 'archived', label: 'Archived' },
+          { value: 'unknown', label: 'External / Unknown' }
+        ]
+      )}
+
+      {renderFilterSelect(
+        'filter-updated',
+        'Last Updated Window',
+        updatedWindow,
+        (v) => {
+          setUpdatedWindow(v);
+          updateFilter('updatedAfter', computeUpdatedAfterIso(v));
+        },
+        [
+          { value: '30d', label: 'Past 30 days' },
+          { value: '90d', label: 'Past 90 days' },
+          { value: '1y', label: 'Past 12 months' }
+        ]
+      )}
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Top Search & Sort Control Bar */}
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="relative flex-1">
+            <label htmlFor="explorer-search-query" className="sr-only">
+              Search robotics projects, frameworks, simulators, hardware
+            </label>
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <input
+              id="explorer-search-query"
+              type="search"
+              value={filters.query || ''}
+              onChange={(e) => updateFilter('query', e.target.value)}
+              placeholder="Search robotics projects, tools, frameworks, simulators (e.g., ROS2 navigation, PX4 Gazebo)..."
+              className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((v) => !v)}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 lg:hidden"
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
+            </button>
+
+            <div className="flex items-center gap-2">
+              <label htmlFor="explorer-sort" className="text-xs font-semibold uppercase text-slate-500 whitespace-nowrap">
+                Sort by
+              </label>
+              <select
+                id="explorer-sort"
+                value={filters.sort || 'relevant'}
+                onChange={(e) => updateFilter('sort', e.target.value as SortOption)}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+              >
+                <option value="relevant">Most relevant</option>
+                <option value="recently_updated">Recently updated</option>
+                <option value="recently_added">Recently added</option>
+                <option value="most_stars">Most GitHub stars</option>
+                <option value="alphabetical">Alphabetical (A–Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Search Presets */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="font-medium text-slate-500 mr-1">Try:</span>
+          {QUICK_SEARCH_PRESETS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => updateFilter('query', preset)}
+              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 transition-colors"
+            >
+              {preset}
+            </button>
+          ))}
+        </div>
+
+        {nlSuggestion && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs">
+            <span className="text-blue-900">
+              Detected intent: <strong>{nlSuggestion.inferredReasons.join(' · ')}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={applyNaturalLanguageFilters}
+              className="rounded bg-blue-700 px-2.5 py-1 font-semibold text-white hover:bg-blue-800"
+            >
+              Apply Smart Filters
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Mobile collapsible filter drawer */}
+        {mobileFiltersOpen && (
+          <aside className="rounded-xl border border-slate-200 bg-white p-5 lg:hidden">
+            {filterSidebar}
+          </aside>
+        )}
+
+        {/* Desktop Filter Sidebar */}
+        <aside className="hidden lg:block lg:col-span-3">
+          <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-5">
+            {filterSidebar}
+          </div>
+        </aside>
+
+        {/* Results Grid */}
+        <div className="lg:col-span-9">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+            <p>
+              Showing <strong className="font-semibold text-navy-900">{filteredResources.length}</strong>{' '}
+              verified {filteredResources.length === 1 ? 'resource' : 'resources'}
+              {presetScopeLabel ? ` in ${presetScopeLabel}` : ''}
+            </p>
+            {filters.tag && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
+                Tag: #{filters.tag}
+                <button
+                  type="button"
+                  onClick={() => updateFilter('tag', '')}
+                  className="font-bold hover:text-blue-950"
+                  aria-label="Clear tag filter"
+                >
+                  &times;
+                </button>
+              </span>
+            )}
+          </div>
+
+          {filteredResources.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+              <p className="text-lg font-semibold text-navy-900">
+                No matching robotics resources found
+              </p>
+              <p className="mt-2 mx-auto max-w-md text-sm text-slate-600">
+                Try broadening your filter combination, clearing specific ROS distribution or simulator constraints, or searching a single technical keyword.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white hover:bg-navy-800"
+                >
+                  Clear all filters
+                </button>
+                <a
+                  href="/submit"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Suggest a missing resource
+                </a>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {visibleResources.map((r) => (
+                  <article
+                    key={r.id}
+                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400 hover:shadow-sm"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded bg-navy-900 px-2 py-0.5 font-mono text-[11px] font-medium text-white">
+                            {RESOURCE_TYPE_LABELS[r.resource_type]}
+                          </span>
+                          <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                            {DOMAIN_LABELS[r.primary_domain]}
+                          </span>
+                        </div>
+                        {r.repository_stars !== null && (
+                          <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-600">
+                            <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" aria-hidden="true" />
+                            {r.repository_stars.toLocaleString('en-US')}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-3 text-base font-semibold tracking-tight text-navy-900">
+                        <a href={`/resources/${r.slug}`} className="hover:text-blue-700 transition-colors">
+                          {r.title}
+                        </a>
+                      </h3>
+
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                        {r.short_description}
+                      </p>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {r.programming_languages.slice(0, 2).map((lang) => (
+                          <span
+                            key={lang}
+                            className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700"
+                          >
+                            {lang}
+                          </span>
+                        ))}
+                        {r.frameworks.slice(0, 2).map((fw) => (
+                          <span
+                            key={fw}
+                            className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] text-blue-800"
+                          >
+                            {fw}
+                          </span>
+                        ))}
+                        {r.tags.slice(0, 2).map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            onClick={() => updateFilter('tag', tag)}
+                            className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 hover:bg-blue-100 hover:text-blue-800"
+                          >
+                            #{tag}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-4 border-t border-slate-100 pt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        {r.license_verification_status === 'verified_osi' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-800">
+                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            {r.license_spdx ? `Verified ${r.license_spdx}` : 'Verified Open Source'}
+                          </span>
+                        ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-medium text-sky-800">
+                            {r.license_spdx || 'Custom License'}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 font-medium text-amber-900">
+                            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                            No license verified
+                          </span>
+                        )}
+
+                        <span className="font-mono text-[11px] text-slate-500">
+                          {r.difficulty_level}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between text-xs font-medium">
+                        <a
+                          href={`/resources/${r.slug}`}
+                          className="text-blue-700 hover:text-blue-900"
+                        >
+                          View technical profile &rarr;
+                        </a>
+                        <div className="flex items-center gap-3 text-slate-600">
+                          {r.github_url && (
+                            <a
+                              href={r.github_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-navy-900"
+                            >
+                              Code <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                          {r.documentation_url && (
+                            <a
+                              href={r.documentation_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-navy-900"
+                            >
+                              Docs <BookOpen className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {hasMore && (
+                <div className="mt-8 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                    className="rounded-lg border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-navy-900 hover:border-blue-500 hover:bg-slate-50 transition-colors"
+                  >
+                    Load more resources ({filteredResources.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

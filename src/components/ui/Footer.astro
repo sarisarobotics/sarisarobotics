@@ -1,0 +1,76 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-navy-950 text-slate-300 mt-16">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5 text-white">
+          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="12" fill="#132945" />
+            <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="4" fill="#F8FAFC" />
+          </svg>
+          <div>
+            <p class="text-sm font-bold tracking-tight">SARISA Robotics</p>
+            <p class="text-xs text-slate-400">Discover. Learn. Build.</p>
+          </div>
+        </div>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+          The Open Robotics Engineering Ecosystem — a curated, verification-driven discovery catalogue for open-source robotics projects, middleware, simulation environments, UAV autonomy, perception stacks, hardware, datasets, and engineering guides.
+        </p>
+        <p class="mt-3 text-xs font-mono text-slate-500">
+          No fabricated metrics. Every resource distinguishes verified licenses from unverified or unavailable metadata.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Ecosystem</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/explore" class="hover:text-white transition-colors">Universal Explorer</a></li>
+          <li><a href="/projects" class="hover:text-white transition-colors">Robotics Projects</a></li>
+          <li><a href="/software" class="hover:text-white transition-colors">Software &amp; Frameworks</a></li>
+          <li><a href="/simulators" class="hover:text-white transition-colors">Simulation &amp; Digital Twins</a></li>
+          <li><a href="/aerial-robotics" class="hover:text-white transition-colors">Aerial Robotics &amp; UAS</a></li>
+          <li><a href="/hardware" class="hover:text-white transition-colors">Hardware &amp; Sensors</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Knowledge &amp; Platform</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/about" class="hover:text-white transition-colors">About SARISA Robotics</a></li>
+          <li><a href="/docs" class="hover:text-white transition-colors">Documentation</a></li>
+          <li><a href="/learning-paths" class="hover:text-white transition-colors">Learning Paths</a></li>
+          <li><a href="/collections" class="hover:text-white transition-colors">Curated Collections</a></li>
+          <li><a href="/discover" class="hover:text-white transition-colors">Smart Discovery &amp; Roadmaps</a></li>
+          <li><a href="/compare" class="hover:text-white transition-colors">Compare Technologies</a></li>
+          <li><a href="/community" class="hover:text-white transition-colors">Community &amp; Profiles</a></li>
+          <li><a href="/account" class="hover:text-white transition-colors">Bookmarks &amp; Account</a></li>
+          <li><a href="/submit" class="hover:text-white transition-colors">Submit Resource</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Attribution</a></li>
+          <li>
+            <a
+              href="https://github.com/sarisarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+            >
+              GitHub (sarisarobotics)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <p>&copy; {year} SARISA Robotics. Built for students, engineers, researchers, and makers.</p>
+      <div class="flex items-center gap-4">
+        <a href="/sitemap-index.xml" class="hover:text-slate-300">Sitemap</a>
+        <a href="/robots.txt" class="hover:text-slate-300">Robots</a>
+        <a href="/admin" class="hover:text-slate-300">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>

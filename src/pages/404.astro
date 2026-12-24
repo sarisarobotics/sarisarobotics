@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested robotics resource or directory route could not be found."
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8">
+    <p class="font-mono text-sm font-semibold text-blue-700">404 — ROUTE NOT FOUND</p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-navy-900">
+      Resource or Page Not Found
+    </h1>
+    <p class="mt-3 text-base text-slate-600">
+      The requested page may have moved, or a newly approved resource may still be awaiting static rebuild. Search the live directory below.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/explore" class="rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white">
+        Search Resource Directory
+      </a>
+      <a href="/" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700">
+        Return Home
+      </a>
+    </div>
+  </section>
+</BaseLayout>

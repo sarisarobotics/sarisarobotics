@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const resources = await getPublishedResources();
+const osiCount = resources.filter((r) => r.license_verification_status === 'verified_osi').length;
+const customCount = resources.filter((r) => r.license_verification_status === 'verified_non_commercial_or_custom').length;
+const unverifiedCount = resources.filter((r) => r.license_verification_status === 'unverified_no_license').length;
+---
+
+<BaseLayout
+  title="About SARISA Robotics"
+  description="Mission, engineering verification methodology, license rigor, and platform roadmap for SARISA Robotics."
+  canonicalPath="/about"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Platform Mission</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        About SARISA Robotics
+      </h1>
+      <p class="mt-3 text-lg text-slate-600">
+        Discover. Learn. Build. — Making robotics engineering knowledge and verified open-source technology accessible to students, engineers, researchers, and makers worldwide.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+      <h2 class="text-xl font-bold text-navy-900">Why Another Robotics Resource Platform?</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Robotics engineers spend excessive time hunting across scattered GitHub repositories, outdated ROS 1 wiki pages, undocumented academic papers, and conflicting hardware forums. SARISA Robotics replaces unverified link dumps with structured technical profiles that clearly document ROS distribution compatibility, simulator support, hardware requirements, dependencies, and actual software licenses.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+      <h2 class="text-xl font-bold text-navy-900">Verification &amp; License Rigor</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        A public GitHub repository is not automatically open source. Every resource tracked in SARISA Robotics has its upstream source and LICENSE file verified explicitly:
+      </p>
+      <ul class="grid gap-3 sm:grid-cols-3 text-sm">
+        <li class="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+          <p class="font-mono text-xl font-bold text-emerald-800">{osiCount}</p>
+          <p class="mt-1 font-semibold text-emerald-950">Verified Open Source</p>
+          <p class="mt-1 text-xs text-emerald-800">Confirmed OSI/CC-BY licenses (Apache-2.0, MIT, BSD, GPL/LGPL, CC-BY-4.0).</p>
+        </li>
+        <li class="rounded-lg border border-sky-200 bg-sky-50 p-4">
+          <p class="font-mono text-xl font-bold text-sky-800">{customCount}</p>
+          <p class="mt-1 font-semibold text-sky-950">Custom / Non-Commercial</p>
+          <p class="mt-1 text-xs text-sky-800">Datasets, vendor SDKs, or dual-licensed runtimes with explicit usage constraints.</p>
+        </li>
+        <li class="rounded-lg border border-amber-200 bg-amber-50 p-4">
+          <p class="font-mono text-xl font-bold text-amber-800">{unverifiedCount}</p>
+          <p class="mt-1 font-semibold text-amber-950">No License Verified</p>
+          <p class="mt-1 text-xs text-amber-900">Explicitly flagged when upstream repositories omit a top-level LICENSE file.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

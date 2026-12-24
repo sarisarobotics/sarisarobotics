@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'software' ||
+    r.resource_type === 'framework' ||
+    r.resource_type === 'library' ||
+    r.categories.includes('software')
+);
+---
+
+<BaseLayout
+  title="Robotics Software & Frameworks"
+  description="Explore ROS 2, Nav2, MoveIt 2, PX4, ArduPilot, MAVSDK, OpenCV, PCL, Open3D, Micro-ROS, ros2_control, SLAM Toolbox, and BehaviorTree.CPP."
+  canonicalPath="/software"
+>
+  <CategoryDirectoryShell
+    eyebrow="Middleware, Autonomy & SDKs"
+    title="Robotics Software & Frameworks"
+    description="Core middleware, autonomous navigation stacks, motion planning libraries, flight control firmware, behavior trees, and embedded bridges organized by supported ROS distributions, languages, and licenses."
+    resources={scoped}
+    initialFilters={{ category: 'software' }}
+    presetScopeLabel="Software & Frameworks"
+  />
+</BaseLayout>

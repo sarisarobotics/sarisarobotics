@@ -1,0 +1,4710 @@
+import type { RoboticsResource } from '../types/robotics';
+
+/**
+ * Verified starter catalogue of genuine robotics projects, frameworks,
+ * simulators, AI perception libraries, UAV stacks, sensors, datasets, and guides.
+ *
+ * Repository counts, push timestamps, languages, and SPDX licenses were fetched
+ * and verified directly against the GitHub REST API and official documentation
+ * sources on 2026-12-23.
+ */
+export const VERIFIED_RESOURCES: RoboticsResource[] = [
+  {
+    "id": "res-ros2",
+    "title": "ROS 2 (Robot Operating System 2)",
+    "slug": "ros2",
+    "short_description": "Industry-standard open robotics middleware ecosystem built on DDS for modular, real-time multi-robot and autonomous systems.",
+    "full_description": "ROS 2 provides publish/subscribe topics, services, actions, tf2 coordinate transforms, lifecycle node management, and build tooling (colcon) over pluggable DDS middleware implementations.",
+    "what_it_does": "Provides standardized inter-process communication, hardware abstraction, introspection CLI tools, and package distribution across Linux, Windows, and embedded RTOS targets.",
+    "main_features": [
+      "DDS-based deterministic pub/sub QoS profiles",
+      "Managed lifecycle nodes and composable zero-copy executors",
+      "tf2 distributed coordinate frame tree",
+      "Cross-platform colcon build system and rosbag2 data recording"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "mobile_robotics",
+      "manipulators",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "ros2",
+      "dds",
+      "middleware",
+      "tf2",
+      "colcon",
+      "robotics-os"
+    ],
+    "source_url": "https://docs.ros.org",
+    "documentation_url": "https://docs.ros.org/en/jazzy/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "DDS"
+    ],
+    "dependencies": [
+      "Fast DDS / CycloneDDS",
+      "CMake",
+      "Python 3",
+      "colcon"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Webots",
+      "NVIDIA Isaac Sim",
+      "CoppeliaSim"
+    ],
+    "supported_platforms": [
+      "Mobile robots",
+      "Manipulators",
+      "UAVs",
+      "Quadrupeds",
+      "Autonomous vehicles"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS (partial)"
+    ],
+    "hardware_requirements": [
+      "x86_64 or ARM64 host (Ubuntu 22.04/24.04 Tier 1)"
+    ],
+    "installation_notes": "Install Tier-1 binary packages via apt on Ubuntu 24.04 (Jazzy) or Ubuntu 22.04 (Humble) following docs.ros.org.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ros2/ros2",
+    "github_owner": "ros2",
+    "github_repo": "ros2",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": null,
+    "license_name": null,
+    "license_url": null,
+    "license_verification_status": "unverified_no_license",
+    "license_notes": "The ros2/ros2 meta-repository manifest has no top-level LICENSE file; core ROS 2 packages such as rclcpp and rclpy are licensed under Apache-2.0.",
+    "repository_stars": 6530,
+    "repository_forks": 1008,
+    "repository_open_issues": 142,
+    "latest_repository_update": "2026-12-17T03:27:01Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-nav2",
+    "title": "Nav2 (ROS 2 Navigation Framework)",
+    "slug": "nav2",
+    "short_description": "Production-grade ROS 2 autonomous mobile robot navigation stack featuring BehaviorTree orchestration, layered costmaps, and modern planners.",
+    "full_description": "Nav2 enables mobile robots of diverse kinematics (differential, omnidirectional, Ackermann, legged) to localize, build 2D/3D costmaps, plan collision-free paths, and execute smooth trajectories safely.",
+    "what_it_does": "Executes configurable navigation behavior trees combining global planners (Smac, NavFn), local controllers (MPPI, Regulated Pure Pursuit), collision monitors, and recovery servers.",
+    "main_features": [
+      "Configurable BehaviorTree.CPP navigation task orchestration",
+      "MPPI, DWB, and Regulated Pure Pursuit trajectory controllers",
+      "Smac Hybrid-A* / State Lattice planners for Ackermann & arbitrary footprints",
+      "Built-in collision monitor, keepout zones, and speed filters"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "mobile_robotics",
+    "secondary_domains": [
+      "autonomous_ground_vehicles",
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "nav2",
+      "navigation",
+      "path-planning",
+      "costmap",
+      "amr",
+      "behavior-tree"
+    ],
+    "source_url": "https://nav2.org/",
+    "documentation_url": "https://docs.nav2.org/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "BehaviorTree.CPP"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "tf2_ros",
+      "BehaviorTree.CPP",
+      "costmap_2d"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "NVIDIA Isaac Sim",
+      "Webots"
+    ],
+    "supported_platforms": [
+      "Differential-drive AMRs",
+      "Ackermann UGVs",
+      "Omnidirectional bases"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "2D/3D LiDAR or depth camera",
+      "Wheel odometry / IMU",
+      "x86_64 or ARM64 Linux"
+    ],
+    "installation_notes": "Install via `sudo apt install ros-$ROS_DISTRO-navigation2 ros-$ROS_DISTRO-nav2-bringup`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ros-navigation/navigation2",
+    "github_owner": "ros-navigation",
+    "github_repo": "navigation2",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "C"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache-2.0 / BSD-3-Clause / LGPL-2.1-or-later",
+    "license_url": "https://github.com/ros-navigation/navigation2",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified multi-license repository: packages are Apache-2.0, BSD-3-Clause, or LGPL-2.1-or-later as documented in LICENSE.",
+    "repository_stars": 5251,
+    "repository_forks": 2097,
+    "repository_open_issues": 114,
+    "latest_repository_update": "2026-12-23T16:40:52Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-moveit2",
+    "title": "MoveIt 2",
+    "slug": "moveit-2",
+    "short_description": "Leading open-source robotic manipulation platform in ROS 2 for inverse kinematics, collision-free motion planning, and real-time servoing.",
+    "full_description": "MoveIt 2 integrates OMPL, Pilz industrial motion planners, STOMP, CHOMP, FCL collision checking, and MoveIt Servo for teleoperation and dynamic arm control.",
+    "what_it_does": "Computes collision-aware joint trajectories from 3D perception scenes and streams them to ros2_control hardware interfaces.",
+    "main_features": [
+      "OMPL, Pilz, CHOMP, and STOMP planning pipelines",
+      "Real-time Cartesian & joint-space MoveIt Servo",
+      "Hybrid planning combining global and reactive local planners",
+      "Direct integration with ros2_control and OctoMap collision scenes"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "manipulators",
+    "secondary_domains": [
+      "industrial_robotics",
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "moveit2",
+      "manipulation",
+      "motion-planning",
+      "kinematics",
+      "robotic-arm"
+    ],
+    "source_url": "https://moveit.ai/",
+    "documentation_url": "https://moveit.picknik.ai/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "MoveIt 2",
+      "ros2_control"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "OMPL",
+      "FCL",
+      "Eigen3",
+      "ros2_control"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "NVIDIA Isaac Sim",
+      "MuJoCo"
+    ],
+    "supported_platforms": [
+      "6-DOF / 7-DOF industrial arms",
+      "Mobile manipulators",
+      "Dual-arm robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Articulated arm with ros2_control driver",
+      "Optional RGB-D camera for collision scene"
+    ],
+    "installation_notes": "Install via apt (`ros-$ROS_DISTRO-moveit`) or build from source in a colcon workspace.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/moveit/moveit2",
+    "github_owner": "moveit",
+    "github_repo": "moveit2",
+    "programming_languages": [
+      "C++",
+      "C",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/moveit/moveit2",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 2178,
+    "repository_forks": 877,
+    "repository_open_issues": 553,
+    "latest_repository_update": "2026-12-18T16:36:32Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-ros2-control",
+    "title": "ros2_control",
+    "slug": "ros2-control",
+    "short_description": "Real-time hardware abstraction and deterministic controller framework for ROS 2 actuators, transmissions, and sensors.",
+    "full_description": "ros2_control decouples hardware communication plugins from reusable controllers such as diff_drive_controller, joint_trajectory_controller, and admittance controllers.",
+    "what_it_does": "Manages deterministic read/update/write control loops across physical fieldbuses and simulated Gazebo/MuJoCo plugins.",
+    "main_features": [
+      "Real-time capable controller manager lifecycle",
+      "Standard controllers for differential drive, Ackermann, and arm trajectories",
+      "Hardware chaining, joint limits, and emergency-stop resource locking",
+      "Seamless swap between physical hardware and Gazebo Sim plugins"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "mobile_robotics",
+      "manipulators",
+      "industrial_robotics"
+    ],
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "ros2-control",
+      "real-time",
+      "actuators",
+      "controllers",
+      "urdf"
+    ],
+    "source_url": "https://control.ros.org",
+    "documentation_url": "https://control.ros.org/rolling/index.html",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "ros2_control"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "hardware_interface",
+      "controller_manager"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "MuJoCo",
+      "Webots"
+    ],
+    "supported_platforms": [
+      "Mobile bases",
+      "Robotic arms",
+      "Legged actuators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Linux RT-PREEMPT"
+    ],
+    "hardware_requirements": [
+      "Motor drives / CAN / EtherCAT / serial actuator bus"
+    ],
+    "installation_notes": "Install `ros-$ROS_DISTRO-ros2-control` and `ros-$ROS_DISTRO-ros2-controllers` via apt.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ros-controls/ros2_control",
+    "github_owner": "ros-controls",
+    "github_repo": "ros2_control",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "Dockerfile"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/ros-controls/ros2_control",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1100,
+    "repository_forks": 529,
+    "repository_open_issues": 173,
+    "latest_repository_update": "2026-12-23T09:21:53Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-btcpp",
+    "title": "BehaviorTree.CPP",
+    "slug": "behaviortree-cpp",
+    "short_description": "Modern C++ library for reactive, modular behavior trees used across Nav2, industrial automation, and autonomous missions.",
+    "full_description": "BehaviorTree.CPP provides type-safe data blackboards, asynchronous coroutine action nodes, XML tree definitions, and live execution monitoring via Groot2.",
+    "what_it_does": "Structures complex autonomous decision logic into composable fallback, sequence, parallel, and decorator nodes without state-machine spaghetti.",
+    "main_features": [
+      "Zero-boilerplate C++ node registration with typed blackboard ports",
+      "Reactive async action execution and XML runtime reloading",
+      "Built-in logging hooks for Groot2 visualization",
+      "Framework-agnostic (works standalone or inside ROS 2)"
+    ],
+    "resource_type": "library",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "mobile_robotics",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "behavior-trees",
+      "cpp",
+      "autonomy",
+      "decision-making",
+      "nav2"
+    ],
+    "source_url": "https://behaviortree.dev",
+    "documentation_url": "https://www.behaviortree.dev/docs/intro",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone C++",
+      "ROS 2",
+      "Nav2"
+    ],
+    "dependencies": [
+      "C++17 compiler",
+      "CMake"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Webots",
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "AMRs",
+      "UAV mission executives",
+      "Manipulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "Standard x86_64 or ARM64 CPU"
+    ],
+    "installation_notes": "Build with CMake (`FetchContent` or system package) or install `ros-$ROS_DISTRO-behaviortree-cpp`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/BehaviorTree/BehaviorTree.CPP",
+    "github_owner": "BehaviorTree",
+    "github_repo": "BehaviorTree.CPP",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Python",
+      "Shell"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/BehaviorTree/BehaviorTree.CPP",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 4349,
+    "repository_forks": 893,
+    "repository_open_issues": 24,
+    "latest_repository_update": "2026-12-14T07:14:15Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-microros",
+    "title": "micro-ROS",
+    "slug": "micro-ros",
+    "short_description": "Official bridge bringing ROS 2 nodes, publishers, subscribers, and DDS-XRCE communication onto resource-constrained microcontrollers.",
+    "full_description": "micro-ROS puts ROS 2 directly onto microcontrollers running FreeRTOS, Zephyr, NuttX, or bare-metal firmware and bridges to a host ROS 2 graph via micro-ROS Agent.",
+    "what_it_does": "Bridges embedded sensor/motor MCUs directly into the ROS 2 DDS network using Micro XRCE-DDS over UART, UDP, USB, or CAN-FD.",
+    "main_features": [
+      "Deterministic static memory footprint for Cortex-M / ESP32 MCUs",
+      "Support for FreeRTOS, Zephyr, NuttX, and Arduino",
+      "Standard rclc C API aligned with ROS 2 concepts",
+      "Agent bridge connecting serial/UDP MCUs to standard DDS"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "hardware_sensors",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "software",
+      "hardware"
+    ],
+    "tags": [
+      "micro-ros",
+      "embedded",
+      "rtos",
+      "stm32",
+      "esp32",
+      "ros2"
+    ],
+    "source_url": "https://micro.ros.org/",
+    "documentation_url": "https://micro.ros.org/docs/overview/hardware/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "micro-ROS",
+      "Zephyr",
+      "FreeRTOS"
+    ],
+    "dependencies": [
+      "Micro-XRCE-DDS-Agent",
+      "ROS 2 colcon workspace",
+      "ARM/Xtensa toolchain"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Renode",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "STM32",
+      "ESP32",
+      "Raspberry Pi Pico",
+      "Teensy"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux (build host)",
+      "FreeRTOS / Zephyr / NuttX (target)"
+    ],
+    "hardware_requirements": [
+      "32-bit MCU with >= 64 KB RAM (STM32F4/F7/H7, ESP32, RP2040)"
+    ],
+    "installation_notes": "Clone micro_ros_setup into a ROS 2 workspace to generate target firmware and build micro_ros_agent.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/micro-ROS/micro_ros_setup",
+    "github_owner": "micro-ROS",
+    "github_repo": "micro_ros_setup",
+    "programming_languages": [
+      "Shell",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/micro-ROS/micro_ros_setup",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 535,
+    "repository_forks": 189,
+    "repository_open_issues": 66,
+    "latest_repository_update": "2026-12-15T08:35:03Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-px4",
+    "title": "PX4 Autopilot",
+    "slug": "px4-autopilot",
+    "short_description": "Open-source flight control software for multirotors, fixed-wing aircraft, VTOLs, and autonomous unmanned systems.",
+    "full_description": "PX4 Autopilot delivers deterministic NuttX/Linux flight control, EKF2 multi-sensor state estimation, actuator mixing, safety failsafes, and native ROS 2 uXRCE-DDS integration.",
+    "what_it_does": "Runs real-time inner-loop stabilization, GPS/VIO state fusion, mission state machines, and MAVLink/DDS telemetry on Pixhawk-class autopilots and SITL simulators.",
+    "main_features": [
+      "Supports multicopter, fixed-wing, VTOL, rover, and USV airframes",
+      "EKF2 sensor fusion supporting GNSS, optical flow, LiDAR range, and external vision",
+      "Native ROS 2 uXRCE-DDS client for low-latency companion offboard control",
+      "Comprehensive Gazebo and jMAVSim Software-in-the-Loop (SITL) targets"
+    ],
+    "resource_type": "software",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "swarm_robotics",
+      "middleware"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "software"
+    ],
+    "tags": [
+      "px4",
+      "uav",
+      "autopilot",
+      "flight-controller",
+      "mavlink",
+      "vtol",
+      "ros2"
+    ],
+    "source_url": "https://px4.io",
+    "documentation_url": "https://docs.px4.io/main/en/",
+    "demo_url": null,
+    "frameworks": [
+      "PX4",
+      "NuttX",
+      "MAVLink",
+      "ROS 2 (uXRCE-DDS)"
+    ],
+    "dependencies": [
+      "ARM GCC toolchain",
+      "CMake",
+      "Python 3",
+      "Gazebo (for SITL)"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo",
+      "jMAVSim",
+      "FlightGear"
+    ],
+    "supported_platforms": [
+      "Multirotors",
+      "Fixed-wing UAVs",
+      "VTOLs",
+      "Pixhawk FMUv5/FMUv6X"
+    ],
+    "supported_operating_systems": [
+      "NuttX RTOS (flight hardware)",
+      "Ubuntu Linux (SITL / Linux boards)",
+      "macOS (SITL)"
+    ],
+    "hardware_requirements": [
+      "Pixhawk FMUv5/v6X flight controller",
+      "IMU/barometer/magnetometer",
+      "Optional companion computer"
+    ],
+    "installation_notes": "Build SITL locally with `make px4_sitl gz_x500` on Ubuntu Linux after running `Tools/setup/ubuntu.sh`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/PX4/PX4-Autopilot",
+    "github_owner": "PX4",
+    "github_repo": "PX4-Autopilot",
+    "programming_languages": [
+      "C++",
+      "C",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/PX4/PX4-Autopilot",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 13294,
+    "repository_forks": 16425,
+    "repository_open_issues": 616,
+    "latest_repository_update": "2026-12-23T17:53:38Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-ardupilot",
+    "title": "ArduPilot",
+    "slug": "ardupilot",
+    "short_description": "Versatile GPL-3.0 autopilot suite powering ArduCopter, ArduPlane, ArduRover, and ArduSub across drones, rovers, and ROVs.",
+    "full_description": "ArduPilot is one of the longest-running and most field-proven open-source autopilot stacks, offering Lua scripting, EKF3 estimation, terrain following, and native DDS/ROS 2 support.",
+    "what_it_does": "Provides flight and vehicle stabilization, autonomous waypoint navigation, geofencing, and hardware abstraction across hundreds of autopilot boards.",
+    "main_features": [
+      "Unified codebase for copters, planes, VTOLs, ground rovers, and submarines (ArduSub)",
+      "Onboard Lua scripting for custom payloads and mission triggers",
+      "Native AP_DDS support alongside MAVLink telemetry",
+      "Extensive SITL simulator bridge with Gazebo, Webots, and RealFlight"
+    ],
+    "resource_type": "software",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "underwater_robotics",
+      "autonomous_ground_vehicles"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "software"
+    ],
+    "tags": [
+      "ardupilot",
+      "arducopter",
+      "arduplane",
+      "ardusub",
+      "uav",
+      "mavlink"
+    ],
+    "source_url": "https://ardupilot.org/",
+    "documentation_url": "https://ardupilot.org/dev/",
+    "demo_url": null,
+    "frameworks": [
+      "ArduPilot",
+      "ChibiOS",
+      "MAVLink",
+      "ROS 2 (AP_DDS)"
+    ],
+    "dependencies": [
+      "Waf build system",
+      "ARM GCC",
+      "Python 3",
+      "MAVProxy"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Webots",
+      "Cosys-AirSim"
+    ],
+    "supported_platforms": [
+      "Multirotors",
+      "Fixed-wing",
+      "VTOL",
+      "UGVs",
+      "ROVs"
+    ],
+    "supported_operating_systems": [
+      "ChibiOS (flight controllers)",
+      "Ubuntu Linux (SITL / Linux boards)"
+    ],
+    "hardware_requirements": [
+      "CubePilot / Pixhawk / Matek / Holybro autopilot board"
+    ],
+    "installation_notes": "Follow the ArduPilot Dev Wiki to install build prerequisites and run `sim_vehicle.py` for SITL.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ArduPilot/ardupilot",
+    "github_owner": "ArduPilot",
+    "github_repo": "ardupilot",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "Objective-C"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/ArduPilot/ardupilot",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 16626,
+    "repository_forks": 22047,
+    "repository_open_issues": 3631,
+    "latest_repository_update": "2026-12-23T08:29:53Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-mavsdk",
+    "title": "MAVSDK",
+    "slug": "mavsdk",
+    "short_description": "Cross-language SDK (C++, Python, Swift, Rust/gRPC) for controlling MAVLink-compatible drones, missions, telemetry, and offboard flight.",
+    "full_description": "MAVSDK provides ergonomic high-level APIs over raw MAVLink protocols, allowing companion computers and ground apps to execute takeoff, waypoint uploads, camera control, and offboard velocity setpoints safely.",
+    "what_it_does": "Abstracts MAVLink microservice state machines (missions, params, telemetry, gimbal, FTP, offboard) behind async typed SDKs.",
+    "main_features": [
+      "Core C++ library with official Python, Swift, and gRPC language wrappers",
+      "Reliable mission upload/download and geofence management",
+      "Offboard velocity, attitude, and trajectory control plugins",
+      "Direct serial, UDP, and TCP transport to PX4 and ArduPilot"
+    ],
+    "resource_type": "library",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "software"
+    ],
+    "tags": [
+      "mavsdk",
+      "mavlink",
+      "uav",
+      "drone-sdk",
+      "px4",
+      "python",
+      "cpp"
+    ],
+    "source_url": "https://mavsdk.mavlink.io",
+    "documentation_url": "https://mavsdk.mavlink.io/main/en/",
+    "demo_url": null,
+    "frameworks": [
+      "MAVLink",
+      "PX4",
+      "ArduPilot"
+    ],
+    "dependencies": [
+      "C++17 / Python 3.9+",
+      "gRPC (for non-C++ bindings)"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "Gazebo (via PX4/ArduPilot SITL)",
+      "jMAVSim"
+    ],
+    "supported_platforms": [
+      "Jetson",
+      "Raspberry Pi",
+      "Ground control stations"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows",
+      "Android / iOS"
+    ],
+    "hardware_requirements": [
+      "Companion computer or ground workstation connected via UART/UDP"
+    ],
+    "installation_notes": "Install Python bindings with `pip install mavsdk` or build C++ core via CMake.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/mavlink/MAVSDK",
+    "github_owner": "mavlink",
+    "github_repo": "MAVSDK",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "Kotlin"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/mavlink/MAVSDK",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 982,
+    "repository_forks": 676,
+    "repository_open_issues": 16,
+    "latest_repository_update": "2026-12-22T06:07:58Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-mavros",
+    "title": "MAVROS",
+    "slug": "mavros",
+    "short_description": "Official MAVLink-to-ROS 1/ROS 2 gateway bridging flight controllers (PX4/ArduPilot) with ROS topics, services, and tf2.",
+    "full_description": "MAVROS translates MAVLink telemetry, IMU data, GPS, local position setpoints, and ground-station proxy links into standard ROS 2 messages with automatic ENU/NED coordinate handling.",
+    "what_it_does": "Provides a production-tested ROS 2 node connecting autopilot flight stacks to Nav2, VIO pipelines, and Ground Control Stations.",
+    "main_features": [
+      "Bidirectional MAVLink <-> ROS 2 topic and service translation",
+      "Automatic ENU (ROS) <-> NED (MAVLink) frame conversion",
+      "Plugin architecture for vision pose, optical flow, and obstacle distance",
+      "Built-in GCS proxy bridge for QGroundControl / Mission Planner"
+    ],
+    "resource_type": "software",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "software"
+    ],
+    "tags": [
+      "mavros",
+      "mavlink",
+      "ros2",
+      "px4",
+      "ardupilot",
+      "uav"
+    ],
+    "source_url": "https://github.com/mavlink/mavros",
+    "documentation_url": "https://github.com/mavlink/mavros/blob/ros2/mavros/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "MAVLink",
+      "PX4",
+      "ArduPilot"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "mavlink",
+      "GeographicLib",
+      "tf2_ros"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Cosys-AirSim"
+    ],
+    "supported_platforms": [
+      "PX4 UAVs",
+      "ArduPilot UAVs/UGVs/ROVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Companion Linux SBC connected over UART or UDP"
+    ],
+    "installation_notes": "Install via `sudo apt install ros-$ROS_DISTRO-mavros ros-$ROS_DISTRO-mavros-extras` and install GeographicLib datasets.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/mavlink/mavros",
+    "github_owner": "mavlink",
+    "github_repo": "mavros",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "Shell"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD-3-Clause / GPL-3.0 / LGPL-3.0",
+    "license_url": "https://github.com/mavlink/mavros",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified triple-licensed repository under BSD, GPLv3, and LGPLv3 per LICENSE.md.",
+    "repository_stars": 1273,
+    "repository_forks": 1136,
+    "repository_open_issues": 29,
+    "latest_repository_update": "2026-12-23T11:39:44Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-opencv",
+    "title": "OpenCV",
+    "slug": "opencv",
+    "short_description": "Foundational open-source computer vision library for camera calibration, stereo geometry, feature tracking, and real-time image pipelines.",
+    "full_description": "OpenCV powers camera calibration, AprilTag/ArUco fiducial detection, optical flow, stereo disparity, and DNN inference across virtually every vision-equipped robot.",
+    "what_it_does": "Provides optimized C++ and Python computer vision primitives accelerated across CPU SIMD, OpenCL, and CUDA backends.",
+    "main_features": [
+      "Camera calibration, undistortion, and stereo rectification",
+      "ORB, SIFT, Lucas-Kanade optical flow, and ArUco fiducials",
+      "cv_bridge integration across ROS 2 sensor_msgs/Image pipelines",
+      "Hardware acceleration for x86, ARM NEON, and NVIDIA CUDA"
+    ],
+    "resource_type": "library",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "mobile_robotics",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "ai-robotics",
+      "software"
+    ],
+    "tags": [
+      "opencv",
+      "computer-vision",
+      "calibration",
+      "stereo",
+      "cpp",
+      "python"
+    ],
+    "source_url": "https://opencv.org",
+    "documentation_url": "https://docs.opencv.org/",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone C++/Python",
+      "ROS 2 (cv_bridge)"
+    ],
+    "dependencies": [
+      "C++11+",
+      "CMake",
+      "NumPy (for Python)"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Webots",
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "Embedded SBCs",
+      "Desktop workstations",
+      "Mobile & aerial robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS",
+      "Android"
+    ],
+    "hardware_requirements": [
+      "Any CPU; optional GPU/CUDA for DNN and stereo modules"
+    ],
+    "installation_notes": "Install `libopencv-dev` on Ubuntu or `pip install opencv-python` for Python.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/opencv/opencv",
+    "github_owner": "opencv",
+    "github_repo": "opencv",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/opencv/opencv",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 92153,
+    "repository_forks": 57187,
+    "repository_open_issues": 3046,
+    "latest_repository_update": "2026-12-23T14:29:36Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-pcl",
+    "title": "Point Cloud Library (PCL)",
+    "slug": "point-cloud-library",
+    "short_description": "Large-scale C++ library for 3D point-cloud filtering, segmentation, surface normals, ICP/NDT registration, and KdTree search.",
+    "full_description": "PCL is the classic workhorse for LiDAR and RGB-D point-cloud processing in C++ and ROS 2 perception_pcl pipelines.",
+    "what_it_does": "Provides fast spatial data structures and algorithms for denoising, plane fitting, clustering, and 3D scan matching.",
+    "main_features": [
+      "VoxelGrid, StatisticalOutlierRemoval, and PassThrough filters",
+      "RANSAC plane/cylinder segmentation and Euclidean clustering",
+      "ICP, GICP, and NDT 3D registration algorithms",
+      "Direct conversion with ROS 2 sensor_msgs/PointCloud2 via pcl_conversions"
+    ],
+    "resource_type": "library",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "mobile_robotics",
+      "manipulators"
+    ],
+    "categories": [
+      "ai-robotics",
+      "software"
+    ],
+    "tags": [
+      "pcl",
+      "point-cloud",
+      "lidar",
+      "3d-perception",
+      "icp",
+      "cpp"
+    ],
+    "source_url": "https://pointclouds.org/",
+    "documentation_url": "https://pcl.readthedocs.io/",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone C++",
+      "ROS 2 (perception_pcl)"
+    ],
+    "dependencies": [
+      "Eigen3",
+      "Boost",
+      "FLANN",
+      "VTK (optional visualization)"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "3D LiDAR AMRs",
+      "Autonomous vehicles",
+      "Pick-and-place cells"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "Multi-core CPU; optional CUDA for GPU modules"
+    ],
+    "installation_notes": "Install `libpcl-dev` and `ros-$ROS_DISTRO-perception-pcl` via apt.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/PointCloudLibrary/pcl",
+    "github_owner": "PointCloudLibrary",
+    "github_repo": "pcl",
+    "programming_languages": [
+      "C++",
+      "Cuda",
+      "CMake",
+      "C"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD-3-Clause (PCL License)",
+    "license_url": "https://github.com/PointCloudLibrary/pcl",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified BSD 3-Clause License text in LICENSE.txt.",
+    "repository_stars": 11254,
+    "repository_forks": 4713,
+    "repository_open_issues": 609,
+    "latest_repository_update": "2026-12-19T15:44:02Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-open3d",
+    "title": "Open3D",
+    "slug": "open3d",
+    "short_description": "Modern MIT-licensed library for 3D data processing, RGB-D reconstruction, point-cloud registration, and Python/C++ visualization.",
+    "full_description": "Open3D offers clean Pythonic and C++ APIs for 3D perception, TSDF volumetric integration, colored ICP, tensor geometry, and GPU-accelerated nearest neighbors.",
+    "what_it_does": "Bridges rapid Python prototyping and high-performance C++/CUDA 3D perception for robotics and ML workflows.",
+    "main_features": [
+      "Unified CPU and CUDA Tensor-based 3D geometry primitives",
+      "TSDF volume integration and RGB-D odometry",
+      "Global FGR/RANSAC and colored ICP registration",
+      "Interactive 3D scene visualizer and headless rendering"
+    ],
+    "resource_type": "library",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "manipulators",
+      "datasets_research"
+    ],
+    "categories": [
+      "ai-robotics",
+      "software"
+    ],
+    "tags": [
+      "open3d",
+      "3d-perception",
+      "point-cloud",
+      "rgbd",
+      "python",
+      "cpp"
+    ],
+    "source_url": "http://www.open3d.org",
+    "documentation_url": "https://www.open3d.org/docs/latest/",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "Standalone C++/Python",
+      "ROS 2"
+    ],
+    "dependencies": [
+      "Eigen",
+      "CMake",
+      "Python 3.9+"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo",
+      "NVIDIA Isaac Sim",
+      "MuJoCo"
+    ],
+    "supported_platforms": [
+      "Depth camera workstations",
+      "Manipulation cells",
+      "Mobile mapping"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "x86_64 or ARM64 CPU; optional NVIDIA CUDA GPU"
+    ],
+    "installation_notes": "Install Python package with `pip install open3d` or compile C++ library from source.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/isl-org/Open3D",
+    "github_owner": "isl-org",
+    "github_repo": "Open3D",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "Cuda",
+      "CMake"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/isl-org/Open3D",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified MIT License in root LICENSE file.",
+    "repository_stars": 14377,
+    "repository_forks": 2675,
+    "repository_open_issues": 1400,
+    "latest_repository_update": "2026-12-20T09:23:25Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-slam-toolbox",
+    "title": "SLAM Toolbox",
+    "slug": "slam-toolbox",
+    "short_description": "Default ROS 2 2D LiDAR SLAM package supporting synchronous/asynchronous mapping, serialized pose-graph persistence, and lifelong localization.",
+    "full_description": "Built on a customized Karto scan matcher and Ceres solver backend, SLAM Toolbox maps large industrial facilities and continues refining maps over robot lifetimes.",
+    "what_it_does": "Consumes LaserScan and odometry tf transforms to publish `map -> odom` transforms and 2D occupancy grid maps for Nav2.",
+    "main_features": [
+      "Online synchronous and asynchronous mapping modes",
+      "Pose-graph serialization for continuing or localizing in prior maps",
+      "Lifelong mapping for slowly changing warehouse environments",
+      "RViz plugin for interactive loop closure and map editing"
+    ],
+    "resource_type": "software",
+    "primary_domain": "mobile_robotics",
+    "secondary_domains": [
+      "ai_perception"
+    ],
+    "categories": [
+      "software",
+      "ai-robotics"
+    ],
+    "tags": [
+      "slam",
+      "2d-lidar",
+      "ros2",
+      "nav2",
+      "localization",
+      "mapping"
+    ],
+    "source_url": "https://github.com/SteveMacenski/slam_toolbox",
+    "documentation_url": "https://github.com/SteveMacenski/slam_toolbox#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "Ceres Solver"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "Ceres Solver",
+      "Boost",
+      "tf2_ros"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "Webots"
+    ],
+    "supported_platforms": [
+      "Wheeled AMRs",
+      "TurtleBot 4",
+      "Service robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "2D planar LiDAR (or projected 3D scan)",
+      "Wheel/IMU odometry"
+    ],
+    "installation_notes": "Install via `sudo apt install ros-$ROS_DISTRO-slam-toolbox`.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/SteveMacenski/slam_toolbox",
+    "github_owner": "SteveMacenski",
+    "github_repo": "slam_toolbox",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Python",
+      "C"
+    ],
+    "license_spdx": "LGPL-2.1",
+    "license_name": "GNU Lesser General Public License v2.1",
+    "license_url": "https://github.com/SteveMacenski/slam_toolbox",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 2826,
+    "repository_forks": 760,
+    "repository_open_issues": 50,
+    "latest_repository_update": "2026-12-16T20:14:28Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-open-vins",
+    "title": "OpenVINS",
+    "slug": "open-vins",
+    "short_description": "Research-grade MSCKF sliding-window Visual-Inertial Odometry platform with online camera-IMU extrinsic and time-offset calibration.",
+    "full_description": "Developed by the Robot Perception and Navigation Group (RPNG), OpenVINS delivers real-time monocular, stereo, and multi-camera VIO with comprehensive documentation and error-state derivations.",
+    "what_it_does": "Fuses IMU inertial measurements with tracked visual landmarks in a consistent MSCKF filter to estimate 6-DOF pose and velocity in GPS-denied flight or ground travel.",
+    "main_features": [
+      "Monocular, stereo, and multi-camera MSCKF VIO",
+      "Online estimation of camera intrinsics, extrinsics, and time offset",
+      "Built-in ROS 2 wrapper and simulation trajectory generator",
+      "Thorough mathematical documentation and EuRoC/TUM evaluation scripts"
+    ],
+    "resource_type": "software",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "aerial_robotics",
+      "datasets_research"
+    ],
+    "categories": [
+      "ai-robotics",
+      "aerial-robotics",
+      "research"
+    ],
+    "tags": [
+      "vio",
+      "msckf",
+      "slam",
+      "visual-inertial",
+      "ros2",
+      "gps-denied"
+    ],
+    "source_url": "https://docs.openvins.com",
+    "documentation_url": "https://docs.openvins.com/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "OpenCV",
+      "Eigen"
+    ],
+    "dependencies": [
+      "Eigen3",
+      "OpenCV",
+      "Ceres Solver",
+      "Boost"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo",
+      "OpenVINS built-in VIO simulator"
+    ],
+    "supported_platforms": [
+      "Micro aerial vehicles",
+      "Handheld sensor rigs",
+      "UGVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Synchronized global-shutter camera + IMU"
+    ],
+    "installation_notes": "Build inside a ROS 2 colcon workspace following docs.openvins.com installation instructions.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/rpng/open_vins",
+    "github_owner": "rpng",
+    "github_repo": "open_vins",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Shell",
+      "Python"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/rpng/open_vins",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3243,
+    "repository_forks": 967,
+    "repository_open_issues": 78,
+    "latest_repository_update": "2025-11-30T08:23:17Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-orb-slam3",
+    "title": "ORB-SLAM3",
+    "slug": "orb-slam3",
+    "short_description": "Versatile visual, visual-inertial, and multi-map SLAM library supporting monocular, stereo, and RGB-D pinhole and fisheye cameras.",
+    "full_description": "ORB-SLAM3 combines ORB feature tracking, factor-graph bundle adjustment via g2o, and multi-session Atlas map merging with place recognition loop closure.",
+    "what_it_does": "Reconstructs sparse 3D landmark maps and recovers drift-corrected camera trajectories across indoor/outdoor environments.",
+    "main_features": [
+      "Monocular, stereo, and RGB-D modes with optional inertial tight coupling",
+      "Multi-map Atlas architecture surviving tracking loss and relocalization",
+      "Supports both pinhole and Kannala-Brandt fisheye lens models",
+      "Verified benchmarks across EuRoC MAV and TUM-VI datasets"
+    ],
+    "resource_type": "software",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "datasets_research",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "slam",
+      "visual-slam",
+      "vio",
+      "orb-slam3",
+      "loop-closure",
+      "cpp"
+    ],
+    "source_url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    "documentation_url": "https://github.com/UZ-SLAMLab/ORB_SLAM3#readme",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone C++",
+      "Pangolin",
+      "g2o",
+      "DBoW2"
+    ],
+    "dependencies": [
+      "OpenCV",
+      "Eigen3",
+      "Pangolin",
+      "OpenSSL"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "EuRoC/TUM offline datasets",
+      "Community ROS 2 wrappers"
+    ],
+    "supported_platforms": [
+      "Workstations",
+      "Embedded ARM64 SBCs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Calibrated stereo/RGB-D or camera+IMU sensor"
+    ],
+    "installation_notes": "Build Thirdparty (DBoW2, g2o, Sophus) and main CMake targets using `./build.sh` (community forks exist for C++17/OpenCV 4.x).",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    "github_owner": "UZ-SLAMLab",
+    "github_repo": "ORB_SLAM3",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "Shell"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 9329,
+    "repository_forks": 3230,
+    "repository_open_issues": 580,
+    "latest_repository_update": "2024-07-24T08:41:52Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-vins-fusion",
+    "title": "VINS-Fusion",
+    "slug": "vins-fusion",
+    "short_description": "Optimization-based multi-sensor state estimator fusing stereo/mono cameras, IMU, and optional GNSS into globally consistent UAV trajectories.",
+    "full_description": "Built by HKUST Aerial Robotics Group, VINS-Fusion extends VINS-Mono with stereo camera support, online camera-IMU extrinsic calibration, and pose-graph GNSS fusion.",
+    "what_it_does": "Provides real-time local visual-inertial odometry and global drift-free pose graph optimization for aerial and mobile platforms.",
+    "main_features": [
+      "Mono+IMU, Stereo+IMU, and Stereo-only configurations",
+      "Pose-graph fusion combining local VIO with intermittent GPS measurements",
+      "Online camera-IMU spatial extrinsic calibration",
+      "Widely adopted baseline for autonomous drone competitions"
+    ],
+    "resource_type": "software",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "ai_perception",
+      "datasets_research"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "vins",
+      "vio",
+      "sensor-fusion",
+      "gps-denied",
+      "uav",
+      "hkust"
+    ],
+    "source_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion",
+    "documentation_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS (community ROS 2 ports available)",
+      "Ceres Solver"
+    ],
+    "dependencies": [
+      "Ceres Solver",
+      "OpenCV",
+      "Eigen3"
+    ],
+    "supported_ros_distributions": [
+      "Community ROS 2 ports (Humble/Jazzy)"
+    ],
+    "simulators": [
+      "Gazebo",
+      "EuRoC MAV playback"
+    ],
+    "supported_platforms": [
+      "Autonomous quadrotors",
+      "Handheld VIO rigs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Stereo global-shutter cameras + high-rate IMU (200+ Hz)"
+    ],
+    "installation_notes": "Upstream targets ROS 1; use maintained community ROS 2 forks when deploying on ROS 2 Humble/Jazzy.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion",
+    "github_owner": "HKUST-Aerial-Robotics",
+    "github_repo": "VINS-Fusion",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Shell",
+      "C"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 4819,
+    "repository_forks": 1644,
+    "repository_open_issues": 214,
+    "latest_repository_update": "2024-05-23T09:17:03Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-gazebo",
+    "title": "Gazebo (gz-sim)",
+    "slug": "gazebo-sim",
+    "short_description": "Open-source robotics simulator with modular physics engines, realistic LiDAR/camera/IMU plugins, and native ROS 2 & PX4 integration.",
+    "full_description": "Modern Gazebo (Harmonic / Ionic) replaces legacy Gazebo Classic with a distributed Entity-Component-System (ECS) simulation kernel, SDFormat world modeling, and `ros_gz_bridge`.",
+    "what_it_does": "Simulates multi-robot physics, sensors, and environmental conditions so ROS 2 and PX4 software stacks run unmodified against virtual robots.",
+    "main_features": [
+      "Entity-Component-System architecture with DART, Bullet, and TPE physics plugins",
+      "Simulated 2D/3D LiDAR, RGB-D, stereo, IMU, GPS, and optical flow sensors",
+      "First-class ROS 2 transport bridge (`ros_gz`) and PX4/ArduPilot SITL worlds",
+      "Distributed multi-machine simulation and headless cloud CI execution"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "mobile_robotics",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "simulators",
+      "aerial-robotics"
+    ],
+    "tags": [
+      "gazebo",
+      "simulation",
+      "sdf",
+      "ros2",
+      "px4-sitl",
+      "digital-twin"
+    ],
+    "source_url": "https://gazebosim.org",
+    "documentation_url": "https://gazebosim.org/docs",
+    "demo_url": null,
+    "frameworks": [
+      "Gazebo Transport",
+      "ROS 2 (ros_gz)",
+      "PX4",
+      "ArduPilot"
+    ],
+    "dependencies": [
+      "SDFormat",
+      "gz-physics",
+      "gz-rendering",
+      "Ogre 2"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted"
+    ],
+    "simulators": [
+      "Gazebo Harmonic",
+      "Gazebo Ionic"
+    ],
+    "supported_platforms": [
+      "Wheeled UGVs",
+      "Multirotors",
+      "VTOLs",
+      "Manipulators",
+      "USVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows (partial)"
+    ],
+    "hardware_requirements": [
+      "OpenGL/Vulkan GPU recommended; headless CPU mode supported"
+    ],
+    "installation_notes": "Install Gazebo Harmonic paired with ROS 2 Jazzy (`ros-jazzy-ros-gz`) on Ubuntu 24.04.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/gazebosim/gz-sim",
+    "github_owner": "gazebosim",
+    "github_repo": "gz-sim",
+    "programming_languages": [
+      "C++",
+      "QML",
+      "CMake",
+      "Starlark"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/gazebosim/gz-sim",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1636,
+    "repository_forks": 564,
+    "repository_open_issues": 725,
+    "latest_repository_update": "2026-12-23T18:12:50Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-mujoco",
+    "title": "MuJoCo",
+    "slug": "mujoco",
+    "short_description": "High-precision C/C++ physics engine by Google DeepMind optimized for articulated contact dynamics, dexterous manipulation, and RL.",
+    "full_description": "MuJoCo (Multi-Joint dynamics with Contact) solves generalized coordinates with convex soft contact models, enabling fast and physically stable control research for humanoids, quadrupeds, and hands.",
+    "what_it_does": "Simulates multi-body contact physics, tendon actuators, and GPU-batched rollouts (MJX) for reinforcement learning and optimal control.",
+    "main_features": [
+      "Convex optimization contact solver in generalized coordinates",
+      "MJX JAX-accelerated physics for massively parallel RL training",
+      "Native Python bindings (`pip install mujoco`) and C API",
+      "Supports MJCF XML and URDF robot models"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "humanoids",
+      "manipulators"
+    ],
+    "categories": [
+      "simulators",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "mujoco",
+      "physics-engine",
+      "reinforcement-learning",
+      "humanoid",
+      "manipulation"
+    ],
+    "source_url": "https://mujoco.org",
+    "documentation_url": "https://mujoco.readthedocs.io/",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone C/Python",
+      "JAX (MJX)",
+      "Gymnasium",
+      "ros2_control"
+    ],
+    "dependencies": [
+      "C++17 / Python 3.9+"
+    ],
+    "supported_ros_distributions": [
+      "Community mujoco_ros2_control"
+    ],
+    "simulators": [
+      "MuJoCo",
+      "MuJoCo MJX"
+    ],
+    "supported_platforms": [
+      "Humanoids",
+      "Quadrupeds",
+      "Dexterous hands",
+      "Manipulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "CPU (standard); NVIDIA/TPU GPU for MJX parallel RL"
+    ],
+    "installation_notes": "Install Python runtime immediately via `pip install mujoco`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/google-deepmind/mujoco",
+    "github_owner": "google-deepmind",
+    "github_repo": "mujoco",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "Jupyter Notebook"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/google-deepmind/mujoco",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 19213,
+    "repository_forks": 2282,
+    "repository_open_issues": 446,
+    "latest_repository_update": "2026-12-23T14:51:50Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-webots",
+    "title": "Webots",
+    "slug": "webots",
+    "short_description": "Cross-platform open-source 3D robot simulator bundling a rich library of pre-built ground, aerial, and legged robot models with ROS 2 bridge.",
+    "full_description": "Developed by Cyberbotics under Apache-2.0, Webots combines an intuitive visual world editor, ODE physics, sensor noise simulation, and `webots_ros2` middleware drivers.",
+    "what_it_does": "Provides ready-to-run robotic environments and hardware-accurate sensors across Linux, Windows, and macOS without complex manual dependency wiring.",
+    "main_features": [
+      "Pre-packaged robot models (TurtleBot, e-puck, UR arms, quadrupeds, UAVs)",
+      "Official `webots_ros2` bridge supporting Nav2 and MoveIt 2",
+      "Controllers writable in C, C++, Python, Java, or MATLAB",
+      "Built-in video/animation export and headless CI support"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "mobile_robotics",
+      "learning_guides"
+    ],
+    "categories": [
+      "simulators",
+      "tutorials"
+    ],
+    "tags": [
+      "webots",
+      "simulator",
+      "ros2",
+      "education",
+      "mobile-robots"
+    ],
+    "source_url": "https://cyberbotics.com",
+    "documentation_url": "https://cyberbotics.com/doc/guide/index",
+    "demo_url": null,
+    "frameworks": [
+      "Webots API",
+      "ROS 2 (webots_ros2)",
+      "ArduPilot"
+    ],
+    "dependencies": [
+      "OpenGL 3.3+ GPU"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Webots"
+    ],
+    "supported_platforms": [
+      "Mobile robots",
+      "Robotic arms",
+      "Legged robots",
+      "UAVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "Desktop GPU with OpenGL 3.3+ (integrated or discrete)"
+    ],
+    "installation_notes": "Download binary installer from cyberbotics.com or install `ros-$ROS_DISTRO-webots-ros2`.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/cyberbotics/webots",
+    "github_owner": "cyberbotics",
+    "github_repo": "webots",
+    "programming_languages": [
+      "C++",
+      "C",
+      "JavaScript",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/cyberbotics/webots",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 4839,
+    "repository_forks": 2120,
+    "repository_open_issues": 199,
+    "latest_repository_update": "2026-12-23T11:17:52Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-isaac-sim",
+    "title": "NVIDIA Isaac Sim",
+    "slug": "nvidia-isaac-sim",
+    "short_description": "GPU-accelerated robotics simulator on NVIDIA Omniverse for physically accurate sensors, synthetic data generation, and Isaac Lab RL.",
+    "full_description": "NVIDIA Isaac Sim combines PhysX 5 GPU physics, RTX ray-traced LiDAR/camera simulation, domain randomization (Replicator), and ROS 2 bridges for large-scale synthetic training and digital twins.",
+    "what_it_does": "Simulates photorealistic perception scenes and parallelized RL environments on RTX GPUs with native USD asset pipelines.",
+    "main_features": [
+      "PhysX 5 GPU-accelerated rigid, deformable, and articulated dynamics",
+      "RTX physically based camera, stereo, and multi-return LiDAR simulation",
+      "Native ROS 2 bridge and Omniverse Replicator synthetic data generation",
+      "Companion Isaac Lab framework for GPU-parallel policy learning"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "ai_perception",
+      "industrial_robotics"
+    ],
+    "categories": [
+      "simulators",
+      "ai-robotics"
+    ],
+    "tags": [
+      "isaac-sim",
+      "nvidia",
+      "omniverse",
+      "digital-twin",
+      "synthetic-data",
+      "ros2"
+    ],
+    "source_url": "https://developer.nvidia.com/isaac/sim",
+    "documentation_url": "https://docs.isaacsim.omniverse.nvidia.com/",
+    "demo_url": null,
+    "frameworks": [
+      "NVIDIA Omniverse / USD",
+      "ROS 2",
+      "Isaac Lab (PyTorch)"
+    ],
+    "dependencies": [
+      "NVIDIA Driver",
+      "CUDA / Vulkan",
+      "Omniverse Kit"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "AMRs",
+      "Industrial arms",
+      "Humanoids",
+      "Warehouse digital twins"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "NVIDIA RTX GPU (RTX 3070+ / 4080 / Ada; >= 8-16 GB VRAM recommended)",
+      "32 GB+ RAM"
+    ],
+    "installation_notes": "Install via pip/workstation binary or NGC container; verify RTX GPU driver compatibility.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/isaac-sim/IsaacSim",
+    "github_owner": "isaac-sim",
+    "github_repo": "IsaacSim",
+    "programming_languages": [
+      "Python",
+      "C++",
+      "Lua",
+      "Shell"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache-2.0 (with Omniverse runtime terms)",
+    "license_url": "https://github.com/isaac-sim/IsaacSim",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Repository source is Apache-2.0; building or running Isaac Sim requires NVIDIA Omniverse/Kit components subject to separate NVIDIA license terms.",
+    "repository_stars": 4680,
+    "repository_forks": 621,
+    "repository_open_issues": 94,
+    "latest_repository_update": "2026-12-23T03:37:55Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-cosys-airsim",
+    "title": "Cosys-AirSim",
+    "slug": "cosys-airsim",
+    "short_description": "Actively maintained Unreal Engine 5 simulator for drones, autonomous cars, and multi-sensor robots continuing Microsoft AirSim.",
+    "full_description": "Maintained by Cosys-Lab (University of Antwerp), Cosys-AirSim updates the original MIT-licensed AirSim architecture to modern Unreal Engine 5 with enhanced LiDAR, radar, event camera, and ROS 2 APIs.",
+    "what_it_does": "Provides photorealistic outdoor/indoor environments with PX4/ArduPilot flight control hooks and programmable Python/C++/ROS 2 sensor APIs.",
+    "main_features": [
+      "Unreal Engine 5 support with GPU-accelerated ray-traced LiDAR and event cameras",
+      "PX4 and ArduPilot Hardware/Software-in-the-Loop drone flight",
+      "Python, C++, and ROS 2 sensor & control client APIs",
+      "Active community successor to archived Microsoft AirSim workflows"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "aerial_robotics",
+      "autonomous_ground_vehicles"
+    ],
+    "categories": [
+      "simulators",
+      "aerial-robotics"
+    ],
+    "tags": [
+      "airsim",
+      "unreal-engine",
+      "uav-simulation",
+      "px4",
+      "lidar-sim",
+      "ros2"
+    ],
+    "source_url": "https://cosys-lab.github.io/Cosys-AirSim/",
+    "documentation_url": "https://cosys-lab.github.io/Cosys-AirSim/",
+    "demo_url": null,
+    "frameworks": [
+      "Unreal Engine 5",
+      "PX4",
+      "ArduPilot",
+      "ROS 2"
+    ],
+    "dependencies": [
+      "Unreal Engine 5.x",
+      "CMake",
+      "Python 3"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Cosys-AirSim"
+    ],
+    "supported_platforms": [
+      "Multirotor UAVs",
+      "Autonomous cars",
+      "Skid-steer UGVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Dedicated RTX/Vulkan GPU (>= 8 GB VRAM) and >= 32 GB RAM for UE5 builds"
+    ],
+    "installation_notes": "Build plugin against Unreal Engine 5 following Cosys-Lab documentation or run prebuilt Linux binaries.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/Cosys-Lab/Cosys-AirSim",
+    "github_owner": "Cosys-Lab",
+    "github_repo": "Cosys-AirSim",
+    "programming_languages": [
+      "C++",
+      "C#",
+      "Python",
+      "C"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/Cosys-Lab/Cosys-AirSim",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified MIT License (MSR AirSim original MIT license + Cosys-Lab additions) in LICENSE.",
+    "repository_stars": 464,
+    "repository_forks": 154,
+    "repository_open_issues": 38,
+    "latest_repository_update": "2026-12-14T15:04:11Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-drake",
+    "title": "Drake",
+    "slug": "drake",
+    "short_description": "Model-based dynamics, trajectory optimization, Lyapunov verification, and multibody simulation toolbox from MIT/TRI.",
+    "full_description": "Developed by the Robot Locomotion Group at MIT CSAIL and Toyota Research Institute, Drake treats dynamical systems as mathematical graphs for planning, estimation, and rigorous verification.",
+    "what_it_does": "Combines multibody kinematics/dynamics, convex/NLP trajectory optimization (MathematicalProgram), and hydroelastic contact simulation.",
+    "main_features": [
+      "Hydroelastic contact physics for rich manipulation modeling",
+      "Unified MathematicalProgram interface for Snopt, Clarabel, OSQP, and IPOPT",
+      "Automatic differentiation across dynamical system diagrams",
+      "Clean Python (`pydrake`) and C++ APIs with Meshcat 3D web visualization"
+    ],
+    "resource_type": "engineering_tool",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "manipulators",
+      "humanoids"
+    ],
+    "categories": [
+      "simulators",
+      "software",
+      "research"
+    ],
+    "tags": [
+      "drake",
+      "optimal-control",
+      "trajectory-optimization",
+      "manipulation",
+      "mit"
+    ],
+    "source_url": "https://drake.mit.edu/",
+    "documentation_url": "https://drake.mit.edu/doxygen_cxx/index.html",
+    "demo_url": null,
+    "frameworks": [
+      "Drake / pydrake",
+      "Meshcat"
+    ],
+    "dependencies": [
+      "Python 3.10+ or Bazel/CMake"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "Drake MultibodyPlant"
+    ],
+    "supported_platforms": [
+      "Manipulators",
+      "Bipeds",
+      "Aerial vehicles"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "x86_64 or Apple Silicon workstation"
+    ],
+    "installation_notes": "Install Python bindings cleanly with `pip install drake` on Linux or macOS.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/RobotLocomotion/drake",
+    "github_owner": "RobotLocomotion",
+    "github_repo": "drake",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "Starlark",
+      "Jupyter Notebook"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause License",
+    "license_url": "https://github.com/RobotLocomotion/drake",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified BSD-3-Clause License in LICENSE.TXT.",
+    "repository_stars": 4306,
+    "repository_forks": 1400,
+    "repository_open_issues": 613,
+    "latest_repository_update": "2026-12-23T18:21:37Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-coppeliasim",
+    "title": "CoppeliaSim",
+    "slug": "coppeliasim",
+    "short_description": "Integrated robotics simulation environment featuring scriptable Lua/Python scenes, multiple physics engines, and ROS 2 interfaces.",
+    "full_description": "CoppeliaSim (formerly V-REP) uses a distributed control architecture where objects, joints, and sensors carry embedded scripts or communicate via ZeroMQ Remote API and ROS 2.",
+    "what_it_does": "Simulates industrial workcells, mobile manipulators, and sensor pipelines across Bullet, ODE, Vortex, Newton, and MuJoCo physics backends.",
+    "main_features": [
+      "Five switchable physics engines (MuJoCo, Bullet, ODE, Newton, Vortex)",
+      "ZeroMQ Remote API in Python, C++, MATLAB, and Java",
+      "Official ROS 2 plugin (`simROS2`)",
+      "Inverse kinematics, path planning, and vision sensor shaders"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "industrial_robotics",
+      "manipulators"
+    ],
+    "categories": [
+      "simulators"
+    ],
+    "tags": [
+      "coppeliasim",
+      "v-rep",
+      "simulation",
+      "kinematics",
+      "ros2"
+    ],
+    "source_url": "https://www.coppeliarobotics.com/",
+    "documentation_url": "https://manual.coppeliarobotics.com/",
+    "demo_url": null,
+    "frameworks": [
+      "ZeroMQ Remote API",
+      "ROS 2 (simROS2)"
+    ],
+    "dependencies": [
+      "Standalone desktop runtime"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "CoppeliaSim"
+    ],
+    "supported_platforms": [
+      "Industrial arms",
+      "Mobile robots",
+      "Conveyors"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "OpenGL-capable desktop GPU"
+    ],
+    "installation_notes": "Download CoppeliaSim Edu (free for educational/non-commercial use) or Pro from coppeliarobotics.com.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Lua",
+      "Python",
+      "C++"
+    ],
+    "license_spdx": "Dual (Edu / Pro / GPL-3.0 core)",
+    "license_name": "CoppeliaSim Dual License (Edu free for non-commercial; Pro commercial)",
+    "license_url": null,
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Core library components under GPL-3.0; CoppeliaSim Edu is free for educational entities while commercial use requires CoppeliaSim Pro.",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-turtlebot4",
+    "title": "TurtleBot 4",
+    "slug": "turtlebot-4",
+    "short_description": "Official ROS 2 mobile robotics reference platform combining iRobot Create 3 base, Raspberry Pi 4, 2D LiDAR, and OAK-D stereo vision.",
+    "full_description": "Developed by Clearpath Robotics and Open Robotics, TurtleBot 4 ships open-source ROS 2 packages for mapping, Nav2 autonomy, Gazebo simulation, and hardware diagnostics.",
+    "what_it_does": "Provides a standardized, reproducible ROS 2 mobile robot hardware + simulation platform for education, SLAM benchmarking, and Nav2 testing.",
+    "main_features": [
+      "Complete ROS 2 Humble/Jazzy bringup, URDF, and Gazebo simulation packages",
+      "Integrated RPLIDAR A1M8 and Luxonis OAK-D spatial AI camera",
+      "iRobot Create 3 mobile base with built-in micro-ROS odometry",
+      "Well-documented tutorials for SLAM Toolbox and Nav2"
+    ],
+    "resource_type": "project",
+    "primary_domain": "mobile_robotics",
+    "secondary_domains": [
+      "learning_guides"
+    ],
+    "categories": [
+      "projects",
+      "tutorials"
+    ],
+    "tags": [
+      "turtlebot4",
+      "mobile-robot",
+      "ros2",
+      "nav2",
+      "slam",
+      "education"
+    ],
+    "source_url": "https://turtlebot.github.io/turtlebot4-user-manual/",
+    "documentation_url": "https://turtlebot.github.io/turtlebot4-user-manual/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "SLAM Toolbox",
+      "Create 3"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "ros2_control",
+      "slam_toolbox",
+      "navigation2"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "TurtleBot 4 Standard / Lite",
+      "Gazebo simulated TurtleBot 4"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "iRobot Create 3 + Raspberry Pi 4 (or simulation-only PC)"
+    ],
+    "installation_notes": "Install simulation packages with `sudo apt install ros-$ROS_DISTRO-turtlebot4-simulator`.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/turtlebot/turtlebot4",
+    "github_owner": "turtlebot",
+    "github_repo": "turtlebot4",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/turtlebot/turtlebot4",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 171,
+    "repository_forks": 78,
+    "repository_open_issues": 18,
+    "latest_repository_update": "2025-09-09T14:17:17Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-autoware",
+    "title": "Autoware",
+    "slug": "autoware",
+    "short_description": "World's leading open-source ROS 2 software stack for autonomous driving, shuttles, delivery pods, and off-road ground vehicles.",
+    "full_description": "Governed by the Autoware Foundation under Apache-2.0, Autoware Universe integrates NDT LiDAR localization, Lanelet2 HD maps, 3D perception, behavior planning, and vehicle control.",
+    "what_it_does": "Provides an end-to-end production-oriented autonomous driving architecture running on ROS 2.",
+    "main_features": [
+      "NDT scan-matching localization and EKF pose estimation",
+      "Lanelet2 semantic vector map planning and traffic-rule reasoning",
+      "CenterPoint/BEVFusion 3D LiDAR-camera perception pipelines",
+      "Compatible with AWSIM, CARLA, and Planning Simulator"
+    ],
+    "resource_type": "project",
+    "primary_domain": "autonomous_ground_vehicles",
+    "secondary_domains": [
+      "ai_perception",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "projects",
+      "software"
+    ],
+    "tags": [
+      "autoware",
+      "autonomous-driving",
+      "ugv",
+      "ros2",
+      "lidar",
+      "lanelet2"
+    ],
+    "source_url": "https://www.autoware.org/",
+    "documentation_url": "https://autowarefoundation.github.io/autoware-documentation/main/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Autoware Universe",
+      "Lanelet2"
+    ],
+    "dependencies": [
+      "ROS 2 Humble",
+      "CUDA / TensorRT (for GPU perception)",
+      "Docker / Ansible"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "AWSIM",
+      "CARLA",
+      "Autoware Planning Simulator"
+    ],
+    "supported_platforms": [
+      "Passenger EVs",
+      "Autonomous shuttles",
+      "Heavy UGVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "3D LiDAR(s), GNSS/IMU, cameras, NVIDIA GPU workstation / Jetson Orin"
+    ],
+    "installation_notes": "Follow Autoware Foundation Ansible/Docker installation guide on Ubuntu 22.04.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/autowarefoundation/autoware",
+    "github_owner": "autowarefoundation",
+    "github_repo": "autoware",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "Dockerfile"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/autowarefoundation/autoware",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 12337,
+    "repository_forks": 3756,
+    "repository_open_issues": 83,
+    "latest_repository_update": "2026-12-23T09:09:12Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-lerobot",
+    "title": "LeRobot",
+    "slug": "lerobot",
+    "short_description": "Open-source PyTorch robotics library by Hugging Face providing pretrained policies, datasets, and drivers for real-world AI manipulation.",
+    "full_description": "LeRobot standardizes teleoperation data collection, LeRobotDataset parquet/video formatting, and state-of-the-art imitation/RL policies (ACT, Diffusion Policy, SmolVLA).",
+    "what_it_does": "Lowers the barrier to training and deploying end-to-end visuomotor robot policies on affordable open-hardware arms.",
+    "main_features": [
+      "Pretrained policies including ACT, Diffusion Policy, TDMPC, and VQ-BeT",
+      "Direct hardware calibration and teleoperation for SO-100/SO-101, Koch, and Aloha arms",
+      "Hugging Face Hub dataset streaming and reproducible training scripts",
+      "Simulation benchmarks including PushT, Aloha, and XArm"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "manipulators",
+    "secondary_domains": [
+      "ai_perception",
+      "datasets_research"
+    ],
+    "categories": [
+      "projects",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "lerobot",
+      "imitation-learning",
+      "vla",
+      "pytorch",
+      "manipulation",
+      "huggingface"
+    ],
+    "source_url": "https://huggingface.co/docs/lerobot",
+    "documentation_url": "https://huggingface.co/docs/lerobot/index",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "Hugging Face Hub",
+      "Gymnasium"
+    ],
+    "dependencies": [
+      "Python 3.10+",
+      "PyTorch",
+      "FFmpeg"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "Gym-Aloha",
+      "Gym-PushT"
+    ],
+    "supported_platforms": [
+      "SO-ARM100 / SO-101",
+      "ALOHA",
+      "Koch v1.1"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "CUDA GPU recommended for training; low-cost servo arm + USB cameras for real robot"
+    ],
+    "installation_notes": "Install via `pip install lerobot` or editable clone in a Conda/venv Python 3.10 environment.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/huggingface/lerobot",
+    "github_owner": "huggingface",
+    "github_repo": "lerobot",
+    "programming_languages": [
+      "Python",
+      "Makefile"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/huggingface/lerobot",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 29646,
+    "repository_forks": 6328,
+    "repository_open_issues": 1196,
+    "latest_repository_update": "2026-12-23T15:37:59Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-so-arm100",
+    "title": "SO-ARM100 (Standard Open Arm 100)",
+    "slug": "so-arm100",
+    "short_description": "Low-cost, 3D-printable 6-DOF open-source robotic arm hardware design built for leader-follower teleoperation and LeRobot training.",
+    "full_description": "Created by TheRobotStudio, SO-ARM100 provides complete STEP/STL CAD files, BOMs, Feetech STS3215 servo assembly guides, and URDFs for building accessible bimanual manipulation setups.",
+    "what_it_does": "Gives makers and researchers an open-source physical manipulator arm pair reproducible for low-cost teleoperation and policy learning.",
+    "main_features": [
+      "Complete 3D-printable mechanical CAD (STEP/STL) and assembly bill of materials",
+      "6-DOF leader-follower configuration using Feetech STS3215 smart bus servos",
+      "First-class URDF and LeRobot software calibration support",
+      "Apache-2.0 open hardware/documentation licensing"
+    ],
+    "resource_type": "project",
+    "primary_domain": "manipulators",
+    "secondary_domains": [
+      "hardware_sensors"
+    ],
+    "categories": [
+      "projects",
+      "hardware"
+    ],
+    "tags": [
+      "robotic-arm",
+      "open-hardware",
+      "3d-printing",
+      "teleoperation",
+      "lerobot"
+    ],
+    "source_url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "documentation_url": "https://github.com/TheRobotStudio/SO-ARM100#readme",
+    "demo_url": null,
+    "frameworks": [
+      "LeRobot",
+      "ROS 2 (URDF)",
+      "MoveIt 2 (community)"
+    ],
+    "dependencies": [
+      "Feetech STS3215 bus servos",
+      "3D printer (PLA/PETG)"
+    ],
+    "supported_ros_distributions": [
+      "Community ROS 2 / MoveIt 2 configs"
+    ],
+    "simulators": [
+      "MuJoCo",
+      "Gazebo",
+      "Isaac Sim"
+    ],
+    "supported_platforms": [
+      "Desktop leader-follower manipulator"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Feetech STS3215 servos, USB-TTL controller boards, 5V/12V PSU, 3D-printed parts"
+    ],
+    "installation_notes": "Print STL files from repo, wire Feetech servo bus, and calibrate via LeRobot CLI.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "github_owner": "TheRobotStudio",
+    "github_repo": "SO-ARM100",
+    "programming_languages": [
+      "CAD / STEP",
+      "URDF",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 8635,
+    "repository_forks": 818,
+    "repository_open_issues": 98,
+    "latest_repository_update": "2026-11-20T15:10:12Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-blueos",
+    "title": "BlueOS",
+    "slug": "blueos",
+    "short_description": "Open-source companion operating platform by Blue Robotics for ROVs, USVs, ArduSub telemetry, sonar, and underwater extensions.",
+    "full_description": "BlueOS runs on Raspberry Pi inside tethered or autonomous underwater vehicles (such as BlueROV2), exposing a Docker-based extension ecosystem, MAVLink routing, video streaming, and autopilot configuration.",
+    "what_it_does": "Provides web-based telemetry management, firmware updates, camera/sonar streaming, and containerized companion autonomy for marine robots.",
+    "main_features": [
+      "Turnkey ArduSub / ArduRover MAVLink routing and parameter management",
+      "Low-latency H.264/WebRTC underwater video streaming",
+      "Docker-based BlueOS Extensions ecosystem (DVL, sonar, ROS 2)",
+      "Built-in Wi-Fi, tethered Ethernet, and system health diagnostics"
+    ],
+    "resource_type": "project",
+    "primary_domain": "underwater_robotics",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "projects",
+      "software"
+    ],
+    "tags": [
+      "underwater",
+      "rov",
+      "usv",
+      "ardusub",
+      "marine-robotics",
+      "blue-robotics"
+    ],
+    "source_url": "https://blueos.cloud/docs/",
+    "documentation_url": "https://blueos.cloud/docs/",
+    "demo_url": null,
+    "frameworks": [
+      "ArduSub",
+      "MAVLink",
+      "Docker",
+      "ROS 2 (via extension)"
+    ],
+    "dependencies": [
+      "Raspberry Pi OS / Docker",
+      "ArduPilot / Navigator flight controller"
+    ],
+    "supported_ros_distributions": [
+      "Humble (via BlueOS ROS2 extension)"
+    ],
+    "simulators": [
+      "Gazebo + ArduSub SITL"
+    ],
+    "supported_platforms": [
+      "BlueROV2",
+      "Custom ROVs",
+      "Unmanned Surface Vessels (USVs)"
+    ],
+    "supported_operating_systems": [
+      "Raspberry Pi Linux (ARM)"
+    ],
+    "hardware_requirements": [
+      "Raspberry Pi 4 + Blue Robotics Navigator or Pixhawk"
+    ],
+    "installation_notes": "Flash official BlueOS Raspberry Pi SD card image or run installer script on Debian/Pi OS.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/bluerobotics/BlueOS",
+    "github_owner": "bluerobotics",
+    "github_repo": "BlueOS",
+    "programming_languages": [
+      "Python",
+      "Vue",
+      "TypeScript",
+      "Shell"
+    ],
+    "license_spdx": "GPL-3.0 / Custom",
+    "license_name": "Dual: GPL-3.0 or BlueOS Custom License",
+    "license_url": "https://github.com/bluerobotics/BlueOS",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Dual-licensed under GPLv3 and BlueOS Custom License per LICENSE.md.",
+    "repository_stars": 481,
+    "repository_forks": 164,
+    "repository_open_issues": 767,
+    "latest_repository_update": "2026-12-21T11:43:19Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-ego-planner-v2",
+    "title": "EGO-Planner-v2 (Swarm Playground)",
+    "slug": "ego-planner-v2",
+    "short_description": "MINCO-based decentralized swarm trajectory planner for autonomous micro flying robots navigating cluttered unknown forests.",
+    "full_description": "From ZJU FAST-Lab (Science Robotics 2022), EGO-Planner-v2 generates minimum-control spatial-temporal B-spline/MINCO trajectories without precomputing expensive ESDF maps.",
+    "what_it_does": "Plans smooth, collision-free, dynamically feasible trajectories for single UAVs and multi-drone swarms onboard using depth sensing.",
+    "main_features": [
+      "ESDF-free gradient-based obstacle avoidance for low onboard CPU overhead",
+      "Decentralized multi-UAV collision avoidance via trajectory broadcast",
+      "Joint spatial-temporal MINCO trajectory optimization",
+      "Includes multi-agent simulator benchmark and real-flight setup"
+    ],
+    "resource_type": "project",
+    "primary_domain": "swarm_robotics",
+    "secondary_domains": [
+      "aerial_robotics",
+      "datasets_research"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "projects",
+      "research"
+    ],
+    "tags": [
+      "uav",
+      "swarm",
+      "trajectory-planning",
+      "obstacle-avoidance",
+      "minco",
+      "cpp"
+    ],
+    "source_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2",
+    "documentation_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS (community ROS 2 ports exist)",
+      "MINCO"
+    ],
+    "dependencies": [
+      "Eigen3",
+      "PCL",
+      "Armadillo"
+    ],
+    "supported_ros_distributions": [
+      "Community ROS 2 ports"
+    ],
+    "simulators": [
+      "Built-in Swarm Playground Simulator",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Micro quadrotors",
+      "Swarm UAV teams"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Depth camera + VIO state estimation + companion compute"
+    ],
+    "installation_notes": "Build `swarm-playground` catkin workspace in Ubuntu Linux or check community ROS 2 Humble ports.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2",
+    "github_owner": "ZJU-FAST-Lab",
+    "github_repo": "EGO-Planner-v2",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Python",
+      "Cuda"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 763,
+    "repository_forks": 122,
+    "repository_open_issues": 39,
+    "latest_repository_update": "2023-10-16T03:08:09Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-unitree-ros2",
+    "title": "unitree_ros2",
+    "slug": "unitree-ros2",
+    "short_description": "Official BSD-3-Clause ROS 2 CycloneDDS SDK and message definitions for Unitree Go2 quadrupeds and G1/H1 humanoid robots.",
+    "full_description": "unitree_ros2 connects ROS 2 Humble/Foxy directly to Unitree legged and humanoid robots over CycloneDDS without proprietary middleware bridges.",
+    "what_it_does": "Exposes low-level joint states/motor commands, high-level locomotion sport APIs, IMU, and battery telemetry as native ROS 2 DDS topics.",
+    "main_features": [
+      "Low-level actuator torque/position/velocity command topics",
+      "High-level locomotion mode and velocity command wrappers",
+      "Direct CycloneDDS interoperability across Go2, B2, H1, and G1 platforms",
+      "C++ examples for custom locomotion and state monitoring"
+    ],
+    "resource_type": "project",
+    "primary_domain": "humanoids",
+    "secondary_domains": [
+      "mobile_robotics",
+      "middleware"
+    ],
+    "categories": [
+      "projects",
+      "software"
+    ],
+    "tags": [
+      "unitree",
+      "quadruped",
+      "humanoid",
+      "ros2",
+      "legged-robotics",
+      "cyclonedds"
+    ],
+    "source_url": "https://github.com/unitreerobotics/unitree_ros2",
+    "documentation_url": "https://support.unitree.com/home/en/developer",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "CycloneDDS"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "rmw_cyclonedds_cpp"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Foxy"
+    ],
+    "simulators": [
+      "MuJoCo (unitree_mujoco)",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Unitree Go2",
+      "Unitree B2",
+      "Unitree H1",
+      "Unitree G1"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Ethernet/Wi-Fi connection to Unitree robot or simulation"
+    ],
+    "installation_notes": "Configure `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` and build `unitree_ros2` with colcon.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/unitreerobotics/unitree_ros2",
+    "github_owner": "unitreerobotics",
+    "github_repo": "unitree_ros2",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Shell"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/unitreerobotics/unitree_ros2",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 916,
+    "repository_forks": 268,
+    "repository_open_issues": 15,
+    "latest_repository_update": "2026-07-02T12:45:51Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-odri",
+    "title": "Open Dynamic Robot Initiative (ODRI)",
+    "slug": "open-dynamic-robot-initiative",
+    "short_description": "Open-source BSD-3-Clause quasi-direct-drive actuator modules and Solo-8/Solo-12 quadruped hardware designs.",
+    "full_description": "Developed by Max Planck Institute for Intelligent Systems and NYU, ODRI shares CAD files, custom motor driver PCBs, and assembly instructions for research-grade torque-controlled legged robots.",
+    "what_it_does": "Provides reproducible low-cost, backdrivable brushless actuator modules suitable for agile quadruped and bipedal research.",
+    "main_features": [
+      "9:1 timing-belt quasi-direct-drive brushless actuator module CAD",
+      "Open-source dual-motor driver board schematics and firmware references",
+      "Solo-8 and Solo-12 quadruped mechanical designs and URDFs",
+      "BSD-3-Clause open hardware/research documentation"
+    ],
+    "resource_type": "project",
+    "primary_domain": "industrial_robotics",
+    "secondary_domains": [
+      "humanoids",
+      "hardware_sensors"
+    ],
+    "categories": [
+      "projects",
+      "hardware"
+    ],
+    "tags": [
+      "quadruped",
+      "open-hardware",
+      "actuators",
+      "bldc",
+      "legged-robotics"
+    ],
+    "source_url": "https://open-dynamic-robot-initiative.github.io",
+    "documentation_url": "https://open-dynamic-robot-initiative.github.io/",
+    "demo_url": null,
+    "frameworks": [
+      "Solo12",
+      "PyBullet / MuJoCo URDF"
+    ],
+    "dependencies": [
+      "TI LaunchPad / MasterBoard",
+      "3D-printed & CNC parts"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "PyBullet",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Solo-8",
+      "Solo-12",
+      "Bolt biped"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux (real-time control PC)"
+    ],
+    "hardware_requirements": [
+      "BLDC motors, optical encoders, custom driver PCBs"
+    ],
+    "installation_notes": "Download mechanical CAD and electronics BOM from repository directories.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+    "github_owner": "open-dynamic-robot-initiative",
+    "github_repo": "open_robot_actuator_hardware",
+    "programming_languages": [
+      "CAD / STEP",
+      "Electronics Schematics",
+      "Markdown"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1567,
+    "repository_forks": 267,
+    "repository_open_issues": 4,
+    "latest_repository_update": "2022-09-06T15:20:50Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-agopengps",
+    "title": "AgOpenGPS",
+    "slug": "agopengps",
+    "short_description": "Open-source Apache-2.0 precision agriculture guidance, RTK autosteer, and field section-control software for autonomous farm machinery.",
+    "full_description": "AgOpenGPS turns standard tractors and field vehicles into sub-inch RTK-guided autonomous platforms with AB-line/contour steering, headland turns, and ISOBUS/UDP hardware interfaces.",
+    "what_it_does": "Processes NMEA/RTK GNSS and IMU heading data to drive steering actuators and implement section relays across agricultural fields.",
+    "main_features": [
+      "AB-line, curved contour, and boundary-aware autonomous steering",
+      "Dual-antenna GNSS heading and IMU roll compensation",
+      "Section control and variable-rate implement coverage mapping",
+      "Open hardware PCB designs for Teensy/ESP32 autosteer modules"
+    ],
+    "resource_type": "project",
+    "primary_domain": "agricultural_robotics",
+    "secondary_domains": [
+      "autonomous_ground_vehicles"
+    ],
+    "categories": [
+      "projects"
+    ],
+    "tags": [
+      "agriculture",
+      "rtk-gps",
+      "autosteer",
+      "precision-farming",
+      "field-robotics"
+    ],
+    "source_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS",
+    "documentation_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS#readme",
+    "demo_url": null,
+    "frameworks": [
+      "Standalone (.NET / AgIO)",
+      "NTRIP / RTK GNSS"
+    ],
+    "dependencies": [
+      ".NET Runtime",
+      "RTK GNSS receiver (e.g., u-blox ZED-F9P)"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "Built-in software simulator mode"
+    ],
+    "supported_platforms": [
+      "Tractors",
+      "Field rovers",
+      "Sprayers"
+    ],
+    "supported_operating_systems": [
+      "Windows (primary)",
+      "Linux (community ports)"
+    ],
+    "hardware_requirements": [
+      "RTK GNSS receiver, IMU (BNO085), steering motor/valve controller"
+    ],
+    "installation_notes": "Build or install official release and pair with AgIO hardware bridge.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS",
+    "github_owner": "AgOpenGPS-Official",
+    "github_repo": "AgOpenGPS",
+    "programming_languages": [
+      "C#"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1017,
+    "repository_forks": 374,
+    "repository_open_issues": 24,
+    "latest_repository_update": "2026-12-12T00:26:43Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-jpl-rover",
+    "title": "NASA JPL Open Source Rover",
+    "slug": "nasa-jpl-open-source-rover",
+    "short_description": "Scaled-down Apache-2.0 6-wheel rocker-bogie planetary rover build by NASA Jet Propulsion Laboratory for STEM and autonomy learning.",
+    "full_description": "Designed by NASA JPL engineers, the Open Source Rover teaches rocker-bogie suspension mechanics, Ackermann 4-wheel steering, Raspberry Pi control, and embedded motor interfacing.",
+    "what_it_does": "Provides complete mechanical, electrical, and software instructions to construct a rugged 6-wheel Mars-inspired rover with off-the-shelf components.",
+    "main_features": [
+      "Authentic mechanical rocker-bogie suspension and differential bar",
+      "6-wheel drive with 4 corner independent steering servos",
+      "Complete parts list, wiring schematics, and step-by-step build handbook",
+      "Community ROS 2 navigation extensions"
+    ],
+    "resource_type": "project",
+    "primary_domain": "space_robotics",
+    "secondary_domains": [
+      "mobile_robotics",
+      "learning_guides"
+    ],
+    "categories": [
+      "projects",
+      "hardware",
+      "tutorials"
+    ],
+    "tags": [
+      "space-robotics",
+      "nasa-jpl",
+      "rover",
+      "rocker-bogie",
+      "stem",
+      "open-hardware"
+    ],
+    "source_url": "https://open-source-rover.readthedocs.io",
+    "documentation_url": "https://open-source-rover.readthedocs.io/en/latest/",
+    "demo_url": null,
+    "frameworks": [
+      "Raspberry Pi Python",
+      "Community ROS 2"
+    ],
+    "dependencies": [
+      "Python 3",
+      "RoboClaw motor controller drivers"
+    ],
+    "supported_ros_distributions": [
+      "Community ROS 2 Humble ports"
+    ],
+    "simulators": [
+      "Community Gazebo URDF models"
+    ],
+    "supported_platforms": [
+      "6-wheel planetary rover"
+    ],
+    "supported_operating_systems": [
+      "Raspberry Pi OS / Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Aluminum extrusion chassis, 6 geared DC motors, RoboClaw controllers, Raspberry Pi"
+    ],
+    "installation_notes": "Follow ReadTheDocs mechanical assembly, electrical harness, and software bringup phases.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/nasa-jpl/open-source-rover",
+    "github_owner": "nasa-jpl",
+    "github_repo": "open-source-rover",
+    "programming_languages": [
+      "Python",
+      "HTML",
+      "JavaScript"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/nasa-jpl/open-source-rover",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 9865,
+    "repository_forks": 1537,
+    "repository_open_issues": 15,
+    "latest_repository_update": "2026-12-09T02:58:00Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-mmdetection3d",
+    "title": "MMDetection3D",
+    "slug": "mmdetection3d",
+    "short_description": "OpenMMLab PyTorch toolbox for 3D object detection, LiDAR-camera fusion, and semantic segmentation across indoor and driving benchmarks.",
+    "full_description": "MMDetection3D supports PointPillars, CenterPoint, VoteNet, BEVFusion, and PV-RCNN with reproducible training configs for nuScenes, KITTI, Waymo, and ScanNet.",
+    "what_it_does": "Trains, evaluates, and exports 3D bounding-box detectors and LiDAR point-cloud segmentation networks in PyTorch.",
+    "main_features": [
+      "Unified framework for indoor RGB-D, outdoor LiDAR, and multi-modal BEV models",
+      "Built-in evaluation pipelines for KITTI and nuScenes benchmarks",
+      "Modular voxelization, backbone, and detection head components",
+      "Supports ONNX / TensorRT deployment via MMDeploy"
+    ],
+    "resource_type": "library",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "autonomous_ground_vehicles",
+      "datasets_research"
+    ],
+    "categories": [
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "3d-object-detection",
+      "lidar",
+      "pytorch",
+      "pointpillars",
+      "bevfusion",
+      "deep-learning"
+    ],
+    "source_url": "https://mmdetection3d.readthedocs.io/en/latest/",
+    "documentation_url": "https://mmdetection3d.readthedocs.io/en/latest/",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "OpenMMLab (MMEngine)"
+    ],
+    "dependencies": [
+      "PyTorch",
+      "CUDA",
+      "mmcv",
+      "mmdet"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "GPU workstations",
+      "Autonomous vehicle perception stacks"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA CUDA GPU (>= 8-16 GB VRAM for training)"
+    ],
+    "installation_notes": "Install via MIM (`mim install mmdet3d`) matching your PyTorch and CUDA versions.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/open-mmlab/mmdetection3d",
+    "github_owner": "open-mmlab",
+    "github_repo": "mmdetection3d",
+    "programming_languages": [
+      "Python",
+      "Cuda",
+      "Shell",
+      "C++"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/open-mmlab/mmdetection3d",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 6593,
+    "repository_forks": 1791,
+    "repository_open_issues": 661,
+    "latest_repository_update": "2024-07-10T15:19:34Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-isaac-ros",
+    "title": "NVIDIA Isaac ROS (Common)",
+    "slug": "isaac-ros-common",
+    "short_description": "Hardware-accelerated CUDA/NITROS ROS 2 package foundation and Jetson development containers for high-throughput robotic perception.",
+    "full_description": "Isaac ROS accelerates ROS 2 perception nodes (visual SLAM, AprilTag, stereo depth, object detection) on NVIDIA Jetson Orin and discrete GPUs using zero-copy NITROS memory transport.",
+    "what_it_does": "Provides GPU-accelerated ROS 2 containers, build tooling, and zero-copy type negotiation infrastructure for Isaac ROS GEMs.",
+    "main_features": [
+      "Zero-copy NITROS GPU buffer transport between ROS 2 nodes",
+      "Preconfigured Docker development environments for Jetson & x86_64 CUDA",
+      "Foundation for Isaac ROS Visual SLAM, nvblox, and FoundationPose",
+      "Benchmarking utilities for throughput and latency validation"
+    ],
+    "resource_type": "software",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "hardware_sensors",
+      "middleware"
+    ],
+    "categories": [
+      "ai-robotics",
+      "software"
+    ],
+    "tags": [
+      "isaac-ros",
+      "nvidia",
+      "jetson",
+      "cuda",
+      "ros2",
+      "nitros"
+    ],
+    "source_url": "https://developer.nvidia.com/isaac-ros-gems",
+    "documentation_url": "https://nvidia-isaac-ros.github.io/index.html",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "CUDA",
+      "NITROS"
+    ],
+    "dependencies": [
+      "Docker",
+      "NVIDIA Container Toolkit",
+      "JetPack (on Jetson)"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "NVIDIA Jetson Orin",
+      "x86_64 CUDA workstations"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA Jetson Orin or RTX/CUDA GPU"
+    ],
+    "installation_notes": "Run `isaac_ros_common` Docker workflow per nvidia-isaac-ros.github.io documentation.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common",
+    "github_owner": "NVIDIA-ISAAC-ROS",
+    "github_repo": "isaac_ros_common",
+    "programming_languages": [
+      "C++",
+      "CMake",
+      "Shell",
+      "Makefile"
+    ],
+    "license_spdx": "NVIDIA-Isaac-ROS",
+    "license_name": "NVIDIA Isaac ROS Software License",
+    "license_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Governed by the NVIDIA Isaac ROS Software License (non-OSI proprietary license); check terms before redistribution.",
+    "repository_stars": 326,
+    "repository_forks": 229,
+    "repository_open_issues": 78,
+    "latest_repository_update": "2026-12-22T00:23:48Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-octo",
+    "title": "Octo",
+    "slug": "octo-robot-policy",
+    "short_description": "Open-source MIT-licensed generalist transformer robot manipulation policy pretrained on 800k Open X-Embodiment trajectories.",
+    "full_description": "Developed by researchers from UC Berkeley, Stanford, CMU, and Google DeepMind, Octo is a diffusion-transformer generalist policy supporting flexible observation spaces and rapid fine-tuning to new robotic arms.",
+    "what_it_does": "Provides pretrained weights and JAX fine-tuning pipelines for language- and goal-conditioned robotic manipulation.",
+    "main_features": [
+      "Pretrained on 800,000+ diverse robot manipulation episodes",
+      "Supports both language instructions and goal images",
+      "Adapts to new camera viewpoints and action spaces in hours on a single GPU",
+      "MIT open-source license with public Hugging Face checkpoints"
+    ],
+    "resource_type": "research_paper",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "manipulators",
+      "ai_perception"
+    ],
+    "categories": [
+      "research",
+      "ai-robotics"
+    ],
+    "tags": [
+      "vla",
+      "robot-learning",
+      "transformer",
+      "manipulation",
+      "jax",
+      "research"
+    ],
+    "source_url": "https://octo-models.github.io/",
+    "documentation_url": "https://octo-models.github.io/",
+    "demo_url": null,
+    "frameworks": [
+      "JAX",
+      "Flax",
+      "RLDS"
+    ],
+    "dependencies": [
+      "Python 3.10",
+      "JAX / CUDA"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "SimplerEnv",
+      "WidowX / ALOHA evaluation"
+    ],
+    "supported_platforms": [
+      "WidowX",
+      "Franka Panda",
+      "UR5",
+      "Custom arms"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA GPU (>= 24 GB VRAM for fine-tuning)"
+    ],
+    "installation_notes": "Follow conda environment instructions and pull `octo-base` / `octo-small` weights from Hugging Face.",
+    "difficulty_level": "research",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/octo-models/octo",
+    "github_owner": "octo-models",
+    "github_repo": "octo",
+    "programming_languages": [
+      "Python"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/octo-models/octo",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1877,
+    "repository_forks": 291,
+    "repository_open_issues": 102,
+    "latest_repository_update": "2024-07-31T00:26:15Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-oxe",
+    "title": "Open X-Embodiment",
+    "slug": "open-x-embodiment",
+    "short_description": "Large-scale collaborative open robotics dataset uniting 1M+ real robot manipulation trajectories across 22 robot embodiments.",
+    "full_description": "Curated by Google DeepMind and 30+ academic robotics labs, Open X-Embodiment standardizes RLDS episode formatting across diverse single-arm, bimanual, and mobile manipulators.",
+    "what_it_does": "Provides standardized multi-embodiment robot trajectory datasets and Colab/Python inspection tools for generalist robot policy research.",
+    "main_features": [
+      "1M+ real-robot episodes spanning 22 distinct embodiments and 527 skills",
+      "Unified TFDS/RLDS schema for joint states, RGB images, and language annotations",
+      "Reference datasets powering RT-X and Octo foundation models",
+      "Apache-2.0 codebase with per-dataset attribution"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "manipulators",
+      "ai_perception"
+    ],
+    "categories": [
+      "datasets",
+      "research"
+    ],
+    "tags": [
+      "dataset",
+      "manipulation",
+      "embodied-ai",
+      "rlds",
+      "foundation-models"
+    ],
+    "source_url": "https://robotics-transformer-x.github.io/",
+    "documentation_url": "https://github.com/google-deepmind/open_x_embodiment#readme",
+    "demo_url": null,
+    "frameworks": [
+      "TensorFlow Datasets (RLDS)",
+      "PyTorch / JAX"
+    ],
+    "dependencies": [
+      "tensorflow_datasets",
+      "Python 3.9+"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "Workstations & ML training clusters"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "Large NVMe storage (subsets range from GBs to TBs)"
+    ],
+    "installation_notes": "Stream individual sub-datasets directly via Google Cloud Storage buckets listed in the repository.",
+    "difficulty_level": "research",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/google-deepmind/open_x_embodiment",
+    "github_owner": "google-deepmind",
+    "github_repo": "open_x_embodiment",
+    "programming_languages": [
+      "Python",
+      "Jupyter Notebook"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/google-deepmind/open_x_embodiment",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 2123,
+    "repository_forks": 134,
+    "repository_open_issues": 57,
+    "latest_repository_update": "2026-12-03T00:33:34Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-realsense-ros",
+    "title": "Intel RealSense Depth Cameras & ROS 2 Wrapper",
+    "slug": "realsense-ros",
+    "short_description": "Official Apache-2.0 ROS 2 driver for Intel RealSense D400-series RGB-D depth cameras and hardware-synced IMU streams.",
+    "full_description": "Maintained under `realsenseai/realsense-ros`, this driver publishes aligned depth, RGB, infrared, point clouds, and synchronized IMU topics with dynamic ROS 2 parameters.",
+    "what_it_does": "Streams depth images, colored PointCloud2 clouds, and camera intrinsics into Nav2, VIO, and MoveIt perception pipelines.",
+    "main_features": [
+      "Aligned color-to-depth streams and hardware auto-exposure controls",
+      "Built-in PointCloud2 generation and IMU gyro/accel publishing (D435i/D455)",
+      "Composable ROS 2 node support for zero-copy intra-process pipelines",
+      "Official apt packages for ROS 2 Humble and Jazzy"
+    ],
+    "resource_type": "sensor",
+    "primary_domain": "hardware_sensors",
+    "secondary_domains": [
+      "ai_perception",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "hardware",
+      "ai-robotics"
+    ],
+    "tags": [
+      "realsense",
+      "depth-camera",
+      "rgbd",
+      "ros2",
+      "sensor-driver",
+      "imu"
+    ],
+    "source_url": "https://github.com/realsenseai/realsense-ros",
+    "documentation_url": "https://github.com/realsenseai/realsense-ros#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "librealsense2"
+    ],
+    "dependencies": [
+      "librealsense2",
+      "cv_bridge",
+      "image_transport"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo URDF/sensor plugins"
+    ],
+    "supported_platforms": [
+      "RealSense D435 / D435i / D455 / D405"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "USB 3.0+ port (mandatory for full depth FPS/resolution)"
+    ],
+    "installation_notes": "Install `ros-$ROS_DISTRO-realsense2-camera` and librealsense2 udev rules.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/realsenseai/realsense-ros",
+    "github_owner": "realsenseai",
+    "github_repo": "realsense-ros",
+    "programming_languages": [
+      "Python",
+      "C++",
+      "CMake",
+      "Shell"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/realsenseai/realsense-ros",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3499,
+    "repository_forks": 2038,
+    "repository_open_issues": 10,
+    "latest_repository_update": "2026-12-23T14:38:26Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-zed-ros2",
+    "title": "Stereolabs ZED Stereo Camera & ROS 2 Wrapper",
+    "slug": "zed-ros2-wrapper",
+    "short_description": "Official Apache-2.0 ROS 2 driver for Stereolabs ZED 2i / ZED X stereo depth cameras, positional tracking, and spatial mapping.",
+    "full_description": "Exposes GPU-computed neural stereo depth, visual-inertial odometry, 3D object detection, and ROS 2 composable nodes for Jetson and desktop CUDA robots.",
+    "what_it_does": "Bridges ZED SDK stereo depth, point clouds, and built-in positional tracking into Nav2 and MoveIt 2.",
+    "main_features": [
+      "Long-range passive stereo depth (up to 20 m outdoor)",
+      "ROS 2 composable component architecture and Nitros compatibility",
+      "Hardware-synchronized IMU and GMSL2 support (ZED X on Jetson)",
+      "Direct body tracking and 3D bounding-box topics"
+    ],
+    "resource_type": "sensor",
+    "primary_domain": "hardware_sensors",
+    "secondary_domains": [
+      "ai_perception",
+      "autonomous_ground_vehicles"
+    ],
+    "categories": [
+      "hardware",
+      "ai-robotics"
+    ],
+    "tags": [
+      "zed",
+      "stereo-camera",
+      "depth",
+      "ros2",
+      "jetson",
+      "sensor"
+    ],
+    "source_url": "https://www.stereolabs.com/docs/ros2/",
+    "documentation_url": "https://www.stereolabs.com/docs/ros2/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "ZED SDK (proprietary CUDA runtime)"
+    ],
+    "dependencies": [
+      "NVIDIA CUDA",
+      "Stereolabs ZED SDK"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "NVIDIA Isaac Sim",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "ZED 2 / 2i",
+      "ZED Mini",
+      "ZED X / X Mini"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA Jetson Orin/Xavier or x86_64 NVIDIA CUDA GPU"
+    ],
+    "installation_notes": "Install Stereolabs ZED SDK first, then compile `zed-ros2-wrapper` inside your colcon workspace.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/stereolabs/zed-ros2-wrapper",
+    "github_owner": "stereolabs",
+    "github_repo": "zed-ros2-wrapper",
+    "programming_languages": [
+      "C++",
+      "Shell",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/stereolabs/zed-ros2-wrapper",
+    "license_verification_status": "verified_osi",
+    "license_notes": "ROS 2 wrapper repository is Apache-2.0; requires proprietary Stereolabs ZED SDK runtime.",
+    "repository_stars": 344,
+    "repository_forks": 364,
+    "repository_open_issues": 20,
+    "latest_repository_update": "2026-12-09T09:06:19Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-sllidar-ros2",
+    "title": "Slamtec RPLIDAR & sllidar_ros2",
+    "slug": "sllidar-ros2",
+    "short_description": "Official BSD-2-Clause ROS 2 driver for Slamtec A1, A2, A3, S1, S2, and S3 2D scanning LiDAR sensors.",
+    "full_description": "sllidar_ros2 provides lightweight serial/UDP drivers publishing `sensor_msgs/LaserScan` for indoor/outdoor 2D SLAM and obstacle avoidance.",
+    "what_it_does": "Streams 360-degree 2D range scans into SLAM Toolbox, Cartographer, and Nav2 costmaps.",
+    "main_features": [
+      "Supports RPLIDAR A1/A2/A3/S1/S2/S3/T1 hardware series",
+      "Configurable scan modes, motor PWM, and angle inversion",
+      "Minimal CPU overhead on Raspberry Pi and Jetson SBCs",
+      "Clean BSD-2-Clause licensing"
+    ],
+    "resource_type": "sensor",
+    "primary_domain": "hardware_sensors",
+    "secondary_domains": [
+      "mobile_robotics"
+    ],
+    "categories": [
+      "hardware"
+    ],
+    "tags": [
+      "lidar",
+      "rplidar",
+      "2d-scan",
+      "ros2",
+      "amr",
+      "sensor"
+    ],
+    "source_url": "https://github.com/Slamtec/sllidar_ros2",
+    "documentation_url": "https://github.com/Slamtec/sllidar_ros2#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2"
+    ],
+    "dependencies": [
+      "ROS 2",
+      "sensor_msgs"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo GPU/ray LiDAR models"
+    ],
+    "supported_platforms": [
+      "Raspberry Pi",
+      "Jetson",
+      "x86_64"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Slamtec RPLIDAR unit + USB-UART or Ethernet adapter"
+    ],
+    "installation_notes": "Clone into colcon src, build, and set dialout udev permissions on `/dev/ttyUSB*`.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/Slamtec/sllidar_ros2",
+    "github_owner": "Slamtec",
+    "github_repo": "sllidar_ros2",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "Makefile"
+    ],
+    "license_spdx": "BSD-2-Clause",
+    "license_name": "BSD 2-Clause \"Simplified\" License",
+    "license_url": "https://github.com/Slamtec/sllidar_ros2",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 235,
+    "repository_forks": 187,
+    "repository_open_issues": 39,
+    "latest_repository_update": "2024-07-12T04:41:37Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-livox-ros2",
+    "title": "Livox 3D LiDAR & livox_ros_driver2",
+    "slug": "livox-ros-driver2",
+    "short_description": "Official MIT-licensed ROS/ROS 2 driver for Livox Mid-360 and HAP solid-state 3D LiDARs widely used in FAST-LIO2 and aerial mapping.",
+    "full_description": "livox_ros_driver2 connects Ethernet-based Livox 3D LiDARs with built-in IMUs, emitting standard `PointCloud2` and Livox `CustomMsg` formats with hardware PTP time sync.",
+    "what_it_does": "Streams dense 360x59-deg Mid-360 3D point clouds and built-in IMU readings to 3D LiDAR-inertial SLAM stacks.",
+    "main_features": [
+      "Supports Livox Mid-360 and HAP over Gigabit Ethernet",
+      "Publishes both standard PointCloud2 and timestamped CustomMsg",
+      "Built-in IMU topic stream for tightly coupled LIO (FAST-LIO2, Point-LIO)",
+      "Multi-LiDAR synchronization support"
+    ],
+    "resource_type": "sensor",
+    "primary_domain": "hardware_sensors",
+    "secondary_domains": [
+      "aerial_robotics",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "hardware",
+      "aerial-robotics"
+    ],
+    "tags": [
+      "livox",
+      "mid-360",
+      "3d-lidar",
+      "ros2",
+      "fast-lio",
+      "sensor"
+    ],
+    "source_url": "https://github.com/Livox-SDK/livox_ros_driver2",
+    "documentation_url": "https://github.com/Livox-SDK/livox_ros_driver2#readme",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Livox-SDK2"
+    ],
+    "dependencies": [
+      "Livox-SDK2",
+      "ROS 2"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Community Gazebo Mid-360 non-repetitive scan plugins"
+    ],
+    "supported_platforms": [
+      "Mid-360",
+      "HAP",
+      "UAVs & UGVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Livox Mid-360 / HAP + 12V power + Gigabit Ethernet"
+    ],
+    "installation_notes": "Build Livox-SDK2 via CMake first, then run `./build.sh humble` in `livox_ros_driver2`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/Livox-SDK/livox_ros_driver2",
+    "github_owner": "Livox-SDK",
+    "github_repo": "livox_ros_driver2",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "C"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/Livox-SDK/livox_ros_driver2",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified MIT License terms in LICENSE.txt.",
+    "repository_stars": 932,
+    "repository_forks": 749,
+    "repository_open_issues": 183,
+    "latest_repository_update": "2026-09-21T13:54:24Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-pixhawk-hw",
+    "title": "Pixhawk Hardware Reference Designs",
+    "slug": "pixhawk-hardware",
+    "short_description": "Official Pixhawk flight controller electrical schematics, FMUv5/v6 standards, and connector pinout reference repository.",
+    "full_description": "Hosts hardware schematics, KiCad/Altium design files, and pinout documentation for Pixhawk standard flight controller generations powering PX4 and ArduPilot.",
+    "what_it_does": "Serves as the architectural reference for autopilot carrier boards, redundant IMU buses, CAN-FD, and Pixhawk standard connectors.",
+    "main_features": [
+      "Reference carrier board and FMU design files across Pixhawk generations",
+      "Standardized JST-GH telemetry, GPS, CAN, and power module pinouts",
+      "Electrical guidelines for vibration-isolated triple-redundant IMUs"
+    ],
+    "resource_type": "hardware",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "hardware_sensors"
+    ],
+    "categories": [
+      "hardware",
+      "aerial-robotics"
+    ],
+    "tags": [
+      "pixhawk",
+      "flight-controller",
+      "pcb",
+      "fmuv6x",
+      "uav-hardware"
+    ],
+    "source_url": "https://pixhawk.org/",
+    "documentation_url": "https://docs.px4.io/main/en/flight_controller/",
+    "demo_url": null,
+    "frameworks": [
+      "PX4",
+      "ArduPilot",
+      "Dronecode Pixhawk Standard"
+    ],
+    "dependencies": [
+      "KiCad / Altium Designer"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "FMUv5",
+      "FMUv5X",
+      "FMUv6X carrier boards"
+    ],
+    "supported_operating_systems": [
+      "NuttX / ChibiOS target hardware"
+    ],
+    "hardware_requirements": [
+      "Custom PCB fabrication or COTS Pixhawk 6X board"
+    ],
+    "installation_notes": "Review Pixhawk connector standard docs at pixhawk.org before fabricating carrier boards.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/pixhawk/Hardware",
+    "github_owner": "pixhawk",
+    "github_repo": "Hardware",
+    "programming_languages": [
+      "Shell"
+    ],
+    "license_spdx": null,
+    "license_name": null,
+    "license_url": null,
+    "license_verification_status": "unverified_no_license",
+    "license_notes": "No license specified \u2014 not verified as open source. No top-level LICENSE file exists in pixhawk/Hardware; check Dronecode Pixhawk standard licensing before commercial reproduction.",
+    "repository_stars": 1425,
+    "repository_forks": 933,
+    "repository_open_issues": 44,
+    "latest_repository_update": "2022-08-25T14:56:06Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-jetson-containers",
+    "title": "Jetson Containers (NVIDIA Jetson AI Lab)",
+    "slug": "jetson-containers",
+    "short_description": "Modular MIT-licensed Docker containers for ROS 2, PyTorch, TensorRT, VLAs, and computer vision on NVIDIA Jetson Orin edge compute.",
+    "full_description": "Maintained by dusty-nv and Jetson AI Lab, jetson-containers resolves complex ARM64 JetPack/CUDA/cuDNN dependency matrices into reproducible edge robotics containers.",
+    "what_it_does": "Builds and pulls pre-tested L4T Docker images combining ROS 2 Humble/Jazzy, PyTorch, OpenCV CUDA, and vision-language models.",
+    "main_features": [
+      "Reproducible ROS 2 + PyTorch + TensorRT containers for Jetson Orin Nano/NX/AGX",
+      "Supports JetPack 5 and JetPack 6 L4T releases",
+      "Automated dependency resolver across robotics and edge AI packages",
+      "MIT License"
+    ],
+    "resource_type": "engineering_tool",
+    "primary_domain": "hardware_sensors",
+    "secondary_domains": [
+      "ai_perception",
+      "middleware"
+    ],
+    "categories": [
+      "hardware",
+      "ai-robotics"
+    ],
+    "tags": [
+      "jetson-orin",
+      "edge-compute",
+      "docker",
+      "ros2",
+      "tensorrt",
+      "arm64"
+    ],
+    "source_url": "https://www.jetson-ai-lab.com/",
+    "documentation_url": "https://github.com/dusty-nv/jetson-containers#readme",
+    "demo_url": null,
+    "frameworks": [
+      "Docker",
+      "ROS 2",
+      "PyTorch",
+      "TensorRT"
+    ],
+    "dependencies": [
+      "NVIDIA JetPack 5/6",
+      "Docker"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [],
+    "supported_platforms": [
+      "Jetson Orin Nano",
+      "Jetson Orin NX",
+      "Jetson AGX Orin"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux for Tegra (L4T)"
+    ],
+    "hardware_requirements": [
+      "NVIDIA Jetson Orin / Xavier developer kit or carrier board"
+    ],
+    "installation_notes": "Clone repository on Jetson and launch packages via `jetson-containers run $(autotag ros:humble-desktop)`.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/dusty-nv/jetson-containers",
+    "github_owner": "dusty-nv",
+    "github_repo": "jetson-containers",
+    "programming_languages": [
+      "Python",
+      "Shell",
+      "Dockerfile"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/dusty-nv/jetson-containers",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified MIT License header in LICENSE.md.",
+    "repository_stars": 4914,
+    "repository_forks": 854,
+    "repository_open_issues": 205,
+    "latest_repository_update": "2026-12-21T07:03:33Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-nuscenes",
+    "title": "nuScenes Dataset & Devkit",
+    "slug": "nuscenes-devkit",
+    "short_description": "Full-sensor-suite urban autonomous driving benchmark (6 cameras, 32-beam LiDAR, 5 radars) with Apache-2.0 Python evaluation toolkit.",
+    "full_description": "Created by Motional, nuScenes provides 1,000 urban driving scenes across Boston and Singapore with 3D bounding box annotations, HD maps, and standardized detection/tracking/prediction metrics.",
+    "what_it_does": "Supplies multi-modal sensor fusion data and standardized quantitative evaluation scripts for autonomous driving research.",
+    "main_features": [
+      "1,000 20-second scenes with synchronized 360-deg camera, LiDAR, and radar sweeps",
+      "23 object classes annotated with accurate 3D oriented bounding boxes",
+      "nuScenes Detection Score (NDS) and prediction evaluation suite",
+      "Apache-2.0 devkit (dataset itself follows nuScenes non-commercial Terms of Use)"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "autonomous_ground_vehicles",
+      "ai_perception"
+    ],
+    "categories": [
+      "datasets",
+      "research"
+    ],
+    "tags": [
+      "nuscenes",
+      "autonomous-driving",
+      "dataset",
+      "lidar",
+      "radar",
+      "3d-detection"
+    ],
+    "source_url": "https://www.nuscenes.org",
+    "documentation_url": "https://www.nuscenes.org/nuscenes",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "MMDetection3D",
+      "Python"
+    ],
+    "dependencies": [
+      "Python 3",
+      "nuscenes-devkit"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "Workstations & GPU clusters"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "30+ GB disk for mini split; ~300+ GB for full dataset"
+    ],
+    "installation_notes": "Install devkit with `pip install nuscenes-devkit` and download v1.0-mini from nuscenes.org.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/nutonomy/nuscenes-devkit",
+    "github_owner": "nutonomy",
+    "github_repo": "nuscenes-devkit",
+    "programming_languages": [
+      "Python",
+      "Jupyter Notebook",
+      "Shell",
+      "Dockerfile"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache-2.0 (Devkit) / Non-Commercial (Dataset)",
+    "license_url": "https://github.com/nutonomy/nuscenes-devkit",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Devkit code is verified Apache-2.0 in LICENSE.txt; the underlying nuScenes dataset media carries Motional non-commercial research terms.",
+    "repository_stars": 2834,
+    "repository_forks": 716,
+    "repository_open_issues": 38,
+    "latest_repository_update": "2026-08-06T02:06:21Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-kitti",
+    "title": "KITTI Vision Benchmark Suite",
+    "slug": "kitti-vision-benchmark",
+    "short_description": "Canonical outdoor stereo, 64-beam Velodyne LiDAR, visual odometry, and 3D object detection benchmark from Karlsruhe Institute of Technology.",
+    "full_description": "KITTI remains one of the most cited outdoor robotics and autonomous driving benchmarks for evaluating stereo matching, optical flow, LiDAR/visual odometry, and 3D bounding-box detection.",
+    "what_it_does": "Provides synchronized real-world driving sequences with Velodyne HDL-64E point clouds, grayscale/color stereo frames, and OxTS GPS/IMU ground truth.",
+    "main_features": [
+      "Odometry benchmark with 22 stereo + Velodyne sequences and ground-truth poses",
+      "3D object detection and bird's-eye-view evaluation splits",
+      "Raw unsynced and rectified sequences for SLAM and depth completion",
+      "CC BY-NC-SA 3.0 academic/non-commercial attribution license"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "autonomous_ground_vehicles",
+      "ai_perception"
+    ],
+    "categories": [
+      "datasets",
+      "research"
+    ],
+    "tags": [
+      "kitti",
+      "benchmark",
+      "odometry",
+      "slam",
+      "autonomous-driving",
+      "velodyne"
+    ],
+    "source_url": "https://www.cvlibs.net/datasets/kitti/",
+    "documentation_url": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php",
+    "demo_url": null,
+    "frameworks": [
+      "MMDetection3D",
+      "ORB-SLAM3",
+      "PCL"
+    ],
+    "dependencies": [
+      "Python / C++ evaluation tools"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "Workstations"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Storage >= 50-175 GB depending on benchmark subset"
+    ],
+    "installation_notes": "Download sequences directly from cvlibs.net and attribute Geiger et al. per CC BY-NC-SA 3.0.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Python",
+      "C++"
+    ],
+    "license_spdx": "CC-BY-NC-SA-3.0",
+    "license_name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0",
+    "license_url": null,
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Non-commercial research and educational usage permitted with attribution to KIT/TTI-C (Geiger et al.).",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-euroc",
+    "title": "EuRoC MAV Visual-Inertial Dataset",
+    "slug": "euroc-mav-dataset",
+    "short_description": "Gold-standard ETH Zurich aerial micro-robot dataset with 20 Hz synchronized stereo frames, 200 Hz IMU, and Leica/Vicon ground truth.",
+    "full_description": "Captured onboard an AscTec Firefly hex-rotor inside machine halls and Vicon rooms, EuRoC MAV is the standard validation benchmark for aerial VIO and SLAM algorithms.",
+    "what_it_does": "Benchmarks monocular and stereo visual-inertial estimators across slow, medium, and aggressive fast/low-light flight sequences.",
+    "main_features": [
+      "11 sequences ranging from easy bright flight (MH_01) to aggressive motion blur (V2_03)",
+      "Hardware-synchronized WVGA global-shutter stereo + 200 Hz ADIS16448 IMU",
+      "Millimeter-accurate ground truth from Vicon motion capture and Leica laser tracker",
+      "Available as both raw ASL CSV archives and ROS bag files"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "aerial_robotics",
+      "ai_perception"
+    ],
+    "categories": [
+      "datasets",
+      "aerial-robotics",
+      "research"
+    ],
+    "tags": [
+      "euroc",
+      "vio",
+      "uav-dataset",
+      "slam-benchmark",
+      "eth-zurich",
+      "imu"
+    ],
+    "source_url": "https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets",
+    "documentation_url": "https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets",
+    "demo_url": null,
+    "frameworks": [
+      "OpenVINS",
+      "ORB-SLAM3",
+      "VINS-Fusion"
+    ],
+    "dependencies": [
+      "evo or rpg_trajectory_evaluation for ATE/RPE metrics"
+    ],
+    "supported_ros_distributions": [
+      "ROS bag playback (converted via rosbags for ROS 2)"
+    ],
+    "simulators": [],
+    "supported_platforms": [
+      "VIO/SLAM evaluation workstations"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "~20 GB storage for all 11 sequences"
+    ],
+    "installation_notes": "Download from ETH Zurich Research Collection (DOI: 10.3929/ethz-b-000690084) and convert ROS1 bags with `rosbags` if needed.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Python",
+      "C++"
+    ],
+    "license_spdx": "Academic Non-Commercial",
+    "license_name": "ETH Zurich ASL Non-Commercial Research Terms",
+    "license_url": null,
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Free for academic research and education with citation to Burri et al. (IJRR 2016).",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-tum-rgbd",
+    "title": "TUM RGB-D SLAM Dataset & Benchmark",
+    "slug": "tum-rgbd-dataset",
+    "short_description": "CC-BY-4.0 Technical University of Munich indoor RGB-D camera, accelerometer, and motion-capture trajectory benchmark.",
+    "full_description": "Containing 39 indoor handheld and wheeled-robot sequences with 640x480 RGB-D frames and 100 Hz ground-truth poses, TUM RGB-D is the baseline evaluation suite for RGB-D SLAM and dense reconstruction.",
+    "what_it_does": "Provides aligned RGB, depth, and ground-truth pose streams alongside standardized ATE and RPE trajectory error scripts.",
+    "main_features": [
+      "39 sequences covering static rooms, dynamic objects, and textureless corridors",
+      "Time-synchronized 100 Hz motion capture ground truth",
+      "Official Python ATE/RPE evaluation metrics",
+      "Permissive CC-BY-4.0 license allowing commercial and academic use with attribution"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "ai_perception"
+    ],
+    "categories": [
+      "datasets",
+      "research"
+    ],
+    "tags": [
+      "tum-rgbd",
+      "slam-benchmark",
+      "rgbd",
+      "dense-slam",
+      "cc-by-4.0"
+    ],
+    "source_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+    "documentation_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/tools",
+    "demo_url": null,
+    "frameworks": [
+      "ORB-SLAM3",
+      "Open3D",
+      "evo"
+    ],
+    "dependencies": [
+      "Python 3"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "Workstations"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "1-50 GB storage depending on chosen sequences"
+    ],
+    "installation_notes": "Download tarballs or rosbags from cvg.cit.tum.de and cite Sturm et al. (IROS 2012).",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Python"
+    ],
+    "license_spdx": "CC-BY-4.0",
+    "license_name": "Creative Commons Attribution 4.0 International",
+    "license_url": null,
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified CC-BY-4.0 open data license requiring attribution to TUM Computer Vision Group.",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-ros2-docs",
+    "title": "Official ROS 2 Documentation & Tutorials",
+    "slug": "ros2-documentation",
+    "short_description": "Canonical CC-BY-4.0 tutorials covering ROS 2 installation, CLI tools, C++/Python client libraries, URDF, tf2, and lifecycle nodes.",
+    "full_description": "Maintained by Open Robotics and the ROS 2 community, this documentation hub provides progressive step-by-step tutorials verified across Humble, Jazzy, and Rolling distributions.",
+    "what_it_does": "Guides engineers from creating their first colcon package to writing real-time C++ executors, tf2 listeners, and custom messages.",
+    "main_features": [
+      "Beginner CLI and C++/Python client library tutorials",
+      "Intermediate tf2, URDF, launch files, and ros2bag guides",
+      "Distribution-specific installation guides for Ubuntu, Windows, and Docker",
+      "Open CC-BY-4.0 documentation repository"
+    ],
+    "resource_type": "documentation",
+    "primary_domain": "learning_guides",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "tutorials",
+      "software"
+    ],
+    "tags": [
+      "ros2",
+      "tutorials",
+      "documentation",
+      "tf2",
+      "urdf",
+      "beginner"
+    ],
+    "source_url": "https://docs.ros.org",
+    "documentation_url": "https://docs.ros.org/en/jazzy/Tutorials.html",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2"
+    ],
+    "dependencies": [
+      "Web browser or ROS 2 Linux environment"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [
+      "Turtlesim",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Ubuntu Linux",
+      "Docker"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Any development PC (no hardware needed for tutorials)"
+    ],
+    "installation_notes": "Start with the Jazzy or Humble Installation & Beginner CLI Tools tracks.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ros2/ros2_documentation",
+    "github_owner": "ros2",
+    "github_repo": "ros2_documentation",
+    "programming_languages": [
+      "Python",
+      "JavaScript",
+      "C++",
+      "CSS"
+    ],
+    "license_spdx": "CC-BY-4.0",
+    "license_name": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://github.com/ros2/ros2_documentation",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1100,
+    "repository_forks": 1374,
+    "repository_open_issues": 98,
+    "latest_repository_update": "2026-12-23T17:45:01Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-nav2-docs",
+    "title": "Nav2 Official Engineering Documentation",
+    "slug": "nav2-documentation",
+    "short_description": "Comprehensive Apache-2.0 documentation, tuning guides, plugin tutorials, and first-time robot setup manuals for Nav2.",
+    "full_description": "Maintained by Steve Macenski and Open Navigation LLC, docs.nav2.org teaches mobile robot setup from URDF/odometry calibration to MPPI controller tuning and custom C++ plugins.",
+    "what_it_does": "Provides production setup checklists, configuration schemas, and architectural explanations for every Nav2 server and plugin.",
+    "main_features": [
+      "First-Time Robot Setup Guide covering TF, odometry, and sensor checks",
+      "Deep-dive tuning guides for Costmaps, MPPI, and Smac Planners",
+      "Tutorials for custom BehaviorTree nodes and GPS waypoint following",
+      "Apache-2.0 documentation repository"
+    ],
+    "resource_type": "documentation",
+    "primary_domain": "learning_guides",
+    "secondary_domains": [
+      "mobile_robotics"
+    ],
+    "categories": [
+      "tutorials",
+      "software"
+    ],
+    "tags": [
+      "nav2",
+      "documentation",
+      "autonomous-navigation",
+      "ros2",
+      "tuning"
+    ],
+    "source_url": "https://docs.nav2.org/",
+    "documentation_url": "https://docs.nav2.org/setup_guides/index.html",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2"
+    ],
+    "dependencies": [
+      "ROS 2 Humble or Jazzy"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo (TurtleBot 3/4 Nav2 demo)"
+    ],
+    "supported_platforms": [
+      "Mobile robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "PC for simulation; LiDAR/odometry robot for physical setup"
+    ],
+    "installation_notes": "Follow the Getting Started sandbox simulation before porting parameters to your robot.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": "https://github.com/ros-navigation/docs.nav2.org",
+    "github_owner": "ros-navigation",
+    "github_repo": "docs.nav2.org",
+    "programming_languages": [
+      "Markdown",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/ros-navigation/docs.nav2.org",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 194,
+    "repository_forks": 293,
+    "repository_open_issues": 31,
+    "latest_repository_update": "2026-12-16T20:24:27Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-px4-docs",
+    "title": "PX4 Autopilot User & Developer Guide",
+    "slug": "px4-documentation",
+    "short_description": "Official CC-BY-4.0 PX4 hardware setup, PID tuning, EKF2 configuration, ROS 2 uXRCE-DDS, and Gazebo SITL handbook.",
+    "full_description": "Maintained alongside the PX4-Autopilot source tree, the PX4 User Guide walks builders from airframe assembly and safety failsafes to companion-computer offboard control.",
+    "what_it_does": "Provides authoritative guidance on Pixhawk wiring, sensor calibration, flight modes, MAVLink parameters, and ROS 2 integration.",
+    "main_features": [
+      "Airframe build logs for quadrotors, fixed-wing, and VTOLs",
+      "ROS 2 User Guide explaining uXRCE-DDS and NED/ENU conventions",
+      "Pre-flight safety, geofence, and RC failsafe configuration manuals",
+      "Gazebo and jMAVSim simulation guides"
+    ],
+    "resource_type": "documentation",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "learning_guides"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "tutorials"
+    ],
+    "tags": [
+      "px4",
+      "documentation",
+      "uav",
+      "ros2",
+      "sitl",
+      "tuning"
+    ],
+    "source_url": "https://docs.px4.io/",
+    "documentation_url": "https://docs.px4.io/main/en/",
+    "demo_url": null,
+    "frameworks": [
+      "PX4",
+      "ROS 2",
+      "MAVLink"
+    ],
+    "dependencies": [],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo",
+      "jMAVSim"
+    ],
+    "supported_platforms": [
+      "PX4 UAVs",
+      "Pixhawk boards"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "NuttX"
+    ],
+    "hardware_requirements": [],
+    "installation_notes": "Browse directly at docs.px4.io; documentation source lives inside PX4/PX4-Autopilot/docs.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Markdown",
+      "C++"
+    ],
+    "license_spdx": "CC-BY-4.0",
+    "license_name": "Creative Commons Attribution 4.0 International",
+    "license_url": null,
+    "license_verification_status": "verified_osi",
+    "license_notes": "Verified CC-BY-4.0 documentation license in PX4 documentation sources.",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-modern-robotics",
+    "title": "Modern Robotics: Mechanics, Planning, and Control",
+    "slug": "modern-robotics-textbook",
+    "short_description": "Open-access textbook, Coursera specialization, video lectures, and Python/MATLAB code library by Kevin Lynch and Frank Park.",
+    "full_description": "Modern Robotics presents modern screw-theory kinematics, twists, wrenches, dynamics, trajectory generation, motion planning, and robot control with a unified mathematical foundation.",
+    "what_it_does": "Equips students and practicing engineers with rigorous SE(3) kinematics, manipulator dynamics, and control laws backed by code libraries.",
+    "main_features": [
+      "Free downloadable preprint PDF textbook via Northwestern University",
+      "100+ short structured video lectures and Coursera exercises",
+      "Official Python, MATLAB, and Mathematica `modern_robotics` code packages",
+      "CoppeliaSim practical manipulation & mobile robot capstone scenes"
+    ],
+    "resource_type": "course",
+    "primary_domain": "learning_guides",
+    "secondary_domains": [
+      "manipulators",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "tutorials",
+      "research"
+    ],
+    "tags": [
+      "kinematics",
+      "dynamics",
+      "control",
+      "course",
+      "screw-theory",
+      "textbook"
+    ],
+    "source_url": "http://modernrobotics.org",
+    "documentation_url": "https://modernrobotics.northwestern.edu/",
+    "demo_url": null,
+    "frameworks": [
+      "modern_robotics Python package",
+      "CoppeliaSim"
+    ],
+    "dependencies": [
+      "Python 3",
+      "NumPy"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "CoppeliaSim"
+    ],
+    "supported_platforms": [
+      "Manipulators",
+      "Mobile robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "None (theoretical + simulation)"
+    ],
+    "installation_notes": "Install companion library via `pip install modern_robotics` and read preprint at modernrobotics.org.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Python",
+      "MATLAB"
+    ],
+    "license_spdx": "Educational Open Access",
+    "license_name": "Northwestern University Open Course Materials / Cambridge Univ. Press",
+    "license_url": null,
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Free educational preprint PDF and lecture videos for personal/academic study; companion software packages open-sourced on GitHub.",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-articulated-robotics",
+    "title": "Articulated Robotics (ROS 2 Mobile Robot Series)",
+    "slug": "articulated-robotics",
+    "short_description": "Practical engineering blog and video walkthroughs by Josh Newans on building a real differential-drive ROS 2 robot from URDF to Nav2.",
+    "full_description": "Articulated Robotics bridges the gap between textbook theory and physical hardware by walking step-by-step through URDF inertia, Gazebo simulation, ros2_control Arduino bridges, SLAM Toolbox, and Nav2.",
+    "what_it_does": "Teaches makers and students how real hardware quirks (encoders, motor drivers, LiDAR mounting, TF bugs) map cleanly into ROS 2 packages.",
+    "main_features": [
+      "Complete 'Build a Mobile Robot with ROS 2' practical article & video series",
+      "Hands-on tutorials covering URDF/Xacro, Gazebo, ros2_control, and SLAM",
+      "Practical explanations of coordinate transforms, serial motor bridges, and camera feeds"
+    ],
+    "resource_type": "tutorial",
+    "primary_domain": "learning_guides",
+    "secondary_domains": [
+      "mobile_robotics"
+    ],
+    "categories": [
+      "tutorials",
+      "projects"
+    ],
+    "tags": [
+      "ros2",
+      "tutorials",
+      "mobile-robot",
+      "urdf",
+      "ros2-control",
+      "maker"
+    ],
+    "source_url": "https://articulatedrobotics.xyz/",
+    "documentation_url": "https://articulatedrobotics.xyz/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Gazebo",
+      "ros2_control",
+      "Nav2"
+    ],
+    "dependencies": [
+      "ROS 2 Humble/Jazzy"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "DIY Raspberry Pi differential-drive rovers"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "PC for simulation; optional Raspberry Pi + Arduino + LiDAR for hardware build"
+    ],
+    "installation_notes": "Follow the structured tutorial index on articulatedrobotics.xyz.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-01T00:00:00Z",
+    "updated_at": "2026-12-23T18:35:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": null,
+    "license_name": null,
+    "license_url": null,
+    "license_verification_status": "unverified_no_license",
+    "license_notes": "External educational website; individual companion GitHub example repositories carry their own licenses.",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-23T18:35:00Z",
+    "last_verified_at": "2026-12-23T18:35:00Z"
+  }
+];

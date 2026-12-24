@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'dataset' ||
+    r.categories.includes('datasets')
+);
+---
+
+<BaseLayout
+  title="Robotics Datasets & Benchmarks"
+  description="Explore EuRoC MAV, KITTI, TUM RGB-D, nuScenes, and Open X-Embodiment robotics datasets with verified source attribution and usage licenses."
+  canonicalPath="/datasets"
+>
+  <CategoryDirectoryShell
+    eyebrow="Benchmarking & Training Corpora"
+    title="Robotics Datasets & Benchmarks"
+    description="Multimodal SLAM, visual-inertial UAV, autonomous driving, and manipulation datasets with original attribution, hardware sensor specs, and explicit license terms."
+    resources={scoped}
+    initialFilters={{ category: 'datasets' }}
+    presetScopeLabel="Datasets & Benchmarks"
+  />
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const resources = await getPublishedResources();
+---
+
+<BaseLayout
+  title="Explore Robotics Resources"
+  description="Search and filter open-source robotics projects, ROS 2 frameworks, simulators, perception libraries, UAV stacks, sensors, datasets, and learning resources."
+  canonicalPath="/explore"
+>
+  <CategoryDirectoryShell
+    eyebrow="Universal Ecosystem Search"
+    title="Explore Robotics Resources"
+    description="Filter across every project, framework, simulator, sensor, dataset, research codebase, and engineering guide by domain, language, ROS distribution, hardware, license verification, and update status."
+    resources={resources}
+  />
+</BaseLayout>

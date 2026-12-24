@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'project' ||
+    r.categories.includes('projects')
+);
+---
+
+<BaseLayout
+  title="Robotics Projects"
+  description="Curated open-source robotics projects spanning mobile robots, autonomous ground vehicles, manipulators, quadrupeds, UAVs, underwater ROVs, agriculture, and space rovers."
+  canonicalPath="/projects"
+>
+  <CategoryDirectoryShell
+    eyebrow="Robotics Systems & Platforms"
+    title="Open-Source Robotics Projects"
+    description="Complete robotic builds and full-stack open-source platforms across mobile AMRs, autonomous ground vehicles, manipulators, legged humanoids, UAVs, underwater ROVs, precision agriculture, and planetary rovers."
+    resources={scoped}
+    initialFilters={{ category: 'projects' }}
+    presetScopeLabel="Robotics Projects"
+  />
+</BaseLayout>

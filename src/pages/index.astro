@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResourceCard from '../components/ui/ResourceCard.astro';
+import {
+  computePlatformMetrics,
+  getCategories,
+  getCollections,
+  getEngineeringGuides,
+  getLearningPaths,
+  getPublishedResources
+} from '../services/catalog';
+import { DOMAIN_LABELS } from '../types/robotics';
+
+const [resources, categories, collections, guides, learningPaths] = await Promise.all([
+  getPublishedResources(),
+  getCategories(),
+  getCollections(),
+  getEngineeringGuides(),
+  getLearningPaths()
+]);
+
+const metrics = computePlatformMetrics(resources, categories, collections, guides, learningPaths);
+
+const featuredProjects = resources
+  .filter((r) => r.resource_type === 'project' && r.featured)
+  .slice(0, 4);
+
+const popularFrameworks = resources
+  .filter((r) => (r.resource_type === 'framework' || r.resource_type === 'library') && r.featured)
+  .slice(0, 4);
+
+const simulationTools = resources
+  .filter((r) => r.resource_type === 'simulator' || r.slug === 'drake')
+  .slice(0, 4);
+
+const aerialResources = resources
+  .filter(
+    (r) =>
+      r.primary_domain === 'aerial_robotics' ||
+      r.secondary_domains.includes('aerial_robotics')
+  )
+  .slice(0, 4);
+
+const researchAndDatasets = resources
+  .filter(
+    (r) =>
+      r.resource_type === 'dataset' ||
+      r.resource_type === 'research_paper' ||
+      r.primary_domain === 'datasets_research'
+  )
+  .slice(0, 4);
+
+const recentlyAdded = [...resources]
+  .sort(
+    (a, b) =>
+      new Date(b.latest_repository_update || b.updated_at).getTime() -
+      new Date(a.latest_repository_update || a.updated_at).getTime()
+  )
+  .slice(0, 4);
+
+const categoryCounts = new Map<string, number>();
+for (const r of resources) {
+  for (const c of r.categories) {
+    categoryCounts.set(c, (categoryCounts.get(c) ?? 0) + 1);
+  }
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SARISA Robotics',
+  url: 'https://sarisarobotics.pages.dev',
+  description:
+    'The Open Robotics Engineering Ecosystem. Discover verified open-source robotics projects, software frameworks, simulators, perception libraries, UAV stacks, hardware, datasets, and technical guides.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://sarisarobotics.pages.dev/explore?q={search_term_string}',
+    'query-input': 'required name=search_term_string'
+  }
+};
+---
+
+<BaseLayout
+  title="SARISA Robotics — Discover. Learn. Build."
+  description="The Open Robotics Engineering Ecosystem. Search verified open-source robotics projects, ROS 2 frameworks, simulators, UAV autonomy stacks, perception libraries, hardware, datasets, and engineering guides."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- 1. Hero & Universal Search -->
+  <section class="relative border-b border-slate-200 bg-navy-950 text-white sr-grid-bg">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-medium text-blue-300">
+          The Open Robotics Engineering Ecosystem
+        </p>
+        <h1 class="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Discover. Learn. Build.
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-slate-300">
+          Explore open-source robotics projects, engineering tools, autonomous systems, AI research, simulation environments and practical technical resources.
+        </p>
+
+        <form action="/explore" method="get" role="search" class="mt-8">
+          <label for="hero-universal-search" class="sr-only">
+            Search robotics projects, tools, frameworks, simulators
+          </label>
+          <div class="flex flex-col gap-2.5 sm:flex-row">
+            <div class="relative flex-1">
+              <svg
+                class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="hero-universal-search"
+                name="q"
+                type="search"
+                placeholder="Search robotics projects, tools, frameworks, simulators..."
+                class="w-full rounded-xl border border-slate-700 bg-navy-900 py-3.5 pl-12 pr-4 text-base text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              class="rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors shrink-0"
+            >
+              Search Ecosystem
+            </button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span>Popular queries:</span>
+            {['ROS2 navigation', 'PX4 Gazebo', 'SLAM C++', 'robotic arm', 'LiDAR'].map((q) => (
+              <a
+                href={`/explore?q=${encodeURIComponent(q)}`}
+                class="rounded border border-slate-700 bg-navy-900 px-2.5 py-1 font-mono text-slate-300 hover:border-blue-500 hover:text-white transition-colors"
+              >
+                {q}
+              </a>
+            ))}
+          </div>
+        </form>
+
+        <!-- Real Platform Catalogue Facts (computed directly from verified records) -->
+        <dl class="mt-10 grid grid-cols-2 gap-4 border-t border-slate-800 pt-6 sm:grid-cols-4">
+          <div>
+            <dt class="text-xs text-slate-400">Verified Resources</dt>
+            <dd class="mt-1 font-mono text-2xl font-bold text-white">{metrics.totalResources}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">Verified Open-Source Licenses</dt>
+            <dd class="mt-1 font-mono text-2xl font-bold text-emerald-400">{metrics.verifiedOpenSourceCount}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">Curated Collections</dt>
+            <dd class="mt-1 font-mono text-2xl font-bold text-white">{metrics.collectionsCount}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-400">Guides &amp; Paths</dt>
+            <dd class="mt-1 font-mono text-2xl font-bold text-white">
+              {metrics.guidesCount + metrics.learningPathsCount}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Explore Robotics Categories -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Directory Architecture</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Explore Robotics Categories</h2>
+      </div>
+      <a href="/explore" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+        Browse full catalogue &rarr;
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((cat) => (
+        <a
+          href={`/${cat.slug}`}
+          class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-500 hover:shadow-sm"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-semibold text-navy-900 group-hover:text-blue-700">
+                {cat.name}
+              </h3>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700">
+                {categoryCounts.get(cat.slug) ?? 0}
+              </span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{cat.description}</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-blue-700">
+            Explore {cat.name} &rarr;
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Featured Open-Source Projects -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Complete Systems</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Featured Open-Source Projects</h2>
+        </div>
+        <a href="/projects" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+          All robotics projects &rarr;
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {featuredProjects.map((r) => (
+          <ResourceCard resource={r} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Popular Robotics Frameworks -->
+  <section class="border-t border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Core Software Stack</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Popular Robotics Frameworks &amp; Libraries</h2>
+        </div>
+        <a href="/software" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+          All software &amp; frameworks &rarr;
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {popularFrameworks.map((r) => (
+          <ResourceCard resource={r} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Simulation and Development Tools -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Physics &amp; Digital Twins</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Simulation &amp; Development Tools</h2>
+        </div>
+        <a href="/simulators" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+          Compare simulators &rarr;
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {simulationTools.map((r) => (
+          <ResourceCard resource={r} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Aerial Robotics Resources (Signature Specialization) -->
+  <section class="border-t border-slate-200 bg-navy-900 py-14 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-300">Signature Specialization</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Aerial Robotics &amp; UAS Ecosystem</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-300">
+            Multirotor, fixed-wing, and VTOL flight stacks, MAVLink SDKs, GPS-denied VIO, swarm trajectory planning, and PX4/ArduPilot simulation tools.
+          </p>
+        </div>
+        <a
+          href="/aerial-robotics"
+          class="rounded-lg border border-blue-400/40 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-200 hover:bg-blue-500/20"
+        >
+          Open Aerial Robotics Hub &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {aerialResources.map((r) => (
+          <article class="flex flex-col justify-between rounded-xl border border-slate-700 bg-navy-950 p-5 hover:border-blue-400 transition-colors">
+            <div>
+              <p class="font-mono text-xs text-blue-300">{r.resource_type.replace('_', ' ')}</p>
+              <h3 class="mt-2 text-base font-semibold text-white">
+                <a href={`/resources/${r.slug}`} class="hover:text-blue-300">{r.title}</a>
+              </h3>
+              <p class="mt-2 line-clamp-3 text-sm text-slate-300">{r.short_description}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-xs">
+              <span class="font-mono text-slate-400">{r.license_spdx || 'Unverified'}</span>
+              <a href={`/resources/${r.slug}`} class="font-semibold text-blue-300 hover:text-white">
+                Inspect &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Latest Research and Datasets -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Benchmarks &amp; Open Science</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Datasets &amp; Research Implementations</h2>
+        </div>
+        <div class="flex gap-4 text-sm font-semibold">
+          <a href="/datasets" class="text-blue-700 hover:text-blue-900">Datasets &rarr;</a>
+          <a href="/research" class="text-blue-700 hover:text-blue-900">Research &rarr;</a>
+        </div>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {researchAndDatasets.map((r) => (
+          <ResourceCard resource={r} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Engineering Guides & Structured Learning Paths -->
+  <section class="border-t border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Practical Engineering Knowledge</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Engineering Guides &amp; Learning Paths</h2>
+        </div>
+        <div class="flex gap-4 text-sm font-semibold">
+          <a href="/tutorials" class="text-blue-700 hover:text-blue-900">All guides &rarr;</a>
+          <a href="/learning-paths" class="text-blue-700 hover:text-blue-900">Learning paths &rarr;</a>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {guides.slice(0, 6).map((g) => (
+          <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-400 transition-colors">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500">
+                <span>{DOMAIN_LABELS[g.domain]}</span>
+                <span>{g.estimated_minutes} min · {g.difficulty_level}</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-navy-900">
+                <a href={`/guides/${g.slug}`} class="hover:text-blue-700">{g.title}</a>
+              </h3>
+              <p class="mt-2 text-sm text-slate-600">{g.summary}</p>
+            </div>
+            <a href={`/guides/${g.slug}`} class="mt-4 text-xs font-semibold text-blue-700 hover:text-blue-900">
+              Read technical guide &rarr;
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Curated Project Collections -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Editorial Roadmaps</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Curated Engineering Collections</h2>
+        </div>
+        <a href="/collections" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+          View all {collections.length} collections &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {collections.filter((c) => c.featured).slice(0, 6).map((col) => (
+          <a
+            href={`/collections/${col.slug}`}
+            class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 hover:border-blue-500 hover:bg-white transition-all"
+          >
+            <div>
+              <span class="font-mono text-xs font-semibold text-blue-700">
+                {col.resource_slugs.length} verified resources
+              </span>
+              <h3 class="mt-2 text-lg font-bold text-navy-900">{col.title}</h3>
+              <p class="mt-1.5 text-sm text-slate-600">{col.subtitle}</p>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">For: {col.target_audience}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Recently Updated & Verified Resources -->
+  <section class="border-t border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Freshly Synced</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Recently Updated &amp; Verified</h2>
+        </div>
+        <a href="/explore?sort=recently_updated" class="text-sm font-semibold text-blue-700 hover:text-blue-900">
+          Sort by latest updates &rarr;
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {recentlyAdded.map((r) => (
+          <ResourceCard resource={r} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Community Contribution Section -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-slate-200 bg-navy-900 p-8 text-white sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-300">Open Curation</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight">Know an open-source robotics project missing here?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Submit repositories, datasets, hardware designs, or engineering guides to our moderated review queue. Every entry undergoes URL, technical compatibility, and explicit license verification before publication.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="/submit"
+            class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+          >
+            Submit a Resource
+          </a>
+          <a
+            href="/about"
+            class="rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-white transition-colors"
+          >
+            Verification Standards
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

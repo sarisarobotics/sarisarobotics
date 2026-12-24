@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Wrangler / Cloudflare local state
+.wrangler/
+
+# Logs & Test artifacts
+npm-debug.log*
+playwright-report/
+test-results/
+coverage/
+
+# Supabase local CLI state
+supabase/.temp/
+supabase/.branches/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

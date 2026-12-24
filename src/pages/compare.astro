@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectComparator from '../components/discovery/ProjectComparator';
+import { getPublishedResources } from '../services/catalog';
+
+const resources = await getPublishedResources();
+---
+
+<BaseLayout
+  title="Compare Robotics Technologies"
+  description="Side-by-side comparison of open-source robotics frameworks, simulators, flight stacks, VIO/SLAM libraries, and hardware across verified metadata."
+  canonicalPath="/compare"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Technical Tradeoff Analysis</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        Robotics Project &amp; Stack Comparator
+      </h1>
+      <p class="mt-2 max-w-3xl text-base text-slate-600">
+        Compare up to four verified robotics resources side-by-side across languages, ROS distributions, simulators, hardware requirements, maintenance status, and verified licenses.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <ProjectComparator client:load allResources={resources} />
+  </section>
+</BaseLayout>

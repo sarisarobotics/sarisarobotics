@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubmissionForm from '../components/catalog/SubmissionForm';
+---
+
+<BaseLayout
+  title="Submit a Robotics Resource"
+  description="Suggest an open-source robotics project, framework, simulator, sensor driver, dataset, or tutorial for moderated verification on SARISA Robotics."
+  canonicalPath="/submit"
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Community Contribution</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        Submit a Robotics Resource
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        Help expand the open robotics engineering directory. Every submission is placed into a moderated review queue where maintainers verify documentation URLs, hardware/ROS compatibility, and explicit license terms before publication.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <SubmissionForm client:load />
+  </section>
+</BaseLayout>

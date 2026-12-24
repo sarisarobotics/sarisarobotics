@@ -1,0 +1,416 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LicenseBadge from '../../components/ui/LicenseBadge.astro';
+import ResourceCard from '../../components/ui/ResourceCard.astro';
+import BookmarkButton from '../../components/community/BookmarkButton';
+import ResourceAssistantPanel from '../../components/discovery/ResourceAssistantPanel';
+import { getPublishedResources } from '../../services/catalog';
+import { findComplementaryResources } from '../../lib/compatibility';
+import { findSimilarResources } from '../../lib/search';
+import {
+  DIFFICULTY_LABELS,
+  DOMAIN_LABELS,
+  RESOURCE_TYPE_LABELS,
+  type RoboticsResource
+} from '../../types/robotics';
+
+export async function getStaticPaths() {
+  const resources = await getPublishedResources();
+  return resources.map((resource) => ({
+    params: { slug: resource.slug },
+    props: { resource, allResources: resources }
+  }));
+}
+
+interface Props {
+  resource: RoboticsResource;
+  allResources: RoboticsResource[];
+}
+
+const { resource, allResources } = Astro.props;
+const similarResources = findSimilarResources(resource, allResources, 4);
+const complementaryResources = findComplementaryResources(resource, allResources, 4);
+
+const fmtDate = (iso: string | null) => {
+  if (!iso) return 'Not available';
+  return new Date(iso).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': resource.resource_type === 'dataset' ? 'Dataset' : 'SoftwareApplication',
+  name: resource.title,
+  description: resource.short_description,
+  url: `https://sarisarobotics.pages.dev/resources/${resource.slug}`,
+  codeRepository: resource.github_url || undefined,
+  license: resource.license_url || undefined,
+  applicationCategory: DOMAIN_LABELS[resource.primary_domain],
+  operatingSystem:
+    resource.supported_operating_systems.length > 0
+      ? resource.supported_operating_systems.join(', ')
+      : undefined
+};
+---
+
+<BaseLayout
+  title={resource.title}
+  description={resource.short_description}
+  canonicalPath={`/resources/${resource.slug}`}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <!-- Breadcrumb & Header -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <a href="/" class="hover:text-navy-900">Home</a>
+        <span>/</span>
+        <a href="/explore" class="hover:text-navy-900">Explore</a>
+        <span>/</span>
+        <a href={`/explore?domain=${resource.primary_domain}`} class="hover:text-navy-900">
+          {DOMAIN_LABELS[resource.primary_domain]}
+        </a>
+        <span>/</span>
+        <span class="font-medium text-navy-900">{resource.title}</span>
+      </nav>
+
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded bg-navy-900 px-2.5 py-1 font-mono font-semibold text-white">
+              {RESOURCE_TYPE_LABELS[resource.resource_type]}
+            </span>
+            <span class="rounded bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+              {DOMAIN_LABELS[resource.primary_domain]}
+            </span>
+            <span class="rounded border border-slate-200 px-2.5 py-1 font-mono text-slate-600 capitalize">
+              {DIFFICULTY_LABELS[resource.difficulty_level]}
+            </span>
+            <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} />
+          </div>
+
+          <h1 class="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+            {resource.title}
+          </h1>
+          <p class="mt-3 text-lg leading-relaxed text-slate-600">
+            {resource.short_description}
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {resource.tags.map((tag) => (
+              <a
+                href={`/explore?tag=${encodeURIComponent(tag)}`}
+                class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-800"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap gap-2.5 lg:flex-col lg:min-w-56">
+          <a
+            href={resource.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+          >
+            Official Source &rarr;
+          </a>
+          {resource.github_url && (
+            <a
+              href={resource.github_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-slate-50"
+            >
+              View GitHub Repository
+            </a>
+          )}
+          {resource.documentation_url && (
+            <a
+              href={resource.documentation_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100"
+            >
+              Read Documentation
+            </a>
+          )}
+          {resource.demo_url && (
+            <a
+              href={resource.demo_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Interactive Demo
+            </a>
+          )}
+          <BookmarkButton client:load resourceSlug={resource.slug} resourceTitle={resource.title} />
+          <a
+            href={`/compare?items=${encodeURIComponent(resource.slug)}`}
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          >
+            Compare Side-by-Side &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content + Structured Technical Sidebar -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Left 8 columns: Overview, What it does, Main Features, Technical Matrix, Installation, License -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-lg font-bold text-navy-900">Technical Overview</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700">{resource.full_description}</p>
+
+          <h3 class="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">What It Does</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            {resource.what_it_does || 'Not separately specified — refer to official documentation.'}
+          </p>
+
+          <h3 class="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">Main Capabilities &amp; Features</h3>
+          {resource.main_features.length > 0 ? (
+            <ul class="mt-2.5 space-y-2 text-sm text-slate-700">
+              {resource.main_features.map((feat) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true"></span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-2 text-sm text-slate-500">Feature breakdown unavailable.</p>
+          )}
+        </div>
+
+        <!-- Engineering Specifications Grid -->
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-lg font-bold text-navy-900">Engineering Compatibility &amp; Requirements</h2>
+          <dl class="mt-4 grid gap-5 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Programming Languages</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.programming_languages.length > 0 ? resource.programming_languages.join(', ') : 'Not specified'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Frameworks &amp; Stacks</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.frameworks.length > 0 ? resource.frameworks.join(', ') : 'Standalone / Not specified'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Core Dependencies</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.dependencies.length > 0 ? resource.dependencies.join(', ') : 'See official build docs'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Supported ROS Distributions</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.supported_ros_distributions.length > 0
+                  ? resource.supported_ros_distributions.join(', ')
+                  : 'ROS-agnostic / Not applicable'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Supported Robotics Platforms</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.supported_platforms.length > 0 ? resource.supported_platforms.join(', ') : 'General purpose'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Simulator Compatibility</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.simulators.length > 0 ? resource.simulators.join(', ') : 'Not applicable / Unavailable'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Hardware Requirements</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.hardware_requirements.length > 0 ? resource.hardware_requirements.join('; ') : 'Standard development PC'}
+              </dd>
+            </div>
+
+            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Operating Systems</dt>
+              <dd class="mt-1.5 font-medium text-navy-900">
+                {resource.supported_operating_systems.length > 0
+                  ? resource.supported_operating_systems.join(', ')
+                  : 'Not specified'}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Installation & Setup Notes -->
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-lg font-bold text-navy-900">Installation &amp; Getting Started</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+            {resource.installation_notes || 'Follow the upstream official documentation for build and installation instructions.'}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium">
+            {resource.documentation_url ? (
+              <a
+                href={resource.documentation_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-700 hover:underline"
+              >
+                Open Official Documentation &rarr;
+              </a>
+            ) : (
+              <span class="text-slate-500">Separate documentation URL unavailable — check primary source.</span>
+            )}
+            <a href="/tutorials" class="text-slate-700 hover:text-navy-900">
+              Browse SARISA Engineering Guides &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Phase 5: AI-Assisted Resource Explanation (explicitly distinct from verified metadata) -->
+        <ResourceAssistantPanel client:load resource={resource} allResources={allResources} />
+      </div>
+
+      <!-- Right 4 columns: Verification, License Details & GitHub Activity -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">
+            License &amp; Verification Status
+          </h2>
+          <div class="mt-3">
+            <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} />
+          </div>
+          <dl class="mt-4 space-y-3 text-sm border-t border-slate-100 pt-4">
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Declared License</dt>
+              <dd class="font-mono font-medium text-right text-navy-900">
+                {resource.license_name || 'Not specified'}
+              </dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Last Human Verification</dt>
+              <dd class="font-mono text-navy-900">{fmtDate(resource.last_verified_at)}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Metadata Checked</dt>
+              <dd class="font-mono text-navy-900">{fmtDate(resource.metadata_checked_at)}</dd>
+            </div>
+          </dl>
+          {resource.license_notes && (
+            <p class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+              {resource.license_notes}
+            </p>
+          )}
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">
+            Repository Activity
+          </h2>
+          {resource.github_url ? (
+            <dl class="mt-4 space-y-3 text-sm">
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Repository Owner</dt>
+                <dd class="font-mono font-medium text-navy-900">{resource.github_owner || 'Unavailable'}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">GitHub Stars</dt>
+                <dd class="font-mono font-semibold text-navy-900">
+                  {resource.repository_stars !== null ? resource.repository_stars.toLocaleString('en-US') : 'Unavailable'}
+                </dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Forks</dt>
+                <dd class="font-mono text-navy-900">
+                  {resource.repository_forks !== null ? resource.repository_forks.toLocaleString('en-US') : 'Unavailable'}
+                </dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Open Issues</dt>
+                <dd class="font-mono text-navy-900">
+                  {resource.repository_open_issues !== null ? resource.repository_open_issues.toLocaleString('en-US') : 'Unavailable'}
+                </dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Latest Repo Push</dt>
+                <dd class="font-mono text-navy-900">{fmtDate(resource.latest_repository_update)}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Maintenance Status</dt>
+                <dd class="font-mono capitalize text-navy-900">{resource.maintenance_status}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p class="mt-3 text-sm text-slate-500">
+              GitHub repository metrics are not applicable for this external benchmark or publication resource.
+            </p>
+          )}
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs text-slate-600">
+          <p class="font-semibold text-navy-900">Data Integrity Policy</p>
+          <p class="mt-1.5 leading-relaxed">
+            Every specification and repository statistic above reflects verified upstream sources checked on {fmtDate(resource.metadata_checked_at)}. Spot an outdated link or license change? <a href="/submit" class="text-blue-700 underline">Report an update</a>.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Complementary Stack Pairings -->
+    {complementaryResources.length > 0 && (
+      <div class="mt-14 border-t border-slate-200 pt-10">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Compatible Architecture Layers</p>
+            <h2 class="mt-1 text-2xl font-bold text-navy-900">Complementary Stack Pairings</h2>
+          </div>
+          <a href="/discover" class="text-sm font-semibold text-blue-700 hover:underline">
+            Build compatible stack &rarr;
+          </a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {complementaryResources.map((comp) => (
+            <ResourceCard resource={comp} />
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Similar Resources -->
+    {similarResources.length > 0 && (
+      <div class="mt-14 border-t border-slate-200 pt-10">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Related Ecosystem</p>
+            <h2 class="mt-1 text-2xl font-bold text-navy-900">Similar &amp; Alternative Resources</h2>
+          </div>
+          <a href={`/compare?items=${encodeURIComponent(resource.slug)}`} class="text-sm font-semibold text-blue-700 hover:underline">
+            Compare side-by-side &rarr;
+          </a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {similarResources.map((sim) => (
+            <ResourceCard resource={sim} />
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

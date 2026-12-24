@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.primary_domain === 'ai_perception' ||
+    r.secondary_domains.includes('ai_perception') ||
+    r.categories.includes('ai-robotics')
+);
+---
+
+<BaseLayout
+  title="AI & Robotic Perception"
+  description="Computer vision, SLAM, visual-inertial odometry, 3D point-cloud processing, object detection, reinforcement learning, and vision-language-action robotics stacks."
+  canonicalPath="/ai-robotics"
+>
+  <CategoryDirectoryShell
+    eyebrow="Vision, SLAM & Embodied AI"
+    title="AI & Robotic Perception"
+    description="Open-source perception libraries, VIO/SLAM estimators, 3D object detectors, CUDA-accelerated ROS 2 packages, and imitation/foundation robot policies."
+    resources={scoped}
+    initialFilters={{ category: 'ai-robotics' }}
+    presetScopeLabel="AI & Robotic Perception"
+  />
+</BaseLayout>

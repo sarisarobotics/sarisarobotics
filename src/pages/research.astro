@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const all = await getPublishedResources();
+const scoped = all.filter(
+  (r) =>
+    r.resource_type === 'research_paper' ||
+    r.primary_domain === 'datasets_research' ||
+    r.categories.includes('research')
+);
+---
+
+<BaseLayout
+  title="Robotics Research & Implementations"
+  description="Peer-reviewed robotics algorithms, open implementations, foundation manipulation policies, VIO/SLAM systems, and academic benchmark repositories."
+  canonicalPath="/research"
+>
+  <CategoryDirectoryShell
+    eyebrow="Academic & Applied R&D"
+    title="Robotics Research & Open Implementations"
+    description="Open-source research implementations, vision-language-action policies, decentralized swarm planners, SLAM benchmarks, and foundational textbooks with original attribution."
+    resources={scoped}
+    initialFilters={{ category: 'research' }}
+    presetScopeLabel="Research & Implementations"
+  />
+</BaseLayout>

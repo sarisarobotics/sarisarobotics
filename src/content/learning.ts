@@ -1,0 +1,342 @@
+import type { EngineeringGuide, LearningPath } from '../types/robotics';
+
+export const LEARNING_PATHS: LearningPath[] = [
+  {
+    id: 'lp-ros2-fundamentals',
+    slug: 'getting-started-with-ros2',
+    title: 'Getting Started with ROS 2',
+    description:
+      'Master nodes, topics, services, actions, DDS middleware, URDF robot modeling, and tf2 coordinate transforms using modern ROS 2 Jazzy/Humble conventions.',
+    target_audience: 'Students, C++/Python software engineers entering robotics',
+    difficulty_level: 'beginner',
+    estimated_hours: 18,
+    outcomes: [
+      'Structure modular ROS 2 workspaces using colcon and ament_cmake/ament_python',
+      'Design coordinate frames compliant with REP-103 and REP-105',
+      'Author URDF/Xacro robot models and inspect transforms with tf2',
+      'Interface real sensors and differential-drive actuators cleanly'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['ros2-architecture-and-tf2-frames', 'urdf-and-ros2-control-basics'],
+    recommended_resource_slugs: ['ros2', 'ros2-documentation', 'articulated-robotics', 'turtlebot-4']
+  },
+  {
+    id: 'lp-amr-nav2',
+    slug: 'autonomous-mobile-robotics-with-nav2',
+    title: 'Learning Autonomous Mobile Robotics',
+    description:
+      'Build an end-to-end Autonomous Mobile Robot (AMR) pipeline from wheel odometry and 2D LiDAR mapping to costmaps, behavior trees, and recovery behaviors.',
+    target_audience: 'ROS 2 developers and ground robotics engineers',
+    difficulty_level: 'intermediate',
+    estimated_hours: 24,
+    outcomes: [
+      'Configure ros2_control hardware interfaces for differential/Ackermann bases',
+      'Build persistent 2D occupancy maps using SLAM Toolbox',
+      'Tune Nav2 planner/controller plugins and BehaviorTree.CPP navigation flows',
+      'Validate obstacle avoidance in Gazebo prior to physical rollout'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['ros2-architecture-and-tf2-frames', 'nav2-costmaps-and-behavior-trees'],
+    recommended_resource_slugs: ['nav2', 'slam-toolbox', 'ros2-control', 'behaviortree-cpp', 'sllidar-ros2']
+  },
+  {
+    id: 'lp-autonomous-drone',
+    slug: 'building-an-autonomous-uav-with-px4',
+    title: 'Building an Autonomous Drone (PX4 + Companion ROS 2)',
+    description:
+      'Understand flight controller architecture, EKF2 state estimation, MAVLink/XRCE-DDS offboard control, SITL Gazebo simulation, and precision safety geofences.',
+    target_audience: 'Aerial robotics engineers, UAV students, and researchers',
+    difficulty_level: 'intermediate',
+    estimated_hours: 28,
+    outcomes: [
+      'Distinguish inner-loop flight stabilization from companion-computer offboard autonomy',
+      'Integrate PX4 uXRCE-DDS / MAVSDK with ROS 2 NED-to-ENU frame conversions',
+      'Run Software-in-the-Loop (SITL) missions in Gazebo before field testing',
+      'Design GPS-denied visual-inertial navigation pipelines'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['px4-offboard-ros2-architecture', 'uav-gps-denied-vio-workflow'],
+    recommended_resource_slugs: ['px4-autopilot', 'mavsdk', 'mavros', 'ego-planner-v2', 'gazebo-sim']
+  },
+  {
+    id: 'lp-slam-navigation',
+    slug: 'learning-slam-and-localization',
+    title: 'Learning SLAM & Sensor Fusion',
+    description:
+      'Dive into visual, visual-inertial, and LiDAR SLAM theory, calibration, loop closure, and quantitative benchmarking against EuRoC and TUM RGB-D datasets.',
+    target_audience: 'Perception engineers and autonomous vehicle researchers',
+    difficulty_level: 'advanced',
+    estimated_hours: 30,
+    outcomes: [
+      'Calibrate camera intrinsics and camera-IMU extrinsics accurately',
+      'Compare filter-based VIO (OpenVINS) against optimization-based SLAM (ORB-SLAM3, VINS-Fusion)',
+      'Evaluate Absolute Trajectory Error (ATE) on standard benchmark datasets'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['vio-and-slam-calibration-checklist'],
+    recommended_resource_slugs: ['open-vins', 'orb-slam3', 'vins-fusion', 'euroc-mav-dataset', 'tum-rgbd-dataset']
+  },
+  {
+    id: 'lp-simulation',
+    slug: 'starting-with-robotic-simulation',
+    title: 'Starting with Robotic Simulation & Digital Twins',
+    description:
+      'Select the right simulator for physics fidelity, sensor emulation, or RL throughput across Gazebo, MuJoCo, Webots, and NVIDIA Isaac Sim.',
+    target_audience: 'Robotics engineers, simulation leads, and AI researchers',
+    difficulty_level: 'beginner',
+    estimated_hours: 16,
+    outcomes: [
+      'Match simulation engines to task requirements (contact physics vs sensor realism)',
+      'Bridge Gazebo sensor topics into ROS 2 with ros_gz_bridge',
+      'Avoid common sim-to-real discrepancies in inertia, friction, and latency'
+    ],
+    featured: false,
+    publication_status: 'published',
+    guide_slugs: ['choosing-a-robotics-simulator'],
+    recommended_resource_slugs: ['gazebo-sim', 'mujoco', 'webots', 'nvidia-isaac-sim']
+  },
+  {
+    id: 'lp-ai-vision',
+    slug: 'ai-and-computer-vision-for-robotics',
+    title: 'AI & Computer Vision for Robotics',
+    description:
+      'Combine 2D/3D perception (OpenCV, PCL, Open3D, MMDetection3D) with modern manipulation policy learning (LeRobot, Octo, Open X-Embodiment).',
+    target_audience: 'ML engineers entering physical AI and perception teams',
+    difficulty_level: 'intermediate',
+    estimated_hours: 22,
+    outcomes: [
+      'Process depth clouds and perform ICP registration with Open3D and PCL',
+      'Deploy real-time RGB-D and stereo pipelines on Jetson Orin edge compute',
+      'Train and evaluate visuomotor policies on open manipulation datasets'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['3d-point-cloud-perception-pipeline'],
+    recommended_resource_slugs: ['opencv', 'open3d', 'point-cloud-library', 'lerobot', 'realsense-ros']
+  }
+];
+
+export const ENGINEERING_GUIDES: EngineeringGuide[] = [
+  {
+    id: 'guide-ros2-tf2',
+    slug: 'ros2-architecture-and-tf2-frames',
+    title: 'ROS 2 Middleware Architecture & REP-105 Coordinate Frames',
+    summary:
+      'How DDS QoS profiles, lifecycle nodes, and the map -> odom -> base_link tf2 tree prevent silent synchronization bugs on mobile robots.',
+    domain: 'middleware',
+    difficulty_level: 'beginner',
+    estimated_minutes: 18,
+    learning_path_slug: 'getting-started-with-ros2',
+    step_order: 1,
+    prerequisites: ['Basic Linux CLI', 'Python or C++ fundamentals'],
+    related_resource_slugs: ['ros2', 'ros2-documentation', 'nav2', 'slam-toolbox'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Why Coordinate Conventions Decide Autonomy Reliability
+
+Most early mobile-robot failures stem not from broken planners, but from mismatched coordinate frames or incompatible DDS Quality-of-Service (QoS) policies.
+
+### Canonical Ground Robot Frame Chain (REP-103 & REP-105)
+- **X-forward, Y-left, Z-up (ENU / right-handed)** for ground robots.
+- **\`map -> odom\`**: Published by global localization or SLAM (e.g., \`slam_toolbox\` or AMCL). Smoothness is **not** guaranteed here because loop closures correct accumulated drift.
+- **\`odom -> base_link\`**: Published by continuous local odometry (wheel encoders + IMU EKF). Locally smooth and drift-accumulating, never jumping abruptly.
+- **\`base_link -> sensor_frame\`**: Static rigid transforms from URDF/robot_state_publisher.
+
+### QoS Pitfalls Between Sensors and Nav2
+- Sensor drivers (cameras, LiDARs) usually publish with \`Best Effort\` + \`Volatile\` durability to avoid blocking real-time streams.
+- Map servers and static transforms often publish with \`Transient Local\` durability so late-joining subscribers immediately receive the map.
+- Always verify QoS compatibility with \`ros2 topic info -v <topic>\` when a subscriber connects without receiving messages.`
+  },
+  {
+    id: 'guide-urdf-control',
+    slug: 'urdf-and-ros2-control-basics',
+    title: 'Robot Modeling with URDF/Xacro and ros2_control Hardware Interfaces',
+    summary:
+      'Structuring clean kinematic chains, inertial parameters, and real-time hardware controllers that work identically in Gazebo and physical hardware.',
+    domain: 'mobile_robotics',
+    difficulty_level: 'beginner',
+    estimated_minutes: 22,
+    learning_path_slug: 'getting-started-with-ros2',
+    step_order: 2,
+    prerequisites: ['ROS 2 workspace setup', 'REP-103 frame conventions'],
+    related_resource_slugs: ['ros2-control', 'gazebo-sim', 'turtlebot-4', 'articulated-robotics'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Separating Kinematics from Hardware Drivers
+
+Using \`ros2_control\` allows the exact same controller YAML (\`diff_drive_controller\`, \`joint_trajectory_controller\`) to drive both a simulated Gazebo robot and physical motor drivers.
+
+### Essential Checklist for Production URDFs
+1. **Accurate Inertial Tensors**: Never leave placeholder identity matrices on moving links; physics engines become unstable or topple under acceleration.
+2. **Collision vs Visual Meshes**: Keep visual meshes detailed if needed, but use primitive cylinders/boxes or convex hulls for collision geometry to keep simulation real-time.
+3. **\`<ros2_control>\` Hardware Tag**: Switch cleanly between \`gz_ros2_control/GazeboSimSystem\` in simulation and your real hardware plugin on the vehicle.`
+  },
+  {
+    id: 'guide-nav2-bt',
+    slug: 'nav2-costmaps-and-behavior-trees',
+    title: 'Designing Deterministic Navigation Flows with Nav2 & BehaviorTree.CPP',
+    summary:
+      'Practical tuning of layered costmaps, MPPI/Regulated Pure Pursuit controllers, and custom recovery subtrees in BehaviorTree.CPP.',
+    domain: 'mobile_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 25,
+    learning_path_slug: 'autonomous-mobile-robotics-with-nav2',
+    step_order: 2,
+    prerequisites: ['tf2 tree verified', '2D LiDAR or depth scan topic active'],
+    related_resource_slugs: ['nav2', 'behaviortree-cpp', 'slam-toolbox', 'nav2-documentation'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Inside the Nav2 Execution Loop
+
+Nav2 orchestrates navigation through an XML-defined **BehaviorTree.CPP** graph rather than a rigid finite-state machine.
+
+### Layered Costmaps
+- **Static Layer**: Loads occupancy grid from map server.
+- **Obstacle / Voxel Layer**: Marks dynamic sensor detections and raytraces free space.
+- **Inflation Layer**: Propagates lethal obstacle distance by robot inscribed radius + safety padding.
+
+### Practical Tuning Tips
+- Set \`robot_radius\` or exact \`footprint\` polygon truthfully; an understated footprint causes corner clipping in doorways.
+- Pair **SmacPlanner** (for Ackermann or non-circular footprints) with **Regulated Pure Pursuit** or **MPPI Controller** depending on compute budget.`
+  },
+  {
+    id: 'guide-px4-ros2',
+    slug: 'px4-offboard-ros2-architecture',
+    title: 'PX4 Offboard Control with ROS 2: uXRCE-DDS, MAVSDK & Frame Conversions',
+    summary:
+      'Bridge PX4 internal uORB topics to ROS 2 over uXRCE-DDS, convert NED/FRD to ENU/FLU safely, and enforce hardware RC override failsafes.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 26,
+    learning_path_slug: 'building-an-autonomous-uav-with-px4',
+    step_order: 1,
+    prerequisites: ['PX4 SITL setup', 'ROS 2 topics & QoS'],
+    related_resource_slugs: ['px4-autopilot', 'mavsdk', 'mavros', 'px4-documentation'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## The Golden Rule of UAV Offboard Autonomy
+
+The flight controller (PX4 / ArduPilot) owns low-level attitude, rate loops, motor mixing, and EKF failsafes. The companion computer (Jetson Orin / Raspberry Pi) only sends high-level trajectory setpoints or mission commands.
+
+### Coordinate Convention Mismatch (NED vs ENU)
+- **PX4 / Aviation**: World frame is **NED** (North-East-Down); body frame is **FRD** (Forward-Right-Down).
+- **ROS 2 (REP-103)**: World frame is **ENU** (East-North-Up); body frame is **FLU** (Forward-Left-Up).
+- Mixing up sign conventions on Z or Yaw produces immediate climb/flip hazards on takeoff. Always wrap conversions in a tested, unit-verified transform helper and verify in SITL first.
+
+### Choosing uXRCE-DDS vs MAVSDK vs MAVROS
+- **uXRCE-DDS** (\`px4_msgs\`): Lowest latency native ROS 2 bridge for modern PX4 companion autonomy.
+- **MAVSDK**: Clean C++/Python/async API when you don't need full ROS 2 middleware.
+- **MAVROS**: Mature MAVLink-to-ROS bridge supporting both PX4 and ArduPilot.`
+  },
+  {
+    id: 'guide-uav-gps-denied',
+    slug: 'uav-gps-denied-vio-workflow',
+    title: 'GPS-Denied UAV Navigation: VIO, Local Trajectory Planning & Safety Checks',
+    summary:
+      'Integrating visual-inertial odometry (OpenVINS / VINS-Fusion) with PX4 EKF2 external vision fusion and B-spline planners like EGO-Planner-v2.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'advanced',
+    estimated_minutes: 30,
+    learning_path_slug: 'building-an-autonomous-uav-with-px4',
+    step_order: 2,
+    prerequisites: ['PX4 offboard architecture', 'Camera-IMU hardware synchronization'],
+    related_resource_slugs: ['open-vins', 'vins-fusion', 'ego-planner-v2', 'px4-autopilot'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Engineering Reliable Indoor / GPS-Denied Flight
+
+Flying without GNSS requires deterministic sensor timestamps and tight state-covariance monitoring.
+
+### Critical Pipeline Stages
+1. **Hardware Timestamp Sync**: Use hardware trigger/strobe between global-shutter stereo cameras and the IMU wherever possible; rolling-shutter USB webcams fail under aggressive drone angular rates.
+2. **External Vision Fusion (\`EKF2_EV_CTRL\`)**: Feed VIO pose/velocity into PX4 EKF2 while checking innovation gates before switching into Position/Offboard mode.
+3. **Local Trajectory Replanning**: Use gradient-free or ESDF-free planners like **EGO-Planner-v2** fed by depth cameras to generate dynamically feasible smooth trajectories.`
+  },
+  {
+    id: 'guide-vio-calibration',
+    slug: 'vio-and-slam-calibration-checklist',
+    title: 'Camera-IMU Calibration & Quantitative SLAM Benchmarking Guide',
+    summary:
+      'Step-by-step field checklist for intrinsics, IMU Allan variance noise parameters, extrinsics, and trajectory error evaluation on EuRoC and TUM.',
+    domain: 'ai_perception',
+    difficulty_level: 'advanced',
+    estimated_minutes: 24,
+    learning_path_slug: 'learning-slam-and-localization',
+    step_order: 1,
+    prerequisites: ['OpenCV or Kalibr basics', 'ROS bag recording'],
+    related_resource_slugs: ['open-vins', 'orb-slam3', 'euroc-mav-dataset', 'tum-rgbd-dataset'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Garbage In, Divergent Estimator Out
+
+Visual-inertial estimators such as **OpenVINS** and **ORB-SLAM3** are sensitive to unmodeled time offsets and inaccurate IMU noise densities.
+
+### Verification Sequence
+- **Camera Intrinsics & Distortion**: Capture AprilGrid/chessboard targets spanning every corner and depth plane; check reprojection error < 0.3 px.
+- **IMU Noise Characterization**: Record a 2–4 hour static IMU log to extract random walk and bias instability via Allan variance plots.
+- **Time-Offset Estimation**: Enable online temporal offset estimation (\`td\`) if hardware sync is absent.
+- **Benchmarking**: Validate estimator builds on public sequences (**EuRoC MAV** MH_01–MH_05) before trusting your own robot calibration.`
+  },
+  {
+    id: 'guide-sim-selection',
+    slug: 'choosing-a-robotics-simulator',
+    title: 'Selecting a Robotics Simulator: Gazebo vs MuJoCo vs Webots vs Isaac Sim',
+    summary:
+      'An objective engineering comparison across rigid-body contact accuracy, GPU RL throughput, ROS 2 integration, licensing, and hardware needs.',
+    domain: 'simulation',
+    difficulty_level: 'beginner',
+    estimated_minutes: 15,
+    learning_path_slug: 'starting-with-robotic-simulation',
+    step_order: 1,
+    prerequisites: ['Basic understanding of URDF/SDF'],
+    related_resource_slugs: ['gazebo-sim', 'mujoco', 'webots', 'nvidia-isaac-sim'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Match Simulator Strengths to Your Engineering Bottleneck
+
+No single simulator wins every workload. Choosing the wrong one wastes months on plugin maintenance or unstable contact forces.
+
+### Decision Matrix
+- **Gazebo (\`gz-sim\`)**: Best default for ROS 2 mobile robots, multi-sensor emulation (LiDAR, RGB-D, IMU), and PX4/ArduPilot SITL. Apache-2.0.
+- **MuJoCo**: Gold standard for fast, numerically stable articulated contact physics, dexterous manipulation, and legged RL. Apache-2.0.
+- **Webots**: Polished batteries-included desktop robotics simulator with strong built-in robot models and cross-platform support. Apache-2.0.
+- **NVIDIA Isaac Sim**: High-throughput RTX photorealistic perception & GPU-parallel RL via Isaac Lab; requires NVIDIA RTX GPU and careful review of Omniverse runtime license terms.`
+  },
+  {
+    id: 'guide-3d-perception',
+    slug: '3d-point-cloud-perception-pipeline',
+    title: '3D Point-Cloud Perception: Registration, Ground Segmentation & Edge Deployment',
+    summary:
+      'Building real-time 3D LiDAR and RGB-D filtering, voxel downsampling, ICP registration, and object detection using Open3D, PCL, and ROS 2.',
+    domain: 'ai_perception',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 20,
+    learning_path_slug: 'ai-and-computer-vision-for-robotics',
+    step_order: 1,
+    prerequisites: ['Python or C++', 'Linear algebra / SE(3) transforms'],
+    related_resource_slugs: ['open3d', 'point-cloud-library', 'mmdetection3d', 'realsense-ros', 'livox-ros-driver2'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-23T00:00:00Z',
+    updated_at: '2026-12-23T00:00:00Z',
+    content_markdown: `## Structuring Low-Latency 3D Perception
+
+Raw RGB-D sensors and 3D LiDARs emit hundreds of thousands of points per second. Running naive nearest-neighbor queries on un-filtered clouds breaks real-time control budgets.
+
+### Standard Processing Stages
+1. **PassThrough / Frustum Crop**: Discard points outside the robot workspace or sensor blind-zone immediately.
+2. **Voxel Grid Downsampling**: Normalize spatial density before normal estimation or registration.
+3. **Ground Plane Removal**: Segment traversable floor vs obstacles using RANSAC or sloped terrain grids.
+4. **Registration & Tracking**: Use Open3D or PCL point-to-plane ICP / NDT for scan matching and pose refinement.`
+  }
+];
