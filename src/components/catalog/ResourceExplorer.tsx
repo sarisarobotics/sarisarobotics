@@ -387,9 +387,9 @@ export default function ResourceExplorer({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 max-w-full space-y-6">
       {/* Top Search & Sort Control Bar */}
-      <div className="sr-card p-4 sm:p-5">
+      <div className="sr-card min-w-0 max-w-full overflow-hidden border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <label htmlFor="explorer-search-query" className="sr-only">
@@ -409,11 +409,11 @@ export default function ResourceExplorer({
             />
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 lg:hidden"
+              className="inline-flex items-center gap-2 rounded-[6px] border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
@@ -428,7 +428,7 @@ export default function ResourceExplorer({
                   filters.licenseStatus === 'verified_osi' ? '' : 'verified_osi'
                 )
               }
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-2 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
                 filters.licenseStatus === 'verified_osi'
                   ? 'border-emerald-600 bg-emerald-600 text-white'
                   : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400'
@@ -438,15 +438,15 @@ export default function ResourceExplorer({
               OSI Verified
             </button>
 
-            <div className="flex items-center gap-2">
-              <label htmlFor="explorer-sort" className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
+            <div className="flex min-w-0 flex-1 sm:flex-initial items-center gap-2">
+              <label htmlFor="explorer-sort" className="hidden sm:inline font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
                 Sort by
               </label>
               <select
                 id="explorer-sort"
                 value={filters.sort || 'relevant'}
                 onChange={(e) => updateFilter('sort', e.target.value as SortOption)}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-navy-950 focus:border-blue-600 focus:outline-none"
+                className="w-full sm:w-auto max-w-full min-w-0 rounded-[6px] border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-navy-950 focus:border-blue-600 focus:outline-none"
               >
                 <option value="relevant">Most relevant</option>
                 <option value="recently_updated">Recently updated</option>
@@ -526,7 +526,7 @@ export default function ResourceExplorer({
         </aside>
 
         {/* Results Grid */}
-        <div className="lg:col-span-9">
+        <div className="min-w-0 lg:col-span-9">
           <div className="mb-4 space-y-2.5 text-sm text-slate-600">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p>

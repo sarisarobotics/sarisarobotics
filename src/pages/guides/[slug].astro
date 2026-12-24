@@ -24,6 +24,17 @@ interface Props {
 const { guide, allResources } = Astro.props;
 const htmlContent = renderSafeMarkdown(guide.content_markdown);
 const related = allResources.filter((r) => guide.related_resource_slugs.includes(r.slug));
+
+const workbenchHint =
+  guide.domain === 'aerial_robotics'
+    ? { href: '/workbench?tool=uav', label: 'Launch UAV Thrust & Endurance Estimator', code: 'INST-05' }
+    : guide.domain === 'mobile_robotics'
+      ? { href: '/workbench?tool=diffdrive', label: 'Launch Diff-Drive Kinematics & Nav2 Config', code: 'INST-04' }
+      : guide.domain === 'ai_perception'
+        ? { href: '/workbench?tool=bandwidth', label: 'Launch Sensor & Rosbag Bandwidth Planner', code: 'INST-03' }
+        : guide.domain === 'simulation'
+          ? { href: '/workbench?tool=inertia', label: 'Launch URDF Solid Body Inertia Generator', code: 'INST-02' }
+          : { href: '/workbench?tool=quaternion', label: 'Launch ROS REP-103 Pose Math Converter', code: 'INST-01' };
 ---
 
 <BaseLayout
@@ -56,7 +67,26 @@ const related = allResources.filter((r) => guide.related_resource_slugs.includes
       )}
     </header>
 
-    <div class="prose-technical mt-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8" set:html={htmlContent} />
+    <div class="prose-technical mt-8 rounded-[6px] border border-slate-200 bg-white p-6 sm:p-8" set:html={htmlContent} />
+
+    <!-- Embedded Companion Workbench Launcher -->
+    <div class="sr-card mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-cyan-300 bg-cyan-50/70 p-5">
+      <div>
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">
+          {workbenchHint.code} · COMPANION BROWSER INSTRUMENT
+        </span>
+        <p class="mt-0.5 text-sm font-bold text-navy-950">{workbenchHint.label}</p>
+        <p class="text-xs text-slate-600">
+          Apply calculations from this guide interactively right in your browser (zero server upload).
+        </p>
+      </div>
+      <a
+        href={workbenchHint.href}
+        class="rounded-[6px] bg-navy-950 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
+      >
+        Open Workbench Tool &rarr;
+      </a>
+    </div>
 
     {related.length > 0 && (
       <section class="mt-12 border-t border-slate-200 pt-8">

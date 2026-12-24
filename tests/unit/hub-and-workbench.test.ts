@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { VERIFIED_RESOURCES } from '../../src/content/catalog';
 import { buildRoboticsCardYaml, buildUseSnippets, getHubBucket, getHubId } from '../../src/lib/hub';
 import {
+  computeDiffDriveKinematics,
   computeUrdfInertia,
   estimateSensorBandwidth,
+  estimateUavFlight,
   eulerDegToQuaternion,
   quaternionToEuler
 } from '../../src/lib/robotics-math';
@@ -78,5 +80,34 @@ describe('Robotics Workbench deterministic math utilities', () => {
       bytesPerPoint: 16
     });
     expect(lidar.megabitsPerSec).toBeCloseTo(128, 6);
+  });
+
+  it('computes differential-drive AMR velocity bounds and wheel RPMs', () => {
+    const res = computeDiffDriveKinematics({
+      wheelRadiusM: 0.1,
+      trackWidthM: 0.4,
+      maxWheelRpm: 120,
+      targetLinearMs: 0.5,
+      targetAngularRadS: 1.0
+    });
+    expect(res.maxLinearMs).toBeCloseTo(0.1 * Math.PI * 4, 4);
+    expect(res.rightWheelRpm).toBeGreaterThan(res.leftWheelRpm);
+    expect(res.ros2ControllerYaml).toContain('wheel_separation: 0.4000');
+  });
+
+  it('evaluates UAV thrust-to-weight margin and usable endurance', () => {
+    const res = estimateUavFlight({
+      auwKg: 2.0,
+      rotorCount: 4,
+      maxThrustPerRotorKg: 1.5,
+      batteryWh: 100,
+      hoverPowerW: 220,
+      avionicsW: 20,
+      usableFraction: 0.8
+    });
+    expect(res.thrustToWeight).toBeCloseTo(3.0, 5);
+    expect(res.maxAgilePayloadKg).toBeCloseTo(1.0, 5);
+    expect(res.estimatedHoverMinutes).toBeCloseTo(20.0, 4);
+    expect(res.regime).toBe('agile_autonomous');
   });
 });

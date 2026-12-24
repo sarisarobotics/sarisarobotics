@@ -69,6 +69,19 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
 
   const fmtList = (items: string[]) => (items.length > 0 ? items.join(', ') : 'Not specified');
 
+  const osiCount = selectedResources.filter(
+    (r) => r.license_verification_status === 'verified_osi'
+  ).length;
+  const topStarred = [...selectedResources]
+    .filter((r) => typeof r.repository_stars === 'number')
+    .sort((a, b) => (b.repository_stars || 0) - (a.repository_stars || 0))[0];
+  const sharedDistros =
+    selectedResources.length > 1
+      ? (selectedResources[0].supported_ros_distributions || []).filter((d) =>
+          selectedResources.every((r) => (r.supported_ros_distributions || []).includes(d))
+        )
+      : selectedResources[0]?.supported_ros_distributions || [];
+
   const rows: Array<{ label: string; render: (r: RoboticsResource) => string }> = [
     { label: 'Classification', render: (r) => RESOURCE_TYPE_LABELS[r.resource_type] },
     { label: 'Primary Domain', render: (r) => DOMAIN_LABELS[r.primary_domain] },
@@ -103,13 +116,13 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
             <span>Select up to 4 verified resources to compare side-by-side</span>
           </div>
           {selectedSlugs.length < 4 && (
-            <div className="flex items-center gap-2">
-              <Plus className="h-4 w-4 text-slate-500" />
+            <div className="flex w-full sm:w-auto min-w-0 items-center gap-2">
+              <Plus className="h-4 w-4 shrink-0 text-slate-500" />
               <select
                 aria-label="Add resource to comparison"
                 value=""
                 onChange={(e) => addSlug(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="w-full sm:w-auto max-w-full min-w-0 rounded-[6px] border border-slate-300 bg-white px-3 py-1.5 text-sm"
               >
                 <option value="">Add resource...</option>
                 {allResources
@@ -156,12 +169,54 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
 
       {/* Comparison Matrix */}
       {selectedResources.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
+        <div className="rounded-[6px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
           Pick at least one resource above or choose a preset comparison.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
+        <div className="space-y-4">
+          {/* Automated Engineering Tradeoff Callouts */}
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-[6px] border border-emerald-200 bg-emerald-50/70 p-4">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                License Verification Margin
+              </div>
+              <div className="mt-1 text-sm font-bold text-navy-950">
+                {osiCount} / {selectedResources.length} OSI Approved
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600">
+                {osiCount === selectedResources.length
+                  ? 'All selected stacks carry explicit verified OSI open-source licenses.'
+                  : 'Mixed or custom licensing detected — verify commercial deployment clauses.'}
+              </p>
+            </div>
+            <div className="rounded-[6px] border border-cyan-200 bg-cyan-50/70 p-4">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">
+                Highest Upstream Adoption
+              </div>
+              <div className="mt-1 text-sm font-bold text-navy-950 truncate">
+                {topStarred ? `${topStarred.title} (★ ${(topStarred.repository_stars || 0).toLocaleString()})` : 'Hardware / Dataset Spec'}
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Ranked strictly from audited GitHub repository telemetry.
+              </p>
+            </div>
+            <div className="rounded-[6px] border border-slate-200 bg-white p-4">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Shared ROS 2 Overlap
+              </div>
+              <div className="mt-1 text-sm font-bold text-navy-950">
+                {sharedDistros.length > 0 ? sharedDistros.join(' · ') : 'No common ROS distro'}
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600">
+                {sharedDistros.length > 0
+                  ? 'Stacks share a validated ROS 2 release target.'
+                  : 'Combine via Python/C++, gRPC, or container isolation.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-[6px] border border-slate-300 bg-white shadow-sm">
+            <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50">
               <tr>
                 <th className="w-48 px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -241,6 +296,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

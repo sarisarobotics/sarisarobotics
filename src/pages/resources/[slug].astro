@@ -372,18 +372,35 @@ const jsonLd = {
           )}
         </div>
 
-        <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-5 text-xs space-y-2.5">
-          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-blue-700">
-            Browser Engineering Tools
+        <div class="sr-card rounded-[6px] border border-cyan-200 bg-cyan-50/50 p-5 text-xs space-y-2.5">
+          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-cyan-800">
+            Browser Engineering Workbench
           </p>
-          <p class="font-semibold text-navy-950">Run Local Calculations for This Stack</p>
+          <p class="font-semibold text-navy-950">Run Stack Calculations Locally</p>
           <div class="flex flex-col gap-1.5 pt-0.5">
+            {resource.primary_domain === 'aerial_robotics' && (
+              <a
+                href="/workbench?tool=uav"
+                class="rounded-[4px] border border-cyan-300 bg-white px-3 py-2 font-mono font-semibold text-cyan-800 hover:border-cyan-600 transition-colors"
+              >
+                UAV Thrust-to-Weight &amp; Endurance &rarr;
+              </a>
+            )}
+            {(resource.primary_domain === 'mobile_robotics' ||
+              resource.primary_domain === 'autonomous_ground_vehicles') && (
+              <a
+                href="/workbench?tool=diffdrive"
+                class="rounded-[4px] border border-cyan-300 bg-white px-3 py-2 font-mono font-semibold text-cyan-800 hover:border-cyan-600 transition-colors"
+              >
+                Diff-Drive Kinematics &amp; Nav2 YAML &rarr;
+              </a>
+            )}
             {(resource.resource_type === 'sensor' ||
               resource.primary_domain === 'hardware_sensors' ||
               resource.resource_type === 'dataset') && (
               <a
                 href="/workbench?tool=bandwidth"
-                class="rounded-lg border border-blue-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-blue-500 transition-colors"
+                class="rounded-[4px] border border-cyan-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-cyan-500 transition-colors"
               >
                 Estimate Sensor / rosbag2 Bandwidth &rarr;
               </a>
@@ -393,17 +410,23 @@ const jsonLd = {
               resource.resource_type === 'simulator' ||
               resource.resource_type === 'project') && (
               <a
-                href="/workbench?tool=urdf"
-                class="rounded-lg border border-blue-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-blue-500 transition-colors"
+                href="/workbench?tool=inertia"
+                class="rounded-[4px] border border-cyan-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-cyan-500 transition-colors"
               >
                 Calculate URDF Inertia Tensor &rarr;
               </a>
             )}
             <a
-              href="/workbench?tool=quaternion"
-              class="rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-navy-950 hover:border-blue-500 transition-colors"
+              href={`/workbench?tool=quaternion&preset=${resource.primary_domain === 'aerial_robotics' ? 'ned-enu' : 'identity'}`}
+              class="rounded-[4px] border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-navy-950 hover:border-cyan-500 transition-colors"
             >
               Convert TF Quaternions ↔ Euler RPY &rarr;
+            </a>
+            <a
+              href={`/workbench?tool=yaml&hub=${encodeURIComponent(hubId)}`}
+              class="rounded-[4px] border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-slate-700 hover:border-cyan-500 transition-colors"
+            >
+              Open in Hub Card YAML Builder &rarr;
             </a>
           </div>
         </div>

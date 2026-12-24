@@ -260,7 +260,7 @@ export default function IntelligentDiscoveryHub({
           </div>
 
           {stackPlan.globalCaveats.length > 0 && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 space-y-1.5 text-sm text-amber-950">
+            <div className="rounded-[6px] border border-amber-300 bg-amber-50 p-4 space-y-1.5 text-sm text-amber-950">
               {stackPlan.globalCaveats.map((c) => (
                 <p key={c} className="flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
@@ -269,6 +269,23 @@ export default function IntelligentDiscoveryHub({
               ))}
             </div>
           )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-navy-800 bg-navy-950 px-5 py-3.5 text-white">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+                NEXT STEP · SIDE-BY-SIDE TRADEOFFS
+              </span>
+              <p className="text-xs text-slate-300">
+                Inspect license differences, simulator support, and ROS 2 distros across top candidates.
+              </p>
+            </div>
+            <a
+              href="/compare"
+              className="rounded-[6px] bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+            >
+              Open Compare Matrix &rarr;
+            </a>
+          </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
             {stackPlan.layers

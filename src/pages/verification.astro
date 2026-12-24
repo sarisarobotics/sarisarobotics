@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedResources } from '../services/catalog';
+import { getHubId } from '../lib/hub';
+import { DOMAIN_LABELS } from '../types/robotics';
+
+const resources = await getPublishedResources();
+const osiVerified = resources.filter((r) => r.license_verification_status === 'verified_osi');
+const customLicensed = resources.filter(
+  (r) => r.license_verification_status === 'verified_non_commercial_or_custom'
+);
+const unverified = resources.filter((r) => r.license_verification_status === 'unverified_no_license');
+
+const dates = resources
+  .map((r) => r.last_verified_at || r.metadata_checked_at || '')
+  .filter(Boolean)
+  .sort()
+  .reverse();
+const latestAuditDate = dates[0] || '2026-06-01';
+---
+
+<BaseLayout
+  title="Verification Protocol & Open-Source License Audit"
+  description="How SARISA Robotics verifies upstream GitHub repositories, SPDX open-source licenses, ROS 2 compatibility matrices, and active maintenance windows without fabricated metrics."
+  canonicalPath="/verification"
+>
+  <section class="sr-grid-bg border-b border-navy-800 bg-navy-950 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
+        <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5">AUDIT SPEC · V2.0</span>
+        <span class="text-slate-400">LAST HUB SWEEP: {latestAuditDate}</span>
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Verification Methodology &amp; License Audit
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Every card in SARISA Robotics separates verified upstream repository telemetry from editorial engineering notes.
+        Public repositories without an explicit <code class="rounded bg-navy-900 px-1.5 py-0.5 font-mono text-xs text-cyan-200">LICENSE</code> file
+        are never automatically labeled open-source.
+      </p>
+
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-[6px] border border-navy-800 bg-navy-900/80 p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Total Audited</div>
+          <div class="mt-1 font-mono text-2xl font-bold text-white">{resources.length}</div>
+        </div>
+        <div class="rounded-[6px] border border-emerald-500/35 bg-emerald-950/35 p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">OSI Verified License</div>
+          <div class="mt-1 font-mono text-2xl font-bold text-emerald-300">{osiVerified.length}</div>
+        </div>
+        <div class="rounded-[6px] border border-amber-500/35 bg-amber-950/30 p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-amber-300">Custom / Research License</div>
+          <div class="mt-1 font-mono text-2xl font-bold text-amber-300">{customLicensed.length}</div>
+        </div>
+        <div class="rounded-[6px] border border-slate-700 bg-navy-900/80 p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">No License Specified</div>
+          <div class="mt-1 font-mono text-2xl font-bold text-slate-200">{unverified.length}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
+    <div class="grid gap-5 md:grid-cols-3">
+      <article class="sr-card rounded-[6px] border border-slate-200 bg-white p-6">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">GATE 01 · SPDX &amp; LICENSE FILE</div>
+        <h2 class="mt-2 text-lg font-bold text-navy-950">Explicit License Classification</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          We inspect GitHub's SPDX API and repository root files. Stacks carrying MIT, Apache-2.0, BSD-2/3-Clause,
+          or GPL/LGPL receive <span class="font-semibold text-emerald-700">Verified OSI</span> status. Custom academic, hardware,
+          or vendor EULA licenses are isolated in Amber so commercial teams spot restrictions immediately.
+        </p>
+      </article>
+
+      <article class="sr-card rounded-[6px] border border-slate-200 bg-white p-6">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-700">GATE 02 · TELEMETRY &amp; CI</div>
+        <h2 class="mt-2 text-lg font-bold text-navy-950">Authentic GitHub Metadata</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Repository stars, forks, open issues, primary languages, and latest push dates are synchronized directly from GitHub REST API.
+          Fields not confirmed upstream (stars on hardware datasheets, unverified build OSes) are left explicitly unavailable rather than guessed.
+        </p>
+      </article>
+
+      <article class="sr-card rounded-[6px] border border-slate-200 bg-white p-6">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700">GATE 03 · STACK COMPATIBILITY</div>
+        <h2 class="mt-2 text-lg font-bold text-navy-950">ROS Distro &amp; Sim Verification</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Each card documents checked ROS 2 distributions (Humble, Jazzy, Iron, Rolling), Gazebo / Isaac Sim / MuJoCo / MJX simulation bridges,
+          hardware compute requirements, and direct pose/kinematics links into the <a href="/workbench" class="font-semibold text-blue-700 underline">Browser Workbench</a>.
+        </p>
+      </article>
+    </div>
+
+    {(customLicensed.length > 0 || unverified.length > 0) && (
+      <div class="rounded-[6px] border border-slate-200 bg-white p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-navy-950">Custom, Research &amp; Unverified Watchlist</h2>
+            <p class="mt-1 text-xs text-slate-600">
+              Transparent registry entries flagged for non-OSI, commercial EULA, or upstream ambiguous licensing.
+            </p>
+          </div>
+          <a href="/explore?osi=1" class="rounded-[6px] bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800">
+            Browse {osiVerified.length} OSI-Verified Only &rarr;
+          </a>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 pr-4">Hub Stack ID</th>
+                <th class="py-2.5 pr-4">Domain</th>
+                <th class="py-2.5 pr-4">Declared License</th>
+                <th class="py-2.5 pr-4">Audit Status</th>
+                <th class="py-2.5 text-right">Checked</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {[...customLicensed, ...unverified].map((item) => (
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 pr-4 font-mono font-semibold text-navy-900">
+                    <a href={`/resources/${item.slug}`} class="hover:text-blue-700 hover:underline">
+                      {getHubId(item)}
+                    </a>
+                  </td>
+                  <td class="py-2.5 pr-4 text-slate-600">{DOMAIN_LABELS[item.primary_domain]}</td>
+                  <td class="py-2.5 pr-4 font-mono text-slate-800">{item.license_name || 'Unspecified'}</td>
+                  <td class="py-2.5 pr-4">
+                    {item.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                      <span class="inline-flex rounded-[4px] border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800">
+                        Custom / Non-OSI
+                      </span>
+                    ) : (
+                      <span class="inline-flex rounded-[4px] border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                        Unverified
+                      </span>
+                    )}
+                  </td>
+                  <td class="py-2.5 text-right font-mono text-slate-500">
+                    {item.last_verified_at || item.metadata_checked_at || '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-navy-800 bg-navy-950 p-6 text-white">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-300">Notice an upstream license change?</div>
+        <h2 class="mt-1 text-lg font-bold">Submit an audit correction or new stack candidate</h2>
+        <p class="mt-1 text-sm text-slate-300">
+          Maintained under moderator review by Sarisa Sai Dinesh &middot; SARISA Robotics Open Hub.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/submit" class="rounded-[6px] bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">
+          Submit Stack for Audit
+        </a>
+        <a href="/explore" class="rounded-[6px] border border-navy-700 bg-navy-900 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:border-cyan-400">
+          Open Full Hub &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

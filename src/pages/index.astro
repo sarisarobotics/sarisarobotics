@@ -44,10 +44,12 @@ for (const r of resources) {
 }
 
 const workbenchShortcuts = [
-  { href: '/workbench?tool=quaternion', badge: 'TF2 / REP-103', title: 'Quaternion ↔ Euler RPY' },
-  { href: '/workbench?tool=urdf', badge: 'Gazebo / URDF', title: 'URDF Inertia Tensor' },
-  { href: '/workbench?tool=bandwidth', badge: 'rosbag2 / Link', title: 'Sensor Link Bandwidth' },
-  { href: '/workbench?tool=yaml', badge: 'Hub Spec', title: 'Robotics Card YAML' }
+  { href: '/workbench?tool=quaternion', badge: 'INST-01 · REP-103', title: 'Quaternion ↔ Euler RPY' },
+  { href: '/workbench?tool=inertia', badge: 'INST-02 · URDF', title: 'URDF Inertia Tensor' },
+  { href: '/workbench?tool=bandwidth', badge: 'INST-03 · MCAP', title: 'Sensor Link Bandwidth' },
+  { href: '/workbench?tool=diffdrive', badge: 'INST-04 · NAV2', title: 'Diff-Drive Kinematics' },
+  { href: '/workbench?tool=uav', badge: 'INST-05 · PX4', title: 'UAV Thrust & Endurance' },
+  { href: '/workbench?tool=yaml', badge: 'INST-06 · HUB', title: 'Robotics Card YAML' }
 ];
 
 const jsonLd = {
@@ -161,7 +163,7 @@ const jsonLd = {
           <dt class="sr-eyebrow text-slate-500">SPDX Moat</dt>
           <dd class="mt-1 flex items-baseline gap-2">
             <span class="font-mono text-xl sm:text-2xl font-bold text-emerald-600">{metrics.verifiedOpenSourceCount}</span>
-            <a href="/about" class="text-xs font-semibold text-emerald-700 hover:underline">
+            <a href="/verification" class="text-xs font-semibold text-emerald-700 hover:underline">
               OSI Audited &rarr;
             </a>
           </dd>
@@ -319,11 +321,11 @@ const jsonLd = {
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {workbenchShortcuts.map((tool) => (
-              <a href={tool.href} class="sr-card px-3.5 py-2.5 group hover:border-sky-600">
-                <span class="font-mono text-[10px] font-semibold uppercase text-sky-700">{tool.badge}</span>
-                <p class="mt-0.5 text-xs sm:text-sm font-bold text-navy-950 group-hover:text-sky-700">
+              <a href={tool.href} class="sr-card border border-slate-200 bg-white px-3 py-2.5 group hover:border-cyan-600">
+                <span class="font-mono text-[9.5px] font-semibold uppercase text-cyan-700">{tool.badge}</span>
+                <p class="mt-0.5 text-xs font-bold text-navy-950 group-hover:text-cyan-800">
                   {tool.title}
                 </p>
               </a>
@@ -361,10 +363,10 @@ const jsonLd = {
               Submit Resource &rarr;
             </a>
             <a
-              href="/about"
-              class="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 font-mono text-xs font-semibold text-navy-950 hover:bg-white"
+              href="/verification"
+              class="rounded-[6px] border border-slate-300 bg-slate-50 px-3.5 py-2 font-mono text-xs font-semibold text-navy-950 hover:border-cyan-600 hover:bg-white"
             >
-              Audit Policy
+              Audit Spec &rarr;
             </a>
           </div>
         </div>

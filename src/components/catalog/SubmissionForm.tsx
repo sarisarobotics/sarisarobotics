@@ -56,6 +56,20 @@ export default function SubmissionForm() {
 
   const turnstileKey = getTurnstileSiteKey();
 
+  function loadVerifiedExample() {
+    setResourceName('KISS-ICP LiDAR Odometry');
+    setResourceUrl('https://github.com/PRBonn/kiss-icp');
+    setGithubUrl('https://github.com/PRBonn/kiss-icp');
+    setResourceType('library');
+    setPrimaryDomain('ai_perception');
+    setDescription(
+      'Sensor-agnostic 3D LiDAR odometry pipeline supporting ROS 2 Humble/Jazzy bags and real-time mobile robots without manual parameter tuning.'
+    );
+    setDocumentationUrl('https://github.com/PRBonn/kiss-icp');
+    setSuggestedTags('lidar-odometry, slam, ros2, cpp, mit');
+    setSubmitterNotes('Tested on Ubuntu 24.04 + ROS 2 Jazzy; verified MIT LICENSE at repo root.');
+  }
+
   useEffect(() => {
     setHydrated(true);
   }, []);
@@ -391,6 +405,41 @@ export default function SubmissionForm() {
       {turnstileKey && (
         <div ref={turnstileContainerRef} className="min-h-[65px]" aria-label="Bot protection verification"></div>
       )}
+
+      <div className="rounded-[6px] border border-slate-200 bg-slate-50 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">
+              LIVE CARD PREVIEW · MODERATED QUEUE
+            </span>
+            <p className="text-xs text-slate-600">
+              Verify how your entry will appear on the Hub before moderator review.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={loadVerifiedExample}
+            className="rounded-[4px] border border-cyan-300 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-800 hover:bg-cyan-50"
+          >
+            Load Sample Entry
+          </button>
+        </div>
+        <div className="rounded-[6px] border border-slate-300 bg-white p-4">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500">
+            <span className="rounded-[4px] bg-navy-950 px-2 py-0.5 text-white">
+              {RESOURCE_TYPE_LABELS[resourceType]}
+            </span>
+            <span>{DOMAIN_LABELS[primaryDomain]}</span>
+          </div>
+          <h3 className="mt-1.5 text-sm font-bold text-navy-950">
+            {resourceName.trim() || 'Your Robotics Stack Name'}
+          </h3>
+          <p className="mt-1 text-xs text-slate-600">
+            {description.trim() ||
+              'Your concise engineering summary covering ROS 2 support, simulator compatibility, and hardware requirements.'}
+          </p>
+        </div>
+      </div>
 
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-500">

@@ -38,8 +38,8 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: true,
     publication_status: 'published',
-    guide_slugs: ['ros2-architecture-and-tf2-frames', 'nav2-costmaps-and-behavior-trees'],
-    recommended_resource_slugs: ['nav2', 'slam-toolbox', 'ros2-control', 'behaviortree-cpp', 'sllidar-ros2']
+    guide_slugs: ['ros2-architecture-and-tf2-frames', 'differential-drive-kinematics-and-ekf', 'nav2-costmaps-and-behavior-trees'],
+    recommended_resource_slugs: ['nav2', 'robot-localization', 'slam-toolbox', 'ros2-control', 'behaviortree-cpp', 'sllidar-ros2']
   },
   {
     id: 'lp-autonomous-drone',
@@ -117,6 +117,25 @@ export const LEARNING_PATHS: LearningPath[] = [
     publication_status: 'published',
     guide_slugs: ['3d-point-cloud-perception-pipeline'],
     recommended_resource_slugs: ['opencv', 'open3d', 'point-cloud-library', 'lerobot', 'realsense-ros']
+  },
+  {
+    id: 'lp-embodied-vla',
+    slug: 'embodied-ai-and-vla-policies',
+    title: 'Embodied AI, Imitation Learning & VLA Fine-Tuning',
+    description:
+      'Go from bilateral leader-follower teleoperation and LeRobot HDF5/Parquet episodes to fine-tuning Action-Chunking Transformers and Vision-Language-Action policies.',
+    target_audience: 'Physical AI researchers, ML engineers, and manipulation builders',
+    difficulty_level: 'advanced',
+    estimated_hours: 26,
+    outcomes: [
+      'Assemble and calibrate low-cost bimanual hardware rigs like SO-ARM100 with Dynamixel SDK',
+      'Record synchronized RGB + joint-state trajectories in LeRobot / MCAP datasets',
+      'Train and deploy ACT, Diffusion Policy, Octo, and OpenVLA checkpoints smoothly at control rates'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['embodied-ai-vla-training-workflow', 'choosing-a-robotics-simulator'],
+    recommended_resource_slugs: ['lerobot', 'openvla', 'openpi', 'octo-robot-policy', 'so-arm100', 'open-x-embodiment']
   }
 ];
 
@@ -338,5 +357,55 @@ Raw RGB-D sensors and 3D LiDARs emit hundreds of thousands of points per second.
 2. **Voxel Grid Downsampling**: Normalize spatial density before normal estimation or registration.
 3. **Ground Plane Removal**: Segment traversable floor vs obstacles using RANSAC or sloped terrain grids.
 4. **Registration & Tracking**: Use Open3D or PCL point-to-plane ICP / NDT for scan matching and pose refinement.`
+  },
+  {
+    id: 'guide-diffdrive-ekf',
+    slug: 'differential-drive-kinematics-and-ekf',
+    title: 'Differential-Drive Kinematics, Odometry & EKF State Fusion',
+    summary:
+      'Calibrate wheel radius and baseline track width, avoid angular covariance drift, and fuse IMU yaw rates cleanly using robot_localization.',
+    domain: 'mobile_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 20,
+    learning_path_slug: 'autonomous-mobile-robotics-with-nav2',
+    step_order: 3,
+    prerequisites: ['ros2_control diff_drive basics', 'Linear & angular velocity Twist concepts'],
+    related_resource_slugs: ['robot-localization', 'imu-tools', 'ros2-control', 'nav2', 'plotjuggler'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-24T00:00:00Z',
+    updated_at: '2026-12-24T00:00:00Z',
+    content_markdown: `## Eliminating Wheel Slip From Local Odometry
+
+Pure wheel-encoder dead reckoning quickly diverges whenever an AMR crosses door thresholds or turns in place. Pairing encoder linear velocity with filtered MEMS IMU yaw rate solves short-horizon drift.
+
+### EKF Configuration Matrix (\`robot_localization\`)
+- Fuse \`odom0\` linear velocity \`vx\` and leave angular \`vyaw\` disabled if tires slip heavily on polished floors.
+- Fuse \`imu0\` angular velocity \`vyaw\` (\`Sensor\` frame ENU) and check sign orientation against REP-103.
+- Validate wheelbase limits and generate controller YAML inside the **SARISA Workbench Diff-Drive Kinematics** instrument.`
+  },
+  {
+    id: 'guide-embodied-vla',
+    slug: 'embodied-ai-vla-training-workflow',
+    title: 'Embodied AI & VLA Workflow: Teleop, Episode Curation & Real-Time Rollout',
+    summary:
+      'Structure leader-follower teleoperation data collection, normalization statistics, GPU fine-tuning, and closed-loop 20-50 Hz inference latency budgets.',
+    domain: 'ai_perception',
+    difficulty_level: 'advanced',
+    estimated_minutes: 28,
+    learning_path_slug: 'embodied-ai-and-vla-policies',
+    step_order: 1,
+    prerequisites: ['PyTorch fundamentals', 'Robot joint state control or LeRobot basics'],
+    related_resource_slugs: ['lerobot', 'openvla', 'openpi', 'so-arm100', 'dynamixel-sdk'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-24T00:00:00Z',
+    updated_at: '2026-12-24T00:00:00Z',
+    content_markdown: `## From Raw Teleoperation Episodes to Reliable Manipulation
+
+Modern visuomotor policies (ACT, Diffusion Policy, Octo, OpenVLA) fail most often due to mismatched camera white balance, missing idle-step trimming, or inference latency exceeding the control period.
+
+### Production Data & Inference Checklist
+1. **Camera + Proprioception Synchronization**: Align RGB timestamps with joint position reads within < 10 ms jitter.
+2. **Action Chunking**: Predict horizons of 8-50 actions per forward pass with temporal ensembling to smooth jittery VLM token decoding.
+3. **Simulation Verification**: Stress-test out-of-distribution object poses inside MuJoCo or Isaac Lab before physical hardware runs.`
   }
 ];

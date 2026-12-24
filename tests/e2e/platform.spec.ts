@@ -115,6 +115,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       '/collections/open-source-uav-software-stack',
       '/guides/px4-offboard-ros2-architecture',
       '/community',
+      '/verification',
       '/account',
       '/discover',
       '/compare',
@@ -164,6 +165,24 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: /SARISA Robotics Workbench/i })).toBeVisible();
     await page.getByRole('tab', { name: /URDF Inertia Tensor/i }).click();
     await expect(page.locator('pre').filter({ hasText: '<inertial>' })).toBeVisible();
+
+    await page.getByRole('tab', { name: /Diff-Drive Kinematics/i }).click();
+    await expect(page.locator('pre').filter({ hasText: 'diff_drive_base_controller' })).toBeVisible();
+
+    await page.getByRole('tab', { name: /UAV Thrust & Flight/i }).click();
+    await expect(page.getByText(/Thrust-to-Weight Ratio/i)).toBeVisible();
+
+    await page.goto('/community', { waitUntil: 'networkidle' });
+    await expect(page.getByText(/Top Verified Maintainer Orgs/i)).toBeVisible();
+    await expect(page.getByText(/No opted-in public developer profiles/i)).toHaveCount(0);
+
+    await page.goto('/verification', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Verification Methodology/i })).toBeVisible();
+
+    await page.goto('/learning-paths', { waitUntil: 'networkidle' });
+    const firstCheck = page.getByRole('button', { name: /Structure modular ROS 2 workspaces/i });
+    await firstCheck.click();
+    await expect(page.getByText(/1\/4 done \(25%\)/i)).toBeVisible();
 
     await page.goto('/resources/openvla', { waitUntil: 'networkidle' });
     await expect(page.getByText('openvla/openvla').first()).toBeVisible();

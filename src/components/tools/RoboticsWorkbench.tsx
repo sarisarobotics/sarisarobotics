@@ -1,333 +1,445 @@
-import { useEffect, useState } from 'react';
-import { Check, Copy, Cpu, FileCode2, Gauge, Rotate3d } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
+  Box,
+  Check,
+  Compass,
+  Copy,
+  FileCode2,
+  Gauge,
+  Plane,
+  RotateCcw,
+  Terminal
+} from 'lucide-react';
+import {
+  computeDiffDriveKinematics,
   computeUrdfInertia,
   estimateSensorBandwidth,
+  estimateUavFlight,
   eulerDegToQuaternion,
   quaternionToEuler,
   type InertiaShape
 } from '../../lib/robotics-math';
 
-type WorkbenchTab = 'quaternion' | 'urdf' | 'bandwidth' | 'yaml';
-
-const TAB_LIST: Array<{ id: WorkbenchTab; label: string; badge: string }> = [
-  { id: 'quaternion', label: 'Quaternion ↔ Euler RPY', badge: 'TF2 / REP-103' },
-  { id: 'urdf', label: 'URDF Inertia Tensor', badge: 'Xacro / Gazebo' },
-  { id: 'bandwidth', label: 'Sensor & Rosbag Sizing', badge: 'LiDAR / RGB-D' },
-  { id: 'yaml', label: 'Robotics Card YAML', badge: 'Hub Spec' }
-];
-
-function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-navy-950 hover:border-blue-500 hover:text-blue-600 transition-colors"
-    >
-      {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-      <span>{copied ? 'Copied' : label}</span>
-    </button>
-  );
-}
+type ToolId = 'quaternion' | 'inertia' | 'bandwidth' | 'diffdrive' | 'uav' | 'yaml';
 
 export default function RoboticsWorkbench() {
-  const [tab, setTab] = useState<WorkbenchTab>('quaternion');
+  const [activeTool, setActiveTool] = useState<ToolId>('quaternion');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Tool 1: Quaternion <-> Euler
-  const [quat, setQuat] = useState({ x: 0, y: 0, z: 0.7071, w: 0.7071 });
-  const euler = quaternionToEuler(quat);
-  const [rpyInput, setRpyInput] = useState({ roll: 0, pitch: 0, yaw: 90 });
+  // 1. Quaternion <-> Euler state (ROS REP-103 ZYX)
+  const [qx, setQx] = useState('0');
+  const [qy, setQy] = useState('0');
+  const [qz, setQz] = useState('0.707107');
+  const [qw, setQw] = useState('0.707107');
+  const [eRoll, setERoll] = useState('0');
+  const [ePitch, setEPitch] = useState('0');
+  const [eYaw, setEYaw] = useState('90');
 
-  // Tool 2: URDF Inertia
+  // 2. URDF Inertia state
   const [shape, setShape] = useState<InertiaShape>('box');
-  const [massKg, setMassKg] = useState(4.5);
-  const [boxDims, setBoxDims] = useState({ x: 0.42, y: 0.3, z: 0.14 });
-  const [cylDims, setCylDims] = useState({ radius: 0.08, length: 0.06 });
-  const inertia = computeUrdfInertia({
-    shape,
-    massKg,
-    x: boxDims.x,
-    y: boxDims.y,
-    z: boxDims.z,
-    radius: cylDims.radius,
-    length: cylDims.length
-  });
+  const [mass, setMass] = useState('4.5');
+  const [dimX, setDimX] = useState('0.42');
+  const [dimY, setDimY] = useState('0.32');
+  const [dimZ, setDimZ] = useState('0.14');
+  const [radius, setRadius] = useState('0.08');
+  const [length, setLength] = useState('0.22');
 
-  // Tool 3: Bandwidth
+  // 3. Sensor bandwidth state
   const [sensorMode, setSensorMode] = useState<'camera' | 'lidar'>('camera');
-  const [camSpec, setCamSpec] = useState({ width: 1280, height: 720, fps: 30, bytesPerPixel: 3 });
-  const [lidarSpec, setLidarSpec] = useState({ pps: 1_310_720, bytesPerPoint: 32 });
-  const bw = estimateSensorBandwidth(
-    sensorMode === 'camera'
-      ? { mode: 'camera', ...camSpec }
-      : {
-          mode: 'lidar',
-          lidarPointsPerSec: lidarSpec.pps,
-          bytesPerPoint: lidarSpec.bytesPerPoint
-        }
-  );
+  const [camW, setCamW] = useState('1280');
+  const [camH, setCamH] = useState('720');
+  const [camFps, setCamFps] = useState('30');
+  const [camBpp, setCamBpp] = useState('3');
+  const [lidarPts, setLidarPts] = useState('1310720');
+  const [lidarBpp, setLidarBpp] = useState('16');
 
-  // Tool 4: Robotics Card YAML Builder
-  const [cardDraft, setCardDraft] = useState({
-    hubId: 'sarisarobotics/amr-nav2-stack',
-    title: 'AMR Nav2 Autonomy Stack',
-    type: 'Project',
-    domain: 'Mobile Robotics',
-    frameworks: 'ROS 2, Nav2, SLAM Toolbox',
-    ros: 'Humble, Jazzy',
-    license: 'Apache-2.0',
-    sourceUrl: 'https://github.com/sarisarobotics/example-amr'
-  });
+  // 4. Differential-drive AMR kinematics
+  const [wheelR, setWheelR] = useState('0.0825');
+  const [trackW, setTrackW] = useState('0.36');
+  const [maxRpm, setMaxRpm] = useState('180');
+  const [cmdVelX, setCmdVelX] = useState('0.80');
+  const [cmdVelW, setCmdVelW] = useState('1.20');
 
+  // 5. UAV Thrust & Endurance estimator
+  const [uavMass, setUavMass] = useState('1.85');
+  const [uavRotors, setUavRotors] = useState('4');
+  const [uavThrustEach, setUavThrustEach] = useState('1.35');
+  const [uavBatteryWh, setUavBatteryWh] = useState('99.9');
+  const [uavHoverW, setUavHoverW] = useState('245');
+  const [uavAvionicsW, setUavAvionicsW] = useState('18');
+
+  // 6. Robotics Card YAML Generator
+  const [cardOwner, setCardOwner] = useState('org-or-author');
+  const [cardRepo, setCardRepo] = useState('ros2-autonomous-stack');
+  const [cardTitle, setCardTitle] = useState('ROS 2 Autonomous Mobile Stack');
+  const [cardDomain, setCardDomain] = useState('Mobile Robotics');
+  const [cardLicense, setCardLicense] = useState('Apache-2.0');
+  const [cardDistros, setCardDistros] = useState('Humble, Jazzy');
+  const [cardSimulators, setCardSimulators] = useState('Gazebo, Isaac Sim');
+  const [cardSource, setCardSource] = useState('https://github.com/org-or-author/ros2-autonomous-stack');
+
+  function applyQuatPreset(rollDeg: number, pitchDeg: number, yawDeg: number) {
+    const q = eulerDegToQuaternion(rollDeg, pitchDeg, yawDeg);
+    setQx(q.x.toFixed(6));
+    setQy(q.y.toFixed(6));
+    setQz(q.z.toFixed(6));
+    setQw(q.w.toFixed(6));
+    setERoll(String(rollDeg));
+    setEPitch(String(pitchDeg));
+    setEYaw(String(yawDeg));
+  }
+
+  // Deep-link URL query parameters (`?tool=uav`, `?tool=diffdrive`, `?tool=quaternion&preset=ned-enu`)
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const param = new URLSearchParams(window.location.search).get('tool') as WorkbenchTab | null;
-    if (param && TAB_LIST.some((t) => t.id === param)) {
-      setTab(param);
+    const params = new URLSearchParams(window.location.search);
+    const rawTool = params.get('tool');
+    const t = (rawTool === 'urdf' ? 'inertia' : rawTool) as ToolId | null;
+    if (t && ['quaternion', 'inertia', 'bandwidth', 'diffdrive', 'uav', 'yaml'].includes(t)) {
+      setActiveTool(t);
+    }
+    const preset = params.get('preset');
+    if (preset === 'ned-enu') {
+      applyQuatPreset(180, 0, 90);
+    } else if (preset === 'identity') {
+      applyQuatPreset(0, 0, 0);
+    }
+    const hub = params.get('hub');
+    if (hub && hub.includes('/')) {
+      const [owner, repo] = hub.split('/');
+      if (owner && repo) {
+        setCardOwner(owner);
+        setCardRepo(repo);
+        setCardSource(`https://github.com/${owner}/${repo}`);
+      }
     }
   }, []);
 
-  const yamlOutput = [
-    '---',
-    `hub_id: "${cardDraft.hubId}"`,
-    `title: "${cardDraft.title}"`,
-    `resource_type: "${cardDraft.type}"`,
-    `primary_domain: "${cardDraft.domain}"`,
-    `license_spdx: "${cardDraft.license}"`,
-    'frameworks:',
-    ...cardDraft.frameworks
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((s) => `  - "${s}"`),
-    'ros_distributions:',
-    ...cardDraft.ros
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((s) => `  - "${s}"`),
-    `source_url: "${cardDraft.sourceUrl}"`,
-    '---'
-  ].join('\n');
-
-  const applyEuler = (roll: number, pitch: number, yaw: number) => {
-    setRpyInput({ roll, pitch, yaw });
-    const q = eulerDegToQuaternion(roll, pitch, yaw);
-    setQuat({
-      x: Number(q.x.toFixed(6)),
-      y: Number(q.y.toFixed(6)),
-      z: Number(q.z.toFixed(6)),
-      w: Number(q.w.toFixed(6))
+  const eulerResult = useMemo(() => {
+    return quaternionToEuler({
+      x: Number(qx) || 0,
+      y: Number(qy) || 0,
+      z: Number(qz) || 0,
+      w: Number(qw) || 0
     });
-  };
+  }, [qx, qy, qz, qw]);
+
+  function applyEuler() {
+    applyQuatPreset(Number(eRoll) || 0, Number(ePitch) || 0, Number(eYaw) || 0);
+  }
+
+  const inertiaResult = useMemo(() => {
+    return computeUrdfInertia({
+      shape,
+      massKg: Number(mass) || 0,
+      x: Number(dimX) || 0,
+      y: Number(dimY) || 0,
+      z: Number(dimZ) || 0,
+      radius: Number(radius) || 0,
+      length: Number(length) || 0
+    });
+  }, [shape, mass, dimX, dimY, dimZ, radius, length]);
+
+  const bandwidthResult = useMemo(() => {
+    return estimateSensorBandwidth({
+      mode: sensorMode,
+      width: Number(camW) || 0,
+      height: Number(camH) || 0,
+      fps: Number(camFps) || 0,
+      bytesPerPixel: Number(camBpp) || 1,
+      lidarPointsPerSec: Number(lidarPts) || 0,
+      bytesPerPoint: Number(lidarBpp) || 4
+    });
+  }, [sensorMode, camW, camH, camFps, camBpp, lidarPts, lidarBpp]);
+
+  const diffDriveResult = useMemo(() => {
+    return computeDiffDriveKinematics({
+      wheelRadiusM: Number(wheelR) || 0.0825,
+      trackWidthM: Number(trackW) || 0.36,
+      maxWheelRpm: Number(maxRpm) || 180,
+      targetLinearMs: Number(cmdVelX) || 0,
+      targetAngularRadS: Number(cmdVelW) || 0
+    });
+  }, [wheelR, trackW, maxRpm, cmdVelX, cmdVelW]);
+
+  const uavResult = useMemo(() => {
+    return estimateUavFlight({
+      auwKg: Number(uavMass) || 1.85,
+      rotorCount: Number(uavRotors) || 4,
+      maxThrustPerRotorKg: Number(uavThrustEach) || 1.35,
+      batteryWh: Number(uavBatteryWh) || 99.9,
+      hoverPowerW: Number(uavHoverW) || 245,
+      avionicsW: Number(uavAvionicsW) || 18
+    });
+  }, [uavMass, uavRotors, uavThrustEach, uavBatteryWh, uavHoverW, uavAvionicsW]);
+
+  const generatedCardYaml = useMemo(() => {
+    const clean = (s: string) =>
+      s
+        .split(',')
+        .map((v) => v.trim())
+        .filter(Boolean)
+        .map((v) => `  - "${v}"`)
+        .join('\n');
+
+    return [
+      '---',
+      `hub_id: "${cardOwner}/${cardRepo}"`,
+      `title: "${cardTitle}"`,
+      `primary_domain: "${cardDomain}"`,
+      `license_spdx: "${cardLicense}"`,
+      'ros_distributions:',
+      clean(cardDistros) || '  - "Humble"',
+      'simulators:',
+      clean(cardSimulators) || '  - "Gazebo"',
+      `source_url: "${cardSource}"`,
+      `schema: "sarisa-robotics-card/v1"`,
+      '---'
+    ].join('\n');
+  }, [cardOwner, cardRepo, cardTitle, cardDomain, cardLicense, cardDistros, cardSimulators, cardSource]);
+
+  function copy(key: string, text: string) {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
+  }
+
+  const tools = [
+    { id: 'quaternion', code: 'INST-01', label: 'Quaternion ↔ Euler RPY', icon: Compass },
+    { id: 'inertia', code: 'INST-02', label: 'URDF Inertia Tensor', icon: Box },
+    { id: 'bandwidth', code: 'INST-03', label: 'Sensor & Rosbag Sizing', icon: Activity },
+    { id: 'diffdrive', code: 'INST-04', label: 'Diff-Drive Kinematics', icon: Gauge },
+    { id: 'uav', code: 'INST-05', label: 'UAV Thrust & Flight', icon: Plane },
+    { id: 'yaml', code: 'INST-06', label: 'Robotics Card YAML', icon: FileCode2 }
+  ] as const;
+
+  const activeToolMeta = tools.find((t) => t.id === activeTool)!;
 
   return (
     <div className="space-y-6">
-      {/* Tool Switcher Tabs */}
-      <div
-        role="tablist"
-        aria-label="Client-side robotics engineering utilities"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {TAB_LIST.map((item) => {
-          const active = tab === item.id;
+      {/* Instrument selector rack */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {tools.map((tool) => {
+          const Icon = tool.icon;
+          const active = activeTool === tool.id;
           return (
             <button
-              key={item.id}
+              key={tool.id}
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setTab(item.id)}
-              className={`flex flex-col items-start rounded-xl border p-4 text-left transition-all ${
+              onClick={() => setActiveTool(tool.id)}
+              className={`flex items-center justify-between gap-3 rounded-[6px] border px-4 py-3 text-left transition ${
                 active
-                  ? 'border-blue-600 bg-navy-950 text-white shadow-md'
-                  : 'border-slate-200 bg-white text-navy-950 hover:border-blue-400'
+                  ? 'border-cyan-500 bg-navy-950 text-white shadow-sm'
+                  : 'border-slate-300 bg-white text-slate-700 hover:border-navy-900 hover:bg-slate-50'
               }`}
             >
+              <span className="flex items-center gap-2.5">
+                <Icon className={`h-4 w-4 ${active ? 'text-cyan-400' : 'text-slate-500'}`} />
+                <span className="text-xs font-bold sm:text-sm">{tool.label}</span>
+              </span>
               <span
-                className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                  active ? 'text-blue-400' : 'text-blue-600'
+                className={`rounded-[3px] px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                  active ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slate-100 text-slate-500'
                 }`}
               >
-                {item.badge}
+                {tool.code}
               </span>
-              <span className="mt-1 text-sm font-bold">{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Tool 1: Quaternion <-> Euler */}
-      {tab === 'quaternion' && (
-        <div className="sr-card p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-navy-950">
-                <Rotate3d className="h-5 w-5 text-blue-600" />
-                Quaternion ↔ Euler RPY Converter (ROS REP-103 ZYX)
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Runs 100% locally in your browser. Converts ROS unit quaternions (x, y, z, w) to Roll-Pitch-Yaw degrees/radians and rotation matrices.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => applyEuler(0, 0, 90)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-400"
-              >
-                +90° Yaw (ENU)
-              </button>
-              <button
-                type="button"
-                onClick={() => applyEuler(180, 0, 90)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-400"
-              >
-                NED ↔ ENU (PX4)
-              </button>
-              <button
-                type="button"
-                onClick={() => applyEuler(0, 0, 0)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-400"
-              >
-                Identity
-              </button>
-            </div>
+      {/* Main CAD Instrument Bezel */}
+      <div className="sr-reticle rounded-[6px] border border-slate-300 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3">
+          <div className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-950">
+            <Terminal className="h-3.5 w-3.5 text-cyan-700" />
+            <span>{activeToolMeta.code} · {activeToolMeta.label}</span>
           </div>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700">
+            ● ZERO-UPLOAD LOCAL RUNTIME
+          </span>
+        </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="space-y-4">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Quaternion Input (x, y, z, w)
-              </h3>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {(['x', 'y', 'z', 'w'] as const).map((axis) => (
-                  <label key={axis} className="block">
-                    <span className="font-mono text-xs font-semibold text-slate-600 uppercase">q.{axis}</span>
-                    <input
-                      type="number"
-                      step="0.01"
-                      value={quat[axis]}
-                      onChange={(e) => {
-                        const next = { ...quat, [axis]: Number(e.target.value) || 0 };
-                        setQuat(next);
-                        const res = quaternionToEuler(next);
-                        setRpyInput({
-                          roll: Number(res.rollDeg.toFixed(2)),
-                          pitch: Number(res.pitchDeg.toFixed(2)),
-                          yaw: Number(res.yawDeg.toFixed(2))
-                        });
-                      }}
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm text-navy-950 focus:border-blue-500 focus:outline-none"
-                    />
-                  </label>
-                ))}
+        {/* TOOL 1: Quaternion <-> Euler */}
+        {activeTool === 'quaternion' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">ROS REP-103 Pose Frame Converter</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Converts Hamilton quaternions (x, y, z, w) to intrinsic ZYX Roll-Pitch-Yaw matching{' '}
+                  <code className="rounded bg-slate-100 px-1 py-0.5 font-mono">tf2::Matrix3x3::getRPY</code>.
+                </p>
               </div>
 
-              <h3 className="pt-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Euler Input (Degrees)
-              </h3>
-              <div className="grid grid-cols-3 gap-3">
-                {(['roll', 'pitch', 'yaw'] as const).map((axis) => (
-                  <label key={axis} className="block">
-                    <span className="font-mono text-xs font-semibold text-slate-600 capitalize">{axis} (°)</span>
-                    <input
-                      type="number"
-                      step="1"
-                      value={rpyInput[axis]}
-                      onChange={(e) => {
-                        const val = Number(e.target.value) || 0;
-                        applyEuler(
-                          axis === 'roll' ? val : rpyInput.roll,
-                          axis === 'pitch' ? val : rpyInput.pitch,
-                          axis === 'yaw' ? val : rpyInput.yaw
-                        );
-                      }}
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm text-navy-950 focus:border-blue-500 focus:outline-none"
-                    />
-                  </label>
-                ))}
+              <div>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    Quaternion Input (x, y, z, w)
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => applyQuatPreset(0, 0, 90)}
+                      className="rounded-[4px] border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      +90° Yaw
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyQuatPreset(180, 0, 90)}
+                      className="rounded-[4px] border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      NED ↔ ENU
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyQuatPreset(0, 0, 0)}
+                      className="inline-flex items-center gap-1 rounded-[4px] border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      <RotateCcw className="h-3 w-3" /> Identity
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    ['x', qx, setQx],
+                    ['y', qy, setQy],
+                    ['z', qz, setQz],
+                    ['w', qw, setQw]
+                  ].map(([lbl, val, setter]) => (
+                    <label key={String(lbl)} className="block">
+                      <span className="font-mono text-xs font-medium text-slate-600">q.{String(lbl)}</span>
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={String(val)}
+                        onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                        className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums focus:border-cyan-600 focus:outline-none"
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-slate-200 pt-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    Euler Angles Input (Degrees)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={applyEuler}
+                    className="rounded-[4px] bg-navy-950 px-3 py-1 font-mono text-xs font-semibold text-white hover:bg-navy-800"
+                  >
+                    Euler → Quaternion
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    ['Roll (X°)', eRoll, setERoll],
+                    ['Pitch (Y°)', ePitch, setEPitch],
+                    ['Yaw (Z°)', eYaw, setEYaw]
+                  ].map(([lbl, val, setter]) => (
+                    <label key={String(lbl)} className="block">
+                      <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
+                      <input
+                        type="number"
+                        step="0.1"
+                        value={String(val)}
+                        onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                        className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums focus:border-cyan-600 focus:outline-none"
+                      />
+                    </label>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Computed TF Output
-                </h3>
-                <CopyButton
-                  text={`quaternion: [${quat.x}, ${quat.y}, ${quat.z}, ${quat.w}] | rpy_rad: [${euler.rollRad.toFixed(5)}, ${euler.pitchRad.toFixed(5)}, ${euler.yawRad.toFixed(5)}]`}
-                  label="Copy Values"
-                />
+            <div className="space-y-4 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-navy-800 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+                  Normalized RPY &amp; SO(3) Readout
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copy(
+                      'rpy',
+                      `roll=${eulerResult.rollDeg.toFixed(4)}deg pitch=${eulerResult.pitchDeg.toFixed(
+                        4
+                      )}deg yaw=${eulerResult.yawDeg.toFixed(4)}deg | q=[${eulerResult.normalized.x.toFixed(
+                        6
+                      )}, ${eulerResult.normalized.y.toFixed(6)}, ${eulerResult.normalized.z.toFixed(
+                        6
+                      )}, ${eulerResult.normalized.w.toFixed(6)}]`
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-navy-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-semibold hover:border-cyan-400"
+                >
+                  {copiedKey === 'rpy' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'rpy' ? 'Copied' : 'Copy Values'}
+                </button>
               </div>
-              <dl className="grid grid-cols-3 gap-3 font-mono text-xs">
-                <div className="rounded-lg bg-white p-3 border border-slate-200">
-                  <dt className="text-slate-500">Roll</dt>
-                  <dd className="mt-1 text-sm font-bold text-navy-950">{euler.rollDeg.toFixed(2)}°</dd>
-                  <dd className="text-slate-500">{euler.rollRad.toFixed(4)} rad</dd>
-                </div>
-                <div className="rounded-lg bg-white p-3 border border-slate-200">
-                  <dt className="text-slate-500">Pitch</dt>
-                  <dd className="mt-1 text-sm font-bold text-navy-950">{euler.pitchDeg.toFixed(2)}°</dd>
-                  <dd className="text-slate-500">{euler.pitchRad.toFixed(4)} rad</dd>
-                </div>
-                <div className="rounded-lg bg-white p-3 border border-slate-200">
-                  <dt className="text-slate-500">Yaw</dt>
-                  <dd className="mt-1 text-sm font-bold text-navy-950">{euler.yawDeg.toFixed(2)}°</dd>
-                  <dd className="text-slate-500">{euler.yawRad.toFixed(4)} rad</dd>
-                </div>
-              </dl>
+
+              <div className="grid grid-cols-3 gap-3 text-center">
+                {[
+                  ['Roll (X)', eulerResult.rollDeg, eulerResult.rollRad],
+                  ['Pitch (Y)', eulerResult.pitchDeg, eulerResult.pitchRad],
+                  ['Yaw (Z)', eulerResult.yawDeg, eulerResult.yawRad]
+                ].map(([name, deg, rad]) => (
+                  <div key={String(name)} className="rounded-[6px] border border-navy-800 bg-navy-900/90 p-3">
+                    <div className="font-mono text-[10px] uppercase text-slate-400">{String(name)}</div>
+                    <div className="mt-1 font-mono text-lg font-bold tabular-nums text-white">
+                      {(deg as number).toFixed(2)}°
+                    </div>
+                    <div className="font-mono text-[11px] tabular-nums text-cyan-300">
+                      {(rad as number).toFixed(4)} rad
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase text-slate-500">3×3 Rotation Matrix</p>
-                <pre className="mt-1.5 overflow-x-auto rounded-lg bg-navy-950 p-3 font-mono text-xs text-blue-200">
-                  {euler.rotationMatrix.map((row) => `[ ${row.map((n) => n.toFixed(4).padStart(7)).join('  ')} ]`).join('\n')}
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                  <span>3×3 SO(3) Rotation Matrix</span>
+                  <span>‖q‖ = {eulerResult.norm.toFixed(5)}</span>
+                </div>
+                <pre className="rounded-[6px] border border-navy-800 bg-slate-950 p-3 font-mono text-xs tabular-nums text-emerald-300">
+                  {eulerResult.rotationMatrix
+                    .map((row) => `[ ${row.map((n) => (n >= 0 ? ' ' : '') + n.toFixed(4)).join('  ')} ]`)
+                    .join('\n')}
                 </pre>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Tool 2: URDF Inertia */}
-      {tab === 'urdf' && (
-        <div className="sr-card p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-navy-950">
-                <Cpu className="h-5 w-5 text-blue-600" />
-                URDF / Xacro Solid Inertia Calculator
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Compute physically valid inertia matrices for Gazebo, MuJoCo, and Isaac Sim URDF links to avoid physics simulation jitter.
-              </p>
-            </div>
-            <CopyButton text={inertia.urdfXml} label="Copy <inertial> XML" />
-          </div>
+        {/* TOOL 2: URDF Inertia */}
+        {activeTool === 'inertia' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">URDF Solid Body Inertia Tensor Generator</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Generates physically valid diagonal <code className="rounded bg-slate-100 px-1 py-0.5 font-mono">&lt;inertial&gt;</code>{' '}
+                  XML blocks preventing Gazebo / MuJoCo contact instability.
+                </p>
+              </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="space-y-4">
               <div className="flex gap-2">
-                {(['box', 'cylinder', 'sphere'] as const).map((s) => (
+                {(['box', 'cylinder', 'sphere'] as InertiaShape[]).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setShape(s)}
-                    className={`rounded-lg px-3.5 py-2 font-mono text-xs font-semibold capitalize ${
+                    className={`rounded-[4px] border px-3 py-1.5 font-mono text-xs font-semibold capitalize ${
                       shape === s
-                        ? 'bg-blue-600 text-white'
-                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400'
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-900'
+                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {s}
@@ -335,289 +447,391 @@ export default function RoboticsWorkbench() {
                 ))}
               </div>
 
-              <label className="block">
-                <span className="font-mono text-xs font-semibold text-slate-600">Mass (kg)</span>
-                <input
-                  type="number"
-                  step="0.1"
-                  min="0.01"
-                  value={massKg}
-                  onChange={(e) => setMassKg(Math.max(0.01, Number(e.target.value) || 0.1))}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm"
-                />
-              </label>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <label className="block">
+                  <span className="font-mono text-xs font-medium text-slate-600">Mass (kg)</span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0.01"
+                    value={mass}
+                    onChange={(e) => setMass(e.target.value)}
+                    className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
+                  />
+                </label>
 
-              {shape === 'box' && (
-                <div className="grid grid-cols-3 gap-3">
-                  {(['x', 'y', 'z'] as const).map((dim) => (
-                    <label key={dim} className="block">
-                      <span className="font-mono text-xs font-semibold text-slate-600">{dim.toUpperCase()} (m)</span>
+                {shape === 'box' && (
+                  <>
+                    {[
+                      ['Length X (m)', dimX, setDimX],
+                      ['Width Y (m)', dimY, setDimY],
+                      ['Height Z (m)', dimZ, setDimZ]
+                    ].map(([lbl, val, setter]) => (
+                      <label key={String(lbl)} className="block">
+                        <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0.001"
+                          value={String(val)}
+                          onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                          className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
+                        />
+                      </label>
+                    ))}
+                  </>
+                )}
+
+                {shape !== 'box' && (
+                  <label className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">Radius r (m)</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0.001"
+                      value={radius}
+                      onChange={(e) => setRadius(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
+                    />
+                  </label>
+                )}
+
+                {shape === 'cylinder' && (
+                  <label className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">Length Z (m)</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0.001"
+                      value={length}
+                      onChange={(e) => setLength(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
+                    />
+                  </label>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-3 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-navy-800 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-300">URDF Inertial XML</span>
+                <button
+                  type="button"
+                  onClick={() => copy('urdf', inertiaResult.urdfXml)}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-navy-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-semibold hover:border-cyan-400"
+                >
+                  {copiedKey === 'urdf' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'urdf' ? 'Copied' : 'Copy URDF XML'}
+                </button>
+              </div>
+              <pre className="overflow-x-auto rounded-[6px] border border-navy-800 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-emerald-300">
+                {inertiaResult.urdfXml}
+              </pre>
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 3: Sensor & Rosbag Bandwidth */}
+        {activeTool === 'bandwidth' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">Sensor Link &amp; Rosbag/MCAP Storage Planner</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Size raw uncompressed camera or 3D LiDAR streams against USB-3, Gigabit Ethernet, and onboard NVMe capacity.
+                </p>
+              </div>
+
+              <div className="flex gap-2">
+                {[
+                  ['camera', 'RGB / Depth Camera'],
+                  ['lidar', '3D Spinning / Solid-State LiDAR']
+                ].map(([m, lbl]) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setSensorMode(m as 'camera' | 'lidar')}
+                    className={`rounded-[4px] border px-3 py-1.5 font-mono text-xs font-semibold ${
+                      sensorMode === m
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-900'
+                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+
+              {sensorMode === 'camera' ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    ['Width (px)', camW, setCamW],
+                    ['Height (px)', camH, setCamH],
+                    ['Frame Rate (Hz)', camFps, setCamFps],
+                    ['Bytes / px', camBpp, setCamBpp]
+                  ].map(([lbl, val, setter]) => (
+                    <label key={String(lbl)} className="block">
+                      <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
                       <input
                         type="number"
-                        step="0.01"
-                        min="0.005"
-                        value={boxDims[dim]}
-                        onChange={(e) => setBoxDims({ ...boxDims, [dim]: Math.max(0.005, Number(e.target.value) || 0.01) })}
-                        className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm"
+                        value={String(val)}
+                        onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                        className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
                       />
                     </label>
                   ))}
                 </div>
-              )}
-
-              {shape !== 'box' && (
+              ) : (
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="font-mono text-xs font-semibold text-slate-600">Radius (m)</span>
+                    <span className="font-mono text-xs font-medium text-slate-600">Points / Second</span>
                     <input
                       type="number"
-                      step="0.01"
-                      min="0.005"
-                      value={cylDims.radius}
-                      onChange={(e) => setCylDims({ ...cylDims, radius: Math.max(0.005, Number(e.target.value) || 0.01) })}
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm"
+                      value={lidarPts}
+                      onChange={(e) => setLidarPts(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
                     />
                   </label>
-                  {shape === 'cylinder' && (
-                    <label className="block">
-                      <span className="font-mono text-xs font-semibold text-slate-600">Length / Height (m)</span>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0.005"
-                        value={cylDims.length}
-                        onChange={(e) => setCylDims({ ...cylDims, length: Math.max(0.005, Number(e.target.value) || 0.01) })}
-                        className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm"
-                      />
-                    </label>
-                  )}
+                  <label className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">Bytes / Point (XYZ+I=16)</span>
+                    <input
+                      type="number"
+                      value={lidarBpp}
+                      onChange={(e) => setLidarBpp(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums"
+                    />
+                  </label>
                 </div>
               )}
             </div>
 
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Generated URDF Snippet
-              </p>
-              <pre className="mt-2 overflow-x-auto rounded-xl bg-navy-950 p-4 font-mono text-xs leading-relaxed text-emerald-300">
-                {inertia.urdfXml}
+            <div className="grid grid-cols-2 gap-3 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              {[
+                ['Wire Bitrate', `${bandwidthResult.megabitsPerSec.toFixed(1)} Mbps`],
+                ['Disk Write Speed', `${bandwidthResult.megabytesPerSec.toFixed(1)} MB/s`],
+                ['MCAP / Minute', `${bandwidthResult.gbPerMinute.toFixed(2)} GB/min`],
+                ['Uncompressed / Hour', `${bandwidthResult.gbPerHour.toFixed(1)} GB/hr`]
+              ].map(([lbl, val]) => (
+                <div key={String(lbl)} className="rounded-[6px] border border-navy-800 bg-navy-900 p-4">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">{String(lbl)}</div>
+                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-cyan-300">{String(val)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 4: Diff-Drive Kinematics */}
+        {activeTool === 'diffdrive' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">Differential-Drive AMR Kinematics &amp; Nav2 Config</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Compute peak linear/angular bounds and inverse <code className="rounded bg-slate-100 px-1 py-0.5 font-mono">Twist</code>-to-wheel RPM saturation for <code className="rounded bg-slate-100 px-1 py-0.5 font-mono">ros2_control</code> diff_drive_controller.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ['Wheel Radius (m)', wheelR, setWheelR, '0.0025'],
+                  ['Track Width L (m)', trackW, setTrackW, '0.01'],
+                  ['Max Motor RPM', maxRpm, setMaxRpm, '5'],
+                  ['Target Vx (m/s)', cmdVelX, setCmdVelX, '0.05'],
+                  ['Target Wz (rad/s)', cmdVelW, setCmdVelW, '0.05']
+                ].map(([lbl, val, setter, step]) => (
+                  <label key={String(lbl)} className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
+                    <input
+                      type="number"
+                      step={String(step)}
+                      value={String(val)}
+                      onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums focus:border-cyan-600 focus:outline-none"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-navy-800 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+                  Kinematics &amp; Wheel Saturation
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copy('diffyaml', diffDriveResult.ros2ControllerYaml)}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-navy-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-semibold hover:border-cyan-400"
+                >
+                  {copiedKey === 'diffyaml' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'diffyaml' ? 'Copied' : 'Copy YAML'}
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Max Linear</div>
+                  <div className="mt-1 font-mono text-sm font-bold tabular-nums text-white">
+                    {diffDriveResult.maxLinearMs.toFixed(2)} m/s
+                  </div>
+                </div>
+                <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Max Angular</div>
+                  <div className="mt-1 font-mono text-sm font-bold tabular-nums text-cyan-300">
+                    {diffDriveResult.maxAngularRadS.toFixed(2)} rad/s
+                  </div>
+                </div>
+                <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">L / R RPM</div>
+                  <div className="mt-1 font-mono text-xs font-bold tabular-nums text-slate-100">
+                    {diffDriveResult.leftWheelRpm.toFixed(0)} / {diffDriveResult.rightWheelRpm.toFixed(0)}
+                  </div>
+                </div>
+                <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Saturation</div>
+                  <div
+                    className={`mt-1 font-mono text-sm font-bold tabular-nums ${
+                      diffDriveResult.wheelSaturationPct > 100 ? 'text-amber-400' : 'text-emerald-300'
+                    }`}
+                  >
+                    {diffDriveResult.wheelSaturationPct.toFixed(0)}%
+                  </div>
+                </div>
+              </div>
+              <pre className="overflow-x-auto rounded-[6px] border border-navy-800 bg-slate-950 p-3.5 font-mono text-xs text-emerald-300">
+                {diffDriveResult.ros2ControllerYaml}
               </pre>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Tool 3: Bandwidth */}
-      {tab === 'bandwidth' && (
-        <div className="sr-card p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-navy-950">
-                <Gauge className="h-5 w-5 text-blue-600" />
-                Sensor Link &amp; rosbag2 Storage Estimator
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Estimate uncompressed USB 3.2 / GigE / Wi-Fi throughput and storage budget per minute before deploying perception pipelines.
-              </p>
+        {/* TOOL 5: UAV Thrust-to-Weight & Endurance */}
+        {activeTool === 'uav' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">UAV Thrust-to-Weight &amp; Flight Endurance Estimator</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Evaluate multirotor agile control authority (<code className="rounded bg-slate-100 px-1 py-0.5 font-mono">≥ 2.0:1 T:W</code>), max payload headroom, and 80% DoD usable hover endurance before bench testing.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ['All-Up Weight (kg)', uavMass, setUavMass, '0.05'],
+                  ['Rotor Count', uavRotors, setUavRotors, '2'],
+                  ['Max Thrust/Rotor (kg)', uavThrustEach, setUavThrustEach, '0.05'],
+                  ['Battery Energy (Wh)', uavBatteryWh, setUavBatteryWh, '1'],
+                  ['Hover Propulsion (W)', uavHoverW, setUavHoverW, '5'],
+                  ['Companion + Sensor (W)', uavAvionicsW, setUavAvionicsW, '1']
+                ].map(([lbl, val, setter, step]) => (
+                  <label key={String(lbl)} className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
+                    <input
+                      type="number"
+                      step={String(step)}
+                      value={String(val)}
+                      onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 font-mono text-xs tabular-nums focus:border-cyan-600 focus:outline-none"
+                    />
+                  </label>
+                ))}
+              </div>
             </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setSensorMode('camera');
-                  setCamSpec({ width: 1280, height: 720, fps: 30, bytesPerPixel: 3 });
-                }}
-                className={`rounded-lg px-3 py-1.5 font-mono text-xs font-semibold ${
-                  sensorMode === 'camera' ? 'bg-blue-600 text-white' : 'border border-slate-200 bg-slate-50 text-slate-700'
-                }`}
-              >
-                RGB-D Camera (720p30)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSensorMode('lidar');
-                  setLidarSpec({ pps: 1_310_720, bytesPerPoint: 32 });
-                }}
-                className={`rounded-lg px-3 py-1.5 font-mono text-xs font-semibold ${
-                  sensorMode === 'lidar' ? 'bg-blue-600 text-white' : 'border border-slate-200 bg-slate-50 text-slate-700'
-                }`}
-              >
-                3D LiDAR (PointCloud2)
-              </button>
+
+            <div className="grid grid-cols-2 gap-3 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-4">
+                <div className="font-mono text-[10px] uppercase text-slate-400">Thrust-to-Weight Ratio</div>
+                <div
+                  className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                    uavResult.thrustToWeight >= 2 ? 'text-emerald-300' : 'text-amber-400'
+                  }`}
+                >
+                  {uavResult.thrustToWeight.toFixed(2)} : 1
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] uppercase text-slate-400">
+                  Regime: {uavResult.regime.replace(/_/g, ' ')}
+                </div>
+              </div>
+              <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-4">
+                <div className="font-mono text-[10px] uppercase text-slate-400">Usable Hover Time (80%)</div>
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-cyan-300">
+                  {uavResult.estimatedHoverMinutes.toFixed(1)} min
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                  {uavResult.usableEnergyWh.toFixed(1)} Wh / {uavResult.totalHoverDrawW.toFixed(0)} W
+                </div>
+              </div>
+              <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-4">
+                <div className="font-mono text-[10px] uppercase text-slate-400">Est. Hover Throttle</div>
+                <div className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
+                  {uavResult.estimatedHoverThrottlePct.toFixed(1)}%
+                </div>
+              </div>
+              <div className="rounded-[6px] border border-navy-800 bg-navy-900 p-4">
+                <div className="font-mono text-[10px] uppercase text-slate-400">Agile Payload Headroom</div>
+                <div className="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-300">
+                  +{uavResult.maxAgilePayloadKg.toFixed(2)} kg
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-slate-400">At 2.0:1 T:W margin</div>
+              </div>
             </div>
           </div>
+        )}
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            {sensorMode === 'camera' ? (
-              <div className="grid grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Width (px)</span>
-                  <input
-                    type="number"
-                    value={camSpec.width}
-                    onChange={(e) => setCamSpec({ ...camSpec, width: Math.max(1, Number(e.target.value) || 640) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Height (px)</span>
-                  <input
-                    type="number"
-                    value={camSpec.height}
-                    onChange={(e) => setCamSpec({ ...camSpec, height: Math.max(1, Number(e.target.value) || 480) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Framerate (FPS)</span>
-                  <input
-                    type="number"
-                    value={camSpec.fps}
-                    onChange={(e) => setCamSpec({ ...camSpec, fps: Math.max(1, Number(e.target.value) || 30) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Bytes / Pixel</span>
-                  <input
-                    type="number"
-                    value={camSpec.bytesPerPixel}
-                    onChange={(e) => setCamSpec({ ...camSpec, bytesPerPixel: Math.max(1, Number(e.target.value) || 3) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
+        {/* TOOL 6: Robotics Card YAML */}
+        {activeTool === 'yaml' && (
+          <div className="grid gap-6 p-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="text-lg font-bold text-navy-950">SARISA Robotics Hub Card YAML Builder</h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Draft standard Hugging Face-style robotics card metadata (<code className="rounded bg-slate-100 px-1 py-0.5 font-mono">sarisa-robotics-card/v1</code>) for README headers and resource submissions.
+                </p>
               </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Points / Second</span>
-                  <input
-                    type="number"
-                    step="10000"
-                    value={lidarSpec.pps}
-                    onChange={(e) => setLidarSpec({ ...lidarSpec, pps: Math.max(1000, Number(e.target.value) || 300000) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
-                <label className="block">
-                  <span className="font-mono text-xs font-semibold text-slate-600">Bytes / Point (XYZIT)</span>
-                  <input
-                    type="number"
-                    value={lidarSpec.bytesPerPoint}
-                    onChange={(e) => setLidarSpec({ ...lidarSpec, bytesPerPoint: Math.max(4, Number(e.target.value) || 16) })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                  />
-                </label>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  ['GitHub / Hub Namespace', cardOwner, setCardOwner],
+                  ['Repository / Stack Slug', cardRepo, setCardRepo],
+                  ['Human Title', cardTitle, setCardTitle],
+                  ['Primary Domain', cardDomain, setCardDomain],
+                  ['Verified SPDX License', cardLicense, setCardLicense],
+                  ['ROS Distributions', cardDistros, setCardDistros],
+                  ['Simulators', cardSimulators, setCardSimulators],
+                  ['Source URL', cardSource, setCardSource]
+                ].map(([lbl, val, setter]) => (
+                  <label key={String(lbl)} className="block">
+                    <span className="font-mono text-xs font-medium text-slate-600">{String(lbl)}</span>
+                    <input
+                      type="text"
+                      value={String(val)}
+                      onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+                      className="mt-1 w-full rounded-[6px] border border-slate-300 px-2.5 py-2 text-xs focus:border-cyan-600 focus:outline-none"
+                    />
+                  </label>
+                ))}
               </div>
-            )}
-
-            <dl className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <dt className="font-mono text-[11px] uppercase text-slate-500">Wire Rate</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-navy-950">{bw.megabitsPerSec.toFixed(1)}</dd>
-                <dd className="font-mono text-xs text-slate-600">Mbps</dd>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <dt className="font-mono text-[11px] uppercase text-slate-500">Stream Rate</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-navy-950">{bw.mibPerSec.toFixed(1)}</dd>
-                <dd className="font-mono text-xs text-slate-600">MiB/s</dd>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <dt className="font-mono text-[11px] uppercase text-slate-500">rosbag2 / min</dt>
-                <dd className="mt-1 font-mono text-2xl font-bold text-blue-600">{bw.gbPerMinute.toFixed(2)}</dd>
-                <dd className="font-mono text-xs text-slate-600">GB/min raw</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      )}
-
-      {/* Tool 4: Robotics Card YAML Generator */}
-      {tab === 'yaml' && (
-        <div className="sr-card p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-navy-950">
-                <FileCode2 className="h-5 w-5 text-blue-600" />
-                SARISA / Hugging Face Robotics Card YAML Builder
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Generate standardized machine-readable YAML frontmatter for open robotics repositories, VLA policies, or datasets.
-              </p>
-            </div>
-            <CopyButton text={yamlOutput} label="Copy YAML Card" />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block sm:col-span-2">
-                <span className="font-mono text-xs font-semibold text-slate-600">Hub ID (namespace/repo)</span>
-                <input
-                  type="text"
-                  value={cardDraft.hubId}
-                  onChange={(e) => setCardDraft({ ...cardDraft, hubId: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-xs font-semibold text-slate-600">Resource Title</span>
-                <input
-                  type="text"
-                  value={cardDraft.title}
-                  onChange={(e) => setCardDraft({ ...cardDraft, title: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-xs font-semibold text-slate-600">SPDX License</span>
-                <input
-                  type="text"
-                  value={cardDraft.license}
-                  onChange={(e) => setCardDraft({ ...cardDraft, license: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-xs font-semibold text-slate-600">Frameworks (comma separated)</span>
-                <input
-                  type="text"
-                  value={cardDraft.frameworks}
-                  onChange={(e) => setCardDraft({ ...cardDraft, frameworks: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-xs font-semibold text-slate-600">ROS Distros (comma separated)</span>
-                <input
-                  type="text"
-                  value={cardDraft.ros}
-                  onChange={(e) => setCardDraft({ ...cardDraft, ros: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
-                />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="font-mono text-xs font-semibold text-slate-600">Upstream URL</span>
-                <input
-                  type="url"
-                  value={cardDraft.sourceUrl}
-                  onChange={(e) => setCardDraft({ ...cardDraft, sourceUrl: e.target.value })}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm"
-                />
-              </label>
             </div>
 
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                README.md Frontmatter Output
-              </p>
-              <pre className="mt-2 overflow-x-auto rounded-xl bg-navy-950 p-4 font-mono text-xs leading-relaxed text-sky-200">
-                {yamlOutput}
+            <div className="space-y-3 rounded-[6px] border border-navy-800 bg-navy-950 p-5 text-white lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-navy-800 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+                  README Frontmatter YAML
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copy('yaml', generatedCardYaml)}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-navy-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-semibold hover:border-cyan-400"
+                >
+                  {copiedKey === 'yaml' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'yaml' ? 'Copied' : 'Copy YAML'}
+                </button>
+              </div>
+              <pre className="overflow-x-auto rounded-[6px] border border-navy-800 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-cyan-200">
+                {generatedCardYaml}
               </pre>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

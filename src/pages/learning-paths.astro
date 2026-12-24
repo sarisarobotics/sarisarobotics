@@ -1,11 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {
-  getEngineeringGuides,
-  getLearningPaths,
-  getPublishedResources
-} from '../services/catalog';
-import { DIFFICULTY_LABELS } from '../types/robotics';
+import LearningPathProgress from '../components/learning/LearningPathProgress';
+import { getEngineeringGuides, getLearningPaths, getPublishedResources } from '../services/catalog';
 
 const [paths, guides, resources] = await Promise.all([
   getLearningPaths(),
@@ -13,147 +9,141 @@ const [paths, guides, resources] = await Promise.all([
   getPublishedResources()
 ]);
 
-const guideMap = new Map(guides.map((g) => [g.slug, g]));
-const resourceMap = new Map(resources.map((r) => [r.slug, r]));
+const guideBySlug = new Map(guides.map((g) => [g.slug, g]));
+const resourceBySlug = new Map(resources.map((r) => [r.slug, r]));
+
+const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
+  'getting-started-with-ros2': { url: '/workbench?tool=quaternion', label: 'REP-103 Pose Math Tool' },
+  'autonomous-mobile-robotics-with-nav2': { url: '/workbench?tool=diffdrive', label: 'Diff-Drive Kinematics Tool' },
+  'building-an-autonomous-uav-with-px4': { url: '/workbench?tool=uav', label: 'UAV T:W & Endurance Tool' },
+  'learning-slam-and-localization': { url: '/workbench?tool=bandwidth', label: 'Sensor & Rosbag Sizer' },
+  'starting-with-robotic-simulation': { url: '/workbench?tool=inertia', label: 'URDF Inertia Generator' },
+  'ai-and-computer-vision-for-robotics': { url: '/workbench?tool=bandwidth', label: 'RGB-D / LiDAR Bandwidth Tool' },
+  'embodied-ai-and-vla-policies': { url: '/workbench?tool=yaml', label: 'Hub Card YAML Builder' }
+};
 ---
 
 <BaseLayout
-  title="Robotics Learning Paths"
-  description="Structured robotics learning paths for ROS 2, autonomous mobile robotics, autonomous drones with PX4, SLAM/VIO, simulation, and AI computer vision."
+  title="Structured Robotics Learning Paths"
+  description="Follow hands-on engineering tracks in ROS 2 fundamentals, autonomous mobile robotics, UAV autonomy with PX4, SLAM calibration, robotics simulation, and Embodied AI / VLA policies."
   canonicalPath="/learning-paths"
 >
-  <section class="border-b border-slate-800 bg-navy-950 text-white sr-grid-bg">
+  <section class="sr-grid-bg border-b border-navy-800 bg-navy-950 text-white">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="sr-eyebrow inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-500/10 px-3 py-1 text-blue-300">
-        Structured Tracks &amp; Skill Progression
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
+        <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5">{paths.length} CURRICULUM TRACKS</span>
+        <span class="text-slate-400">LOCAL PROGRESS SAVED IN BROWSER</span>
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Structured Robotics Learning Paths</h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Guided tracks connecting foundational concepts, verified open-source stacks, engineering guides, and interactive browser-local Workbench instruments.
       </p>
-      <h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-        Robotics Engineering Learning Paths
-      </h1>
-      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-300">
-        Follow a practical, zero-overwhelm roadmap inspired by open robotics education — start in physics simulation, master ROS 2 and PX4, and progress cleanly to real hardware and AI policies.
-      </p>
-
-      <!-- 5-Stage Progressive Learning Sequence -->
-      <ol class="mt-8 grid gap-3 sm:grid-cols-5">
-        {[
-          { step: '01', title: 'Math & Linux', sub: 'Python/C++, linear algebra & TF transforms' },
-          { step: '02', title: 'Simulate First', sub: 'Gazebo, MuJoCo or Webots before buying parts' },
-          { step: '03', title: 'Clone a Robot', sub: 'Reproduce Linorobot2 or TurtleBot 4 demos' },
-          { step: '04', title: 'Master ROS 2', sub: 'Nav2, MoveIt 2, PX4 XRCE-DDS & VIO/SLAM' },
-          { step: '05', title: 'Embodied AI', sub: 'Deploy LeRobot, OpenVLA & real sensors' }
-        ].map((stage) => (
-          <li class="rounded-xl border border-slate-800 bg-navy-900/90 p-3.5">
-            <span class="font-mono text-[10.5px] font-semibold text-blue-400">STAGE {stage.step}</span>
-            <p class="mt-1 text-sm font-bold text-white">{stage.title}</p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">{stage.sub}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/tutorials" class="rounded-[6px] bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
+          Browse All {guides.length} Technical Guides
+        </a>
+        <a href="/workbench" class="rounded-[6px] border border-navy-700 bg-navy-900 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-cyan-400">
+          Open 6-Tool Workbench &rarr;
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
-    {paths.map((lp, idx) => (
-      <article class="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="rounded bg-navy-900 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-              TRACK 0{idx + 1}
-            </span>
-            <span class="rounded bg-blue-50 px-2.5 py-1 font-mono text-xs font-medium text-blue-800 capitalize">
-              {DIFFICULTY_LABELS[lp.difficulty_level]}
-            </span>
-            <span class="font-mono text-xs text-slate-500">~{lp.estimated_hours} hours</span>
+  <!-- Modern 5-stage visual progression -->
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="grid gap-3 md:grid-cols-5">
+        {[
+          { step: '01', name: 'Math & Linux', note: 'REP-103 transforms, git, colcon, C++/Python' },
+          { step: '02', name: 'Simulate First', note: 'Gazebo, MuJoCo, MJX or Webots before hardware' },
+          { step: '03', name: 'Clone a Robot', note: 'TurtleBot 4, SO-ARM100, PX4 SITL, Linorobot2' },
+          { step: '04', name: 'Master ROS 2', note: 'Nav2, MoveIt 2, EKF, uXRCE-DDS, rmw_zenoh' },
+          { step: '05', name: 'Embodied AI', note: 'LeRobot, OpenVLA, Octo & open datasets' }
+        ].map((s) => (
+          <div class="sr-card rounded-[6px] border border-slate-200 bg-white p-3.5">
+            <span class="font-mono text-[11px] font-bold text-cyan-700">STAGE {s.step}</span>
+            <p class="mt-0.5 text-sm font-bold text-navy-950">{s.name}</p>
+            <p class="mt-0.5 text-xs text-slate-600">{s.note}</p>
           </div>
-          <span class="text-xs text-slate-500">Audience: {lp.target_audience}</span>
-        </div>
-
-        <h2 class="mt-4 text-2xl font-bold text-navy-900">{lp.title}</h2>
-        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{lp.description}</p>
-
-        <div class="mt-6 grid gap-6 lg:grid-cols-3">
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500">Engineering Outcomes</h3>
-            <ul class="mt-2.5 space-y-1.5 text-sm text-slate-700">
-              {lp.outcomes.map((o) => (
-                <li class="flex items-start gap-2">
-                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-600 shrink-0"></span>
-                  <span>{o}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500">Included Guides</h3>
-            <ul class="mt-2.5 space-y-2">
-              {lp.guide_slugs.map((slug) => {
-                const g = guideMap.get(slug);
-                return g ? (
-                  <li>
-                    <a
-                      href={`/guides/${g.slug}`}
-                      class="block rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm font-medium text-navy-900 hover:border-blue-400"
-                    >
-                      {g.title}
-                      <span class="block font-mono text-xs text-slate-500 mt-0.5">{g.estimated_minutes} min read</span>
-                    </a>
-                  </li>
-                ) : null;
-              })}
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500">Recommended Open-Source Stack</h3>
-            <div class="mt-2.5 flex flex-wrap gap-2">
-              {lp.recommended_resource_slugs.map((slug) => {
-                const res = resourceMap.get(slug);
-                return res ? (
-                  <a
-                    href={`/resources/${res.slug}`}
-                    class="rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-blue-900 hover:bg-blue-100"
-                  >
-                    {res.title} &rarr;
-                  </a>
-                ) : null;
-              })}
-            </div>
-          </div>
-        </div>
-      </article>
-    ))}
-
-    <!-- Practical Robotics Learning FAQ -->
-    <div class="sr-card bg-white p-6 sm:p-8 space-y-4">
-      <h2 class="text-xl font-bold text-navy-950">Common Robotics Learning Questions</h2>
-      <div class="divide-y divide-slate-200 text-sm">
-        <details class="py-3" open>
-          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
-            Do I need expensive physical hardware before starting robotics?
-          </summary>
-          <p class="mt-2 leading-relaxed text-slate-600">
-            No. You can master kinematics, Nav2, MoveIt 2, PX4 offboard control, and visuomotor policies completely inside free simulators like <a href="/resources/gazebo-sim" class="text-blue-700 underline">Gazebo</a> and <a href="/resources/mujoco" class="text-blue-700 underline">MuJoCo</a> before buying motors, LiDARs, or flight controllers.
-          </p>
-        </details>
-        <details class="py-3">
-          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
-            Which simulator should I learn first?
-          </summary>
-          <p class="mt-2 leading-relaxed text-slate-600">
-            Start with <a href="/resources/gazebo-sim" class="text-blue-700 underline">Gazebo</a> for standard ROS 2 mobile robot and drone SITL workflows, <a href="/resources/mujoco" class="text-blue-700 underline">MuJoCo</a> or <a href="/resources/genesis-world" class="text-blue-700 underline">Genesis</a> for RL/control dynamics, or <a href="/resources/nvidia-isaac-sim" class="text-blue-700 underline">Isaac Sim / Lab</a> when training GPU-parallel vision/RL policies on RTX GPUs.
-          </p>
-        </details>
-        <details class="py-3">
-          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
-            Where should I verify transforms or URDF inertia while building my robot?
-          </summary>
-          <p class="mt-2 leading-relaxed text-slate-600">
-            Use the built-in browser <a href="/workbench" class="text-blue-700 underline">SARISA Robotics Workbench</a> to convert quaternions/Euler angles (REP-103 ENU ↔ NED), generate valid <code class="rounded bg-slate-100 px-1 font-mono text-xs">&lt;inertial&gt;</code> XML tags, and estimate rosbag2 sensor bandwidth.
-          </p>
-        </details>
+        ))}
       </div>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    {paths.map((lp, index) => {
+      const wb = pathWorkbenchMap[lp.slug];
+      return (
+        <article class="sr-card rounded-[6px] border border-slate-200 bg-white p-6 lg:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700">
+                Track {String(index + 1).padStart(2, '0')} · {lp.difficulty_level} · ~{lp.estimated_hours} hrs
+              </span>
+              <h2 class="mt-1.5 text-2xl font-bold text-navy-950">{lp.title}</h2>
+              <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{lp.description}</p>
+            </div>
+            <span class="rounded-[4px] border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-medium text-slate-700">
+              {lp.target_audience}
+            </span>
+          </div>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-3">
+            <div>
+              <LearningPathProgress
+                client:load
+                pathSlug={lp.slug}
+                outcomes={lp.outcomes}
+                workbenchUrl={wb?.url}
+                workbenchLabel={wb?.label}
+              />
+            </div>
+
+            <div>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Included Guides</h3>
+              <ul class="mt-3 space-y-2">
+                {lp.guide_slugs.map((gs) => {
+                  const g = guideBySlug.get(gs);
+                  return g ? (
+                    <li>
+                      <a
+                        href={`/guides/${g.slug}`}
+                        class="block rounded-[6px] border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-navy-900 hover:border-cyan-500 hover:text-blue-700"
+                      >
+                        {g.title} &rarr;
+                      </a>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Verified Open-Source Stack
+              </h3>
+              <ul class="mt-3 space-y-2">
+                {lp.recommended_resource_slugs.map((rs) => {
+                  const r = resourceBySlug.get(rs);
+                  return r ? (
+                    <li>
+                      <a
+                        href={`/resources/${r.slug}`}
+                        class="flex items-center justify-between rounded-[6px] border border-slate-200 px-3 py-2 text-xs font-semibold text-navy-900 hover:border-cyan-500"
+                      >
+                        <span>{r.title}</span>
+                        <span class="font-mono text-[11px] font-normal text-slate-500">
+                          {r.license_spdx || 'Spec'}
+                        </span>
+                      </a>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            </div>
+          </div>
+        </article>
+      );
+    })}
   </section>
 </BaseLayout>

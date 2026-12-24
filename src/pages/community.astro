@@ -1,45 +1,207 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityDirectory from '../components/community/CommunityDirectory';
-import { getCollections } from '../services/catalog';
+import { getCollections, getPublishedResources } from '../services/catalog';
+import { DOMAIN_LABELS, type RoboticsResource } from '../types/robotics';
 
-const collections = await getCollections();
+const [collections, resources] = await Promise.all([getCollections(), getPublishedResources()]);
+
+interface MaintainerGroup {
+  owner: string;
+  stacks: RoboticsResource[];
+  totalStars: number;
+  osiCount: number;
+  domains: string[];
+  githubOrgUrl: string;
+}
+
+const ownerMap = new Map<string, RoboticsResource[]>();
+for (const r of resources) {
+  const hfOrg = r.source_url.match(/^https:\/\/huggingface\.co\/(?:datasets\/|spaces\/)?([^/]+)\/[^/?#]+/i)?.[1];
+  const owner = r.github_owner || hfOrg;
+  if (!owner) continue;
+  const list = ownerMap.get(owner) || [];
+  list.push(r);
+  ownerMap.set(owner, list);
+}
+
+const maintainers: MaintainerGroup[] = Array.from(ownerMap.entries())
+  .map(([owner, stacks]) => {
+    const totalStars = stacks.reduce((sum, s) => sum + (s.repository_stars || 0), 0);
+    const osiCount = stacks.filter((s) => s.license_verification_status === 'verified_osi').length;
+    const domains = Array.from(new Set(stacks.map((s) => DOMAIN_LABELS[s.primary_domain]))).slice(0, 3);
+    const sorted = [...stacks].sort((a, b) => (b.repository_stars || 0) - (a.repository_stars || 0));
+    return {
+      owner,
+      stacks: sorted,
+      totalStars,
+      osiCount,
+      domains,
+      githubOrgUrl: `https://github.com/${owner}`
+    };
+  })
+  .sort((a, b) => b.stacks.length - a.stacks.length || b.totalStars - a.totalStars)
+  .slice(0, 12);
 ---
 
 <BaseLayout
-  title="Robotics Community & Developer Profiles"
-  description="Explore community developer profiles, contribute open-source robotics projects, save bookmarks, and share curated engineering stacks."
+  title="Maintainers, Organizations & Robotics Community"
+  description="Verified upstream robotics organizations, open-source maintainers, curated stack contributors, and community resource submission on SARISA Robotics."
   canonicalPath="/community"
 >
-  <section class="border-b border-slate-200 bg-white">
+  <section class="sr-grid-bg border-b border-navy-800 bg-navy-950 text-white">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Open Robotics Network</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-        Community Builders &amp; Contributors
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
+        <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5">OPEN ECOSYSTEM</span>
+        <span class="text-slate-400">{ownerMap.size} UPSTREAM MAINTAINER ORGS INDEXED</span>
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Upstream Maintainers &amp; Hub Contributors
       </h1>
-      <p class="mt-3 max-w-3xl text-base text-slate-600">
-        Connect with robotics engineers, researchers, and makers curating stacks, submitting verified projects, and publishing open resource collections.
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Inspect the robotics labs, flight-stack foundations, open-source maintainers, and community engineers powering the verified stacks indexed across SARISA Robotics.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/account" class="rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800">
-          Manage My Profile &amp; Bookmarks
+        <a href="/submit" class="rounded-[6px] bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">
+          Submit a Verified Stack
         </a>
-        <a href="/submit" class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100">
-          Contribute a Robotics Resource
+        <a href="/account" class="rounded-[6px] border border-navy-700 bg-navy-900 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:border-cyan-400">
+          Bookmarks &amp; Local Workspace
+        </a>
+        <a href="/verification" class="rounded-[6px] border border-navy-700 bg-navy-900 px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:border-emerald-400">
+          License Audit Policy &rarr;
         </a>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
+    <!-- Hub Steward Card -->
+    <div class="sr-card rounded-[6px] border border-navy-800 bg-gradient-to-br from-navy-950 to-navy-900 p-6 text-white">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-cyan-300">
+            <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 font-semibold">HUB STEWARD</span>
+            <span>@sarisarobotics</span>
+          </div>
+          <h2 class="mt-2 text-xl font-bold">Sarisa Sai Dinesh &mdash; Platform Architect &amp; Curator</h2>
+          <p class="mt-1.5 max-w-2xl text-sm text-slate-300">
+            Every directory card, SPDX license classification, ROS 2 compatibility matrix, and engineering guide on SARISA Robotics is curated and audited for reproducible autonomy development.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center sm:shrink-0">
+          <div class="rounded-[6px] border border-navy-700 bg-navy-900/90 px-4 py-3">
+            <div class="font-mono text-lg font-bold text-white">{resources.length}</div>
+            <div class="font-mono text-[10px] uppercase text-slate-400">Stacks</div>
+          </div>
+          <div class="rounded-[6px] border border-navy-700 bg-navy-900/90 px-4 py-3">
+            <div class="font-mono text-lg font-bold text-emerald-300">{ownerMap.size}</div>
+            <div class="font-mono text-[10px] uppercase text-slate-400">Orgs</div>
+          </div>
+          <div class="rounded-[6px] border border-navy-700 bg-navy-900/90 px-4 py-3">
+            <div class="font-mono text-lg font-bold text-cyan-300">{collections.length}</div>
+            <div class="font-mono text-[10px] uppercase text-slate-400">Collections</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Upstream Maintainer Organizations -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+            UPSTREAM ECOSYSTEM ORGANIZATIONS
+          </p>
+          <h2 class="mt-1 text-2xl font-bold text-navy-950">Top Verified Maintainer Orgs on the Hub</h2>
+        </div>
+        <a href="/explore" class="text-sm font-semibold text-blue-700 hover:underline">
+          Search all {ownerMap.size} organizations &rarr;
+        </a>
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {maintainers.map((org) => (
+          <article class="sr-card min-w-0 overflow-hidden flex flex-col justify-between rounded-[6px] border border-slate-200 bg-white p-5">
+            <div class="min-w-0">
+              <div class="flex min-w-0 items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <a
+                    href={org.githubOrgUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block truncate font-mono text-sm font-bold text-navy-950 hover:text-blue-700 hover:underline"
+                  >
+                    @{org.owner}
+                  </a>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    {org.stacks.length} verified {org.stacks.length === 1 ? 'stack' : 'stacks'} &middot;{' '}
+                    {org.totalStars > 0 ? `${org.totalStars.toLocaleString()} GitHub stars` : 'Upstream registry'}
+                  </p>
+                </div>
+                <span class="rounded-[4px] border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
+                  {org.osiCount}/{org.stacks.length} OSI
+                </span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {org.domains.map((dom) => (
+                  <span class="rounded-[4px] border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                    {dom}
+                  </span>
+                ))}
+              </div>
+
+              <ul class="mt-4 space-y-1.5 border-t border-slate-100 pt-3 min-w-0">
+                {org.stacks.slice(0, 3).map((stack) => (
+                  <li class="flex min-w-0 items-center justify-between gap-2 text-xs">
+                    <a href={`/resources/${stack.slug}`} class="truncate font-semibold text-navy-900 hover:text-blue-700 hover:underline">
+                      {stack.title}
+                    </a>
+                    {stack.repository_stars != null && (
+                      <span class="shrink-0 font-mono text-[11px] text-slate-500">
+                        ★ {stack.repository_stars.toLocaleString()}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+              <a
+                href={`/explore?q=${encodeURIComponent(org.owner)}`}
+                class="font-semibold text-blue-700 hover:underline"
+              >
+                Filter in Hub &rarr;
+              </a>
+              <a
+                href={org.githubOrgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[11px] text-slate-500 hover:text-navy-900"
+              >
+                GitHub Org &#8599;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
     <CommunityDirectory client:load />
 
     <div class="border-t border-slate-200 pt-8">
-      <h2 class="text-xl font-bold text-navy-900">Editorial &amp; Community Collections</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl font-bold text-navy-950">Editorial &amp; Community Collections</h2>
+        <a href="/collections" class="text-sm font-semibold text-blue-700 hover:underline">
+          View all {collections.length} collections &rarr;
+        </a>
+      </div>
       <div class="mt-4 grid gap-4 md:grid-cols-3">
         {collections.slice(0, 3).map((c) => (
-          <a href={`/collections/${c.slug}`} class="rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-500">
-            <h3 class="font-semibold text-navy-900">{c.title}</h3>
+          <a href={`/collections/${c.slug}`} class="sr-card rounded-[6px] border border-slate-200 bg-white p-5 hover:border-blue-500">
+            <h3 class="font-semibold text-navy-950">{c.title}</h3>
             <p class="mt-1 text-xs text-slate-600">{c.subtitle}</p>
           </a>
         ))}

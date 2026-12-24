@@ -35,17 +35,107 @@ const visualLookup: Array<{ match: string; src: string; alt: string; badge: stri
 
 const hay = `${title} ${eyebrow} ${presetScopeLabel || ''}`.toLowerCase();
 const matchedVisual = visualLookup.find((v) => hay.includes(v.match));
+const categoryKey = initialFilters?.category || 'explore';
+
+const CATEGORY_BLUEPRINTS: Record<
+  string,
+  { workbenchHref: string; workbenchLabel: string; layers: Array<[string, string, string]> }
+> = {
+  explore: {
+    workbenchHref: '/workbench',
+    workbenchLabel: 'Open 6-Tool Workbench',
+    layers: [
+      ['01 · PERCEPTION & SLAM', 'KISS-ICP / FAST-LIO / cuVSLAM', 'LiDAR, stereo-IMU calibration & 3D perception'],
+      ['02 · MOTION & AUTONOMY', 'Nav2 / MoveIt 2 / PX4 / OCS2', 'Navigation, manipulators, flight stacks & MPC'],
+      ['03 · SIM & EMBODIED AI', 'Gazebo / MuJoCo / Isaac / LeRobot', 'Digital twins, parallel RL & open VLA policies']
+    ]
+  },
+  projects: {
+    workbenchHref: '/workbench?tool=diffdrive',
+    workbenchLabel: 'AMR Diff-Drive Kinematics',
+    layers: [
+      ['01 · PLATFORM CHASSIS', 'URDF / Xacro & ros2_control', 'Hardware kinematics, wheel separation & inertia'],
+      ['02 · LOCALIZATION & SLAM', 'robot_localization + KISS-ICP', 'Wheel-IMU EKF fusion & lidar-inertial odometry'],
+      ['03 · AUTONOMY & STACK', 'Nav2 / BehaviorTree / rmw_zenoh', 'Planner orchestration & multi-robot DDS transport']
+    ]
+  },
+  software: {
+    workbenchHref: '/workbench?tool=quaternion',
+    workbenchLabel: 'REP-103 Pose Math Converter',
+    layers: [
+      ['01 · MIDDLEWARE', 'ROS 2 DDS & rmw_zenoh', 'Lifecycle nodes, QoS durability & WAN fleet routing'],
+      ['02 · CONTROL & MOTION', 'MoveIt 2 / OCS2 / ros2_control', 'Whole-body MPC, IK solvers & real-time actuators'],
+      ['03 · INTROSPECTION', 'PlotJuggler & Foxglove SDK', 'Live MCAP telemetry, step-response & ULog traces']
+    ]
+  },
+  simulators: {
+    workbenchHref: '/workbench?tool=inertia',
+    workbenchLabel: 'URDF Inertia Generator',
+    layers: [
+      ['01 · PHYSICS & CONTACT', 'MuJoCo / MJPC / Drake / Bullet3', 'Strict Featherstone contact stability & MPC synthesis'],
+      ['02 · ROS 2 WORLD ENGINE', 'Gazebo Sim + ros_gz + Webots', 'Multi-sensor emulation (LiDAR, RGB-D, SITL bridges)'],
+      ['03 · GPU PARALLEL RL', 'Isaac Lab / Genesis / Brax', 'Thousands-of-envs GPU/JAX vectorization']
+    ]
+  },
+  'ai-robotics': {
+    workbenchHref: '/workbench?tool=bandwidth',
+    workbenchLabel: 'Sensor & Rosbag Sizer',
+    layers: [
+      ['01 · GEOMETRIC SLAM', 'ORB-SLAM3 / OpenVINS / FAST-LIO', 'Monocular, stereo-IMU & LiDAR-inertial ego-motion'],
+      ['02 · 3D POINT CLOUDS', 'Open3D / PCL / MMDetection3D', 'Voxel registration, ground segmentation & 3D boxes'],
+      ['03 · EMBODIED VLA', 'LeRobot / OpenVLA / Octo / OpenPI', 'Visuomotor transformers & action-chunked policies']
+    ]
+  },
+  'aerial-robotics': {
+    workbenchHref: '/workbench?tool=uav',
+    workbenchLabel: 'UAV Thrust & Flight Sizer',
+    layers: [
+      ['01 · FLIGHT FIRMWARE', 'PX4 / ArduPilot / Pixhawk', 'Inner-loop SE(3) / EKF2 attitude & motor mixing'],
+      ['02 · COMPANION BRIDGE', 'px4_ros_com / MAVSDK / MAVROS', 'uXRCE-DDS offboard setpoints & NED<->ENU frames'],
+      ['03 · GPS-DENIED SWARM', 'MRS UAV / EGO-Planner / VINS', 'B-spline avoidance & subterranean VIO autonomy']
+    ]
+  },
+  hardware: {
+    workbenchHref: '/workbench?tool=bandwidth',
+    workbenchLabel: 'Sensor Link Bandwidth Tool',
+    layers: [
+      ['01 · 3D LIDAR & DEPTH', 'Ouster / Livox / DepthAI / ZED', 'GigE/USB-3 point clouds & rectified disparity streams'],
+      ['02 · IMU & CALIBRATION', 'imu_tools / Kalibr / RealSense', 'Madgwick AHRS filters & camera-IMU B-spline extrinsics'],
+      ['03 · ACTUATION & EDGE', 'DynamixelSDK / Jetson Orin / SO-ARM', 'RS-485 bus polling & embedded CUDA containers']
+    ]
+  },
+  datasets: {
+    workbenchHref: '/workbench?tool=bandwidth',
+    workbenchLabel: 'MCAP & Bag Storage Planner',
+    layers: [
+      ['01 · EMBODIED MANIPULATION', 'Open X-Embodiment / LeRobot PushT', 'Multi-robot demonstration trajectories in HDF5/Parquet'],
+      ['02 · SLAM BENCHMARKS', 'EuRoC MAV / TUM RGB-D / KITTI', 'Ground-truth Vicon / RTK pose ATE evaluation'],
+      ['03 · AUTONOMOUS DRIVING', 'nuScenes DevKit / OpenPilot', '360° LiDAR, radar, multi-camera & CAN bus logs']
+    ]
+  },
+  research: {
+    workbenchHref: '/workbench?tool=yaml',
+    workbenchLabel: 'Hub Card YAML Builder',
+    layers: [
+      ['01 · OPTIMAL CONTROL', 'OCS2 / Drake / MuJoCo MPC', 'Continuous-time DDP, SQP & convex contact optimization'],
+      ['02 · ODOMETRY & CALIB', 'KISS-ICP / FAST-LIO / Kalibr', 'Peer-reviewed zero-tuning SLAM & spatio-temporal solvers'],
+      ['03 · FOUNDATION MODELS', 'OpenVLA / Octo / OpenPI', 'Open checkpoints, weights & evaluation benchmarks']
+    ]
+  }
+};
+
+const blueprint = CATEGORY_BLUEPRINTS[categoryKey] || CATEGORY_BLUEPRINTS.explore;
 ---
 
-<section class="border-b border-slate-200 bg-navy-950 text-white sr-grid-bg">
+<section class="border-b border-navy-800 bg-navy-950 text-white sr-grid-bg">
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
       <div class={matchedVisual ? 'lg:col-span-8' : 'lg:col-span-12'}>
-        <p class="sr-eyebrow text-blue-400">{eyebrow}</p>
-        <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
-        <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">{description}</p>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">{eyebrow}</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{title}</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">{description}</p>
         {presetScopeLabel && (
-          <p class="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 font-mono text-xs font-medium text-blue-200">
+          <p class="mt-4 inline-flex items-center gap-2 rounded-[6px] border border-navy-700 bg-navy-900 px-3 py-1.5 font-mono text-xs font-medium text-cyan-200">
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
             <span>Showing {resources.length} verified resources in {presetScopeLabel}</span>
           </p>
@@ -54,15 +144,16 @@ const matchedVisual = visualLookup.find((v) => hay.includes(v.match));
 
       {matchedVisual && (
         <div class="hidden lg:block lg:col-span-4">
-          <div class="overflow-hidden rounded-2xl border border-slate-800 bg-navy-900 p-2.5 shadow-xl">
-            <div class="relative overflow-hidden rounded-xl">
+          <div class="overflow-hidden rounded-[6px] border border-navy-700 bg-navy-900 p-2 shadow-xl">
+            <div class="relative overflow-hidden rounded-[4px]">
               <img
                 src={matchedVisual.src}
                 alt={matchedVisual.alt}
+                loading="eager"
                 class="aspect-[16/10] w-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2.5 left-3 font-mono text-[10.5px] font-semibold uppercase tracking-wide text-blue-200">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent"></div>
+              <span class="absolute bottom-2 left-2.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-cyan-200">
                 {matchedVisual.badge}
               </span>
             </div>
@@ -73,12 +164,39 @@ const matchedVisual = visualLookup.find((v) => hay.includes(v.match));
   </div>
 </section>
 
+<!-- Domain Reference Architecture Layer Matrix -->
+<section class="sr-grid-light border-b border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-navy-950">
+        DOMAIN REFERENCE ARCHITECTURE MATRIX
+      </span>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <a href={blueprint.workbenchHref} class="font-mono text-[11px] font-semibold text-cyan-800 hover:underline">
+          Workbench: {blueprint.workbenchLabel} &rarr;
+        </a>
+        <a href="/compare" class="font-mono text-[11px] font-semibold text-blue-700 hover:underline">
+          Compare Stacks &rarr;
+        </a>
+      </div>
+    </div>
+    <div class="grid gap-3 md:grid-cols-3">
+      {blueprint.layers.map(([code, stack, desc]) => (
+        <div class="rounded-[6px] border border-slate-200 bg-white px-4 py-3">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-700">{code}</div>
+          <div class="mt-0.5 text-sm font-bold text-navy-950">{stack}</div>
+          <p class="mt-0.5 text-xs text-slate-600">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
 <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-  <!-- Crawl-friendly static links for search engines before React hydration -->
   <noscript>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-8">
       {resources.map((r) => (
-        <article class="rounded-lg border border-slate-200 bg-white p-4">
+        <article class="rounded-[6px] border border-slate-200 bg-white p-4">
           <p class="text-xs font-mono text-slate-500">
             {RESOURCE_TYPE_LABELS[r.resource_type]} · {DOMAIN_LABELS[r.primary_domain]}
           </p>

@@ -1,8 +1,3 @@
-/**
- * Pure deterministic client-side robotics kinematics, URDF inertia,
- * and sensor throughput calculations for the SARISA Robotics Workbench.
- */
-
 export interface Quaternion {
   x: number;
   y: number;
@@ -17,46 +12,63 @@ export interface EulerAngles {
   rollDeg: number;
   pitchDeg: number;
   yawDeg: number;
+  norm: number;
+  normalized: Quaternion;
   rotationMatrix: number[][];
 }
 
 const RAD_TO_DEG = 180 / Math.PI;
 const DEG_TO_RAD = Math.PI / 180;
 
-export function normalizeQuaternion(q: Quaternion): Quaternion {
+export function normalizeQuaternion(q: Quaternion): { normalized: Quaternion; norm: number } {
   const norm = Math.hypot(q.x, q.y, q.z, q.w);
-  if (!Number.isFinite(norm) || norm < 1e-12) {
-    return { x: 0, y: 0, z: 0, w: 1 };
+  if (norm < 1e-12) {
+    return { normalized: { x: 0, y: 0, z: 0, w: 1 }, norm: 0 };
   }
   return {
-    x: q.x / norm,
-    y: q.y / norm,
-    z: q.z / norm,
-    w: q.w / norm
+    normalized: {
+      x: q.x / norm,
+      y: q.y / norm,
+      z: q.z / norm,
+      w: q.w / norm
+    },
+    norm
   };
 }
 
 /**
- * Converts a ROS REP-103 quaternion (x, y, z, w) to intrinsic ZYX (extrinsic XYZ) RPY angles.
+ * Converts a ROS/Hamilton quaternion (x, y, z, w) to intrinsic ZYX (extrinsic XYZ) Euler RPY angles.
+ * Matches tf2::Matrix3x3::getRPY convention used across ROS 2 REP-103.
  */
 export function quaternionToEuler(input: Quaternion): EulerAngles {
-  const { x, y, z, w } = normalizeQuaternion(input);
+  const { normalized: q, norm } = normalizeQuaternion(input);
+  const { x, y, z, w } = q;
 
   const sinrCosp = 2 * (w * x + y * z);
   const cosrCosp = 1 - 2 * (x * x + y * y);
   const rollRad = Math.atan2(sinrCosp, cosrCosp);
 
-  const sinp = Math.max(-1, Math.min(1, 2 * (w * y - z * x)));
-  const pitchRad = Math.asin(sinp);
+  const sinp = 2 * (w * y - z * x);
+  const pitchRad = Math.abs(sinp) >= 1 ? Math.sign(sinp) * (Math.PI / 2) : Math.asin(sinp);
 
   const sinyCosp = 2 * (w * z + x * y);
   const cosyCosp = 1 - 2 * (y * y + z * z);
   const yawRad = Math.atan2(sinyCosp, cosyCosp);
 
+  const xx = x * x;
+  const yy = y * y;
+  const zz = z * z;
+  const xy = x * y;
+  const xz = x * z;
+  const yz = y * z;
+  const wx = w * x;
+  const wy = w * y;
+  const wz = w * z;
+
   const rotationMatrix = [
-    [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
-    [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
-    [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]
+    [1 - 2 * (yy + zz), 2 * (xy - wz), 2 * (xz + wy)],
+    [2 * (xy + wz), 1 - 2 * (xx + zz), 2 * (yz - wx)],
+    [2 * (xz - wy), 2 * (yz + wx), 1 - 2 * (xx + yy)]
   ];
 
   return {
@@ -66,13 +78,12 @@ export function quaternionToEuler(input: Quaternion): EulerAngles {
     rollDeg: rollRad * RAD_TO_DEG,
     pitchDeg: pitchRad * RAD_TO_DEG,
     yawDeg: yawRad * RAD_TO_DEG,
+    norm,
+    normalized: q,
     rotationMatrix
   };
 }
 
-/**
- * Converts extrinsic XYZ / ROS REP-103 Roll-Pitch-Yaw (degrees) into unit quaternion (x, y, z, w).
- */
 export function eulerDegToQuaternion(rollDeg: number, pitchDeg: number, yawDeg: number): Quaternion {
   const cr = Math.cos((rollDeg * DEG_TO_RAD) * 0.5);
   const sr = Math.sin((rollDeg * DEG_TO_RAD) * 0.5);
@@ -81,12 +92,12 @@ export function eulerDegToQuaternion(rollDeg: number, pitchDeg: number, yawDeg: 
   const cy = Math.cos((yawDeg * DEG_TO_RAD) * 0.5);
   const sy = Math.sin((yawDeg * DEG_TO_RAD) * 0.5);
 
-  return normalizeQuaternion({
+  return {
     w: cr * cp * cy + sr * sp * sy,
     x: sr * cp * cy - cr * sp * sy,
     y: cr * sp * cy + sr * cp * sy,
     z: cr * cp * sy - sr * sp * cy
-  });
+  };
 }
 
 export type InertiaShape = 'box' | 'cylinder' | 'sphere';
@@ -109,37 +120,37 @@ export interface InertiaResult {
 }
 
 export function computeUrdfInertia(input: InertiaInput): InertiaResult {
-  const m = Math.max(0.001, Number.isFinite(input.massKg) ? input.massKg : 1);
+  const m = Math.max(0, input.massKg);
   let ixx = 0;
   let iyy = 0;
   let izz = 0;
 
   if (input.shape === 'box') {
-    const x = Math.max(0.001, input.x ?? 0.3);
-    const y = Math.max(0.001, input.y ?? 0.2);
-    const z = Math.max(0.001, input.z ?? 0.1);
+    const x = Math.max(0, input.x ?? 0.4);
+    const y = Math.max(0, input.y ?? 0.3);
+    const z = Math.max(0, input.z ?? 0.15);
     ixx = (m / 12) * (y * y + z * z);
     iyy = (m / 12) * (x * x + z * z);
     izz = (m / 12) * (x * x + y * y);
   } else if (input.shape === 'cylinder') {
-    const r = Math.max(0.001, input.radius ?? 0.08);
-    const h = Math.max(0.001, input.length ?? 0.12);
-    ixx = (m / 12) * (3 * r * r + h * h);
+    const r = Math.max(0, input.radius ?? 0.1);
+    const l = Math.max(0, input.length ?? 0.25);
+    ixx = (m / 12) * (3 * r * r + l * l);
     iyy = ixx;
     izz = 0.5 * m * r * r;
   } else {
-    const r = Math.max(0.001, input.radius ?? 0.1);
-    ixx = (2 / 5) * m * r * r;
+    const r = Math.max(0, input.radius ?? 0.12);
+    ixx = 0.4 * m * r * r;
     iyy = ixx;
     izz = ixx;
   }
 
-  const fmt = (n: number) => n.toExponential(4);
+  const fmt = (v: number) => v.toFixed(6);
   const urdfXml = [
     '<inertial>',
     '  <origin xyz="0 0 0" rpy="0 0 0" />',
     `  <mass value="${m.toFixed(4)}" />`,
-    `  <inertia ixx="${fmt(ixx)}" ixy="0" ixz="0" iyy="${fmt(iyy)}" iyz="0" izz="${fmt(izz)}" />`,
+    `  <inertia ixx="${fmt(ixx)}" ixy="0.0" ixz="0.0" iyy="${fmt(iyy)}" iyz="0.0" izz="${fmt(izz)}" />`,
     '</inertial>'
   ].join('\n');
 
@@ -159,28 +170,160 @@ export interface BandwidthInput {
 export interface BandwidthResult {
   bytesPerSec: number;
   megabitsPerSec: number;
-  mibPerSec: number;
+  megabytesPerSec: number;
   gbPerMinute: number;
+  gbPerHour: number;
 }
 
 export function estimateSensorBandwidth(input: BandwidthInput): BandwidthResult {
   let bytesPerSec = 0;
   if (input.mode === 'camera') {
-    const w = Math.max(1, input.width ?? 1280);
-    const h = Math.max(1, input.height ?? 720);
-    const fps = Math.max(1, input.fps ?? 30);
+    const w = Math.max(0, input.width ?? 1280);
+    const h = Math.max(0, input.height ?? 720);
+    const fps = Math.max(0, input.fps ?? 30);
     const bpp = Math.max(1, input.bytesPerPixel ?? 3);
     bytesPerSec = w * h * fps * bpp;
   } else {
-    const pps = Math.max(1000, input.lidarPointsPerSec ?? 1_310_720);
-    const bpp = Math.max(4, input.bytesPerPoint ?? 32);
-    bytesPerSec = pps * bpp;
+    const pts = Math.max(0, input.lidarPointsPerSec ?? 1_310_720);
+    const bpp = Math.max(4, input.bytesPerPoint ?? 16);
+    bytesPerSec = pts * bpp;
   }
+
+  const megabytesPerSec = bytesPerSec / 1e6;
+  const megabitsPerSec = (bytesPerSec * 8) / 1e6;
+  const gbPerMinute = (bytesPerSec * 60) / 1e9;
+  const gbPerHour = (bytesPerSec * 3600) / 1e9;
 
   return {
     bytesPerSec,
-    megabitsPerSec: (bytesPerSec * 8) / 1_000_000,
-    mibPerSec: bytesPerSec / (1024 * 1024),
-    gbPerMinute: (bytesPerSec * 60) / 1_000_000_000
+    megabitsPerSec,
+    megabytesPerSec,
+    gbPerMinute,
+    gbPerHour
+  };
+}
+
+export interface DiffDriveInput {
+  wheelRadiusM: number;
+  trackWidthM: number;
+  maxWheelRpm: number;
+  targetLinearMs: number;
+  targetAngularRadS: number;
+}
+
+export interface DiffDriveResult {
+  wheelCircumferenceM: number;
+  maxWheelRadS: number;
+  maxLinearMs: number;
+  maxAngularRadS: number;
+  maxAngularDegS: number;
+  leftWheelRpm: number;
+  rightWheelRpm: number;
+  wheelSaturationPct: number;
+  ros2ControllerYaml: string;
+}
+
+/**
+ * Computes forward speed limits and inverse Twist->wheel RPM kinematics
+ * for standard two-wheel differential-drive mobile robots (REP-103 base_link).
+ */
+export function computeDiffDriveKinematics(input: DiffDriveInput): DiffDriveResult {
+  const r = Math.max(0.005, input.wheelRadiusM);
+  const L = Math.max(0.02, input.trackWidthM);
+  const maxRpm = Math.max(1, input.maxWheelRpm);
+
+  const wheelCircumferenceM = 2 * Math.PI * r;
+  const maxWheelRadS = (maxRpm * 2 * Math.PI) / 60;
+  const maxLinearMs = maxWheelRadS * r;
+  const maxAngularRadS = (2 * maxLinearMs) / L;
+  const maxAngularDegS = maxAngularRadS * RAD_TO_DEG;
+
+  const vLeftMs = input.targetLinearMs - 0.5 * input.targetAngularRadS * L;
+  const vRightMs = input.targetLinearMs + 0.5 * input.targetAngularRadS * L;
+  const leftWheelRpm = ((vLeftMs / r) * 60) / (2 * Math.PI);
+  const rightWheelRpm = ((vRightMs / r) * 60) / (2 * Math.PI);
+  const peakReqRpm = Math.max(Math.abs(leftWheelRpm), Math.abs(rightWheelRpm));
+  const wheelSaturationPct = (peakReqRpm / maxRpm) * 100;
+
+  const ros2ControllerYaml = [
+    'diff_drive_base_controller:',
+    '  ros__parameters:',
+    `    wheel_radius: ${r.toFixed(4)}`,
+    `    wheel_separation: ${L.toFixed(4)}`,
+    '    publish_rate: 50.0',
+    '    odom_frame_id: odom',
+    '    base_frame_id: base_link',
+    '    linear.x.max_velocity: ' + maxLinearMs.toFixed(3),
+    '    angular.z.max_velocity: ' + maxAngularRadS.toFixed(3)
+  ].join('\n');
+
+  return {
+    wheelCircumferenceM,
+    maxWheelRadS,
+    maxLinearMs,
+    maxAngularRadS,
+    maxAngularDegS,
+    leftWheelRpm,
+    rightWheelRpm,
+    wheelSaturationPct,
+    ros2ControllerYaml
+  };
+}
+
+export interface UavFlightInput {
+  auwKg: number;
+  rotorCount: number;
+  maxThrustPerRotorKg: number;
+  batteryWh: number;
+  hoverPowerW: number;
+  avionicsW: number;
+  usableFraction?: number;
+}
+
+export interface UavFlightResult {
+  totalMaxThrustKg: number;
+  thrustToWeight: number;
+  estimatedHoverThrottlePct: number;
+  maxAgilePayloadKg: number;
+  totalHoverDrawW: number;
+  usableEnergyWh: number;
+  estimatedHoverMinutes: number;
+  regime: 'underpowered' | 'endurance_cruise' | 'agile_autonomous' | 'acro_high_tw';
+}
+
+/**
+ * Estimates multirotor Thrust-to-Weight margin, 2.0:1 agile payload headroom,
+ * and usable battery hover endurance without exceeding safe LiPo DoD.
+ */
+export function estimateUavFlight(input: UavFlightInput): UavFlightResult {
+  const mass = Math.max(0.05, input.auwKg);
+  const rotors = Math.max(1, Math.round(input.rotorCount));
+  const thrustEach = Math.max(0.05, input.maxThrustPerRotorKg);
+  const wh = Math.max(1, input.batteryWh);
+  const hoverDraw = Math.max(5, input.hoverPowerW) + Math.max(0, input.avionicsW);
+  const usable = Math.min(0.95, Math.max(0.5, input.usableFraction ?? 0.8));
+
+  const totalMaxThrustKg = rotors * thrustEach;
+  const thrustToWeight = totalMaxThrustKg / mass;
+  const estimatedHoverThrottlePct =
+    thrustToWeight >= 1 ? Math.min(100, Math.sqrt(1 / thrustToWeight) * 100) : 100;
+  const maxAgilePayloadKg = Math.max(0, totalMaxThrustKg / 2 - mass);
+  const usableEnergyWh = wh * usable;
+  const estimatedHoverMinutes = (usableEnergyWh / hoverDraw) * 60;
+
+  let regime: UavFlightResult['regime'] = 'agile_autonomous';
+  if (thrustToWeight < 1.6) regime = 'underpowered';
+  else if (thrustToWeight < 2.2) regime = 'endurance_cruise';
+  else if (thrustToWeight >= 3.2) regime = 'acro_high_tw';
+
+  return {
+    totalMaxThrustKg,
+    thrustToWeight,
+    estimatedHoverThrottlePct,
+    maxAgilePayloadKg,
+    totalHoverDrawW: hoverDraw,
+    usableEnergyWh,
+    estimatedHoverMinutes,
+    regime
   };
 }
