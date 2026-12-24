@@ -143,13 +143,18 @@ export default function RoboticsHubExplorer({ resources }: Props) {
       <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-3.5 md:overflow-visible md:pb-0">
         {visibleItems.map((r) => {
           const hubId = getHubId(r);
+          const rosLabel =
+            r.supported_ros_distributions.length > 0
+              ? `ROS: ${r.supported_ros_distributions.join(', ')}`
+              : null;
           const chips = [
             ...r.frameworks.slice(0, 1),
             ...r.programming_languages.slice(0, 1),
-            ...r.supported_ros_distributions.slice(0, 1).map((d) => `ROS ${d}`)
+            ...(rosLabel ? [rosLabel] : [])
           ].slice(0, 3);
 
           const isOsi = r.license_verification_status === 'verified_osi';
+          const isOpenContent = r.license_verification_status === 'verified_open_content';
           const isCustom = r.license_verification_status === 'verified_non_commercial_or_custom';
           const evidence = getVerificationEvidence(r);
 
@@ -179,14 +184,14 @@ export default function RoboticsHubExplorer({ resources }: Props) {
                   {r.short_description}
                 </p>
 
-                <div className="mt-3 flex items-center gap-1.5 overflow-hidden">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   <span className="shrink-0 rounded-[3px] bg-navy-950 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white">
                     {RESOURCE_TYPE_LABELS[r.resource_type]}
                   </span>
                   {chips.map((c) => (
                     <span
                       key={c}
-                      className="max-w-28 truncate rounded-[3px] border border-slate-200 bg-[#f4f3ef] px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700"
+                      className="rounded-[3px] border border-slate-200 bg-[#f4f3ef] px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700"
                     >
                       {c}
                     </span>
@@ -200,12 +205,14 @@ export default function RoboticsHubExplorer({ resources }: Props) {
                     className={`inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 font-mono text-[10px] font-semibold truncate ${
                       isOsi
                         ? 'border border-emerald-300 bg-emerald-50 text-emerald-900'
-                        : isCustom
-                          ? 'border border-amber-300 bg-amber-50 text-amber-900'
-                          : 'border border-slate-300 bg-slate-100 text-slate-700'
+                        : isOpenContent
+                          ? 'border border-sky-300 bg-sky-50 text-sky-900'
+                          : isCustom
+                            ? 'border border-amber-300 bg-amber-50 text-amber-900'
+                            : 'border border-slate-300 bg-slate-100 text-slate-700'
                     }`}
                   >
-                    {formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true)}
+                    {formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}
                   </span>
                   <span className="hidden sm:inline font-mono text-[9.5px] text-slate-500 shrink-0">
                     {evidence.checkedDate}

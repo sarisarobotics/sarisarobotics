@@ -28,9 +28,15 @@ const OSI_SPDX_LICENSES = new Set([
   'Zlib',
   'BSL-1.0',
   '0BSD',
-  'Unlicense',
+  'Unlicense'
+]);
+
+const CC_OPEN_CONTENT_LICENSES = new Set([
   'CC0-1.0',
-  'CC-BY-4.0'
+  'CC-BY-4.0',
+  'CC-BY-SA-4.0',
+  'CC-BY-3.0',
+  'CC-BY-SA-3.0'
 ]);
 
 export interface LicenseClassification {
@@ -70,7 +76,16 @@ export function classifyGitHubLicense(
       status: 'verified_osi',
       licenseName: licenseName || cleanSpdx,
       licenseSpdx: cleanSpdx,
-      notes: `Verified standard license (${cleanSpdx}).`
+      notes: `Open source (OSI) standard license (${cleanSpdx}).`
+    };
+  }
+
+  if (CC_OPEN_CONTENT_LICENSES.has(cleanSpdx)) {
+    return {
+      status: 'verified_open_content',
+      licenseName: licenseName || cleanSpdx,
+      licenseSpdx: cleanSpdx,
+      notes: `Open content (Creative Commons ${cleanSpdx}); not an OSI software license.`
     };
   }
 
@@ -78,7 +93,7 @@ export function classifyGitHubLicense(
     status: 'verified_non_commercial_or_custom',
     licenseName: licenseName || cleanSpdx,
     licenseSpdx: cleanSpdx,
-    notes: `Non-standard or custom license (${cleanSpdx}). Review commercial/distribution terms before publishing.`
+    notes: `Restricted or custom terms (${cleanSpdx}). Review usage conditions upstream before commercial deployment.`
   };
 }
 

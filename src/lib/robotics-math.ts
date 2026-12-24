@@ -327,3 +327,43 @@ export function estimateUavFlight(input: UavFlightInput): UavFlightResult {
     regime
   };
 }
+
+export interface RoboticsCardYamlInput {
+  owner: string;
+  repo: string;
+  title: string;
+  domain: string;
+  license: string;
+  distros: string;
+  simulators: string;
+  sourceUrl: string;
+}
+
+export function generateWorkbenchCardYaml(input: RoboticsCardYamlInput): string {
+  const escYaml = (v: string) => (v || '').replace(/"/g, '\\"').trim();
+  const listBlock = (raw: string, fallback: string) => {
+    const items = (raw || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return (items.length > 0 ? items : [fallback]).map((v) => `  - "${escYaml(v)}"`).join('\n');
+  };
+
+  const owner = escYaml(input.owner) || 'upstream';
+  const repo = escYaml(input.repo) || 'robotics-stack';
+
+  return [
+    '---',
+    `hub_id: "${owner}/${repo}"`,
+    `title: "${escYaml(input.title) || repo}"`,
+    `primary_domain: "${escYaml(input.domain) || 'Robotics'}"`,
+    `license_spdx: "${escYaml(input.license) || 'Not verified'}"`,
+    'ros_distributions:',
+    listBlock(input.distros, 'Humble'),
+    'simulators:',
+    listBlock(input.simulators, 'Gazebo'),
+    `source_url: "${escYaml(input.sourceUrl)}"`,
+    'schema: "sarisa-robotics-card/v1"',
+    '---'
+  ].join('\n');
+}

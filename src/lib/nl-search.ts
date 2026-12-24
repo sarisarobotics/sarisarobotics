@@ -43,6 +43,7 @@ const LANGUAGE_PATTERNS: Array<{ pattern: RegExp; lang: string }> = [
 ];
 
 const ROS_PATTERNS: Array<{ pattern: RegExp; distro: string }> = [
+  { pattern: /\blyrical\b/i, distro: 'Lyrical' },
   { pattern: /\bhumbles?\b/i, distro: 'Humble' },
   { pattern: /\bjazzy\b/i, distro: 'Jazzy' },
   { pattern: /\bkilted\b/i, distro: 'Kilted' },
@@ -223,4 +224,95 @@ export function runNaturalLanguageSearch(
     : filterAndSortResources(resources, { domain: parsed.extractedFilters.domain });
 
   return { parsed, results: fallbackPool, relaxedFallbackUsed };
+}
+
+export interface LayeredNlGroup {
+  key: 'sensors' | 'localisation' | 'navigation' | 'simulation';
+  label: string;
+  primary: RoboticsResource | null;
+  reason: string;
+  alternatives: RoboticsResource[];
+}
+
+export function groupNlResultsByLayer(
+  results: RoboticsResource[],
+  parsed: ParsedNaturalQuery
+): LayeredNlGroup[] {
+  const layers: Record<LayeredNlGroup['key'], RoboticsResource[]> = {
+    sensors: [],
+    localisation: [],
+    navigation: [],
+    simulation: []
+  };
+
+  for (const r of results) {
+    if (
+      r.resource_type === 'sensor' ||
+      r.resource_type === 'hardware' ||
+      r.primary_domain === 'hardware_sensors'
+    ) {
+      layers.sensors.push(r);
+    } else if (
+      r.primary_domain === 'simulation' ||
+      r.resource_type === 'simulator'
+    ) {
+      layers.simulation.push(r);
+    } else if (
+      r.primary_domain === 'ai_perception' ||
+      r.tags.some((t) => ['slam', 'vio', 'odometry', 'localization', 'ekf', 'kalibr'].includes(t))
+    ) {
+      layers.localisation.push(r);
+    } else {
+      layers.navigation.push(r);
+    }
+  }
+
+  // Preserve relevance order computed by runNaturalLanguageSearch (keyword fit + upstream adoption)
+  const s = layers.sensors;
+  const l = layers.localisation;
+  const n = layers.navigation;
+  const g = layers.simulation;
+
+  const distroNote = parsed.extractedFilters.rosDistro
+    ? `verified for ROS 2 ${parsed.extractedFilters.rosDistro}`
+    : 'verified upstream stack';
+
+  return [
+    {
+      key: 'sensors',
+      label: 'Sensors',
+      primary: s[0] || null,
+      reason: s[0]
+        ? `Primary hardware/driver choice (${s[0].license_spdx || 'Check license'}, ${distroNote}).`
+        : 'No sensor driver matched these exact query terms directly.',
+      alternatives: s.slice(1, 4)
+    },
+    {
+      key: 'localisation',
+      label: 'Localisation',
+      primary: l[0] || null,
+      reason: l[0]
+        ? `Top state-estimation / SLAM package (${l[0].license_spdx || 'Check license'}, ${distroNote}).`
+        : 'Add a SLAM/EKF keyword to narrow pose estimation.',
+      alternatives: l.slice(1, 4)
+    },
+    {
+      key: 'navigation',
+      label: 'Navigation',
+      primary: n[0] || null,
+      reason: n[0]
+        ? `Primary autonomy/motion controller (${n[0].license_spdx || 'Check license'}, ${distroNote}).`
+        : 'No planner/controller matched these constraints.',
+      alternatives: n.slice(1, 4)
+    },
+    {
+      key: 'simulation',
+      label: 'Simulation',
+      primary: g[0] || null,
+      reason: g[0]
+        ? `Recommended simulation environment (${g[0].license_spdx || 'Check license'}, ${distroNote}).`
+        : 'Pick Gazebo, MuJoCo, or Isaac Sim from the simulator catalog.',
+      alternatives: g.slice(1, 4)
+    }
+  ];
 }

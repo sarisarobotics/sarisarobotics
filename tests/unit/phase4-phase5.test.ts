@@ -71,8 +71,8 @@ describe('Phase 5: Technology Compatibility & Complementary Stacks', () => {
 
 describe('Phase 5: Grounded AI-Assisted Briefs & Learning Roadmaps', () => {
   it('generates resource explanation strictly labeled separately from verified metadata', () => {
-    const pixhawk = VERIFIED_RESOURCES.find((r) => r.slug === 'pixhawk-hardware')!;
-    const brief = synthesizeDeterministicBrief(pixhawk, VERIFIED_RESOURCES);
+    const unverified = VERIFIED_RESOURCES.find((r) => r.slug === 'articulated-robotics')!;
+    const brief = synthesizeDeterministicBrief(unverified, VERIFIED_RESOURCES);
     expect(brief.sourceLabel).toContain('Generated Engineering Summary');
     expect(brief.integrationCaveats.some((c) => c.includes('No explicit LICENSE'))).toBe(true);
   });

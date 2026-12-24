@@ -25,7 +25,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       deliverable: 'A reproducible colcon workspace launching robot_state_publisher, teleop_twist_keyboard, and verified map -> odom -> base_link frames.',
       verification_criteria: [
         'ros2 run tf2_tools view_frames outputs zero broken parent-child links',
-        'All moving links use valid diagonal <inertial> tensors verified in INST-02'
+        'All moving links use valid diagonal <inertial> tensors checked in Workbench URDF Inertia'
       ]
     }
   },
@@ -52,7 +52,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       title: 'Project: Closed-Loop Gazebo Nav2 SLAM Warehouse Mission',
       deliverable: 'Autonomous multi-waypoint navigation stack fusing EKF odometry and SLAM Toolbox without corner clipping.',
       verification_criteria: [
-        'Wheel saturation remains <= 85% via INST-04 diff_drive_controller YAML',
+        'Wheel saturation remains <= 85% via Workbench Diff-Drive Kinematics YAML',
         'Goal tolerances (< 0.15 m) succeed across 3 consecutive seeded Gazebo obstacle runs'
       ]
     }
@@ -80,7 +80,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       title: 'Project: PX4 uXRCE-DDS Gazebo Offboard Box Trajectory & Failsafe',
       deliverable: 'Python/C++ ROS 2 offboard node commanding 5m square hover and clean auto-land via MicroXRCEAgent.',
       verification_criteria: [
-        'Thrust-to-weight >= 2.0:1 and hover margin verified via INST-05',
+        'Thrust-to-weight >= 2.0:1 and hover margin verified via Workbench UAV Thrust tool',
         'Zero altitude sign inversion on NED <-> ENU conversion checked in PlotJuggler .ulg logs'
       ]
     }
@@ -108,7 +108,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       deliverable: 'MCAP/bag benchmark harness comparing OpenVINS or KISS-ICP trajectory RMSE against Vicon ground truth.',
       verification_criteria: [
         'Camera-IMU time offset td converged with reprojection error < 0.3 px',
-        'Uncompressed sensor MCAP bitrate <= 70% of storage I/O ceiling via INST-03'
+        'Uncompressed sensor MCAP bitrate <= 70% of storage I/O ceiling via Workbench Sensor Sizing'
       ]
     }
   },
@@ -134,7 +134,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       title: 'Project: Deterministic URDF World & Headless CI Regression Runner',
       deliverable: 'Reproducible Gazebo or MuJoCo scenario with zero contact NaNs and automated spawn/step sanity tests.',
       verification_criteria: [
-        'All moving links respect diagonal inertia triangle inequality via INST-02',
+        'All moving links respect diagonal inertia triangle inequality via Workbench URDF tool',
         'Sim step real-time factor (RTF) stays >= 0.85x under full sensor streaming'
       ]
     }
@@ -162,7 +162,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       deliverable: 'ROS 2 C++/Python node clustering RGB-D clouds with Open3D and publishing 6-DOF object poses at >= 15 Hz.',
       verification_criteria: [
         'Voxel + RANSAC plane filtering keeps per-frame latency < 45 ms on CPU/Jetson',
-        'Verified camera link bandwidth within USB-3 budget via INST-03'
+        'Verified camera link bandwidth within USB-3 budget via Workbench Sensor Sizing'
       ]
     }
   },
@@ -189,7 +189,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       deliverable: '50-episode LeRobot dataset plus trained ACT/VLA checkpoint evaluated on randomized pick-and-place poses.',
       verification_criteria: [
         'Camera and joint timestamps synchronized within < 10 ms jitter',
-        'Published Hub Card YAML passes INST-06 compliance checks'
+        'Published Hub Card YAML passes Workbench Card Builder checks'
       ]
     }
   }
@@ -215,6 +215,12 @@ export const ENGINEERING_GUIDES: EngineeringGuide[] = [
     content_markdown: `## Why Coordinate Conventions Decide Autonomy Reliability
 
 Most early mobile-robot failures stem not from broken planners, but from mismatched coordinate frames or incompatible DDS Quality-of-Service (QoS) policies.
+
+### ROS 2 Distributions & Support Windows (from ROS Releases)
+- **Lyrical Luth (May 22, 2026 – May 2031 LTS):** Current Ubuntu 26.04 LTS baseline; verify per-package availability in \`rosdistro\` before migrating production stacks.
+- **Jazzy Jalisco (May 23, 2024 – May 2029 LTS):** Recommended Ubuntu 24.04 production LTS with full Gazebo Harmonic and MoveIt 2 support.
+- **Humble Hawksbill (May 23, 2022 – May 2027 LTS):** Widely deployed Ubuntu 22.04 LTS ending May 2027; plan migrations to Jazzy or Lyrical.
+- **Kilted Kaiju (May 2025 – Nov 2026) & Foxy Fitzroy (Ended Jun 2023):** Standard/earlier releases that have reached end-of-life.
 
 ### Canonical Ground Robot Frame Chain (REP-103 & REP-105)
 - **X-forward, Y-left, Z-up (ENU / right-handed)** for ground robots.
@@ -306,6 +312,9 @@ The flight controller (PX4 / ArduPilot) owns low-level attitude, rate loops, mot
 - **ROS 2 (REP-103)**: World frame is **ENU** (East-North-Up); body frame is **FLU** (Forward-Left-Up).
 - Mixing up sign conventions on Z or Yaw produces immediate climb/flip hazards on takeoff. Always wrap conversions in a tested, unit-verified transform helper and verify in SITL first.
 
+### uXRCE-DDS Topic & Setpoint Contracts
+- **\`/fmu/in/trajectory_setpoint\` (\`TrajectorySetpoint.msg\`)**: Expects NED \`position[3]\`, \`velocity[3]\`, \`acceleration[3]\`, scalar \`yaw\` (radians), and \`yawspeed\` — never attitude quaternions. Direct quaternion orientation control uses \`VehicleAttitudeSetpoint\` (\`/fmu/in/vehicle_attitude_setpoint\`).
+
 ### Choosing uXRCE-DDS vs MAVSDK vs MAVROS
 - **uXRCE-DDS** (\`px4_msgs\`): Lowest latency native ROS 2 bridge for modern PX4 companion autonomy.
 - **MAVSDK**: Clean C++/Python/async API when you don't need full ROS 2 middleware.
@@ -334,7 +343,7 @@ Flying without GNSS requires deterministic sensor timestamps and tight state-cov
 ### Critical Pipeline Stages
 1. **Hardware Timestamp Sync**: Use hardware trigger/strobe between global-shutter stereo cameras and the IMU wherever possible; rolling-shutter USB webcams fail under aggressive drone angular rates.
 2. **External Vision Fusion (\`EKF2_EV_CTRL\`)**: Feed VIO pose/velocity into PX4 EKF2 while checking innovation gates before switching into Position/Offboard mode.
-3. **Local Trajectory Replanning**: Use gradient-free or ESDF-free planners like **EGO-Planner-v2** fed by depth cameras to generate dynamically feasible smooth trajectories.`
+3. **Local Trajectory Replanning**: Use ESDF-free gradient-based B-spline / MINCO planners like **EGO-Planner** and **EGO-Planner-v2** fed by depth cameras to generate dynamically feasible smooth trajectories.`
   },
   {
     id: 'guide-vio-calibration',
@@ -469,7 +478,7 @@ Modern visuomotor policies (ACT, Diffusion Policy, Octo, OpenVLA) fail most ofte
     slug: 'px4-ros2-gazebo-sitl-reproducible-workflow',
     title: 'PX4 + Gazebo + ROS 2 uXRCE-DDS Reproducible SITL Workflow',
     summary:
-      'Step-by-step reproducible container/host workflow launching PX4 v1.15 Gazebo SITL, MicroXRCEAgent, and offboard ROS 2 trajectory nodes with telemetry verification.',
+      'Step-by-step reproducible container/host workflow launching current PX4 Gazebo SITL (v1.15+ through v1.18), MicroXRCEAgent, and offboard ROS 2 trajectory nodes with telemetry verification.',
     domain: 'aerial_robotics',
     difficulty_level: 'intermediate',
     estimated_minutes: 25,
@@ -495,7 +504,7 @@ MicroXRCEAgent udp4 -p 8888
 
 ### 2. Verify Topics & Send ENU/NED Offboard Heartbeat
 - Check active PX4 topics: \`ros2 topic list | grep /fmu\`
-- Confirm thrust margin and endurance budget in **SARISA Workbench INST-05** and verify NED↔ENU frame signs with \`?preset=ned-enu\` in **INST-01**.
+- Confirm thrust margin and endurance budget in **SARISA Workbench UAV Thrust & Flight** and verify NED↔ENU frame signs with \`?preset=ned-enu\` in **Quaternion Converter**.
 - Record every test flight \`.ulg\` and inspect attitude tracking in **PlotJuggler**.`
   },
   {
@@ -526,7 +535,7 @@ ros2 launch nav2_bringup tb4_simulation_launch.py headless:=False
 
 ### Engineering Verification Checklist
 1. Confirm \`use_sim_time: true\` across every ROS 2 node (\`ros2 param get /bt_navigator use_sim_time\`).
-2. Match URDF \`wheel_radius\` and \`wheel_separation\` exactly with generated **INST-04 Diff-Drive Kinematics** YAML.
+2. Match URDF \`wheel_radius\` and \`wheel_separation\` exactly with generated **Diff-Drive Kinematics** YAML.
 3. Verify \`odom -> base_link\` smoothness during fast in-place turns before grading full waypoint navigation.`
   },
   {
@@ -550,7 +559,7 @@ ros2 launch nav2_bringup tb4_simulation_launch.py headless:=False
 Policies trained purely inside an uncalibrated simulator fail on physical hardware when joint damping, camera latency, or link inertias diverge.
 
 ### Mandatory Reproducibility Checks
-1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **INST-02 URDF Inertia** rather than accepting CAD default \`1e-6\` diagonals.
+1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **Workbench URDF Inertia** rather than accepting CAD default \`1e-6\` diagonals.
 2. **Control Period Locking**: Match simulated rollout step intervals (\`dt = 0.02s\` / 50 Hz) to real actuator servo bus polling rates (\`DynamixelSDK\` SyncRead/Write).
 3. **Cross-Engine Verification**: Export MJCF assets from **MuJoCo Menagerie** to compare Isaac Lab training runs against MuJoCo CPU ground-truth physics before bench deployment.`
   }

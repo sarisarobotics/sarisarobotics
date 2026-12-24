@@ -1,16 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
-import { getPublishedResources } from '../services/catalog';
+import { filterResourcesByCategorySlug, getPublishedResources } from '../services/catalog';
 
 const all = await getPublishedResources();
-const scoped = all.filter(
-  (r) =>
-    r.resource_type === 'software' ||
-    r.resource_type === 'framework' ||
-    r.resource_type === 'library' ||
-    r.categories.includes('software')
-);
+const scoped = filterResourcesByCategorySlug(all, 'software');
 ---
 
 <BaseLayout

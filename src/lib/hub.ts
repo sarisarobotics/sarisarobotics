@@ -22,48 +22,69 @@ export const HUB_BUCKETS: HubBucketMeta[] = [
     label: 'VLA & Robot AI Models',
     shortLabel: 'Models & VLA',
     description: 'Vision-language-action policies, imitation learning, 3D vision, and RL.',
-    href: '/ai-robotics'
+    href: '/ai-robotics/'
   },
   {
     id: 'robots',
     label: 'Open Robot Systems',
     shortLabel: 'Robot Systems',
     description: 'Full mobile, manipulator, quadruped, UAV, and rover hardware-software stacks.',
-    href: '/projects'
+    href: '/projects/'
   },
   {
     id: 'packages',
     label: 'ROS 2 & Control Packages',
     shortLabel: 'Packages & SDKs',
     description: 'Navigation, kinematics, flight controllers, middleware, and VIO/SLAM stacks.',
-    href: '/software'
+    href: '/software/'
   },
   {
     id: 'simulators',
     label: 'Simulators & Spaces',
     shortLabel: 'Simulators',
     description: 'Physics engines, GPU RL trainers, SITL drone worlds, and digital twins.',
-    href: '/simulators'
+    href: '/simulators/'
   },
   {
     id: 'datasets',
     label: 'Robotics Datasets',
     shortLabel: 'Datasets',
     description: 'Cross-embodiment manipulation, LiDAR/vision driving, and SLAM benchmarks.',
-    href: '/datasets'
+    href: '/datasets/'
   },
   {
     id: 'hardware',
     label: 'Sensors & Hardware',
     shortLabel: 'Hardware',
     description: 'LiDAR, stereo/depth cameras, autopilots, actuators, and edge compute modules.',
-    href: '/hardware'
+    href: '/hardware/'
   }
 ];
 
+export function getPublisherInfo(resource: RoboticsResource): { name: string; url: string } {
+  if (resource.github_owner && resource.github_url) {
+    return {
+      name: resource.publisher_name || resource.github_owner,
+      url: resource.publisher_url || `https://github.com/${resource.github_owner}`
+    };
+  }
+  if (resource.publisher_name) {
+    return {
+      name: resource.publisher_name,
+      url: resource.publisher_url || resource.source_url
+    };
+  }
+  try {
+    const host = new URL(resource.source_url).hostname.replace(/^www\./, '');
+    return { name: host, url: resource.source_url };
+  } catch {
+    return { name: 'Official Publisher', url: resource.source_url };
+  }
+}
+
 /**
- * Computes canonical Hugging Face-style Hub identifier (namespace/repo).
- * Preserves authentic GitHub owner/repo or Hugging Face Hub path when known.
+ * Computes canonical source identifier (owner/repo or official publisher domain).
+ * Never synthesizes sarisarobotics/ ownership for external upstream projects.
  */
 export function getHubId(resource: RoboticsResource): string {
   if (resource.github_owner && resource.github_repo) {
@@ -77,7 +98,15 @@ export function getHubId(resource: RoboticsResource): string {
     return hfMatch[1];
   }
 
-  return `sarisarobotics/${resource.slug}`;
+  if (resource.publisher_name) {
+    return resource.publisher_name;
+  }
+
+  try {
+    return new URL(resource.source_url).hostname.replace(/^www\./, '');
+  } catch {
+    return resource.source_url;
+  }
 }
 
 /**

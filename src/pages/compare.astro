@@ -2,28 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectComparator from '../components/discovery/ProjectComparator';
 import { getPublishedResources } from '../services/catalog';
+import { stripHeavyResourceFields } from '../lib/search';
 
-const resources = await getPublishedResources();
+const resources = (await getPublishedResources()).map(stripHeavyResourceFields);
 ---
 
 <BaseLayout
-  title="Compare Robotics Technologies"
-  description="Side-by-side comparison of open-source robotics frameworks, simulators, flight stacks, VIO/SLAM libraries, and hardware across verified metadata."
-  canonicalPath="/compare"
+  title="Compare Robotics Stacks"
+  description="Compare up to four verified robotics stacks side-by-side across license classification, ROS support, languages, simulators, and hardware requirements."
+  canonicalPath="/compare/"
 >
-  <section class="sr-grid-light border-b border-stone-300">
-    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-bold uppercase tracking-wider text-[#c2410c]">Technical Tradeoff Analysis</p>
-      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
-        Robotics Project &amp; Stack Comparator
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+    <div class="sr-container">
+      <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        Compare Stacks
       </h1>
-      <p class="mt-2 max-w-3xl text-sm sm:text-base text-slate-700">
-        Compare up to four verified robotics resources side-by-side across languages, ROS distributions, simulators, hardware requirements, maintenance status, and verified licenses.
+      <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Evaluate up to four robotics stacks side-by-side with sticky names, diff filtering, and verified upstream metadata.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <ProjectComparator client:load allResources={resources} />
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <ProjectComparator client:load allResources={resources} />
+    </div>
   </section>
 </BaseLayout>

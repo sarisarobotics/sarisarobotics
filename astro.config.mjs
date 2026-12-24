@@ -9,6 +9,7 @@ const siteUrl = process.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev
 export default defineConfig({
   site: siteUrl,
   output: 'static',
+  trailingSlash: 'always',
   integrations: [
     react(),
     sitemap({

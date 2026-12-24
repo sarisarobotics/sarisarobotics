@@ -20,105 +20,157 @@ interface Props {
 
 const { arch, allResources } = Astro.props;
 const resourceMap = new Map(allResources.map((r) => [r.slug, r]));
-const allReferenced = Array.from(
-  new Set(arch.layers.flatMap((l) => l.resource_slugs))
-)
+const allReferenced = Array.from(new Set(arch.layers.flatMap((l) => l.resource_slugs)))
   .map((s) => resourceMap.get(s))
   .filter((r): r is NonNullable<typeof r> => Boolean(r));
+const archJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: arch.title,
+  description: arch.summary,
+  url: `https://sarisarobotics.pages.dev/architectures/${arch.slug}/`,
+  author: { '@type': 'Person', name: 'Sarisa Sai Dinesh' }
+};
 ---
 
 <BaseLayout
-  title={`${arch.code}: ${arch.title}`}
+  title={arch.title}
   description={arch.summary}
-  canonicalPath={`/architectures/${arch.slug}`}
+  canonicalPath={`/architectures/${arch.slug}/`}
+  ogType="article"
+  jsonLd={archJsonLd}
 >
-  <section class="sr-grid-light border-b border-stone-300">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-xs text-slate-500">
-        <a href="/" class="hover:text-navy-950">Home</a>
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+    <div class="sr-container">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+        <a href="/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Home</a>
         <span>/</span>
-        <a href="/architectures" class="hover:text-navy-950">Architectures</a>
+        <a href="/architectures/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Architectures</a>
         <span>/</span>
-        <span class="font-medium text-navy-950">{arch.code}</span>
+        <span class="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{DOMAIN_LABELS[arch.domain]}</span>
       </nav>
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 font-bold text-white">{arch.code}</span>
-        <span class="font-semibold text-slate-600">{DOMAIN_LABELS[arch.domain]}</span>
-        <span class="rounded-[3px] border border-stone-300 bg-white px-2 py-0.5">{arch.ros_distro}</span>
+
+      <div class="flex flex-wrap items-center gap-2 text-[13px] font-medium">
+        <span class="rounded-full bg-[#E6F2FF] px-3 py-1 text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+          {DOMAIN_LABELS[arch.domain]}
+        </span>
+        <span class="rounded-full bg-[#F5F5F7] px-3 py-1 text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">
+          {arch.ros_distro}
+        </span>
       </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">{arch.title}</h1>
-      <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-slate-700">{arch.summary}</p>
-      <div class="mt-5 flex flex-wrap gap-2.5">
+
+      <h1 class="mt-4 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        {arch.title}
+      </h1>
+      <p class="mt-4 max-w-3xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        {arch.summary}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
         <a
-          href={`/compare?items=${encodeURIComponent(arch.compare_slugs.join(','))}`}
-          class="rounded-[4px] bg-navy-950 px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-[#c2410c]"
+          href={`/compare/?items=${encodeURIComponent(arch.compare_slugs.join(','))}`}
+          class="sr-btn-primary"
         >
           Compare Core Stack &rarr;
         </a>
-        <a
-          href={arch.workbench_tool_href}
-          class="rounded-[4px] border border-stone-300 bg-white px-4 py-2 font-mono text-xs font-semibold text-navy-950 hover:border-[#c2410c]"
-        >
+        <a href={arch.workbench_tool_href} class="sr-btn-secondary">
           {arch.workbench_tool_label}
         </a>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-    <div class="grid gap-4 md:grid-cols-2">
-      <div class="sr-card p-5">
-        <div class="font-mono text-[11px] font-bold uppercase text-[#c2410c]">Coordinate Transform Tree</div>
-        <p class="mt-1.5 font-mono text-xs text-navy-950 break-words">{arch.frame_chain}</p>
-      </div>
-      <div class="sr-card p-5">
-        <div class="font-mono text-[11px] font-bold uppercase text-[#c2410c]">Target Hardware &amp; Compute Profile</div>
-        <p class="mt-1.5 text-xs sm:text-sm text-navy-950">{arch.compute_profile}</p>
-      </div>
-    </div>
+  <!-- 1. Visual System Pipeline Diagram First -->
+  <section class="sr-section sr-surface">
+    <div class="sr-container space-y-8">
+      <div class="sr-card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            System Pipeline &amp; Dataflow
+          </h2>
+          <code class="text-[12px] text-[#0066CC] dark:text-[#2997FF]">{arch.frame_chain}</code>
+        </div>
 
-    <div class="space-y-4">
-      <h2 class="text-xl font-bold text-navy-950">System Architecture Layers &amp; Topics</h2>
-      <div class="grid gap-4 md:grid-cols-2">
-        {arch.layers.map((layer) => (
-          <section class="sr-card p-5 space-y-3">
-            <div>
-              <div class="font-mono text-[11px] font-bold uppercase text-[#c2410c]">{layer.layer}</div>
-              <p class="mt-1 text-sm font-semibold text-navy-950">{layer.role}</p>
-              <p class="mt-1 rounded-[3px] border border-stone-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700">
+        <ol class="mt-6 grid gap-4 md:grid-cols-4">
+          {arch.layers.map((layer, index) => (
+            <li class="relative rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+              <span class="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">
+                Stage {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-1 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {layer.layer}
+              </h3>
+              <p class="mt-1.5 text-[13px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {layer.role}
+              </p>
+              <p class="mt-3 rounded-lg bg-white px-2.5 py-1.5 font-mono text-[12px] text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] break-words">
                 {layer.interfaces}
               </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              {layer.resource_slugs.map((slug) => {
-                const res = resourceMap.get(slug);
-                return res ? (
-                  <a
-                    href={`/resources/${res.slug}`}
-                    class="rounded-[3px] border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-navy-950 hover:border-[#c2410c] hover:text-[#c2410c]"
-                  >
-                    {res.title} &rarr;
-                  </a>
-                ) : null;
-              })}
-            </div>
-          </section>
-        ))}
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-6 grid gap-4 border-t border-black/[0.06] pt-6 dark:border-white/[0.08] md:grid-cols-2">
+          <div>
+            <p class="text-[13px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">Coordinate Transform Chain</p>
+            <p class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7] break-words">{arch.frame_chain}</p>
+          </div>
+          <div>
+            <p class="text-[13px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">Target Compute &amp; Hardware</p>
+            <p class="mt-1 text-[14px] text-[#1D1D1F] dark:text-[#F5F5F7]">{arch.compute_profile}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Layer Packages & Bring-Up Steps -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="sr-card p-6 sm:p-8 lg:col-span-6">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Bring-Up &amp; Validation Sequence
+          </h2>
+          <ol class="mt-4 list-decimal pl-5 space-y-3 text-[15px] leading-[1.55] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {arch.reproducible_steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="sr-card p-6 sm:p-8 lg:col-span-6">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Packages Per Stage
+          </h2>
+          <div class="mt-4 space-y-4">
+            {arch.layers.map((layer) => (
+              <div>
+                <p class="text-[13px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">{layer.layer}</p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {layer.resource_slugs.map((slug) => {
+                    const res = resourceMap.get(slug);
+                    return res ? (
+                      <a
+                        href={`/resources/${res.slug}/`}
+                        class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
+                      >
+                        {res.title} &rarr;
+                      </a>
+                    ) : null;
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="sr-card p-6 space-y-3">
-      <h2 class="text-lg font-bold text-navy-950">Reproducible Bringing-Up &amp; Validation Sequence</h2>
-      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700">
-        {arch.reproducible_steps.map((step) => (
-          <li>{step}</li>
-        ))}
-      </ol>
-    </div>
-
-    <div>
-      <h2 class="text-xl font-bold text-navy-950 mb-4">Verified Stack Cards in This Architecture ({allReferenced.length})</h2>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <!-- 3. Verified Referenced Packages -->
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+        Included stack cards ({allReferenced.length})
+      </h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {allReferenced.map((r) => (
           <ResourceCard resource={r} />
         ))}

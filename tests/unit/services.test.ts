@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import {
   computePlatformMetrics,
+  filterResourcesByCategorySlug,
   getCategories,
   getCollections,
   getEngineeringGuides,
@@ -30,7 +31,14 @@ describe('Catalog Service Layer', () => {
 
     const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);
     expect(metrics.totalResources).toBe(90);
-    expect(metrics.verifiedOpenSourceCount).toBeGreaterThan(55);
+    expect(
+      metrics.verifiedOpenSourceCount +
+        metrics.openContentCount +
+        metrics.restrictedCount +
+        metrics.notVerifiedCount
+    ).toBe(90);
+    expect(filterResourcesByCategorySlug(resources, 'projects').length).toBeGreaterThan(0);
+    expect(filterResourcesByCategorySlug(resources, 'simulators').length).toBeGreaterThan(0);
 
     const px4 = await getResourceBySlug('px4-autopilot');
     expect(px4?.title).toBe('PX4 Autopilot');

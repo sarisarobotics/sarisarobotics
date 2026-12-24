@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LicenseBadge from '../../components/ui/LicenseBadge.astro';
 import ResourceCard from '../../components/ui/ResourceCard.astro';
 import BookmarkButton from '../../components/community/BookmarkButton';
-import ResourceAssistantPanel from '../../components/discovery/ResourceAssistantPanel';
 import ResourceHubCardPanel from '../../components/resources/ResourceHubCardPanel';
-import { getHubId } from '../../lib/hub';
+import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
+import { getHubId, getPublisherInfo } from '../../lib/hub';
 import { getVerificationEvidence } from '../../lib/verification';
 import { getPublishedResources } from '../../services/catalog';
 import { findComplementaryResources } from '../../lib/compatibility';
@@ -32,11 +32,13 @@ interface Props {
 
 const { resource, allResources } = Astro.props;
 const hubId = getHubId(resource);
+const publisher = getPublisherInfo(resource);
 const evidence = getVerificationEvidence(resource);
-const similarResources = findSimilarResources(resource, allResources, 4);
-const complementaryResources = findComplementaryResources(resource, allResources, 4);
+const complementaryResources = findComplementaryResources(resource, allResources, 3);
+const excludeSlugs = new Set(complementaryResources.map((c) => c.slug));
+const similarResources = findSimilarResources(resource, allResources, 3, excludeSlugs);
 
-const fmtDate = (iso: string | null) => {
+const fmtDate = (iso: string | null | undefined) => {
   if (!iso) return 'Not available';
   return new Date(iso).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -45,451 +47,410 @@ const fmtDate = (iso: string | null) => {
   });
 };
 
+const rosSummary =
+  resource.supported_ros_distributions.length > 0
+    ? `${resource.supported_ros_distributions.join(', ')}${
+        resource.ros_support_tier && resource.ros_support_tier !== 'not_applicable'
+          ? ` (${ROS_SUPPORT_TIER_LABELS[resource.ros_support_tier]})`
+          : ''
+      }`
+    : 'Engine / Standalone';
+
+const hardwareSummary =
+  resource.hardware_requirements.length > 0
+    ? resource.hardware_requirements.slice(0, 2).join(', ')
+    : 'Standard workstation';
+
+const updatedSummary = resource.latest_repository_update
+  ? fmtDate(resource.latest_repository_update)
+  : fmtDate(resource.metadata_checked_at);
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': resource.resource_type === 'dataset' ? 'Dataset' : 'SoftwareApplication',
   name: resource.title,
   description: resource.short_description,
-  url: `https://sarisarobotics.pages.dev/resources/${resource.slug}`,
-  codeRepository: resource.github_url || undefined,
-  license: resource.license_url || undefined,
+  url: `https://sarisarobotics.pages.dev/resources/${resource.slug}/`,
   applicationCategory: DOMAIN_LABELS[resource.primary_domain],
   operatingSystem:
     resource.supported_operating_systems.length > 0
       ? resource.supported_operating_systems.join(', ')
-      : undefined
+      : undefined,
+  codeRepository: resource.github_url || undefined,
+  license: resource.license_url || undefined,
+  creator: {
+    '@type': 'Organization',
+    name: publisher.name,
+    url: publisher.url
+  }
 };
 ---
 
 <BaseLayout
   title={resource.title}
   description={resource.short_description}
-  canonicalPath={`/resources/${resource.slug}`}
+  canonicalPath={`/resources/${resource.slug}/`}
   ogType="article"
   jsonLd={jsonLd}
 >
-  <!-- Breadcrumb & Header -->
-  <section class="sr-grid-light border-b border-stone-300">
-    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <a href="/" class="hover:text-navy-900">Home</a>
+  <!-- Hero: Title, One Line, Get started, 4 Key Facts -->
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+    <div class="sr-container">
+      <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+        <a href="/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Home</a>
         <span>/</span>
-        <a href="/explore" class="hover:text-navy-900">Explore</a>
+        <a href="/explore/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Explore</a>
         <span>/</span>
-        <a href={`/explore?domain=${resource.primary_domain}`} class="hover:text-navy-900">
-          {DOMAIN_LABELS[resource.primary_domain]}
-        </a>
-        <span>/</span>
-        <span class="font-medium text-navy-900">{resource.title}</span>
+        <span class="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{resource.title}</span>
       </nav>
 
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div class="max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="rounded-[3px] bg-[#c2410c] px-2.5 py-1 font-mono font-semibold text-white">
-              {hubId}
-            </span>
-            <span class="rounded-[3px] bg-navy-950 px-2.5 py-1 font-mono font-semibold text-white">
-              {RESOURCE_TYPE_LABELS[resource.resource_type]}
-            </span>
-            <span class="rounded-[3px] border border-stone-300 bg-white px-2.5 py-1 font-medium text-slate-700">
-              {DOMAIN_LABELS[resource.primary_domain]}
-            </span>
-            <span class="rounded-[3px] border border-stone-300 bg-white px-2.5 py-1 font-mono text-slate-700 capitalize">
-              {DIFFICULTY_LABELS[resource.difficulty_level]}
-            </span>
-            <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} />
-          </div>
+      <div class="flex flex-wrap items-center gap-2.5 text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+        <span>{RESOURCE_TYPE_LABELS[resource.resource_type]}</span>
+        <span>&middot;</span>
+        <span>{DOMAIN_LABELS[resource.primary_domain]}</span>
+        <span>&middot;</span>
+        <span>{DIFFICULTY_LABELS[resource.difficulty_level]}</span>
+        <span>&middot;</span>
+        <a
+          href={publisher.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
+        >
+          {publisher.name} &nearr;
+        </a>
+      </div>
 
-          <h1 class="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-            {resource.title}
-          </h1>
-          <p class="mt-3 text-lg leading-relaxed text-slate-600">
-            {resource.short_description}
-          </p>
+      <h1 class="mt-3 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        {resource.title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        {resource.short_description}
+      </p>
 
-          <div class="mt-4 flex flex-wrap gap-1.5">
-            {resource.tags.map((tag) => (
-              <a
-                href={`/explore?tag=${encodeURIComponent(tag)}`}
-                class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-800"
-              >
-                #{tag}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Primary Action Buttons -->
-        <div class="flex flex-wrap gap-2.5 lg:flex-col lg:min-w-60">
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#install" class="sr-btn-primary">
+          Get started &rarr;
+        </a>
+        {resource.github_url && (
           <a
-            href={resource.source_url}
+            href={resource.github_url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-[4px] bg-navy-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c2410c] transition-colors"
+            class="sr-btn-secondary"
           >
-            Official Source &rarr;
+            GitHub Source &nearr;
           </a>
-          {resource.github_url && (
-            <a
-              href={resource.github_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 hover:border-navy-950 transition-colors"
-            >
-              View GitHub Repository
-            </a>
-          )}
-          {resource.documentation_url && (
-            <a
-              href={resource.documentation_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-orange-300 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-950 hover:bg-orange-100 transition-colors"
-            >
-              Read Documentation
-            </a>
-          )}
-          {resource.demo_url && (
-            <a
-              href={resource.demo_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-            >
-              Interactive Demo
-            </a>
-          )}
-          <BookmarkButton client:load resourceSlug={resource.slug} resourceTitle={resource.title} />
-          <a
-            href={`/compare?items=${encodeURIComponent(resource.slug)}`}
-            class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-[#c2410c] transition-colors"
-          >
-            Compare Side-by-Side &rarr;
-          </a>
-        </div>
+        )}
+        <BookmarkButton client:load resourceSlug={resource.slug} resourceTitle={resource.title} />
+        <a href={`/compare/?items=${encodeURIComponent(resource.slug)}`} class="sr-btn-secondary">
+          Compare
+        </a>
       </div>
+
+      <!-- 4 Key Facts Strip -->
+      <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F]">
+          <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">License</dt>
+          <dd class="mt-2">
+            <LicenseBadge
+              status={resource.license_verification_status}
+              spdx={resource.license_spdx}
+              licenseScope={resource.license_scope}
+            />
+          </dd>
+        </div>
+
+        <div class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F]">
+          <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">ROS Support</dt>
+          <dd class="mt-2 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{rosSummary}</dd>
+        </div>
+
+        <div class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F]">
+          <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Hardware</dt>
+          <dd class="mt-2 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-2">{hardwareSummary}</dd>
+        </div>
+
+        <div class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F]">
+          <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Updated</dt>
+          <dd class="mt-2 font-mono text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{updatedSummary}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- Main Content + Structured Technical Sidebar -->
-  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <div class="grid gap-8 lg:grid-cols-12">
-      <!-- Left 8 columns: Hub Quick Use Card, Overview, What it does, Main Features, Technical Matrix, Installation, License -->
-      <div class="lg:col-span-8 space-y-6">
+  <!-- Install, Features & Evidence -->
+  <section id="install" class="sr-section sr-surface">
+    <div class="sr-container space-y-8">
+      <!-- 1. Install -->
+      <div class="space-y-4">
+        <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Install
+        </h2>
         <ResourceHubCardPanel client:load resource={resource} />
-
-        <div class="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 class="text-lg font-bold text-navy-900">Technical Overview</h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-700">{resource.full_description}</p>
-
-          <h3 class="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">What It Does</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-700">
-            {resource.what_it_does || 'Not separately specified — refer to official documentation.'}
+        <div class="sr-card p-6 sm:p-7 space-y-3">
+          <p class="text-[15px] leading-[1.55] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {resource.installation_notes || 'Follow the official repository documentation for platform-specific setup.'}
           </p>
-
-          <h3 class="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">Main Capabilities &amp; Features</h3>
-          {resource.main_features.length > 0 ? (
-            <ul class="mt-2.5 space-y-2 text-sm text-slate-700">
-              {resource.main_features.map((feat) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true"></span>
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p class="mt-2 text-sm text-slate-500">Feature breakdown unavailable.</p>
-          )}
-        </div>
-
-        <!-- Engineering Specifications Grid -->
-        <div class="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 class="text-lg font-bold text-navy-900">Engineering Compatibility &amp; Requirements</h2>
-          <dl class="mt-4 grid gap-5 sm:grid-cols-2 text-sm">
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Programming Languages</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.programming_languages.length > 0 ? resource.programming_languages.join(', ') : 'Not specified'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Frameworks &amp; Stacks</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.frameworks.length > 0 ? resource.frameworks.join(', ') : 'Standalone / Not specified'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Core Dependencies</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.dependencies.length > 0 ? resource.dependencies.join(', ') : 'See official build docs'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Supported ROS Distributions</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.supported_ros_distributions.length > 0
-                  ? resource.supported_ros_distributions.join(', ')
-                  : 'ROS-agnostic / Not applicable'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Supported Robotics Platforms</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.supported_platforms.length > 0 ? resource.supported_platforms.join(', ') : 'General purpose'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Simulator Compatibility</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.simulators.length > 0 ? resource.simulators.join(', ') : 'Not applicable / Unavailable'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Hardware Requirements</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.hardware_requirements.length > 0 ? resource.hardware_requirements.join('; ') : 'Standard development PC'}
-              </dd>
-            </div>
-
-            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Operating Systems</dt>
-              <dd class="mt-1.5 font-medium text-navy-900">
-                {resource.supported_operating_systems.length > 0
-                  ? resource.supported_operating_systems.join(', ')
-                  : 'Not specified'}
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- Installation & Setup Notes -->
-        <div class="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 class="text-lg font-bold text-navy-900">Installation &amp; Getting Started</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
-            {resource.installation_notes || 'Follow the upstream official documentation for build and installation instructions.'}
-          </p>
-          <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium">
-            {resource.documentation_url ? (
+          <div class="flex flex-wrap gap-4 pt-1 text-[14px] font-medium">
+            <a
+              href={resource.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#0066CC] hover:underline dark:text-[#2997FF]"
+            >
+              Official website &nearr;
+            </a>
+            {resource.documentation_url && (
               <a
                 href={resource.documentation_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-blue-700 hover:underline"
+                class="text-[#0066CC] hover:underline dark:text-[#2997FF]"
               >
-                Open Official Documentation &rarr;
+                Documentation &nearr;
               </a>
-            ) : (
-              <span class="text-slate-500">Separate documentation URL unavailable — check primary source.</span>
             )}
-            <a href="/tutorials" class="text-slate-700 hover:text-navy-900">
-              Browse SARISA Engineering Guides &rarr;
-            </a>
+            {resource.demo_url && (
+              <a
+                href={resource.demo_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#0066CC] hover:underline dark:text-[#2997FF]"
+              >
+                Demo &nearr;
+              </a>
+            )}
           </div>
         </div>
-
-        <!-- Phase 5: AI-Assisted Resource Explanation (explicitly distinct from verified metadata) -->
-        <ResourceAssistantPanel client:load resource={resource} allResources={allResources} />
       </div>
 
-      <!-- Right 4 columns: Verification, License Details & GitHub Activity -->
-      <aside class="lg:col-span-4 space-y-6">
-        <div class="sr-card p-6">
-          <h2 class="sr-eyebrow text-slate-500">
-            License &amp; Verification Status
+      <!-- 2. Features & Compatibility -->
+      <div class="sr-card p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Features &amp; Compatibility
           </h2>
-          <div class="mt-3">
-            <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} />
+          <p class="mt-3 text-[17px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            {resource.full_description}
+          </p>
+        </div>
+
+        {resource.what_it_does && (
+          <div>
+            <h3 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does</h3>
+            <p class="mt-2 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">{resource.what_it_does}</p>
           </div>
-          <dl class="mt-4 divide-y divide-slate-100 text-sm border-t border-slate-100">
-            <div class="py-3 flex flex-col gap-1">
-              <dt class="text-xs font-medium text-slate-500">Declared License</dt>
-              <dd class="font-mono text-[13px] font-medium text-navy-950 break-words">
+        )}
+
+        {resource.main_features.length > 0 && (
+          <div>
+            <h3 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Capabilities</h3>
+            <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 text-[14px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.main_features.map((feat) => (
+                <li class="flex items-start gap-2.5 rounded-xl bg-[#F5F5F7] px-4 py-3 dark:bg-black">
+                  <span class="font-semibold text-[#0066CC] dark:text-[#2997FF]" aria-hidden="true">&bull;</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pt-2">
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Languages</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.programming_languages.length > 0 ? resource.programming_languages.join(', ') : 'Not specified'}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Frameworks</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.frameworks.length > 0 ? resource.frameworks.join(', ') : 'Standalone'}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Simulators</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.simulators.length > 0 ? resource.simulators.join(', ') : 'Not specified'}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Platforms</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.supported_platforms.length > 0 ? resource.supported_platforms.join(', ') : 'General purpose'}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Operating Systems</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.supported_operating_systems.length > 0 ? resource.supported_operating_systems.join(', ') : 'Not specified'}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+            <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Hardware</dt>
+            <dd class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {resource.hardware_requirements.length > 0 ? resource.hardware_requirements.join('; ') : 'Standard workstation'}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 3. Verification Evidence & Upstream Activity -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="sr-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Evidence</h2>
+          <dl class="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-[14px]">
+            <div class="py-3 flex items-center justify-between gap-3">
+              <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Declared License</dt>
+              <dd class="font-mono text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {resource.license_name || 'Not specified'}
               </dd>
             </div>
+            {resource.license_breakdown && (
+              <div class="py-3 space-y-1.5">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Split License Scope</dt>
+                <dd class="space-y-1 font-mono text-[12px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  {resource.license_breakdown.code && <div>Code: {resource.license_breakdown.code}</div>}
+                  {resource.license_breakdown.runtime && <div>Runtime: {resource.license_breakdown.runtime}</div>}
+                  {resource.license_breakdown.weights && <div>Weights: {resource.license_breakdown.weights}</div>}
+                  {resource.license_breakdown.data && <div>Data: {resource.license_breakdown.data}</div>}
+                </dd>
+              </div>
+            )}
             <div class="py-3 flex items-center justify-between gap-3">
-              <dt class="text-xs font-medium text-slate-500">Verification Source</dt>
-              <dd class="font-mono text-xs font-semibold text-[#c2410c]">
-                <a href={evidence.proofUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
-                  {evidence.sourceMethod} &#8599;
+              <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Verification Source</dt>
+              <dd>
+                <a href={evidence.proofUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                  {evidence.sourceMethod} &nearr;
                 </a>
               </dd>
             </div>
             <div class="py-3 flex items-center justify-between gap-3">
-              <dt class="text-xs font-medium text-slate-500">Last Human Verification</dt>
-              <dd class="font-mono text-xs font-medium text-navy-950">{fmtDate(resource.last_verified_at)}</dd>
-            </div>
-            <div class="pt-3 flex items-center justify-between gap-3">
-              <dt class="text-xs font-medium text-slate-500">Metadata Checked</dt>
-              <dd class="font-mono text-xs font-medium text-navy-950">
-                {fmtDate(resource.metadata_checked_at)} · <span class="text-emerald-700">{evidence.freshnessLabel}</span>
+              <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">{evidence.checkedLabel}</dt>
+              <dd class="font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {fmtDate(evidence.isHumanReviewed ? resource.human_verified_at || null : resource.metadata_checked_at)}
               </dd>
             </div>
+            {resource.ros_evidence_url && (
+              <div class="py-3 flex items-center justify-between gap-3">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">ROS Evidence</dt>
+                <dd>
+                  <a href={resource.ros_evidence_url} target="_blank" rel="noopener noreferrer" class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                    Upstream manifest &nearr;
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
           {resource.license_notes && (
-            <p class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+            <p class="rounded-xl bg-[#F5F5F7] p-3.5 text-[13px] leading-[1.45] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
               {resource.license_notes}
             </p>
           )}
         </div>
 
-        <div class="sr-card p-6">
-          <h2 class="sr-eyebrow text-slate-500">
-            Repository Activity
-          </h2>
+        <div class="sr-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Repository &amp; Tools</h2>
           {resource.github_url ? (
-            <dl class="mt-3 divide-y divide-slate-100 text-sm">
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">Repository Owner</dt>
-                <dd class="font-mono text-xs font-semibold text-navy-950">{resource.github_owner || 'Unavailable'}</dd>
+            <dl class="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-[14px]">
+              <div class="py-3 flex items-center justify-between gap-3">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Owner</dt>
+                <dd class="font-mono text-[13px] font-semibold">{resource.github_owner || publisher.name}</dd>
               </div>
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">GitHub Stars</dt>
-                <dd class="font-mono text-sm font-bold text-navy-950">
+              <div class="py-3 flex items-center justify-between gap-3">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Stars</dt>
+                <dd class="font-mono text-[14px] font-semibold">
                   {resource.repository_stars !== null ? resource.repository_stars.toLocaleString('en-US') : 'Unavailable'}
                 </dd>
               </div>
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">Forks</dt>
-                <dd class="font-mono text-xs font-medium text-navy-950">
-                  {resource.repository_forks !== null ? resource.repository_forks.toLocaleString('en-US') : 'Unavailable'}
+              <div class="py-3 flex items-center justify-between gap-3">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Forks / Open Issues</dt>
+                <dd class="font-mono text-[13px]">
+                  {resource.repository_forks !== null ? resource.repository_forks.toLocaleString('en-US') : '–'} /{' '}
+                  {resource.repository_open_issues !== null ? resource.repository_open_issues.toLocaleString('en-US') : '–'}
                 </dd>
               </div>
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">Open Issues</dt>
-                <dd class="font-mono text-xs font-medium text-navy-950">
-                  {resource.repository_open_issues !== null ? resource.repository_open_issues.toLocaleString('en-US') : 'Unavailable'}
-                </dd>
-              </div>
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">Latest Repo Push</dt>
-                <dd class="font-mono text-xs font-medium text-navy-950">{fmtDate(resource.latest_repository_update)}</dd>
-              </div>
-              <div class="pt-2.5 flex items-center justify-between gap-3">
-                <dt class="text-xs font-medium text-slate-500">Maintenance Status</dt>
-                <dd class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold capitalize text-navy-950">{resource.maintenance_status}</dd>
+              <div class="py-3 flex items-center justify-between gap-3">
+                <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Status</dt>
+                <dd class="capitalize font-medium">{resource.maintenance_status}</dd>
               </div>
             </dl>
           ) : (
-            <p class="mt-3 text-sm text-slate-500">
-              GitHub repository metrics are not applicable for this external benchmark or publication resource.
+            <p class="text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              External specification or research dataset without a public GitHub star counter.
             </p>
           )}
-        </div>
 
-        <div class="sr-card rounded-[6px] border border-cyan-200 bg-cyan-50/50 p-5 text-xs space-y-2.5">
-          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-cyan-800">
-            Browser Engineering Workbench
-          </p>
-          <p class="font-semibold text-navy-950">Run Stack Calculations Locally</p>
-          <div class="flex flex-col gap-1.5 pt-0.5">
+          <div class="pt-3 flex flex-wrap gap-2">
             {resource.primary_domain === 'aerial_robotics' && (
-              <a
-                href="/workbench?tool=uav"
-                class="rounded-[4px] border border-cyan-300 bg-white px-3 py-2 font-mono font-semibold text-cyan-800 hover:border-cyan-600 transition-colors"
-              >
-                UAV Thrust-to-Weight &amp; Endurance &rarr;
-              </a>
-            )}
-            {(resource.primary_domain === 'mobile_robotics' ||
-              resource.primary_domain === 'autonomous_ground_vehicles') && (
-              <a
-                href="/workbench?tool=diffdrive"
-                class="rounded-[4px] border border-cyan-300 bg-white px-3 py-2 font-mono font-semibold text-cyan-800 hover:border-cyan-600 transition-colors"
-              >
-                Diff-Drive Kinematics &amp; Nav2 YAML &rarr;
-              </a>
-            )}
-            {(resource.resource_type === 'sensor' ||
-              resource.primary_domain === 'hardware_sensors' ||
-              resource.resource_type === 'dataset') && (
-              <a
-                href="/workbench?tool=bandwidth"
-                class="rounded-[4px] border border-cyan-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-cyan-500 transition-colors"
-              >
-                Estimate Sensor / rosbag2 Bandwidth &rarr;
-              </a>
-            )}
-            {(resource.simulators.length > 0 ||
-              resource.primary_domain === 'manipulators' ||
-              resource.resource_type === 'simulator' ||
-              resource.resource_type === 'project') && (
-              <a
-                href="/workbench?tool=inertia"
-                class="rounded-[4px] border border-cyan-200 bg-white px-3 py-2 font-mono font-semibold text-blue-700 hover:border-cyan-500 transition-colors"
-              >
-                Calculate URDF Inertia Tensor &rarr;
+              <a href="/workbench/?tool=uav" class="sr-btn-secondary text-[13px]">
+                UAV Thrust Tool &rarr;
               </a>
             )}
             <a
-              href={`/workbench?tool=quaternion&preset=${resource.primary_domain === 'aerial_robotics' ? 'ned-enu' : 'identity'}`}
-              class="rounded-[4px] border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-navy-950 hover:border-cyan-500 transition-colors"
+              href={`/workbench/?tool=quaternion&preset=${resource.primary_domain === 'aerial_robotics' ? 'ned-enu' : 'identity'}`}
+              class="sr-btn-secondary text-[13px]"
             >
-              Convert TF Quaternions ↔ Euler RPY &rarr;
+              Pose Frame Converter &rarr;
             </a>
-            <a
-              href={`/workbench?tool=yaml&hub=${encodeURIComponent(hubId)}`}
-              class="rounded-[4px] border border-slate-200 bg-white px-3 py-2 font-mono font-semibold text-slate-700 hover:border-cyan-500 transition-colors"
-            >
-              Open in Hub Card YAML Builder &rarr;
+            <a href={`/workbench/?tool=yaml&hub=${encodeURIComponent(hubId)}`} class="sr-btn-secondary text-[13px]">
+              Card YAML &rarr;
             </a>
           </div>
-        </div>
-
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs text-slate-600">
-          <p class="font-semibold text-navy-900">Data Integrity Policy</p>
-          <p class="mt-1.5 leading-relaxed">
-            Every specification and repository statistic above reflects verified upstream sources checked on {fmtDate(resource.metadata_checked_at)}. Spot an outdated link or license change? <a href="/submit" class="text-blue-700 underline">Report an update</a>.
+          <p class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Notice an outdated license or broken link?{' '}
+            <a href="/submit/" class="underline font-medium text-[#0066CC] dark:text-[#2997FF]">Report an update</a>.
           </p>
         </div>
-      </aside>
+      </div>
     </div>
-
-    <!-- Complementary Stack Pairings -->
-    {complementaryResources.length > 0 && (
-      <div class="mt-14 border-t border-slate-200 pt-10">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Compatible Architecture Layers</p>
-            <h2 class="mt-1 text-2xl font-bold text-navy-900">Complementary Stack Pairings</h2>
-          </div>
-          <a href="/discover" class="text-sm font-semibold text-blue-700 hover:underline">
-            Build compatible stack &rarr;
-          </a>
-        </div>
-        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {complementaryResources.map((comp) => (
-            <ResourceCard resource={comp} />
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- Similar Resources -->
-    {similarResources.length > 0 && (
-      <div class="mt-14 border-t border-slate-200 pt-10">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Related Ecosystem</p>
-            <h2 class="mt-1 text-2xl font-bold text-navy-900">Similar &amp; Alternative Resources</h2>
-          </div>
-          <a href={`/compare?items=${encodeURIComponent(resource.slug)}`} class="text-sm font-semibold text-blue-700 hover:underline">
-            Compare side-by-side &rarr;
-          </a>
-        </div>
-        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {similarResources.map((sim) => (
-            <ResourceCard resource={sim} />
-          ))}
-        </div>
-      </div>
-    )}
   </section>
+
+  <!-- 4. Related Resources -->
+  {(complementaryResources.length > 0 || similarResources.length > 0) && (
+    <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+      <div class="sr-container space-y-12">
+        {complementaryResources.length > 0 && (
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                Often paired with
+              </h2>
+              <a href="/discover/" class="text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                Architecture builder &rarr;
+              </a>
+            </div>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {complementaryResources.map((comp) => (
+                <ResourceCard resource={comp} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {similarResources.length > 0 && (
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                Similar alternatives
+              </h2>
+              <a
+                href={`/compare/?items=${encodeURIComponent(resource.slug)}`}
+                class="text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+              >
+                Compare &rarr;
+              </a>
+            </div>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {similarResources.map((sim) => (
+                <ResourceCard resource={sim} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
 </BaseLayout>

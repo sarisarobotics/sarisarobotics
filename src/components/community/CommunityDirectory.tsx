@@ -19,30 +19,30 @@ export default function CommunityDirectory() {
 
   if (loading || profiles.length === 0) {
     return (
-      <div className="rounded-[6px] border border-slate-200 bg-white p-6">
+      <div className="sr-card p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
-              <Users className="h-4 w-4" />
-              Community Contributor Network
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-[#0066CC] dark:text-[#2997FF]">
+              <Users className="h-4 w-4" aria-hidden="true" />
+              Community Contributors
             </div>
-            <h2 className="mt-1 text-lg font-bold text-navy-950">
-              Publish Your Robotics Engineering Profile &amp; Stacks
+            <h2 className="mt-1 text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Share Your Robotics Profile &amp; Stacks
             </h2>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600">
-              Opt-in to display your GitHub handle, ROS 2 specialization, and curated stack lists alongside verified upstream organizations, or submit an open-source robotics tool for moderator audit.
+            <p className="mt-1.5 max-w-2xl text-[15px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Publish your GitHub handle, ROS 2 specialization, and saved stack collections alongside upstream maintainers, or submit an open robotics package for verification.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 sm:shrink-0">
             <a
-              href="/submit"
-              className="inline-flex items-center gap-1.5 rounded-[6px] bg-navy-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-navy-800"
+              href="/submit/"
+              className="sr-btn-primary"
             >
-              <PlusCircle className="h-4 w-4" />
+              <PlusCircle className="h-4 w-4" aria-hidden="true" />
               Submit Resource
             </a>
             <a
-              href="/account"
+              href="/account/"
               className="inline-flex items-center rounded-[6px] border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-navy-900 hover:border-blue-600"
             >
               Configure Opt-In Profile &rarr;
@@ -60,7 +60,7 @@ export default function CommunityDirectory() {
           <Users className="h-5 w-5 text-blue-700" />
           Community Developer Profiles
         </h2>
-        <a href="/account" className="text-sm font-semibold text-blue-700 hover:underline">
+        <a href="/account/" className="text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
           Manage your public profile &rarr;
         </a>
       </div>

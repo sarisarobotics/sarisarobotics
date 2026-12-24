@@ -1,15 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
-import { getPublishedResources } from '../services/catalog';
+import { filterResourcesByCategorySlug, getPublishedResources } from '../services/catalog';
 
 const all = await getPublishedResources();
-const scoped = all.filter(
-  (r) =>
-    r.primary_domain === 'aerial_robotics' ||
-    r.secondary_domains.includes('aerial_robotics') ||
-    r.categories.includes('aerial-robotics')
-);
+const scoped = filterResourcesByCategorySlug(all, 'aerial-robotics');
 
 const uavPillars = [
   {

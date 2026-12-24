@@ -21,14 +21,12 @@ const COMPARISON_PRESETS: Array<{ label: string; slugs: string[] }> = [
 ];
 
 export default function ProjectComparator({ allResources }: ProjectComparatorProps) {
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([
-    'px4-autopilot',
-    'ardupilot'
-  ]);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const [highlightDiffs, setHighlightDiffs] = useState(true);
+  const [onlyDiffs, setOnlyDiffs] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     const sp = new URLSearchParams(window.location.search);
     const items = sp.get('items');
     if (items) {
@@ -37,17 +35,22 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
         .map((s) => s.trim())
         .filter((s) => allResources.some((r) => r.slug === s))
         .slice(0, 4);
-      if (valid.length > 0) setSelectedSlugs(valid);
+      setSelectedSlugs(valid.length > 0 ? valid : ['px4-autopilot', 'ardupilot']);
+    } else {
+      setSelectedSlugs(['px4-autopilot', 'ardupilot']);
     }
+    setReady(true);
   }, [allResources]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!ready || typeof window === 'undefined') return;
     const sp = new URLSearchParams();
     if (selectedSlugs.length > 0) sp.set('items', selectedSlugs.join(','));
-    const nextUrl = `${window.location.pathname}?${sp.toString()}`;
+    const nextUrl = selectedSlugs.length > 0
+      ? `${window.location.pathname}?${sp.toString()}`
+      : window.location.pathname;
     window.history.replaceState({}, '', nextUrl);
-  }, [selectedSlugs]);
+  }, [selectedSlugs, ready]);
 
   const bySlug = useMemo(
     () => new Map(allResources.map((r) => [r.slug, r])),
@@ -82,11 +85,25 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
         )
       : selectedResources[0]?.supported_ros_distributions || [];
 
+  const peerSuggestions = useMemo(() => {
+    if (selectedResources.length !== 1) return [];
+    const anchor = selectedResources[0];
+    return allResources
+      .filter(
+        (r) =>
+          r.slug !== anchor.slug &&
+          (r.primary_domain === anchor.primary_domain || r.resource_type === anchor.resource_type)
+      )
+      .sort((a, b) => (b.repository_stars ?? 0) - (a.repository_stars ?? 0))
+      .slice(0, 3);
+  }, [allResources, selectedResources]);
+
   const rows: Array<{ label: string; render: (r: RoboticsResource) => string }> = [
     { label: 'Classification', render: (r) => RESOURCE_TYPE_LABELS[r.resource_type] },
     { label: 'Primary Domain', render: (r) => DOMAIN_LABELS[r.primary_domain] },
     { label: 'Difficulty', render: (r) => DIFFICULTY_LABELS[r.difficulty_level] },
     { label: 'License SPDX', render: (r) => r.license_spdx || 'No license specified' },
+    { label: 'License Breakdown', render: (r) => r.license_breakdown ? [r.license_breakdown.code && `Code: ${r.license_breakdown.code}`, r.license_breakdown.runtime && `Runtime: ${r.license_breakdown.runtime}`, r.license_breakdown.weights && `Weights: ${r.license_breakdown.weights}`, r.license_breakdown.data && `Data: ${r.license_breakdown.data}`].filter(Boolean).join(' · ') : r.license_spdx || 'Not verified' },
     { label: 'License Verification', render: (r) => LICENSE_STATUS_LABELS[r.license_verification_status] },
     { label: 'Programming Languages', render: (r) => fmtList(r.programming_languages) },
     { label: 'Frameworks & Stacks', render: (r) => fmtList(r.frameworks) },
@@ -106,23 +123,27 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
     }
   ];
 
+  const visibleRows = onlyDiffs && selectedResources.length > 1
+    ? rows.filter((row) => new Set(selectedResources.map((r) => row.render(r))).size > 1)
+    : rows;
+
   return (
     <div className="space-y-6">
       {/* Presets & Picker */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+      <div className="sr-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-navy-900">
-            <GitCompare className="h-4 w-4 text-blue-700" />
-            <span>Select up to 4 verified resources to compare side-by-side</span>
+          <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <GitCompare className="h-4 w-4 text-[#0066CC] dark:text-[#2997FF]" aria-hidden="true" />
+            <span>Compare up to 4 verified resources</span>
           </div>
           {selectedSlugs.length < 4 && (
             <div className="flex w-full sm:w-auto min-w-0 items-center gap-2">
-              <Plus className="h-4 w-4 shrink-0 text-slate-500" />
+              <Plus className="h-4 w-4 shrink-0 text-[#6E6E73] dark:text-[#A1A1A6]" aria-hidden="true" />
               <select
                 aria-label="Add resource to comparison"
                 value=""
                 onChange={(e) => addSlug(e.target.value)}
-                className="w-full sm:w-auto max-w-full min-w-0 rounded-[6px] border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="min-h-[44px] w-full sm:w-auto max-w-full min-w-0 rounded-full bg-[#F5F5F7] px-4 text-[14px] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]"
               >
                 <option value="">Add resource...</option>
                 {allResources
@@ -137,97 +158,127 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-500">Presets:</span>
+            <span className="font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Presets:</span>
             {COMPARISON_PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 onClick={() => setSelectedSlugs(preset.slugs)}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-800"
+                className="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3.5 text-[12px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
               >
                 {preset.label}
               </button>
             ))}
           </div>
 
-          <button
-            type="button"
-            aria-pressed={highlightDiffs}
-            onClick={() => setHighlightDiffs((v) => !v)}
-            className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
-              highlightDiffs
-                ? 'border-blue-600 bg-blue-50 text-blue-800'
-                : 'border-slate-200 bg-white text-slate-600'
-            }`}
-          >
-            {highlightDiffs ? 'Diffs Highlighted' : 'Highlight Differences'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={onlyDiffs}
+              onClick={() => setOnlyDiffs((v) => !v)}
+              className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+                onlyDiffs
+                  ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
+              }`}
+            >
+              Show differences only
+            </button>
+            <button
+              type="button"
+              aria-pressed={highlightDiffs}
+              onClick={() => setHighlightDiffs((v) => !v)}
+              className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+                highlightDiffs
+                  ? 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]'
+                  : 'bg-[#F5F5F7] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]'
+              }`}
+            >
+              {highlightDiffs ? 'Diffs highlighted' : 'Highlight diffs'}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Comparison Matrix */}
       {selectedResources.length === 0 ? (
-        <div className="rounded-[6px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+        <div className="sr-card p-10 text-center text-[15px] text-[#6E6E73] dark:text-[#A1A1A6]">
           Pick at least one resource above or choose a preset comparison.
         </div>
       ) : (
-        <div className="space-y-4">
-          {/* Automated Engineering Tradeoff Callouts */}
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[6px] border border-emerald-200 bg-emerald-50/70 p-4">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                License Verification Margin
+        <div className="space-y-5">
+          {peerSuggestions.length > 0 && (
+            <div className="sr-card flex flex-wrap items-center gap-2 bg-[#E6F2FF]/70 px-5 py-3.5 text-[13px] dark:bg-[#0A2540]/70 border-transparent">
+              <span className="font-semibold text-[#004488] dark:text-[#7DD3FC]">Compare with:</span>
+              {peerSuggestions.map((peer) => (
+                <button
+                  key={peer.slug}
+                  type="button"
+                  onClick={() => addSlug(peer.slug)}
+                  className="inline-flex min-h-[36px] items-center rounded-full bg-white px-3.5 text-[12px] font-medium text-[#0066CC] hover:bg-[#0066CC] hover:text-white dark:bg-black dark:text-[#2997FF] dark:hover:bg-[#2997FF] dark:hover:text-black transition-colors"
+                >
+                  + Add {peer.title}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Engineering Summary Cards */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="sr-card p-5">
+              <div className="text-[12px] font-semibold text-[#14532D] dark:text-[#6EE7B7]">
+                License Classification
               </div>
-              <div className="mt-1 text-sm font-bold text-navy-950">
-                {osiCount} / {selectedResources.length} OSI Approved
+              <div className="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {osiCount} Open source (OSI) / {selectedResources.length} Selected
               </div>
-              <p className="mt-0.5 text-xs text-slate-600">
+              <p className="mt-1 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {osiCount === selectedResources.length
-                  ? 'All selected stacks carry explicit verified OSI open-source licenses.'
-                  : 'Mixed or custom licensing detected — verify commercial deployment clauses.'}
+                  ? 'All selected stacks carry explicit verified OSI licenses.'
+                  : 'Mixed licensing detected — inspect commercial deployment terms.'}
               </p>
             </div>
-            <div className="rounded-[6px] border border-cyan-200 bg-cyan-50/70 p-4">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">
-                Highest Upstream Adoption
+            <div className="sr-card p-5">
+              <div className="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">
+                Upstream Adoption
               </div>
-              <div className="mt-1 text-sm font-bold text-navy-950 truncate">
+              <div className="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
                 {topStarred ? `${topStarred.title} (★ ${(topStarred.repository_stars || 0).toLocaleString()})` : 'Hardware / Dataset Spec'}
               </div>
-              <p className="mt-0.5 text-xs text-slate-600">
-                Ranked strictly from audited GitHub repository telemetry.
+              <p className="mt-1 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                Ranked from checked upstream repository metadata.
               </p>
             </div>
-            <div className="rounded-[6px] border border-slate-200 bg-white p-4">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                Shared ROS 2 Overlap
+            <div className="sr-card p-5">
+              <div className="text-[12px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">
+                Shared ROS Overlap
               </div>
-              <div className="mt-1 text-sm font-bold text-navy-950">
+              <div className="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {sharedDistros.length > 0 ? sharedDistros.join(' · ') : 'No common ROS distro'}
               </div>
-              <p className="mt-0.5 text-xs text-slate-600">
+              <p className="mt-1 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {sharedDistros.length > 0
-                  ? 'Stacks share a validated ROS 2 release target.'
-                  : 'Combine via Python/C++, gRPC, or container isolation.'}
+                  ? 'Stacks share a common documented ROS release.'
+                  : 'Bridge via Python/C++ or container isolation.'}
               </p>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-[6px] border border-slate-300 bg-white shadow-sm">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50">
+          <div className="hidden md:block sr-card overflow-x-auto">
+            <table className="min-w-full divide-y divide-black/[0.06] dark:divide-white/[0.08] text-[14px]">
+            <thead className="sticky top-[52px] z-20 bg-[#FFFFFF] dark:bg-[#1D1D1F] shadow-[0_1px_0_rgba(0,0,0,0.06)] dark:shadow-[0_1px_0_rgba(255,255,255,0.08)]">
               <tr>
-                <th className="w-48 px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Technical Dimension
+                <th className="sticky left-0 z-30 w-44 bg-[#FFFFFF] px-4 py-4 text-left text-[12px] font-semibold uppercase tracking-wider text-[#6E6E73] dark:bg-[#1D1D1F] dark:text-[#A1A1A6]">
+                  Dimension
                 </th>
                 {selectedResources.map((r) => (
-                  <th key={r.slug} className="min-w-56 px-4 py-4 text-left align-top">
+                  <th key={r.slug} className="min-w-52 bg-[#FFFFFF] px-4 py-4 text-left align-top dark:bg-[#1D1D1F]">
                     <div className="flex items-start justify-between gap-2">
                       <a
-                        href={`/resources/${r.slug}`}
-                        className="text-base font-bold text-navy-900 hover:text-blue-700"
+                        href={`/resources/${r.slug}/`}
+                        className="text-[17px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
                       >
                         {r.title}
                       </a>
@@ -235,39 +286,39 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
                         type="button"
                         onClick={() => removeSlug(r.slug)}
                         aria-label={`Remove ${r.title} from comparison`}
-                        className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-black"
                       >
-                        <X className="h-4 w-4" />
+                        <X className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
-                    <p className="mt-1 text-xs font-normal text-slate-600 line-clamp-2">
+                    <p className="mt-1 text-[13px] font-normal text-[#6E6E73] dark:text-[#A1A1A6] line-clamp-2">
                       {r.short_description}
                     </p>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
-              {rows.map((row) => {
+            <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+              {visibleRows.map((row) => {
                 const values = selectedResources.map((r) => row.render(r));
                 const hasDiff = selectedResources.length > 1 && new Set(values).size > 1;
                 return (
                   <tr
                     key={row.label}
-                    className={highlightDiffs && hasDiff ? 'bg-blue-50/35 hover:bg-blue-50/60' : 'hover:bg-slate-50/70'}
+                    className={highlightDiffs && hasDiff ? 'bg-[#E6F2FF]/45 dark:bg-[#0A2540]/45' : ''}
                   >
-                    <td className="px-4 py-3 font-semibold text-slate-700 align-top">
-                      <div className="flex items-center gap-1.5">
+                    <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3.5 text-[14px] font-semibold text-[#1D1D1F] align-top dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <div className="flex items-center gap-2">
                         <span>{row.label}</span>
-                        {highlightDiffs && hasDiff && (
-                          <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase text-blue-700">
+                        {hasDiff && (
+                          <span className="rounded-full bg-[#E6F2FF] px-2 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
                             Diff
                           </span>
                         )}
                       </div>
                     </td>
                     {selectedResources.map((r, idx) => (
-                      <td key={`${r.slug}-${row.label}`} className="px-4 py-3 text-slate-700 align-top">
+                      <td key={`${r.slug}-${row.label}`} className="px-4 py-3.5 text-[14px] text-[#1D1D1F] align-top dark:text-[#F5F5F7]">
                         {values[idx]}
                       </td>
                     ))}
@@ -275,18 +326,18 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
                 );
               })}
               <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700">Links</td>
+                <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3.5 text-[14px] font-semibold text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">Links</td>
                 {selectedResources.map((r) => (
-                  <td key={`${r.slug}-links`} className="px-4 py-3 space-x-3 text-xs font-semibold">
-                    <a href={`/resources/${r.slug}`} className="text-blue-700 hover:underline">
-                      Full profile
+                  <td key={`${r.slug}-links`} className="px-4 py-3.5 space-x-4 text-[14px] font-medium">
+                    <a href={`/resources/${r.slug}/`} className="text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                      Details
                     </a>
                     {r.github_url && (
                       <a
                         href={r.github_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-700 hover:underline"
+                        className="text-[#1D1D1F] hover:text-[#0066CC] hover:underline dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
                       >
                         GitHub
                       </a>
@@ -296,6 +347,34 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
               </tr>
             </tbody>
           </table>
+          </div>
+
+          {/* Mobile Stacked Diff Cards (readable at 375px without horizontal scroll) */}
+          <div className="space-y-4 md:hidden">
+            {visibleRows.map((row) => {
+              const values = selectedResources.map((r) => row.render(r));
+              const hasDiff = selectedResources.length > 1 && new Set(values).size > 1;
+              return (
+                <div key={row.label} className="sr-card p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{row.label}</h3>
+                    {hasDiff && (
+                      <span className="rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                        Diff
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    {selectedResources.map((r, idx) => (
+                      <div key={r.slug} className="rounded-xl bg-[#F5F5F7] p-3 dark:bg-black">
+                        <div className="text-[12px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">{r.title}</div>
+                        <div className="mt-1 text-[14px] text-[#1D1D1F] dark:text-[#F5F5F7]">{values[idx]}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

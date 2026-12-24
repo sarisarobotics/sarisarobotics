@@ -102,6 +102,42 @@ function computeRelevanceScore(resource: RoboticsResource, terms: string[]): num
   return score;
 }
 
+export function extractHardwareTags(resource: RoboticsResource): string[] {
+  const hay = `${resource.hardware_requirements.join(' ')} ${resource.supported_platforms.join(' ')} ${resource.tags.join(' ')}`.toLowerCase();
+  const matched: string[] = [];
+  if (/(rtx|gpu|cuda|vram|a100|h100|l40s)/i.test(hay)) matched.push('GPU');
+  if (/(jetson|orin|xavier|nano)/i.test(hay)) matched.push('Jetson');
+  if (/(lidar|ouster|livox|velodyne|rplidar|sllidar|laser scan)/i.test(hay)) matched.push('LiDAR');
+  if (/(camera|rgb-d|depthai|realsense|zed|oak|stereo)/i.test(hay)) matched.push('Camera');
+  if (/\bimu\b|inertial|icm|bmi|bno085/i.test(hay)) matched.push('IMU');
+  if (/(pixhawk|flight controller|fmu|ardupilot|cube)/i.test(hay)) matched.push('Flight Controller');
+  if (/(robotic arm|manipulator|dynamixel|so-arm|gripper|6-dof|7-dof)/i.test(hay)) matched.push('Robotic Arm');
+  if (/(raspberry pi|stm32|esp32|rp2040|microcontroller|arduino|embedded)/i.test(hay)) matched.push('Embedded / MCU');
+  if (matched.length === 0 || /(none|standard cpu|standard pc|standard development pc)/i.test(hay)) {
+    matched.push('No hardware');
+  }
+  return [...new Set(matched)];
+}
+
+export function extractFrameworkTags(resource: RoboticsResource): string[] {
+  const CORE_FRAMEWORKS = [
+    'ROS 2', 'Nav2', 'MoveIt 2', 'PX4', 'ArduPilot', 'MAVSDK', 'MAVROS',
+    'ros2_control', 'Gazebo', 'MuJoCo', 'NVIDIA Isaac Sim', 'Isaac Lab',
+    'LeRobot', 'PyTorch', 'OpenCV', 'PCL', 'Open3D', 'CUDA', 'SLAM Toolbox',
+    'BehaviorTree.CPP', 'Micro-ROS'
+  ];
+  const raw = resource.frameworks.map((f) => f.trim());
+  const normalized: string[] = [];
+  for (const item of raw) {
+    const coreMatch = CORE_FRAMEWORKS.find(
+      (c) => item.toLowerCase() === c.toLowerCase() || item.toLowerCase().includes(c.toLowerCase())
+    );
+    if (coreMatch) normalized.push(coreMatch);
+    else if (item.length <= 24 && !/[();,]/.test(item)) normalized.push(item);
+  }
+  return [...new Set(normalized)];
+}
+
 export function filterAndSortResources(
   resources: RoboticsResource[],
   filters: SearchFilters = {}
@@ -123,10 +159,22 @@ export function filterAndSortResources(
       }
       if (filters.category && !includesCaseInsensitive(r.categories, filters.category)) return null;
       if (filters.language && !includesCaseInsensitive(r.programming_languages, filters.language)) return null;
-      if (filters.framework && !includesCaseInsensitive(r.frameworks, filters.framework)) return null;
+      if (
+        filters.framework &&
+        !includesCaseInsensitive(r.frameworks, filters.framework) &&
+        !includesCaseInsensitive(extractFrameworkTags(r), filters.framework)
+      ) {
+        return null;
+      }
       if (filters.rosDistro && !includesCaseInsensitive(r.supported_ros_distributions, filters.rosDistro)) return null;
       if (filters.simulator && !includesCaseInsensitive(r.simulators, filters.simulator)) return null;
-      if (filters.hardware && !includesCaseInsensitive(r.hardware_requirements, filters.hardware)) return null;
+      if (
+        filters.hardware &&
+        !includesCaseInsensitive(r.hardware_requirements, filters.hardware) &&
+        !includesCaseInsensitive(extractHardwareTags(r), filters.hardware)
+      ) {
+        return null;
+      }
       if (filters.operatingSystem && !includesCaseInsensitive(r.supported_operating_systems, filters.operatingSystem)) return null;
       if (filters.difficulty && r.difficulty_level !== filters.difficulty) return null;
       if (filters.licenseStatus && r.license_verification_status !== filters.licenseStatus) return null;
@@ -204,11 +252,11 @@ export function extractFacetOptions(resources: RoboticsResource[]): FacetOptions
   for (const r of resources) {
     if (r.publication_status !== 'published') continue;
     tally(langs, r.programming_languages);
-    tally(frameworks, r.frameworks);
+    tally(frameworks, extractFrameworkTags(r));
     tally(ros, r.supported_ros_distributions);
     tally(sims, r.simulators);
     tally(os, r.supported_operating_systems);
-    tally(hw, r.hardware_requirements);
+    tally(hw, extractHardwareTags(r));
     if (r.license_spdx) tally(licenses, [r.license_spdx]);
     tally(tags, r.tags);
   }
@@ -233,14 +281,15 @@ export function extractFacetOptions(resources: RoboticsResource[]): FacetOptions
 export function findSimilarResources(
   target: RoboticsResource,
   all: RoboticsResource[],
-  limit = 4
+  limit = 4,
+  excludeSlugs: Set<string> = new Set()
 ): RoboticsResource[] {
   const targetTags = new Set(target.tags.map(normalize));
   const targetFrameworks = new Set(target.frameworks.map(normalize));
   const targetLangs = new Set(target.programming_languages.map(normalize));
 
   return all
-    .filter((r) => r.id !== target.id && r.publication_status === 'published')
+    .filter((r) => r.id !== target.id && !excludeSlugs.has(r.slug) && r.publication_status === 'published')
     .map((candidate) => {
       let score = 0;
       if (candidate.primary_domain === target.primary_domain) score += 6;
@@ -255,4 +304,23 @@ export function findSimilarResources(
     .sort((a, b) => b.score - a.score || (b.candidate.repository_stars ?? 0) - (a.candidate.repository_stars ?? 0))
     .slice(0, limit)
     .map((x) => x.candidate);
+}
+
+/**
+ * Removes multi-paragraph fields not needed in directory/card/comparator listings
+ * so SSR HTML islands stay small and fast on mobile.
+ */
+export function stripHeavyResourceFields(r: RoboticsResource): RoboticsResource {
+  return {
+    ...r,
+    full_description: '',
+    what_it_does: '',
+    main_features: [],
+    dependencies: [],
+    installation_notes: null,
+    license_notes: null,
+    license_url: null,
+    license_breakdown: undefined,
+    license_scope: r.license_scope
+  };
 }

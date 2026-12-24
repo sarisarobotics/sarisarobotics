@@ -11,7 +11,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
     ros_distro: 'ROS 2 Jazzy / Humble',
     frame_chain: 'map -> odom -> base_link -> laser_link / imu_link',
     compute_profile: 'Intel NUC / Jetson Orin Nano + STM32 / RP2040 motor controller',
-    workbench_tool_href: '/workbench?tool=diffdrive',
+    workbench_tool_href: '/workbench/?tool=diffdrive',
     workbench_tool_label: 'Validate Wheel Kinematics & Nav2 YAML',
     compare_slugs: ['nav2', 'slam-toolbox', 'robot-localization', 'ros2-control'],
     layers: [
@@ -41,8 +41,8 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       }
     ],
     reproducible_steps: [
-      'Generate diff_drive_controller YAML bounds in Workbench INST-04 Diff-Drive Kinematics.',
-      'Launch Gazebo simulation bridge (ros_gz) with matching URDF inertia tensors verified via INST-02.',
+      'Generate diff_drive_controller YAML bounds in Workbench Diff-Drive Kinematics.',
+      'Launch Gazebo simulation bridge (ros_gz) with matching URDF inertia tensors checked in Workbench URDF Inertia.',
       'Start robot_localization EKF node fusing wheel linear Vx with filtered IMU Vyaw.',
       'Run slam_toolbox online_async + nav2_bringup and validate collision avoidance.'
     ]
@@ -53,11 +53,11 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
     title: 'GPS-Denied Autonomous Quadrotor (PX4 + uXRCE-DDS + VIO)',
     domain: 'aerial_robotics',
     summary:
-      'High-rate multirotor autonomy architecture separating Pixhawk EKF2 attitude stabilization from companion-computer visual-inertial odometry and gradient-free B-spline replanning.',
-    ros_distro: 'ROS 2 Humble / Jazzy + PX4 v1.15',
+      'High-rate multirotor autonomy architecture separating Pixhawk EKF2 attitude stabilization from companion-computer visual-inertial odometry and ESDF-free gradient-based B-spline / MINCO trajectory replanning.',
+    ros_distro: 'ROS 2 Humble / Jazzy + PX4 v1.15+ (through current v1.18)',
     frame_chain: 'map (ENU) <-> PX4 local (NED) · base_link_frd <-> camera_optical',
     compute_profile: 'Pixhawk 6X FCU + NVIDIA Jetson Orin NX + Global-Shutter Stereo-IMU',
-    workbench_tool_href: '/workbench?tool=uav',
+    workbench_tool_href: '/workbench/?tool=uav',
     workbench_tool_label: 'Size UAV Thrust-to-Weight & Endurance',
     compare_slugs: ['px4-autopilot', 'ardupilot', 'px4-ros-com', 'ego-planner-v2'],
     layers: [
@@ -75,8 +75,8 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       },
       {
         layer: '03 · Trajectory Planning & Control',
-        role: 'ESDF-free B-spline real-time obstacle avoidance & SE(3) tracking',
-        interfaces: 'TrajectorySetpoint (position, velocity, yaw)',
+        role: 'ESDF-free gradient-based B-spline / MINCO real-time obstacle avoidance & SE(3) tracking',
+        interfaces: 'TrajectorySetpoint (NED position[3], velocity[3], acceleration[3], yaw, yawspeed)',
         resource_slugs: ['ego-planner-v2', 'mrs-uav-system', 'mavsdk']
       },
       {
@@ -87,8 +87,8 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       }
     ],
     reproducible_steps: [
-      'Verify airframe thrust-to-weight >= 2.0:1 and 80% hover time in Workbench INST-05.',
-      'Validate aerospace NED <-> ROS 2 ENU quaternion signs in Workbench INST-01 (?preset=ned-enu).',
+      'Verify airframe thrust-to-weight >= 2.0:1 and 80% hover time in Workbench UAV Thrust & Flight.',
+      'Validate aerospace NED <-> ROS 2 ENU quaternion signs in Workbench Quaternion Converter (?preset=ned-enu).',
       'Start MicroXRCEAgent + PX4 Gazebo SITL before publishing OffboardControlMode heartbeat at > 2 Hz.',
       'Inspect EKF2 EV innovation residuals and attitude tracking inside PlotJuggler.'
     ]
@@ -103,7 +103,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
     ros_distro: 'ROS 2 Humble / Jazzy + PyTorch / Hugging Face',
     frame_chain: 'world -> base_link -> link_1..link_6 -> tool0 -> camera_wrist',
     compute_profile: 'x86_64 RTX GPU workstation + SO-ARM100 / Dynamixel bus + Dual RGB-D',
-    workbench_tool_href: '/workbench?tool=inertia',
+    workbench_tool_href: '/workbench/?tool=inertia',
     workbench_tool_label: 'Generate Link URDF Inertia Tensors',
     compare_slugs: ['moveit-2', 'lerobot', 'openvla', 'openpi'],
     layers: [
@@ -133,7 +133,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       }
     ],
     reproducible_steps: [
-      'Validate non-degenerate diagonal inertia tensors across all 6 links using INST-02 URDF tool.',
+      'Validate non-degenerate diagonal inertia tensors across all 6 links using Workbench URDF Inertia tool.',
       'Calibrate Dynamixel Protocol 2.0 IDs and torque limits via ros2_control hardware plugin.',
       'Record synchronized episodes or evaluate LeRobot / OpenVLA rollout policies cleanly inside MuJoCo first.'
     ]
@@ -148,7 +148,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
     ros_distro: 'ROS 2 Humble / Jazzy',
     frame_chain: 'map -> odom -> base_link -> os_sensor -> os_lidar / os_imu',
     compute_profile: 'Jetson Orin AGX / NX + NVMe SSD (>= 1 GB/s write) + Gigabit Ethernet',
-    workbench_tool_href: '/workbench?tool=bandwidth',
+    workbench_tool_href: '/workbench/?tool=bandwidth',
     workbench_tool_label: 'Size Camera & LiDAR Rosbag Storage',
     compare_slugs: ['kiss-icp', 'fast-lio', 'isaac-ros-visual-slam', 'open3d'],
     layers: [
@@ -178,7 +178,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       }
     ],
     reproducible_steps: [
-      'Calculate sensor Mbps and GB/min NVMe write throughput in Workbench INST-03 before field tests.',
+      'Calculate sensor Mbps and GB/min NVMe write throughput in Workbench Sensor Sizing before field tests.',
       'Calibrate camera-IMU extrinsics and time offset with Kalibr over AprilGrid captures.',
       'Replay MCAP bags directly into kiss-icp CLI or FAST-LIO2 and inspect trajectory drift in Foxglove/Rerun.'
     ]
@@ -193,7 +193,7 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
     ros_distro: 'ROS 2 Humble / Foxy + JAX / CUDA',
     frame_chain: 'odom -> base -> hip/thigh/calf joints (12-DOF) + foot contact frames',
     compute_profile: 'Multi-GPU / RTX Workstation (Training) -> Jetson Orin NX (Onboard Inference)',
-    workbench_tool_href: '/workbench?tool=inertia',
+    workbench_tool_href: '/workbench/?tool=inertia',
     workbench_tool_label: 'Verify Quadruped Link Inertias',
     compare_slugs: ['isaac-lab', 'mujoco', 'brax', 'ocs2'],
     layers: [

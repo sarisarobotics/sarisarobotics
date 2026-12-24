@@ -1,88 +1,49 @@
 ---
-const year = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-slate-800 bg-[#0b0f17] text-slate-300 mt-8 sm:mt-10">
-  <div class="mx-auto max-w-7xl px-4 py-7 sm:py-10 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-12">
-      <div class="col-span-2 lg:col-span-5">
-        <div class="flex items-center gap-2.5 text-white">
-          <svg class="h-7 w-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="8" fill="#111827" />
-            <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#EA580C" stroke-width="2.5" stroke-linejoin="round" />
-            <circle cx="32" cy="32" r="4.5" fill="#F97316" />
-          </svg>
-          <div>
-            <p class="text-sm font-bold tracking-tight">SARISA Robotics</p>
-            <p class="font-mono text-[11px] text-slate-400">Discover. Learn. Build.</p>
-          </div>
-        </div>
-        <p class="mt-3.5 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
-          An open, verification-driven engineering hub for robotics systems, VLA &amp; RL policies, ROS 2 software, physics simulators, aerial UAV stacks, hardware drivers, and browser-local tools.
-        </p>
-        <div class="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-navy-900/90 px-3 py-1.5 font-mono text-[11px] text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-          Explicit SPDX license audits · Zero fabricated metrics
-        </div>
-      </div>
-
-      <div class="lg:col-span-2">
-        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Discover</h3>
-        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
-          <li><a href="/explore" class="hover:text-white transition-colors">Universal Explorer</a></li>
-          <li><a href="/projects" class="hover:text-white transition-colors">Robot Systems</a></li>
-          <li><a href="/software" class="hover:text-white transition-colors">ROS 2 &amp; Software</a></li>
-          <li><a href="/ai-robotics" class="hover:text-white transition-colors">VLA &amp; AI Models</a></li>
-          <li><a href="/simulators" class="hover:text-white transition-colors">Simulators &amp; Twins</a></li>
-          <li><a href="/aerial-robotics" class="hover:text-white transition-colors">Aerial UAS</a></li>
+<footer class="border-t border-black/[0.08] bg-[#F5F5F7] text-[#1D1D1F] dark:border-white/[0.1] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">
+  <div class="sr-container py-14">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
+      <div>
+        <h2 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Discover</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li><a href="/explore/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Explore Catalogue</a></li>
+          <li><a href="/explore/?domain=aerial_robotics" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Aerial Robotics &amp; UAS</a></li>
+          <li><a href="/collections/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Collections</a></li>
+          <li><a href="/verification/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">License Verification</a></li>
         </ul>
       </div>
 
-      <div class="lg:col-span-2">
-        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tools &amp; Learn</h3>
-        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
-          <li><a href="/architectures" class="hover:text-white transition-colors">Reference Architectures</a></li>
-          <li><a href="/case-studies" class="hover:text-white transition-colors">Engineering Case Studies</a></li>
-          <li><a href="/workbench" class="hover:text-white transition-colors">Robotics Workbench</a></li>
-          <li><a href="/compare" class="hover:text-white transition-colors">Compare Stacks</a></li>
-          <li><a href="/discover" class="hover:text-white transition-colors">Architecture Builder</a></li>
-          <li><a href="/learning-paths" class="hover:text-white transition-colors">Learning Paths</a></li>
-          <li><a href="/tutorials" class="hover:text-white transition-colors">Engineering Guides</a></li>
-          <li><a href="/collections" class="hover:text-white transition-colors">Collections</a></li>
+      <div>
+        <h2 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Tools &amp; Learn</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li><a href="/workbench/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Robotics Workbench</a></li>
+          <li><a href="/compare/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Compare Stacks</a></li>
+          <li><a href="/architectures/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Reference Architectures</a></li>
+          <li><a href="/learning-paths/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Learning Paths</a></li>
+          <li><a href="/case-studies/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Case Studies</a></li>
         </ul>
       </div>
 
-      <div class="lg:col-span-3">
-        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Platform</h3>
-        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm">
-          <li><a href="/verification" class="hover:text-white transition-colors">Verification &amp; License Spec</a></li>
-          <li><a href="/about" class="hover:text-white transition-colors">About SARISA Robotics</a></li>
-          <li><a href="/submit" class="hover:text-white transition-colors">Submit Resource</a></li>
-          <li><a href="/account" class="hover:text-white transition-colors">Bookmarks &amp; Account</a></li>
-          <li><a href="/community" class="hover:text-white transition-colors">Community</a></li>
-          <li><a href="/docs" class="hover:text-white transition-colors">Documentation</a></li>
-          <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Attribution</a></li>
-          <li>
-            <a
-              href="https://github.com/sarisarobotics"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-mono text-blue-300 hover:text-white transition-colors"
-            >
-              github.com/sarisarobotics
-            </a>
-          </li>
+      <div>
+        <h2 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Project</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li><a href="/about/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">About SARISA Robotics</a></li>
+          <li><a href="/submit/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Submit a Resource</a></li>
+          <li><a href="/account/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Saved Bookmarks</a></li>
+          <li><a href="/docs/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Documentation</a></li>
+          <li><a href="/contact/" class="inline-flex min-h-[28px] items-center text-[#6E6E73] hover:text-[#0066CC] dark:text-[#A1A1A6] dark:hover:text-[#2997FF]">Contact</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
-      <p>&copy; {year} SARISA Robotics · Founded &amp; curated by <a href="/about" class="text-slate-300 hover:text-white underline underline-offset-2">Sarisa Sai Dinesh</a>.</p>
-      <div class="flex items-center gap-4 font-mono">
-        <a href="/llms.txt" class="hover:text-slate-300">llms.txt</a>
-        <a href="/hub-index.json" class="hover:text-slate-300">hub-index.json</a>
-        <a href="/sitemap-index.xml" class="hover:text-slate-300">Sitemap</a>
-        <a href="/admin" class="hover:text-slate-300">Admin</a>
+    <div class="mt-10 flex flex-col gap-3 border-t border-black/[0.08] pt-6 text-[12px] text-[#6E6E73] dark:border-white/[0.1] dark:text-[#A1A1A6] sm:flex-row sm:items-center sm:justify-between">
+      <p>SARISA Robotics &copy; {currentYear} &middot; Curated by Sarisa Sai Dinesh</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="/hub-index.json" class="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">JSON Index</a>
+        <a href="/llms.txt" class="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">llms.txt</a>
+        <a href="https://github.com/sarisarobotics" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]">GitHub</a>
       </div>
     </div>
   </div>

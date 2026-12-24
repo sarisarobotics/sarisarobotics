@@ -39,20 +39,20 @@ export default function BookmarkButton({ resourceSlug, resourceTitle }: Bookmark
       disabled={busy}
       data-hydrated={hydrated ? 'true' : 'false'}
       aria-pressed={saved}
-      aria-label={saved ? `Remove ${resourceTitle} from bookmarks` : `Bookmark ${resourceTitle}`}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
+      aria-label={saved ? `${saved ? 'Saved' : 'Save bookmark'} — remove ${resourceTitle}` : `Save bookmark for ${resourceTitle}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium transition-colors ${
         saved
-          ? 'border-blue-600 bg-blue-50 text-blue-800 hover:bg-blue-100'
-          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+          ? 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]'
+          : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
       }`}
     >
-      {saved ? <Check className="h-4 w-4 text-blue-700" /> : <Bookmark className="h-4 w-4" />}
+      {saved ? <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>
         {saved
           ? storageMode === 'cloud'
             ? 'Saved in Account'
-            : 'Saved in Browser'
-          : 'Save Bookmark'}
+            : 'Saved'
+          : 'Save bookmark'}
       </span>
     </button>
   );

@@ -46,53 +46,53 @@ export default function ResourceHubCardPanel({ resource }: Props) {
   };
 
   return (
-    <div className="sr-card overflow-hidden bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+    <div className="sr-card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] px-5 py-3.5 dark:border-white/[0.1]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-semibold text-navy-950">{hubId}</span>
+          <span className="font-mono text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{hubId}</span>
           <button
             type="button"
             onClick={() => handleCopy('hubid', hubId)}
             title="Copy Hub Identifier"
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 hover:border-blue-500 hover:text-blue-600"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 text-[12px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
           >
             {copiedId === 'hubid' ? (
-              <Check className="h-3 w-3 text-emerald-600" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
             ) : (
-              <Copy className="h-3 w-3" />
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            <span>{copiedId === 'hubid' ? 'Copied ID' : 'Copy Hub ID'}</span>
+            <span>{copiedId === 'hubid' ? 'Copied ID' : 'Copy ID'}</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-1" role="tablist" aria-label="Robotics Hub integration view">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Integration view">
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'use'}
             onClick={() => setViewMode('use')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors ${
               viewMode === 'use'
-                ? 'bg-navy-950 text-white'
-                : 'text-slate-600 hover:bg-slate-200/70'
+                ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
             }`}
           >
-            <Terminal className="h-3.5 w-3.5" />
-            Use Stack
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            Install
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'yaml'}
             onClick={() => setViewMode('yaml')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors ${
               viewMode === 'yaml'
-                ? 'bg-navy-950 text-white'
-                : 'text-slate-600 hover:bg-slate-200/70'
+                ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
             }`}
           >
-            <FileCode2 className="h-3.5 w-3.5" />
-            YAML Card
+            <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Metadata YAML
           </button>
         </div>
       </div>
@@ -106,10 +106,10 @@ export default function ResourceHubCardPanel({ resource }: Props) {
                   key={tab.id}
                   type="button"
                   onClick={() => setSnippetId(tab.id)}
-                  className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-3 text-[12px] font-medium transition-colors ${
                     activeSnippet.id === tab.id
-                      ? 'bg-blue-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400'
+                      ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                      : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
                   }`}
                 >
                   {tab.label}
@@ -118,46 +118,46 @@ export default function ResourceHubCardPanel({ resource }: Props) {
             </div>
           )}
 
-          <div className="relative rounded-xl bg-navy-950 p-4 text-slate-100">
+          <div className="relative rounded-xl bg-black p-4 text-[#F5F5F7]">
             <button
               type="button"
               onClick={() => handleCopy('code', activeSnippet.code)}
-              className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md border border-slate-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 hover:border-blue-400 hover:text-white"
+              className="absolute right-3 top-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3 text-[12px] font-medium text-[#F5F5F7] hover:text-[#2997FF]"
             >
               {copiedId === 'code' ? (
-                <Check className="h-3 w-3 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               ) : (
-                <Copy className="h-3 w-3" />
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{copiedId === 'code' ? 'Copied' : 'Copy'}</span>
             </button>
-            <pre className="overflow-x-auto pr-20 font-mono text-xs leading-relaxed text-sky-200">
+            <pre className="overflow-x-auto pr-24 font-mono text-[13px] leading-relaxed text-[#7DD3FC]">
               <code>{activeSnippet.code}</code>
             </pre>
           </div>
-          <p className="text-xs text-slate-600">{activeSnippet.note}</p>
+          <p className="text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">{activeSnippet.note}</p>
         </div>
       ) : (
         <div className="p-5 space-y-3">
-          <div className="relative rounded-xl bg-navy-950 p-4 text-slate-100">
+          <div className="relative rounded-xl bg-black p-4 text-[#F5F5F7]">
             <button
               type="button"
               onClick={() => handleCopy('yaml', yamlCard)}
-              className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md border border-slate-700 bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 hover:border-blue-400 hover:text-white"
+              className="absolute right-3 top-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3 text-[12px] font-medium text-[#F5F5F7] hover:text-[#2997FF]"
             >
               {copiedId === 'yaml' ? (
-                <Check className="h-3 w-3 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               ) : (
-                <Copy className="h-3 w-3" />
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{copiedId === 'yaml' ? 'Copied' : 'Copy YAML'}</span>
             </button>
-            <pre className="overflow-x-auto pr-24 font-mono text-xs leading-relaxed text-emerald-300">
+            <pre className="overflow-x-auto pr-24 font-mono text-[13px] leading-relaxed text-[#6EE7B7]">
               <code>{yamlCard}</code>
             </pre>
           </div>
-          <p className="text-xs text-slate-500">
-            Machine-readable Hugging-Face-style Robotics Card metadata generated directly from verified catalogue records.
+          <p className="text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Structured robotics card metadata generated from verified registry records.
           </p>
         </div>
       )}

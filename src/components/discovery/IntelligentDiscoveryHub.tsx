@@ -10,7 +10,7 @@ import {
   Check,
   Copy
 } from 'lucide-react';
-import { runNaturalLanguageSearch } from '../../lib/nl-search';
+import { runNaturalLanguageSearch, groupNlResultsByLayer } from '../../lib/nl-search';
 import { buildCompatibleStack, type StackTargetInput } from '../../lib/compatibility';
 import { generateLearningRoadmap, type RoadmapBuilderInput } from '../../lib/assistant';
 import { REFERENCE_ARCHITECTURES } from '../../content/architectures';
@@ -56,6 +56,10 @@ export default function IntelligentDiscoveryHub({
   const nlOutcome = useMemo(
     () => runNaturalLanguageSearch(allResources, nlQuery),
     [allResources, nlQuery]
+  );
+  const nlLayeredGroups = useMemo(
+    () => groupNlResultsByLayer(nlOutcome.results, nlOutcome.parsed),
+    [nlOutcome]
   );
 
   // 2. Compatibility Finder State
@@ -115,8 +119,8 @@ export default function IntelligentDiscoveryHub({
               <label htmlFor="nl-query-input" className="text-base font-bold text-navy-900">
                 Describe what you are building in plain English
               </label>
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-800">
-                <Sparkles className="h-3 w-3" /> Intent parser grounded in verified catalogue facets
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F2FF] px-3 py-1 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Intent parser grounded in catalogue facets
               </span>
             </div>
 
@@ -174,27 +178,88 @@ export default function IntelligentDiscoveryHub({
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {nlOutcome.results.map((r) => (
-              <article key={r.slug} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5">
-                <div>
-                  <p className="font-mono text-xs text-slate-500">
-                    {RESOURCE_TYPE_LABELS[r.resource_type]} · {DOMAIN_LABELS[r.primary_domain]}
-                  </p>
-                  <h3 className="mt-1.5 text-base font-bold text-navy-900">
-                    <a href={`/resources/${r.slug}`} className="hover:text-blue-700">{r.title}</a>
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 line-clamp-3">{r.short_description}</p>
+          {/* 4-Layer Architecture Pick: Sensors -> Localisation -> Navigation -> Simulation */}
+          <div className="grid gap-4 md:grid-cols-2">
+            {nlLayeredGroups.map((grp) => (
+              <section key={grp.key} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-700">
+                    {grp.label}
+                  </span>
+                  <span className="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {grp.primary ? 'Recommended' : 'No direct match'}
+                  </span>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                  <span className="font-mono text-slate-600">{r.license_spdx || 'No license verified'}</span>
-                  <a href={`/resources/${r.slug}`} className="font-semibold text-blue-700 hover:underline">
-                    View profile &rarr;
-                  </a>
-                </div>
-              </article>
+
+                {grp.primary ? (
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-base font-bold text-navy-900">
+                        <a href={`/resources/${grp.primary.slug}/`} className="hover:text-[#0066CC] dark:hover:text-[#2997FF]">
+                          {grp.primary.title}
+                        </a>
+                      </h3>
+                      <span className="shrink-0 font-mono text-xs text-slate-600">
+                        {grp.primary.license_spdx || 'Check license'}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-emerald-800">{grp.reason}</p>
+                    <p className="mt-1.5 text-sm text-slate-600 line-clamp-2">{grp.primary.short_description}</p>
+                    {grp.alternatives.length > 0 && (
+                      <details className="mt-3 border-t border-slate-100 pt-2 text-xs">
+                        <summary className="cursor-pointer font-medium text-slate-600 hover:text-navy-950">
+                          Other candidates ({grp.alternatives.length})
+                        </summary>
+                        <ul className="mt-1.5 space-y-1">
+                          {grp.alternatives.map((alt) => (
+                            <li key={alt.slug} className="flex items-center justify-between">
+                              <a href={`/resources/${alt.slug}/`} className="text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                                {alt.title}
+                              </a>
+                              <span className="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                                {alt.license_spdx || 'Not verified'}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-500">{grp.reason}</p>
+                )}
+              </section>
             ))}
           </div>
+
+          {nlOutcome.results.length > 0 && (
+            <details className="rounded-xl border border-slate-200 bg-white p-5">
+              <summary className="cursor-pointer text-sm font-semibold text-navy-950 hover:text-blue-700">
+                View all {nlOutcome.results.length} individual matches
+              </summary>
+              <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {nlOutcome.results.map((r) => (
+                  <article key={r.slug} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div>
+                      <p className="font-mono text-xs text-slate-500">
+                        {RESOURCE_TYPE_LABELS[r.resource_type]} · {DOMAIN_LABELS[r.primary_domain]}
+                      </p>
+                      <h4 className="mt-1 text-base font-bold text-navy-900">
+                        <a href={`/resources/${r.slug}/`} className="hover:text-[#0066CC] dark:hover:text-[#2997FF]">{r.title}</a>
+                      </h4>
+                      <p className="mt-1.5 text-sm text-slate-600 line-clamp-2">{r.short_description}</p>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs">
+                      <span className="font-mono text-slate-600">{r.license_spdx || 'Not verified'}</span>
+                      <a href={`/resources/${r.slug}/`} className="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                        Open &rarr;
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </details>
+          )}
         </div>
       )}
 
@@ -283,10 +348,10 @@ export default function IntelligentDiscoveryHub({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-slate-800 bg-[#0b0f17] px-5 py-4 text-white">
+          <div className="sr-card flex flex-wrap items-center justify-between gap-3 bg-[#1D1D1F] px-6 py-5 text-[#F5F5F7] border-transparent">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400">
-                ARCHITECTURE BUILDER · EXPORTABLE STACK &amp; COMPARE
+              <span className="text-[12px] font-semibold uppercase tracking-wider text-[#2997FF]">
+                Exportable Stack &amp; Compare
               </span>
               <p className="text-xs text-slate-300">
                 Export your synthesized stack to a reproducible VCS manifest or inspect side-by-side tradeoffs.
@@ -318,7 +383,7 @@ export default function IntelligentDiscoveryHub({
                 {copiedBom ? 'Copied VCS BOM' : 'Copy ros2.repos BOM'}
               </button>
               <a
-                href={`/compare?items=${encodeURIComponent(
+                href={`/compare/?items=${encodeURIComponent(
                   stackPlan.layers
                     .flatMap((l) => l.recommendations.slice(0, 1))
                     .map((rec) => rec.resource.slug)
@@ -332,24 +397,23 @@ export default function IntelligentDiscoveryHub({
             </div>
           </div>
 
-          {/* Linked End-to-End Reference Architectures & Diagnostic Case Studies */}
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="sr-card p-4 space-y-2">
-              <div className="font-mono text-[10.5px] font-bold uppercase text-[#c2410c]">Matching Reference Blueprints</div>
-              <div className="space-y-1.5">
+            <div className="sr-card p-5 space-y-2.5">
+              <div className="text-[13px] font-semibold text-[#0066CC] dark:text-[#2997FF]">Matching Reference Architectures</div>
+              <div className="space-y-2">
                 {REFERENCE_ARCHITECTURES.slice(0, 3).map((a) => (
-                  <a key={a.slug} href={`/architectures/${a.slug}`} className="block rounded-[3px] border border-stone-200 px-3 py-2 text-xs font-semibold text-navy-950 hover:border-[#c2410c]">
-                    <span className="font-mono text-[#c2410c] mr-1.5">{a.code}</span> {a.title} &rarr;
+                  <a key={a.slug} href={`/architectures/${a.slug}/`} className="block rounded-xl bg-[#F5F5F7] px-3.5 py-2.5 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+                    {a.title} &rarr;
                   </a>
                 ))}
               </div>
             </div>
-            <div className="sr-card p-4 space-y-2">
-              <div className="font-mono text-[10.5px] font-bold uppercase text-amber-800">Related Failure-Mode Case Studies</div>
-              <div className="space-y-1.5">
+            <div className="sr-card p-5 space-y-2.5">
+              <div className="text-[13px] font-semibold text-[#B45309] dark:text-[#FCD34D]">Related Case Studies</div>
+              <div className="space-y-2">
                 {ENGINEERING_CASE_STUDIES.slice(0, 3).map((cs) => (
-                  <a key={cs.slug} href={`/case-studies/${cs.slug}`} className="block rounded-[3px] border border-stone-200 px-3 py-2 text-xs font-semibold text-navy-950 hover:border-[#c2410c]">
-                    <span className="font-mono text-amber-800 mr-1.5">{cs.code}</span> {cs.title} &rarr;
+                  <a key={cs.slug} href={`/case-studies/${cs.slug}/`} className="block rounded-xl bg-[#F5F5F7] px-3.5 py-2.5 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+                    {cs.title} &rarr;
                   </a>
                 ))}
               </div>
@@ -370,22 +434,22 @@ export default function IntelligentDiscoveryHub({
                       <div key={resource.slug} className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
                         <div className="flex items-center justify-between gap-2">
                           <a
-                            href={`/resources/${resource.slug}`}
+                            href={`/resources/${resource.slug}/`}
                             className="font-semibold text-sm text-navy-900 hover:text-blue-700"
                           >
                             {resource.title}
                           </a>
                           {resource.license_verification_status === 'verified_osi' && (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
-                              <ShieldCheck className="h-3.5 w-3.5" /> {resource.license_spdx}
+                            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#14532D] dark:text-[#6EE7B7]">
+                              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {resource.license_spdx}
                             </span>
                           )}
                         </div>
-                        <p className="mt-1 text-xs text-slate-600">
+                        <p className="mt-1 text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
                           {fitReasons.join(' · ')}
                         </p>
                         {caveats.length > 0 && (
-                          <p className="mt-1 text-[11px] text-amber-800">
+                          <p className="mt-1 text-[12px] text-[#78350F] dark:text-[#FCD34D]">
                             Caveat: {caveats.join(' · ')}
                           </p>
                         )}
@@ -449,7 +513,7 @@ export default function IntelligentDiscoveryHub({
 
           <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="inline-block rounded-full border border-blue-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-800">
+              <span className="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-medium text-[#004488] dark:bg-black dark:text-[#7DD3FC]">
                 {roadmap.sourceLabel}
               </span>
               <h3 className="mt-2 text-lg font-bold text-navy-900">
@@ -484,7 +548,7 @@ export default function IntelligentDiscoveryHub({
                       <ul className="space-y-1.5">
                         {phase.guides.map((g) => (
                           <li key={g.slug}>
-                            <a href={`/guides/${g.slug}`} className="text-sm font-medium text-blue-700 hover:underline">
+                            <a href={`/guides/${g.slug}/`} className="text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
                               {g.title} ({g.estimated_minutes} min)
                             </a>
                           </li>
@@ -498,7 +562,7 @@ export default function IntelligentDiscoveryHub({
                       {phase.resources.map((r) => (
                         <a
                           key={r.slug}
-                          href={`/resources/${r.slug}`}
+                          href={`/resources/${r.slug}/`}
                           className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:border-blue-400"
                         >
                           {r.title} &rarr;

@@ -8,22 +8,27 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
-  description = 'SARISA Robotics — The Open Robotics Engineering Ecosystem. Discover curated open-source robotics projects, ROS 2 frameworks, simulators, perception stacks, UAV resources, hardware, datasets, and engineering guides.',
+  description = 'SARISA Robotics — License-verified robotics packages, simulators, hardware, and browser engineering tools.',
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  ogImage = '/images/og-preview.png',
   noindex = false,
   jsonLd
 } = Astro.props;
 
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
-const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
-const fullTitle = title.includes('SARISA Robotics') ? title : `${title} | SARISA Robotics`;
+const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalUrl = `${siteBase}${normalizedPath}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+const fullTitle = title.includes('SARISA Robotics') ? title : `${title} — SARISA Robotics`;
 ---
 
 <!doctype html>
@@ -35,51 +40,50 @@ const fullTitle = title.includes('SARISA Robotics') ? title : `${title} | SARISA
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <script is:inline>
       (() => {
         try {
           const saved = localStorage.getItem('sarisa_theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark = saved === 'dark' || (!saved && prefersDark);
-          document.documentElement.classList.toggle('dark', isDark);
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const useDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', useDark);
         } catch {}
       })();
     </script>
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 
-    <!-- Open Graph -->
     <meta property="og:site_name" content="SARISA Robotics" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body class="bg-[#f4f3ef] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased selection:bg-[#c2410c] selection:text-white">
+  <body class="bg-[#FFFFFF] text-[#1D1D1F] dark:bg-[#000000] dark:text-[#F5F5F7] antialiased selection:bg-[#0066CC] selection:text-white dark:selection:bg-[#2997FF] dark:selection:text-black">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0066CC] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-white dark:focus:bg-[#2997FF] dark:focus:text-black"
     >
-      Skip to main content
+      Skip to content
     </a>
-    <Header currentPath={Astro.url.pathname} />
-    <main id="main-content" class="flex-1">
+
+    <Header currentPath={normalizedPath} />
+
+    <main id="main-content" class="min-h-[calc(100vh-14rem)]">
       <slot />
     </main>
+
     <Footer />
   </body>
 </html>

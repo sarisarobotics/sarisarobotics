@@ -5,6 +5,7 @@ import {
   mapGitHubApiToDraft
 } from '../../src/lib/github';
 import { renderSafeMarkdown, sanitizeHtml } from '../../src/lib/markdown';
+import { getHubId } from '../../src/lib/hub';
 import { VERIFIED_RESOURCES } from '../../src/content/catalog';
 
 describe('GitHub License & Metadata Mapper', () => {
@@ -23,6 +24,11 @@ describe('GitHub License & Metadata Mapper', () => {
     expect(classifyGitHubLicense('Apache-2.0', 'Apache License 2.0').status).toBe('verified_osi');
     expect(classifyGitHubLicense('MIT', 'MIT License').status).toBe('verified_osi');
     expect(classifyGitHubLicense('BSD-3-Clause', 'BSD 3-Clause').status).toBe('verified_osi');
+  });
+
+  it('classifies CC licenses separately as Open content (CC) rather than OSI software', () => {
+    expect(classifyGitHubLicense('CC-BY-4.0', 'Creative Commons Attribution 4.0').status).toBe('verified_open_content');
+    expect(classifyGitHubLicense('CC-BY-SA-3.0', 'Creative Commons Attribution Share Alike 3.0').status).toBe('verified_open_content');
   });
 
   it('derives accurate maintenance status from archived & pushed_at dates', () => {
@@ -76,10 +82,33 @@ describe('Markdown Sanitizer & Curated Data Integrity', () => {
     expect(safe).toBe('<a href="https://docs.ros.org" target="_blank" rel="noopener noreferrer">ROS Docs</a>');
   });
 
-  it('ensures curated catalogue contains no duplicate slugs and obeys license flagging rules', () => {
+  it('enforces P0 catalog truth: real publishers, CC not OSI, ROS evidence, and verified licenses', () => {
     const slugs = new Set(VERIFIED_RESOURCES.map((r) => r.slug));
     expect(slugs.size).toBe(VERIFIED_RESOURCES.length);
+
     const pixhawk = VERIFIED_RESOURCES.find((r) => r.slug === 'pixhawk-hardware');
-    expect(pixhawk?.license_verification_status).toBe('unverified_no_license');
+    expect(pixhawk?.license_spdx).toBe('CC-BY-SA-3.0');
+    expect(pixhawk?.license_verification_status).toBe('verified_open_content');
+
+    const articulated = VERIFIED_RESOURCES.find((r) => r.slug === 'articulated-robotics');
+    expect(articulated?.license_verification_status).toBe('unverified_no_license');
+
+    const agopengps = VERIFIED_RESOURCES.find((r) => r.slug === 'agopengps');
+    expect(agopengps?.license_spdx).toBe('Apache-2.0');
+
+    const kalibr = VERIFIED_RESOURCES.find((r) => r.slug === 'kalibr');
+    expect(kalibr?.license_spdx).toBe('BSD-4-Clause');
+    expect(kalibr?.ros_support_tier).toBe('ros1_only');
+
+    for (const r of VERIFIED_RESOURCES) {
+      expect(getHubId(r).startsWith('sarisarobotics/')).toBe(false);
+      if ((r.license_spdx || '').toUpperCase().includes('CC-BY')) {
+        expect(r.license_verification_status).not.toBe('verified_osi');
+      }
+      if (r.supported_ros_distributions.length > 0) {
+        expect(r.ros_support_tier).toBeTruthy();
+        expect(r.ros_evidence_url).toMatch(/^https?:\/\//);
+      }
+    }
   });
 });

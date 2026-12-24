@@ -37,9 +37,28 @@ export type PublicationStatus = 'draft' | 'pending_review' | 'published' | 'arch
 
 export type LicenseVerificationStatus =
   | 'verified_osi'
+  | 'verified_open_content'
   | 'verified_non_commercial_or_custom'
   | 'unverified_no_license'
   | 'unverified_pending';
+
+export type LicenseScope = 'single' | 'per_package' | 'per_model';
+
+export interface LicenseBreakdown {
+  code?: string | null;
+  runtime?: string | null;
+  weights?: string | null;
+  data?: string | null;
+}
+
+export type RosSupportTier =
+  | 'official'
+  | 'community_port'
+  | 'ros1_only'
+  | 'bridge'
+  | 'not_applicable';
+
+export type VerificationMethod = 'automated_check' | 'human_verified';
 
 export type MaintenanceStatus = 'active' | 'maintained' | 'archived' | 'unknown';
 
@@ -96,7 +115,15 @@ export interface RoboticsResource {
   license_spdx: string | null;
   license_url: string | null;
   license_verification_status: LicenseVerificationStatus;
+  license_scope?: LicenseScope | null;
+  license_breakdown?: LicenseBreakdown | null;
   license_notes: string | null;
+  publisher_name?: string | null;
+  publisher_url?: string | null;
+  ros_support_tier?: RosSupportTier | null;
+  ros_evidence_url?: string | null;
+  verification_method?: VerificationMethod | null;
+  human_verified_at?: string | null;
   repository_stars: number | null;
   repository_forks: number | null;
   repository_open_issues: number | null;
@@ -417,8 +444,9 @@ export const DIFFICULTY_LABELS: Record<DifficultyLevel, string> = {
 };
 
 export const LICENSE_STATUS_LABELS: Record<LicenseVerificationStatus, string> = {
-  verified_osi: 'OSI-Approved License',
-  verified_non_commercial_or_custom: 'Custom / Restricted Terms',
-  unverified_no_license: 'Unverified License',
-  unverified_pending: 'Audit Pending'
+  verified_osi: 'Open source (OSI)',
+  verified_open_content: 'Open content (CC)',
+  verified_non_commercial_or_custom: 'Restricted',
+  unverified_no_license: 'Not verified',
+  unverified_pending: 'Not verified'
 };

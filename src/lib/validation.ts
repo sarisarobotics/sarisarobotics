@@ -83,7 +83,7 @@ export function validateSubmissionInput(input: Partial<ResourceSubmission>): {
     errors.resource_name = 'Resource name must be at least 2 characters.';
   }
   if (!isValidHttpUrl(input.resource_url)) {
-    errors.resource_url = 'Enter a valid http:// or https:// official resource URL.';
+    errors.resource_url = 'Enter a valid http:// or https:// official or GitHub URL.';
   }
   if (input.github_url && input.github_url.trim() !== '' && !parseGitHubRepoUrl(input.github_url)) {
     errors.github_url = 'GitHub URL must point to a valid github.com/owner/repo repository.';
@@ -96,16 +96,10 @@ export function validateSubmissionInput(input: Partial<ResourceSubmission>): {
     errors.documentation_url = 'Documentation URL must be a valid http:// or https:// link.';
   }
   if (!input.resource_type) {
-    errors.resource_type = 'Select a resource classification.';
+    errors.resource_type = 'Select a resource type.';
   }
-  if (!input.primary_domain) {
-    errors.primary_domain = 'Select a primary robotics domain.';
-  }
-  if (!input.description || input.description.trim().length < 20) {
-    errors.description = 'Provide a clear technical description (at least 20 characters).';
-  }
-  if (!input.submitter_name || input.submitter_name.trim().length < 2) {
-    errors.submitter_name = 'Please enter your name or handle.';
+  if (input.submitter_name && input.submitter_name.trim().length === 1) {
+    errors.submitter_name = 'Name or handle must be at least 2 characters.';
   }
   if (!isValidEmail(input.submitter_email)) {
     errors.submitter_email = 'Please enter a valid contact email for moderation follow-up.';

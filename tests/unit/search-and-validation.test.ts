@@ -107,13 +107,11 @@ describe('Validation & URL Parsing', () => {
     expect(slugify('SO-ARM100 (Standard Open Arm)')).toBe('so-arm100-standard-open-arm');
   });
 
-  it('validates community submission input strictly', () => {
+  it('validates minimal 4-field submission input cleanly', () => {
     const invalid = validateSubmissionInput({
       resource_name: 'A',
       resource_url: 'not-a-url',
       github_url: 'https://gitlab.com/x/y',
-      description: 'too short',
-      submitter_name: 'X',
       submitter_email: 'bad-email'
     });
     expect(invalid.valid).toBe(false);
@@ -122,22 +120,17 @@ describe('Validation & URL Parsing', () => {
         'resource_name',
         'resource_url',
         'github_url',
-        'description',
-        'submitter_name',
+        'resource_type',
         'submitter_email'
       ])
     );
 
-    const valid = validateSubmissionInput({
+    const validMinimal = validateSubmissionInput({
       resource_name: 'FAST-LIO2',
       resource_url: 'https://github.com/hku-mars/FAST_LIO',
-      github_url: 'https://github.com/hku-mars/FAST_LIO',
       resource_type: 'software',
-      primary_domain: 'ai_perception',
-      description: 'Computationally efficient and robust LiDAR-inertial odometry package for UAVs and UGVs.',
-      submitter_name: 'Dinesh',
       submitter_email: 'engineer@example.org'
     });
-    expect(valid.valid).toBe(true);
+    expect(validMinimal.valid).toBe(true);
   });
 });

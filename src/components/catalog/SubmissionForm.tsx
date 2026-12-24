@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
-import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Send, Sparkles } from 'lucide-react';
 import {
   DOMAIN_LABELS,
   RESOURCE_TYPE_LABELS,
   type ResourceType,
   type RoboticsDomain
 } from '../../types/robotics';
-import { submitResourceSuggestion } from '../../services/submissions';
-import { getTurnstileSiteKey } from '../../lib/supabase';
+import { parseGitHubRepoUrl } from '../../lib/validation';
 
 declare global {
   interface Window {
@@ -41,7 +40,10 @@ export default function SubmissionForm() {
   const [submitterEmail, setSubmitterEmail] = useState('');
   const [submitterAffiliation, setSubmitterAffiliation] = useState('');
   const [submitterNotes, setSubmitterNotes] = useState('');
+  const [honeypot, setHoneypot] = useState('');
 
+  const [autofillLoading, setAutofillLoading] = useState(false);
+  const [autofillNotice, setAutofillNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -54,34 +56,64 @@ export default function SubmissionForm() {
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
 
-  const turnstileKey = getTurnstileSiteKey();
+  const turnstileKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '').trim();
 
-  function loadVerifiedExample() {
-    setResourceName('KISS-ICP LiDAR Odometry');
-    setResourceUrl('https://github.com/PRBonn/kiss-icp');
-    setGithubUrl('https://github.com/PRBonn/kiss-icp');
-    setResourceType('library');
-    setPrimaryDomain('ai_perception');
-    setDescription(
-      'Sensor-agnostic 3D LiDAR odometry pipeline supporting ROS 2 Humble/Jazzy bags and real-time mobile robots without manual parameter tuning.'
-    );
-    setDocumentationUrl('https://github.com/PRBonn/kiss-icp');
-    setSuggestedTags('lidar-odometry, slam, ros2, cpp, mit');
-    setSubmitterNotes('Tested on Ubuntu 24.04 + ROS 2 Jazzy; verified MIT LICENSE at repo root.');
+  async function autofillFromGitHub(candidateUrl: string) {
+    const parsed = parseGitHubRepoUrl(candidateUrl);
+    if (!parsed) {
+      setAutofillNotice('Enter a valid github.com/owner/repo URL to fetch details.');
+      return;
+    }
+    setAutofillLoading(true);
+    setAutofillNotice(null);
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}`, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!resp.ok) {
+        setAutofillNotice(`GitHub returned ${resp.status}. You can still submit the link directly.`);
+        return;
+      }
+      const data = (await resp.json()) as {
+        name?: string;
+        description?: string;
+        homepage?: string;
+        topics?: string[];
+        license?: { spdx_id?: string | null };
+      };
+      setGithubUrl(parsed.canonicalUrl);
+      if (!resourceUrl.trim()) setResourceUrl(data.homepage || parsed.canonicalUrl);
+      if (!resourceName.trim() && data.name) setResourceName(data.name);
+      if (!description.trim() && data.description) setDescription(data.description);
+      if (!documentationUrl.trim() && data.homepage) setDocumentationUrl(data.homepage);
+      if (!suggestedTags.trim() && Array.isArray(data.topics) && data.topics.length > 0) {
+        setSuggestedTags(data.topics.slice(0, 6).join(', '));
+      }
+      if (data.license?.spdx_id && !submitterNotes.trim()) {
+        setSubmitterNotes(`GitHub reported license: ${data.license.spdx_id}`);
+      }
+      setAutofillNotice(`Loaded metadata from github.com/${parsed.fullName}.`);
+    } catch {
+      setAutofillNotice('Unable to reach GitHub API right now. Fill fields manually.');
+    } finally {
+      setAutofillLoading(false);
+    }
   }
 
   useEffect(() => {
     setHydrated(true);
   }, []);
 
+  const [turnstileReadyToLoad, setTurnstileReadyToLoad] = useState(false);
+
   useEffect(() => {
-    if (!turnstileKey || !turnstileContainerRef.current) return;
+    if (!turnstileKey || !turnstileContainerRef.current || !turnstileReadyToLoad) return;
 
     const renderWidget = () => {
       if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: turnstileKey,
-        theme: 'light',
+        theme: 'auto',
         callback: (token) => setTurnstileToken(token),
         'expired-callback': () => setTurnstileToken(''),
         'error-callback': () => setTurnstileToken('')
@@ -117,10 +149,14 @@ export default function SubmissionForm() {
         turnstileWidgetIdRef.current = null;
       }
     };
-  }, [turnstileKey]);
+  }, [turnstileKey, turnstileReadyToLoad]);
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (honeypot.trim() !== '') {
+      setStatusMessage({ type: 'error', text: 'Submission blocked by spam check.' });
+      return;
+    }
     setSubmitting(true);
     setFieldErrors({});
     setStatusMessage(null);
@@ -130,15 +166,17 @@ export default function SubmissionForm() {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const detectedGh = parseGitHubRepoUrl(githubUrl || resourceUrl)?.canonicalUrl || null;
     const turnstileTokenInput = document.querySelector<HTMLInputElement>(
       'input[name="cf-turnstile-response"]'
     );
 
+    const { submitResourceSuggestion } = await import('../../services/submissions');
     const result = await submitResourceSuggestion(
       {
         resource_name: resourceName,
         resource_url: resourceUrl,
-        github_url: githubUrl || null,
+        github_url: detectedGh,
         resource_type: resourceType,
         primary_domain: primaryDomain,
         description,
@@ -178,13 +216,29 @@ export default function SubmissionForm() {
     setSubmitterNotes('');
   };
 
+  const ghReadyUrl = parseGitHubRepoUrl(resourceUrl || githubUrl)?.canonicalUrl;
+
   return (
     <form
       onSubmit={handleSubmit}
+      onFocus={() => setTurnstileReadyToLoad(true)}
       data-hydrated={hydrated ? 'true' : 'false'}
-      className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+      className="sr-card space-y-6 p-6 sm:p-8"
       noValidate
     >
+      {/* Spam honeypot (hidden from visual users & screen readers) */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="sub-website">Leave empty</label>
+        <input
+          id="sub-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       {statusMessage && (
         <div
           role="alert"
@@ -203,255 +257,261 @@ export default function SubmissionForm() {
             <p className="font-medium">{statusMessage.text}</p>
             {statusMessage.requiresSetup && (
               <p className="mt-1 text-xs text-amber-900">
-                See <a href="/docs" className="underline font-semibold">Platform Documentation</a> for Supabase setup and Edge Function deployment steps.
+                See <a href="/docs/" className="underline font-semibold">Documentation</a> for backend setup.
               </p>
             )}
           </div>
         </div>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <label htmlFor="sub-name" className="block text-sm font-semibold text-navy-900">
-            Resource Name <span className="text-red-600">*</span>
-          </label>
-          <input
-            id="sub-name"
-            type="text"
-            required
-            value={resourceName}
-            onChange={(e) => setResourceName(e.target.value)}
-            placeholder="e.g., FAST-LIO2, Foxglove Studio, PX4 Offboard Template"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.resource_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_name}</p>}
+      {/* Step 1: 4 Required Fields + Instant GitHub Autofill */}
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] pb-4 dark:border-white/[0.1]">
+          <div>
+            <h2 className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Core Details</h2>
+            <p className="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">Only name, URL, type, and email are required.</p>
+          </div>
+          {ghReadyUrl && (
+            <button
+              type="button"
+              disabled={autofillLoading}
+              onClick={() => autofillFromGitHub(ghReadyUrl)}
+              className="sr-btn-secondary text-[13px] disabled:opacity-60"
+            >
+              <Sparkles className="h-4 w-4 text-[#0066CC] dark:text-[#2997FF]" aria-hidden="true" />
+              {autofillLoading ? 'Loading GitHub...' : 'Auto-fill from GitHub'}
+            </button>
+          )}
         </div>
 
-        <div>
-          <label htmlFor="sub-url" className="block text-sm font-semibold text-navy-900">
-            Official Resource URL <span className="text-red-600">*</span>
-          </label>
-          <input
-            id="sub-url"
-            type="url"
-            required
-            value={resourceUrl}
-            onChange={(e) => setResourceUrl(e.target.value)}
-            placeholder="https://example.org/project"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.resource_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_url}</p>}
-        </div>
+        {autofillNotice && (
+          <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+            {autofillNotice}
+          </p>
+        )}
 
-        <div>
-          <label htmlFor="sub-github" className="block text-sm font-semibold text-navy-900">
-            GitHub Repository URL (if applicable)
-          </label>
-          <input
-            id="sub-github"
-            type="url"
-            value={githubUrl}
-            onChange={(e) => setGithubUrl(e.target.value)}
-            placeholder="https://github.com/owner/repository"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.github_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.github_url}</p>}
-        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="sub-url" className="block text-sm font-semibold text-navy-900">
+              Official or GitHub URL <span className="text-red-600">*</span>
+            </label>
+            <input
+              id="sub-url"
+              type="url"
+              required
+              value={resourceUrl}
+              onChange={(e) => setResourceUrl(e.target.value)}
+              onBlur={(e) => {
+                const urlVal = e.target.value;
+                if (parseGitHubRepoUrl(urlVal) && !resourceName.trim()) {
+                  autofillFromGitHub(urlVal);
+                }
+              }}
+              placeholder="https://github.com/owner/repository or https://example.org"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.resource_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_url}</p>}
+          </div>
 
-        <div>
-          <label htmlFor="sub-type" className="block text-sm font-semibold text-navy-900">
-            Resource Classification <span className="text-red-600">*</span>
-          </label>
-          <select
-            id="sub-type"
-            value={resourceType}
-            onChange={(e) => setResourceType(e.target.value as ResourceType)}
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          >
-            {Object.entries(RESOURCE_TYPE_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div>
+            <label htmlFor="sub-name" className="block text-sm font-semibold text-navy-900">
+              Resource Name <span className="text-red-600">*</span>
+            </label>
+            <input
+              id="sub-name"
+              type="text"
+              required
+              value={resourceName}
+              onChange={(e) => setResourceName(e.target.value)}
+              placeholder="e.g., FAST-LIO2, Foxglove Studio"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.resource_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_name}</p>}
+          </div>
 
-        <div>
-          <label htmlFor="sub-domain" className="block text-sm font-semibold text-navy-900">
-            Primary Robotics Domain <span className="text-red-600">*</span>
-          </label>
-          <select
-            id="sub-domain"
-            value={primaryDomain}
-            onChange={(e) => setPrimaryDomain(e.target.value as RoboticsDomain)}
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          >
-            {Object.entries(DOMAIN_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div>
+            <label htmlFor="sub-type" className="block text-sm font-semibold text-navy-900">
+              Resource Type <span className="text-red-600">*</span>
+            </label>
+            <select
+              id="sub-type"
+              value={resourceType}
+              onChange={(e) => setResourceType(e.target.value as ResourceType)}
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            >
+              {Object.entries(RESOURCE_TYPE_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="sub-desc" className="block text-sm font-semibold text-navy-900">
-            Technical Description <span className="text-red-600">*</span>
-          </label>
-          <textarea
-            id="sub-desc"
-            rows={4}
-            required
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe what the project does, supported ROS distributions or simulators, hardware compatibility, and why engineers should inspect it..."
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.description && <p className="mt-1 text-xs text-red-600">{fieldErrors.description}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="sub-docs" className="block text-sm font-semibold text-navy-900">
-            Documentation URL
-          </label>
-          <input
-            id="sub-docs"
-            type="url"
-            value={documentationUrl}
-            onChange={(e) => setDocumentationUrl(e.target.value)}
-            placeholder="https://docs.example.org"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.documentation_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.documentation_url}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="sub-tags" className="block text-sm font-semibold text-navy-900">
-            Suggested Tags (comma-separated)
-          </label>
-          <input
-            id="sub-tags"
-            type="text"
-            value={suggestedTags}
-            onChange={(e) => setSuggestedTags(e.target.value)}
-            placeholder="ros2, lidar-slam, px4, cpp"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
+          <div className="sm:col-span-2">
+            <label htmlFor="sub-submitter-email" className="block text-sm font-semibold text-navy-900">
+              Your Contact Email (never published) <span className="text-red-600">*</span>
+            </label>
+            <input
+              id="sub-submitter-email"
+              type="email"
+              required
+              value={submitterEmail}
+              onChange={(e) => setSubmitterEmail(e.target.value)}
+              placeholder="engineer@example.org"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.submitter_email && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_email}</p>}
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-slate-200 pt-5 grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="sub-submitter-name" className="block text-sm font-semibold text-navy-900">
-            Your Name / GitHub Handle <span className="text-red-600">*</span>
-          </label>
-          <input
-            id="sub-submitter-name"
-            type="text"
-            required
-            value={submitterName}
-            onChange={(e) => setSubmitterName(e.target.value)}
-            placeholder="e.g., Alex Rivera (@arivera)"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.submitter_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_name}</p>}
-        </div>
+      {/* Step 2: Optional Context & Technical Metadata */}
+      <details className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-navy-950 hover:text-blue-700">
+          Optional technical details (domain, description, docs, tags)
+        </summary>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="sub-github" className="block text-sm font-semibold text-navy-900">
+              GitHub Repository URL
+            </label>
+            <input
+              id="sub-github"
+              type="url"
+              value={githubUrl}
+              onChange={(e) => setGithubUrl(e.target.value)}
+              placeholder="https://github.com/owner/repository"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.github_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.github_url}</p>}
+          </div>
 
-        <div>
-          <label htmlFor="sub-submitter-email" className="block text-sm font-semibold text-navy-900">
-            Contact Email (never published publicly) <span className="text-red-600">*</span>
-          </label>
-          <input
-            id="sub-submitter-email"
-            type="email"
-            required
-            value={submitterEmail}
-            onChange={(e) => setSubmitterEmail(e.target.value)}
-            placeholder="engineer@example.org"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-          {fieldErrors.submitter_email && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_email}</p>}
-        </div>
+          <div>
+            <label htmlFor="sub-domain" className="block text-sm font-semibold text-navy-900">
+              Primary Domain
+            </label>
+            <select
+              id="sub-domain"
+              value={primaryDomain}
+              onChange={(e) => setPrimaryDomain(e.target.value as RoboticsDomain)}
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            >
+              {Object.entries(DOMAIN_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label htmlFor="sub-affiliation" className="block text-sm font-semibold text-navy-900">
-            Affiliation / Lab / Role (optional)
-          </label>
-          <input
-            id="sub-affiliation"
-            type="text"
-            value={submitterAffiliation}
-            onChange={(e) => setSubmitterAffiliation(e.target.value)}
-            placeholder="Maintainer, Student, Autonomy Engineer..."
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
-        </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="sub-desc" className="block text-sm font-semibold text-navy-900">
+              Short Technical Summary
+            </label>
+            <textarea
+              id="sub-desc"
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Supported ROS versions, simulator compatibility, hardware targets..."
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+          </div>
 
-        <div>
-          <label htmlFor="sub-notes" className="block text-sm font-semibold text-navy-900">
-            License / Verification Notes (optional)
-          </label>
-          <input
-            id="sub-notes"
-            type="text"
-            value={submitterNotes}
-            onChange={(e) => setSubmitterNotes(e.target.value)}
-            placeholder="Tested on ROS 2 Jazzy; Apache-2.0 in LICENSE file"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-          />
+          <div>
+            <label htmlFor="sub-docs" className="block text-sm font-semibold text-navy-900">
+              Documentation URL
+            </label>
+            <input
+              id="sub-docs"
+              type="url"
+              value={documentationUrl}
+              onChange={(e) => setDocumentationUrl(e.target.value)}
+              placeholder="https://docs.example.org"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.documentation_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.documentation_url}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="sub-tags" className="block text-sm font-semibold text-navy-900">
+              Tags (comma-separated)
+            </label>
+            <input
+              id="sub-tags"
+              type="text"
+              value={suggestedTags}
+              onChange={(e) => setSuggestedTags(e.target.value)}
+              placeholder="ros2, lidar-slam, px4, cpp"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="sub-submitter-name" className="block text-sm font-semibold text-navy-900">
+              Your Name or Handle
+            </label>
+            <input
+              id="sub-submitter-name"
+              type="text"
+              value={submitterName}
+              onChange={(e) => setSubmitterName(e.target.value)}
+              placeholder="Alex Rivera (@arivera)"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            {fieldErrors.submitter_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_name}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="sub-affiliation" className="block text-sm font-semibold text-navy-900">
+              Lab or Organization
+            </label>
+            <input
+              id="sub-affiliation"
+              type="text"
+              value={submitterAffiliation}
+              onChange={(e) => setSubmitterAffiliation(e.target.value)}
+              placeholder="Maintainer, Student, Autonomy Team"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="sub-notes" className="block text-sm font-semibold text-navy-900">
+              License or Testing Notes
+            </label>
+            <input
+              id="sub-notes"
+              type="text"
+              value={submitterNotes}
+              onChange={(e) => setSubmitterNotes(e.target.value)}
+              placeholder="Tested on ROS 2 Jazzy; Apache-2.0 LICENSE checked"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+            />
+          </div>
         </div>
-      </div>
+      </details>
 
       {turnstileKey && (
-        <div ref={turnstileContainerRef} className="min-h-[65px]" aria-label="Bot protection verification"></div>
+        <div
+          ref={turnstileContainerRef}
+          role="group"
+          className="min-h-[65px]"
+          aria-label="Spam protection verification"
+        ></div>
       )}
 
-      <div className="rounded-[6px] border border-slate-200 bg-slate-50 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">
-              LIVE CARD PREVIEW · MODERATED QUEUE
-            </span>
-            <p className="text-xs text-slate-600">
-              Verify how your entry will appear on the Hub before moderator review.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={loadVerifiedExample}
-            className="rounded-[4px] border border-cyan-300 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-800 hover:bg-cyan-50"
-          >
-            Load Sample Entry
-          </button>
-        </div>
-        <div className="rounded-[6px] border border-slate-300 bg-white p-4">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500">
-            <span className="rounded-[4px] bg-navy-950 px-2 py-0.5 text-white">
-              {RESOURCE_TYPE_LABELS[resourceType]}
-            </span>
-            <span>{DOMAIN_LABELS[primaryDomain]}</span>
-          </div>
-          <h3 className="mt-1.5 text-sm font-bold text-navy-950">
-            {resourceName.trim() || 'Your Robotics Stack Name'}
-          </h3>
-          <p className="mt-1 text-xs text-slate-600">
-            {description.trim() ||
-              'Your concise engineering summary covering ROS 2 support, simulator compatibility, and hardware requirements.'}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-slate-500">
-          All submissions enter a moderated <code className="rounded bg-slate-100 px-1.5 py-0.5">pending</code> review queue. Unverified resources never publish automatically.
+      <div className="flex flex-col gap-3 border-t border-black/[0.08] pt-5 dark:border-white/[0.1] sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+          All suggestions enter moderator review before publication.
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60 transition-colors"
+          className="sr-btn-primary disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          {submitting ? 'Submitting...' : 'Submit for Moderation'}
+          {submitting ? 'Submitting...' : 'Submit Resource'}
         </button>
       </div>
     </form>

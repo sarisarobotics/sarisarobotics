@@ -16,6 +16,8 @@ interface DbResourceRow extends Omit<RoboticsResource, 'categories' | 'tags'> {
   resource_tags?: Array<{ tags?: { slug?: string } | null }>;
 }
 
+const VERIFIED_BY_SLUG = new Map(VERIFIED_RESOURCES.map((r) => [r.slug, r]));
+
 function mapDbResource(row: DbResourceRow): RoboticsResource {
   const categories = (row.resource_categories || [])
     .map((rc) => rc.categories?.slug)
@@ -24,8 +26,30 @@ function mapDbResource(row: DbResourceRow): RoboticsResource {
     .map((rt) => rt.tags?.slug)
     .filter((s): s is string => Boolean(s));
 
+  const curated = VERIFIED_BY_SLUG.get(row.slug);
+
   return {
     ...row,
+    ...(curated
+      ? {
+          publisher_name: curated.publisher_name ?? row.publisher_name,
+          publisher_url: curated.publisher_url ?? row.publisher_url,
+          license_spdx: curated.license_spdx,
+          license_name: curated.license_name,
+          license_url: curated.license_url,
+          license_verification_status: curated.license_verification_status,
+          license_scope: curated.license_scope ?? row.license_scope,
+          license_breakdown: curated.license_breakdown ?? row.license_breakdown,
+          license_notes: curated.license_notes,
+          supported_ros_distributions: curated.supported_ros_distributions,
+          ros_support_tier: curated.ros_support_tier ?? row.ros_support_tier,
+          ros_evidence_url: curated.ros_evidence_url ?? row.ros_evidence_url,
+          verification_method: curated.verification_method ?? row.verification_method,
+          human_verified_at: curated.human_verified_at ?? row.human_verified_at,
+          metadata_checked_at: curated.metadata_checked_at ?? row.metadata_checked_at,
+          last_verified_at: curated.last_verified_at ?? row.last_verified_at
+        }
+      : {}),
     categories,
     tags,
     secondary_domains: row.secondary_domains || [],
@@ -33,12 +57,84 @@ function mapDbResource(row: DbResourceRow): RoboticsResource {
     programming_languages: row.programming_languages || [],
     frameworks: row.frameworks || [],
     dependencies: row.dependencies || [],
-    supported_ros_distributions: row.supported_ros_distributions || [],
+    supported_ros_distributions:
+      curated?.supported_ros_distributions ?? (row.supported_ros_distributions || []),
     simulators: row.simulators || [],
     supported_platforms: row.supported_platforms || [],
     supported_operating_systems: row.supported_operating_systems || [],
     hardware_requirements: row.hardware_requirements || []
   };
+}
+
+export function filterResourcesByCategorySlug(
+  resources: RoboticsResource[],
+  categorySlug: string
+): RoboticsResource[] {
+  switch (categorySlug) {
+    case 'projects':
+      return resources.filter(
+        (r) => r.resource_type === 'project' || r.categories.includes('projects')
+      );
+    case 'software':
+      return resources.filter(
+        (r) =>
+          r.resource_type === 'software' ||
+          r.resource_type === 'framework' ||
+          r.resource_type === 'library' ||
+          r.categories.includes('software')
+      );
+    case 'simulators':
+      return resources.filter(
+        (r) =>
+          r.resource_type === 'simulator' ||
+          r.primary_domain === 'simulation' ||
+          r.categories.includes('simulators')
+      );
+    case 'ai-robotics':
+      return resources.filter(
+        (r) =>
+          r.primary_domain === 'ai_perception' ||
+          r.secondary_domains.includes('ai_perception') ||
+          r.categories.includes('ai-robotics')
+      );
+    case 'aerial-robotics':
+      return resources.filter(
+        (r) =>
+          r.primary_domain === 'aerial_robotics' ||
+          r.secondary_domains.includes('aerial_robotics') ||
+          r.categories.includes('aerial-robotics')
+      );
+    case 'hardware':
+      return resources.filter(
+        (r) =>
+          r.resource_type === 'hardware' ||
+          r.resource_type === 'sensor' ||
+          r.primary_domain === 'hardware_sensors' ||
+          r.categories.includes('hardware')
+      );
+    case 'datasets':
+      return resources.filter(
+        (r) => r.resource_type === 'dataset' || r.categories.includes('datasets')
+      );
+    case 'research':
+      return resources.filter(
+        (r) =>
+          r.resource_type === 'research_paper' ||
+          r.primary_domain === 'datasets_research' ||
+          r.categories.includes('research')
+      );
+    case 'tutorials':
+      return resources.filter(
+        (r) =>
+          r.resource_type === 'tutorial' ||
+          r.resource_type === 'course' ||
+          r.resource_type === 'documentation' ||
+          r.primary_domain === 'learning_guides' ||
+          r.categories.includes('tutorials')
+      );
+    default:
+      return resources.filter((r) => r.categories.includes(categorySlug));
+  }
 }
 
 export async function getPublishedResources(): Promise<RoboticsResource[]> {
@@ -159,6 +255,9 @@ export async function getEngineeringGuides(): Promise<EngineeringGuide[]> {
 export interface PlatformMetrics {
   totalResources: number;
   verifiedOpenSourceCount: number;
+  openContentCount: number;
+  restrictedCount: number;
+  notVerifiedCount: number;
   categoriesCount: number;
   collectionsCount: number;
   guidesCount: number;
@@ -172,11 +271,27 @@ export function computePlatformMetrics(
   guides: EngineeringGuide[],
   learningPaths: LearningPath[]
 ): PlatformMetrics {
+  const verifiedOpenSourceCount = resources.filter(
+    (r) => r.license_verification_status === 'verified_osi'
+  ).length;
+  const openContentCount = resources.filter(
+    (r) => r.license_verification_status === 'verified_open_content'
+  ).length;
+  const restrictedCount = resources.filter(
+    (r) => r.license_verification_status === 'verified_non_commercial_or_custom'
+  ).length;
+  const notVerifiedCount = resources.filter(
+    (r) =>
+      r.license_verification_status === 'unverified_no_license' ||
+      r.license_verification_status === 'unverified_pending'
+  ).length;
+
   return {
     totalResources: resources.length,
-    verifiedOpenSourceCount: resources.filter(
-      (r) => r.license_verification_status === 'verified_osi'
-    ).length,
+    verifiedOpenSourceCount,
+    openContentCount,
+    restrictedCount,
+    notVerifiedCount,
     categoriesCount: categories.length,
     collectionsCount: collections.length,
     guidesCount: guides.length,

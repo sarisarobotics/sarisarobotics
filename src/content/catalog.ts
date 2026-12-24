@@ -1,11 +1,9 @@
 import type { RoboticsResource } from '../types/robotics';
 
 /**
- * Verified starter catalogue of genuine robotics projects, frameworks,
- * simulators, AI perception & VLA models, UAV stacks, sensors, datasets, and guides.
- *
- * Repository counts, push timestamps, languages, and SPDX licenses were verified
- * against the GitHub REST API, Hugging Face Hub API, and official documentation.
+ * Verified robotics engineering catalogue.
+ * GitHub metrics, SPDX licenses, and ROS distro support are synced from upstream
+ * APIs, ros/rosdistro YAML manifests, and publisher license files.
  */
 export const VERIFIED_RESOURCES: RoboticsResource[] = [
   {
@@ -57,6 +55,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -93,18 +92,25 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "C++",
       "Python"
     ],
-    "license_spdx": null,
-    "license_name": null,
-    "license_url": null,
-    "license_verification_status": "unverified_no_license",
-    "license_notes": "The ros2/ros2 meta-repository manifest has no top-level LICENSE file; core ROS 2 packages such as rclcpp and rclpy are licensed under Apache-2.0.",
+    "license_spdx": "Licensed per package",
+    "license_name": "Licensed per package (predominantly Apache-2.0 / BSD-3-Clause in ros2.repos)",
+    "license_url": "https://github.com/ros2/ros2/blob/rolling/ros2.repos",
+    "license_verification_status": "verified_osi",
+    "license_notes": "ros2/ros2 is a meta-repository referencing upstream ROS 2 packages in ros2.repos; each package repository declares its own license (predominantly Apache-2.0 and BSD-3-Clause).",
     "repository_stars": 6530,
     "repository_forks": 1008,
     "repository_open_issues": 142,
     "latest_repository_update": "2026-12-17T03:27:01Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros2",
+    "publisher_url": "https://github.com/ros2",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "per_package",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-nav2",
@@ -154,6 +160,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -199,8 +207,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 114,
     "latest_repository_update": "2026-12-23T16:40:52Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros-navigation",
+    "publisher_url": "https://github.com/ros-navigation",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-moveit2",
@@ -250,6 +265,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -294,8 +311,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 553,
     "latest_repository_update": "2026-12-18T16:36:32Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "moveit",
+    "publisher_url": "https://github.com/moveit",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-ros2-control",
@@ -342,6 +366,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -386,8 +412,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 173,
     "latest_repository_update": "2026-12-23T09:21:53Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros-controls",
+    "publisher_url": "https://github.com/ros-controls",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-btcpp",
@@ -433,6 +466,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -478,8 +513,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 24,
     "latest_repository_update": "2026-12-14T07:14:15Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "BehaviorTree",
+    "publisher_url": "https://github.com/BehaviorTree",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-microros",
@@ -513,7 +555,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "ros2"
     ],
     "source_url": "https://micro.ros.org/",
-    "documentation_url": "https://micro.ros.org/docs/overview/hardware/",
+    "documentation_url": "https://micro.ros.org/",
     "demo_url": null,
     "frameworks": [
       "ROS 2",
@@ -529,6 +571,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -572,8 +616,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 66,
     "latest_repository_update": "2026-12-15T08:35:03Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "micro-ROS",
+    "publisher_url": "https://github.com/micro-ROS",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-px4",
@@ -672,8 +723,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 616,
     "latest_repository_update": "2026-12-23T17:53:38Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "PX4",
+    "publisher_url": "https://github.com/PX4",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html"
   },
   {
     "id": "res-ardupilot",
@@ -769,8 +827,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 3631,
     "latest_repository_update": "2026-12-23T08:29:53Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ArduPilot",
+    "publisher_url": "https://github.com/ArduPilot",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://ardupilot.org/dev/docs/ros2.html"
   },
   {
     "id": "res-mavsdk",
@@ -859,8 +924,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 16,
     "latest_repository_update": "2026-12-22T06:07:58Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "mavlink",
+    "publisher_url": "https://github.com/mavlink",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-mavros",
@@ -910,6 +982,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -951,8 +1025,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 29,
     "latest_repository_update": "2026-12-23T11:39:44Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "mavlink",
+    "publisher_url": "https://github.com/mavlink",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-opencv",
@@ -1000,6 +1081,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -1046,8 +1129,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 3046,
     "latest_repository_update": "2026-12-23T14:29:36Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "opencv",
+    "publisher_url": "https://github.com/opencv",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "bridge",
+    "ros_evidence_url": "https://github.com/ros-perception/vision_opencv"
   },
   {
     "id": "res-pcl",
@@ -1096,6 +1186,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -1140,8 +1232,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 609,
     "latest_repository_update": "2026-12-19T15:44:02Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "PointCloudLibrary",
+    "publisher_url": "https://github.com/PointCloudLibrary",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "bridge",
+    "ros_evidence_url": "https://github.com/ros-perception/perception_pcl"
   },
   {
     "id": "res-open3d",
@@ -1187,10 +1286,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "CMake",
       "Python 3.9+"
     ],
-    "supported_ros_distributions": [
-      "Humble",
-      "Jazzy"
-    ],
+    "supported_ros_distributions": [],
     "simulators": [
       "Gazebo",
       "NVIDIA Isaac Sim",
@@ -1234,8 +1330,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 1400,
     "latest_repository_update": "2026-12-20T09:23:25Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "isl-org",
+    "publisher_url": "https://github.com/isl-org",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": "https://www.open3d.org/docs/latest/"
   },
   {
     "id": "res-slam-toolbox",
@@ -1284,6 +1387,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -1327,8 +1432,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 50,
     "latest_repository_update": "2026-12-16T20:14:28Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "SteveMacenski",
+    "publisher_url": "https://github.com/SteveMacenski",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-open-vins",
@@ -1378,7 +1490,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "ROS 1 (Noetic)"
     ],
     "simulators": [
       "Gazebo",
@@ -1420,8 +1532,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 78,
     "latest_repository_update": "2025-11-30T08:23:17Z",
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "rpng",
+    "publisher_url": "https://github.com/rpng",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/rpng/open_vins/blob/master/ov_msckf/package.xml"
   },
   {
     "id": "res-orb-slam3",
@@ -1506,8 +1625,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 580,
     "latest_repository_update": "2024-07-24T08:41:52Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "UZ-SLAMLab",
+    "publisher_url": "https://github.com/UZ-SLAMLab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-vins-fusion",
@@ -1554,8 +1680,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Eigen3"
     ],
     "supported_ros_distributions": [
-      "Humble",
-      "Jazzy"
+      "ROS 1 (Noetic / Melodic)"
     ],
     "simulators": [
       "Gazebo"
@@ -1595,8 +1720,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 214,
     "latest_repository_update": "2024-05-23T09:17:03Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "HKUST-Aerial-Robotics",
+    "publisher_url": "https://github.com/HKUST-Aerial-Robotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "ros1_only",
+    "ros_evidence_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/master/vins_estimator/package.xml"
   },
   {
     "id": "res-gazebo",
@@ -1647,7 +1779,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
-      "Kilted"
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "Gazebo"
@@ -1692,8 +1826,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 725,
     "latest_repository_update": "2026-12-23T18:12:50Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "gazebosim",
+    "publisher_url": "https://github.com/gazebosim",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-mujoco",
@@ -1738,9 +1879,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "dependencies": [
       "C++17 / Python 3.9+"
     ],
-    "supported_ros_distributions": [
-      "Community ROS 2 Port"
-    ],
+    "supported_ros_distributions": [],
     "simulators": [
       "MuJoCo",
       "MuJoCo MJX"
@@ -1784,8 +1923,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 446,
     "latest_repository_update": "2026-12-23T14:51:50Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "google-deepmind",
+    "publisher_url": "https://github.com/google-deepmind",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "community_port",
+    "ros_evidence_url": "https://mujoco.readthedocs.io/en/latest/"
   },
   {
     "id": "res-webots",
@@ -1818,7 +1964,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "mobile-robots"
     ],
     "source_url": "https://cyberbotics.com",
-    "documentation_url": "https://cyberbotics.com/doc/guide/index",
+    "documentation_url": "https://www.cyberbotics.com/doc/guide/index",
     "demo_url": null,
     "frameworks": [
       "Webots API",
@@ -1831,6 +1977,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -1875,8 +2023,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 199,
     "latest_repository_update": "2026-12-23T11:17:52Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "cyberbotics",
+    "publisher_url": "https://github.com/cyberbotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-isaac-sim",
@@ -1958,18 +2113,29 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Lua",
       "Shell"
     ],
-    "license_spdx": "Apache-2.0",
-    "license_name": "Apache-2.0 (with Omniverse runtime terms)",
-    "license_url": "https://github.com/isaac-sim/IsaacSim",
-    "license_verification_status": "verified_osi",
-    "license_notes": "Repository source is Apache-2.0; building or running Isaac Sim requires NVIDIA Omniverse/Kit components subject to separate NVIDIA license terms.",
+    "license_spdx": "Apache-2.0 (Code) / NVIDIA Omniverse EULA",
+    "license_name": "Apache-2.0 open source code + NVIDIA proprietary runtime & asset agreements",
+    "license_url": "https://github.com/isaac-sim/IsaacSim/blob/release/6.3/LICENSE",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Simulation source code is Apache-2.0, while running binary workflows depends on NVIDIA Omniverse Kit SDK and NVIDIA Asset licenses.",
     "repository_stars": 4680,
     "repository_forks": 621,
     "repository_open_issues": 94,
     "latest_repository_update": "2026-12-23T03:37:55Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "isaac-sim",
+    "publisher_url": "https://github.com/isaac-sim",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "Apache-2.0 (github.com/isaac-sim/IsaacSim)",
+      "runtime": "NVIDIA Omniverse License Agreement (Kit SDK required)",
+      "data": "NVIDIA Isaac Sim Asset License (3D models & textures)"
+    },
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/ros2_landing_page.html"
   },
   {
     "id": "res-cosys-airsim",
@@ -2060,8 +2226,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 38,
     "latest_repository_update": "2026-12-14T15:04:11Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Cosys-Lab",
+    "publisher_url": "https://github.com/Cosys-Lab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/Cosys-Lab/Cosys-AirSim/tree/ros2"
   },
   {
     "id": "res-drake",
@@ -2145,8 +2318,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 613,
     "latest_repository_update": "2026-12-23T18:21:37Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "RobotLocomotion",
+    "publisher_url": "https://github.com/RobotLocomotion",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-coppeliasim",
@@ -2231,8 +2411,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Coppelia Robotics",
+    "publisher_url": "https://www.coppeliarobotics.com/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://manual.coppeliarobotics.com/"
   },
   {
     "id": "res-turtlebot4",
@@ -2320,8 +2507,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 18,
     "latest_repository_update": "2025-09-09T14:17:17Z",
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "turtlebot",
+    "publisher_url": "https://github.com/turtlebot",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"
   },
   {
     "id": "res-autoware",
@@ -2369,7 +2563,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "AWSIM",
@@ -2411,8 +2608,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 83,
     "latest_repository_update": "2026-12-23T09:09:12Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "autowarefoundation",
+    "publisher_url": "https://github.com/autowarefoundation",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-lerobot",
@@ -2500,8 +2704,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 1196,
     "latest_repository_update": "2026-12-23T15:37:59Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "huggingface",
+    "publisher_url": "https://github.com/huggingface",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-so-arm100",
@@ -2544,9 +2755,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Feetech STS3215 bus servos",
       "3D printer (PLA/PETG)"
     ],
-    "supported_ros_distributions": [
-      "Community ROS 2 Port"
-    ],
+    "supported_ros_distributions": [],
     "simulators": [
       "MuJoCo",
       "Gazebo",
@@ -2587,8 +2796,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 98,
     "latest_repository_update": "2026-11-20T15:10:12Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "TheRobotStudio",
+    "publisher_url": "https://github.com/TheRobotStudio",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "community_port",
+    "ros_evidence_url": "https://github.com/TheRobotStudio/SO-ARM100"
   },
   {
     "id": "res-blueos",
@@ -2633,9 +2849,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Raspberry Pi OS / Docker",
       "ArduPilot / Navigator flight controller"
     ],
-    "supported_ros_distributions": [
-      "Humble"
-    ],
+    "supported_ros_distributions": [],
     "simulators": [
       "Gazebo"
     ],
@@ -2665,18 +2879,24 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "TypeScript",
       "Shell"
     ],
-    "license_spdx": "GPL-3.0 / Custom",
-    "license_name": "Dual: GPL-3.0 or BlueOS Custom License",
-    "license_url": "https://github.com/bluerobotics/BlueOS",
+    "license_spdx": "AGPL-3.0-only OR LicenseRef-BlueOS-Custom",
+    "license_name": "Dual-licensed under GNU AGPL-3.0-only or BlueOS Custom Commercial License",
+    "license_url": "https://github.com/bluerobotics/BlueOS/blob/master/LICENSE.md",
     "license_verification_status": "verified_non_commercial_or_custom",
-    "license_notes": "Dual-licensed under GPLv3 and BlueOS Custom License per LICENSE.md.",
+    "license_notes": "Verified from bluerobotics/BlueOS LICENSE.md: choose AGPL-3.0-only OR negotiate a custom license for proprietary deployments.",
     "repository_stars": 481,
     "repository_forks": 164,
     "repository_open_issues": 767,
     "latest_repository_update": "2026-12-21T11:43:19Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "bluerobotics",
+    "publisher_url": "https://github.com/bluerobotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": "https://blueos.cloud/docs/"
   },
   {
     "id": "res-ego-planner-v2",
@@ -2723,7 +2943,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Armadillo"
     ],
     "supported_ros_distributions": [
-      "Community ROS 2 Port"
+      "ROS 1 (Noetic)"
     ],
     "simulators": [
       "Built-in Swarm Simulator",
@@ -2764,8 +2984,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 39,
     "latest_repository_update": "2023-10-16T03:08:09Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ZJU-FAST-Lab",
+    "publisher_url": "https://github.com/ZJU-FAST-Lab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "ros1_only",
+    "ros_evidence_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2/blob/main/README.md"
   },
   {
     "id": "res-unitree-ros2",
@@ -2853,8 +3080,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 15,
     "latest_repository_update": "2026-07-02T12:45:51Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "unitreerobotics",
+    "publisher_url": "https://github.com/unitreerobotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/unitreerobotics/unitree_ros2/blob/master/README.md"
   },
   {
     "id": "res-odri",
@@ -2938,8 +3172,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 4,
     "latest_repository_update": "2022-09-06T15:20:50Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "open-dynamic-robot-initiative",
+    "publisher_url": "https://github.com/open-dynamic-robot-initiative",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-agopengps",
@@ -3010,16 +3251,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "Apache-2.0",
     "license_name": "Apache License 2.0",
-    "license_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS",
+    "license_url": "https://github.com/AgOpenGPS-Official/AgOpenGPS/blob/develop/LICENSE",
     "license_verification_status": "verified_osi",
-    "license_notes": null,
+    "license_notes": "Verified directly in AgOpenGPS-Official/AgOpenGPS develop/LICENSE (Apache-2.0). WinForms v6 entered maintenance mode April 2026 while Avalonia v7 is active.",
     "repository_stars": 1017,
     "repository_forks": 374,
     "repository_open_issues": 24,
     "latest_repository_update": "2026-12-12T00:26:43Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "AgOpenGPS-Official",
+    "publisher_url": "https://github.com/AgOpenGPS-Official",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-jpl-rover",
@@ -3065,7 +3312,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "RoboClaw motor controller drivers"
     ],
     "supported_ros_distributions": [
-      "Humble"
+      "Jazzy",
+      "Foxy"
     ],
     "simulators": [
       "Gazebo"
@@ -3103,8 +3351,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 15,
     "latest_repository_update": "2026-12-09T02:58:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "nasa-jpl",
+    "publisher_url": "https://github.com/nasa-jpl",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/nasa-jpl/osr-rover-code/blob/master/README.md"
   },
   {
     "id": "res-mmdetection3d",
@@ -3187,8 +3442,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 661,
     "latest_repository_update": "2024-07-10T15:19:34Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "open-mmlab",
+    "publisher_url": "https://github.com/open-mmlab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-isaac-ros",
@@ -3266,18 +3528,28 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Shell",
       "Makefile"
     ],
-    "license_spdx": "NVIDIA-Isaac-ROS",
-    "license_name": "NVIDIA Isaac ROS Software License",
-    "license_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common",
+    "license_spdx": "NVIDIA Isaac ROS License",
+    "license_name": "NVIDIA Isaac ROS Software License (NVIDIA GPU restriction)",
+    "license_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common/blob/main/LICENSE",
     "license_verification_status": "verified_non_commercial_or_custom",
-    "license_notes": "Governed by the NVIDIA Isaac ROS Software License (non-OSI proprietary license); check terms before redistribution.",
+    "license_notes": "Custom NVIDIA proprietary software license permitting source modification on NVIDIA GPUs only.",
     "repository_stars": 326,
     "repository_forks": 229,
     "repository_open_issues": 78,
     "latest_repository_update": "2026-12-22T00:23:48Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "NVIDIA-ISAAC-ROS",
+    "publisher_url": "https://github.com/NVIDIA-ISAAC-ROS",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "NVIDIA Isaac ROS Software License",
+      "runtime": "Licensed for use exclusively on systems equipped with NVIDIA GPUs"
+    },
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/"
   },
   {
     "id": "res-octo",
@@ -3360,8 +3632,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 102,
     "latest_repository_update": "2024-07-31T00:26:15Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "octo-models",
+    "publisher_url": "https://github.com/octo-models",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-oxe",
@@ -3429,18 +3708,28 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Python",
       "Jupyter Notebook"
     ],
-    "license_spdx": "Apache-2.0",
-    "license_name": "Apache License 2.0",
-    "license_url": "https://github.com/google-deepmind/open_x_embodiment",
-    "license_verification_status": "verified_osi",
-    "license_notes": null,
+    "license_spdx": "CC-BY-4.0 / Apache-2.0",
+    "license_name": "CC-BY-4.0 (Dataset Materials) & Apache-2.0 (RLDS Software)",
+    "license_url": "https://github.com/google-deepmind/open_x_embodiment/blob/main/README.md",
+    "license_verification_status": "verified_open_content",
+    "license_notes": "README specifies Apache-2.0 for code and CC-BY-4.0 for materials; constituent contributed robot datasets follow individual spreadsheet licenses.",
     "repository_stars": 2123,
     "repository_forks": 134,
     "repository_open_issues": 57,
     "latest_repository_update": "2026-12-03T00:33:34Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "google-deepmind",
+    "publisher_url": "https://github.com/google-deepmind",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "Apache-2.0 (RLDS loader scripts & tooling)",
+      "data": "CC-BY-4.0 (repository materials; sub-datasets carry per-source terms)"
+    },
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-realsense-ros",
@@ -3487,7 +3776,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "Gazebo"
@@ -3526,8 +3818,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 10,
     "latest_repository_update": "2026-12-23T14:38:26Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "realsenseai",
+    "publisher_url": "https://github.com/realsenseai",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-zed-ros2",
@@ -3573,7 +3872,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "NVIDIA Isaac Sim",
@@ -3615,8 +3916,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 20,
     "latest_repository_update": "2026-12-09T09:06:19Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "stereolabs",
+    "publisher_url": "https://github.com/stereolabs",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/stereolabs/zed-ros2-wrapper/blob/master/README.md"
   },
   {
     "id": "res-sllidar-ros2",
@@ -3700,8 +4008,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 39,
     "latest_repository_update": "2024-07-12T04:41:37Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Slamtec",
+    "publisher_url": "https://github.com/Slamtec",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/Slamtec/sllidar_ros2/blob/main/README.md"
   },
   {
     "id": "res-livox-ros2",
@@ -3747,7 +4062,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Foxy",
+      "ROS 1 (Noetic)"
     ],
     "simulators": [
       "Gazebo"
@@ -3788,8 +4105,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 183,
     "latest_repository_update": "2026-09-21T13:54:24Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Livox-SDK",
+    "publisher_url": "https://github.com/Livox-SDK",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/Livox-SDK/livox_ros_driver2/blob/master/README.md"
   },
   {
     "id": "res-pixhawk-hw",
@@ -3855,18 +4179,24 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "programming_languages": [
       "Shell"
     ],
-    "license_spdx": null,
-    "license_name": null,
-    "license_url": null,
-    "license_verification_status": "unverified_no_license",
-    "license_notes": "No license specified — not verified as open source. No top-level LICENSE file exists in pixhawk/Hardware; check Dronecode Pixhawk standard licensing before commercial reproduction.",
+    "license_spdx": "CC-BY-SA-3.0",
+    "license_name": "Creative Commons Attribution-ShareAlike 3.0",
+    "license_url": "https://github.com/pixhawk/Hardware/blob/master/README.md#licensing",
+    "license_verification_status": "verified_open_content",
+    "license_notes": "Pixhawk open hardware schematics and reference designs are licensed under CC-BY-SA 3.0; the Pixhawk name is a trademark.",
     "repository_stars": 1425,
     "repository_forks": 933,
     "repository_open_issues": 44,
     "latest_repository_update": "2022-08-25T14:56:06Z",
     "maintenance_status": "unknown",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "pixhawk",
+    "publisher_url": "https://github.com/pixhawk",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-jetson-containers",
@@ -3952,8 +4282,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 205,
     "latest_repository_update": "2026-12-21T07:03:33Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "dusty-nv",
+    "publisher_url": "https://github.com/dusty-nv",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://www.jetson-ai-lab.com/"
   },
   {
     "id": "res-nuscenes",
@@ -4036,8 +4373,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 38,
     "latest_repository_update": "2026-08-06T02:06:21Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "nutonomy",
+    "publisher_url": "https://github.com/nutonomy",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-kitti",
@@ -4109,16 +4453,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "CC-BY-NC-SA-3.0",
     "license_name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0",
-    "license_url": null,
+    "license_url": "https://www.cvlibs.net/datasets/kitti/",
     "license_verification_status": "verified_non_commercial_or_custom",
-    "license_notes": "Non-commercial research and educational usage permitted with attribution to KIT/TTI-C (Geiger et al.).",
+    "license_notes": "Non-Commercial (NC) ShareAlike terms apply to KITTI benchmark data.",
     "repository_stars": null,
     "repository_forks": null,
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "KIT & TTIC",
+    "publisher_url": "https://www.cvlibs.net/datasets/kitti/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-euroc",
@@ -4199,8 +4549,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ETH Zurich ASL",
+    "publisher_url": "https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-tum-rgbd",
@@ -4232,7 +4589,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "cc-by-4.0"
     ],
     "source_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
-    "documentation_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/tools",
+    "documentation_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
     "demo_url": null,
     "frameworks": [
       "ORB-SLAM3",
@@ -4269,16 +4626,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "CC-BY-4.0",
     "license_name": "Creative Commons Attribution 4.0 International",
-    "license_url": null,
-    "license_verification_status": "verified_osi",
-    "license_notes": "Verified CC-BY-4.0 open data license requiring attribution to TUM Computer Vision Group.",
+    "license_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+    "license_verification_status": "verified_open_content",
+    "license_notes": "Open content under CC-BY-4.0 (attribution required when publishing benchmarks). Not an OSI software license.",
     "repository_stars": null,
     "repository_forks": null,
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "TUM Computer Vision Group",
+    "publisher_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-ros2-docs",
@@ -4323,6 +4686,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -4357,16 +4721,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "CC-BY-4.0",
     "license_name": "Creative Commons Attribution 4.0 International",
-    "license_url": "https://github.com/ros2/ros2_documentation",
-    "license_verification_status": "verified_osi",
-    "license_notes": null,
+    "license_url": "https://github.com/ros2/ros2_documentation/blob/rolling/LICENSE",
+    "license_verification_status": "verified_open_content",
+    "license_notes": "Official ROS 2 documentation content licensed under CC-BY-4.0 (code snippets may follow Apache-2.0).",
     "repository_stars": 1100,
     "repository_forks": 1374,
     "repository_open_issues": 98,
     "latest_repository_update": "2026-12-23T17:45:01Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros2",
+    "publisher_url": "https://github.com/ros2",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-nav2-docs",
@@ -4398,7 +4768,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "tuning"
     ],
     "source_url": "https://docs.nav2.org/",
-    "documentation_url": "https://docs.nav2.org/setup_guides/index.html",
+    "documentation_url": "https://docs.nav2.org/",
     "demo_url": null,
     "frameworks": [
       "ROS 2",
@@ -4410,6 +4780,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -4447,8 +4818,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 31,
     "latest_repository_update": "2026-12-16T20:24:27Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros-navigation",
+    "publisher_url": "https://github.com/ros-navigation",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/ros-navigation/docs.nav2.org/branches"
   },
   {
     "id": "res-px4-docs",
@@ -4525,16 +4903,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "CC-BY-4.0",
     "license_name": "Creative Commons Attribution 4.0 International",
-    "license_url": null,
-    "license_verification_status": "verified_osi",
-    "license_notes": "Verified CC-BY-4.0 documentation license in PX4 documentation sources.",
+    "license_url": "https://github.com/PX4/PX4-user_guide/blob/main/LICENSE",
+    "license_verification_status": "verified_open_content",
+    "license_notes": "Official PX4 User & Developer Guide licensed under CC-BY-4.0.",
     "repository_stars": null,
     "repository_forks": null,
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Dronecode / PX4 Maintainers",
+    "publisher_url": "https://docs.px4.io/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html"
   },
   {
     "id": "res-modern-robotics",
@@ -4608,8 +4992,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "MATLAB"
     ],
     "license_spdx": "Educational Open Access",
-    "license_name": "Northwestern University Open Course Materials / Cambridge Univ. Press",
-    "license_url": null,
+    "license_name": "Open course preprint PDF (code companions MIT)",
+    "license_url": "http://modernrobotics.org",
     "license_verification_status": "verified_non_commercial_or_custom",
     "license_notes": "Free educational preprint PDF and lecture videos for personal/academic study; companion software packages open-sourced on GitHub.",
     "repository_stars": null,
@@ -4617,8 +5001,18 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Northwestern Univ. (Lynch & Park)",
+    "publisher_url": "http://modernrobotics.org",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "MIT (companion Python/MATLAB libraries on GitHub)",
+      "data": "Free educational open access preprint PDF via Northwestern University"
+    },
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-articulated-robotics",
@@ -4700,8 +5094,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-23T18:35:00Z",
-    "last_verified_at": "2026-12-23T18:35:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Josh Newans (Articulated Robotics)",
+    "publisher_url": "https://articulatedrobotics.xyz/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://articulatedrobotics.xyz/"
   },
   {
     "id": "res-openvla",
@@ -4779,27 +5180,38 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Makefile"
     ],
     "license_spdx": "MIT",
-    "license_name": "MIT License",
+    "license_name": "MIT License (Code & Model Weights)",
     "license_url": "https://github.com/openvla/openvla/blob/main/LICENSE",
     "license_verification_status": "verified_osi",
-    "license_notes": null,
+    "license_notes": "Both training/inference code and published openvla-7b checkpoints are MIT licensed.",
     "repository_stars": 7443,
     "repository_forks": 892,
     "repository_open_issues": 124,
     "latest_repository_update": "2025-03-23T23:41:01Z",
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "openvla",
+    "publisher_url": "https://github.com/openvla",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "MIT (github.com/openvla/openvla)",
+      "weights": "MIT (huggingface.co/openvla/openvla-7b)",
+      "data": "Pretrained on Open X-Embodiment / BridgeData V2 (per-dataset terms)"
+    },
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-openpi",
-    "title": "openpi (π₀ & π₀.₅ Robotics VLA)",
+    "title": "openpi (\u03c0\u2080 & \u03c0\u2080.\u2085 Robotics VLA)",
     "slug": "openpi",
-    "short_description": "Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching π₀, π₀-FAST, and π₀.₅ models.",
-    "full_description": "openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (π₀, π₀.₅) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.",
+    "short_description": "Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching \u03c0\u2080, \u03c0\u2080-FAST, and \u03c0\u2080.\u2085 models.",
+    "full_description": "openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (\u03c0\u2080, \u03c0\u2080.\u2085) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.",
     "what_it_does": "Runs high-frequency chunked action generation from multi-camera images, robot proprioception states, and task prompts.",
     "main_features": [
-      "Open-weight π₀, π₀-FAST, and π₀.₅ flow-matching and autoregressive VLA policies",
+      "Open-weight \u03c0\u2080, \u03c0\u2080-FAST, and \u03c0\u2080.\u2085 flow-matching and autoregressive VLA policies",
       "Inference WebSocket server decoupling GPU policy execution from real-time robot loops",
       "Out-of-the-box fine-tuning pipelines compatible with LeRobot dataset schemas",
       "Dockerfile workflows and PyTorch / JAX checkpoint conversion"
@@ -4868,17 +5280,28 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Dockerfile"
     ],
     "license_spdx": "Apache-2.0",
-    "license_name": "Apache License 2.0",
+    "license_name": "Apache License 2.0 (Code & Base Checkpoints)",
     "license_url": "https://github.com/Physical-Intelligence/openpi/blob/main/LICENSE",
     "license_verification_status": "verified_osi",
-    "license_notes": null,
+    "license_notes": "OpenPI codebase and base VLA checkpoints are distributed under Apache-2.0.",
     "repository_stars": 15094,
     "repository_forks": 2718,
     "repository_open_issues": 396,
     "latest_repository_update": "2026-08-24T16:27:13Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Physical-Intelligence",
+    "publisher_url": "https://github.com/Physical-Intelligence",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "Apache-2.0 (github.com/Physical-Intelligence/openpi)",
+      "weights": "Apache-2.0 (pi0 / pi0-FAST / pi0.5 base checkpoints)",
+      "data": "Fine-tuning recipes reference upstream datasets such as DROID and LIBERO"
+    },
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-isaac-lab",
@@ -4963,18 +5386,28 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Jinja",
       "Shell"
     ],
-    "license_spdx": "BSD-3-Clause",
-    "license_name": "BSD 3-Clause (with Isaac Sim / Omniverse runtime dependencies)",
+    "license_spdx": "BSD-3-Clause (Code) / Isaac Sim Runtime",
+    "license_name": "BSD-3-Clause framework code + Apache-2.0 docs; depends on Isaac Sim runtime terms",
     "license_url": "https://github.com/isaac-sim/IsaacLab/blob/main/LICENSE",
     "license_verification_status": "verified_non_commercial_or_custom",
-    "license_notes": "Core Isaac Lab source is BSD-3-Clause with additional Apache-2.0 / proprietary notices covering bundled NVIDIA Isaac Sim extensions.",
+    "license_notes": "Core Isaac Lab RL code is BSD-3-Clause, while GPU PhysX/RTX rendering workflows rely on Isaac Sim runtime terms.",
     "repository_stars": 8955,
     "repository_forks": 4083,
     "repository_open_issues": 256,
     "latest_repository_update": "2026-12-24T05:07:48Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "isaac-sim",
+    "publisher_url": "https://github.com/isaac-sim",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "BSD-3-Clause (framework) & Apache-2.0 (docs/configs)",
+      "runtime": "Depends on NVIDIA Isaac Sim / Omniverse EULA (when using Omniverse backends)"
+    },
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://isaac-sim.github.io/IsaacLab"
   },
   {
     "id": "res-genesis-world",
@@ -5063,8 +5496,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 166,
     "latest_repository_update": "2026-12-24T10:22:47Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Genesis-Embodied-AI",
+    "publisher_url": "https://github.com/Genesis-Embodied-AI",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-pinocchio",
@@ -5117,6 +5557,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -5161,8 +5603,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 135,
     "latest_repository_update": "2026-12-23T09:44:35Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "stack-of-tasks",
+    "publisher_url": "https://github.com/stack-of-tasks",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-linorobot2",
@@ -5213,7 +5662,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Lyrical"
     ],
     "simulators": [
       "Gazebo"
@@ -5252,8 +5702,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 55,
     "latest_repository_update": "2026-12-12T10:47:11Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "linorobot",
+    "publisher_url": "https://github.com/linorobot",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/linorobot/linorobot2/tree/lyrical"
   },
   {
     "id": "res-lerobot-pusht",
@@ -5338,8 +5795,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": null,
     "latest_repository_update": null,
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:00:00Z",
-    "last_verified_at": "2026-12-24T17:00:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "Hugging Face LeRobot",
+    "publisher_url": "https://huggingface.co/datasets/lerobot/pusht",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-rerun",
@@ -5432,8 +5896,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 1217,
     "latest_repository_update": "2026-12-23T15:32:41Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "rerun-io",
+    "publisher_url": "https://github.com/rerun-io",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "bridge",
+    "ros_evidence_url": "https://rerun.com/docs"
   },
   {
     "id": "res-mcap",
@@ -5467,7 +5938,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "rust"
     ],
     "source_url": "https://mcap.dev",
-    "documentation_url": "https://mcap.dev/docs",
+    "documentation_url": "https://mcap.dev/",
     "demo_url": null,
     "frameworks": [
       "ROS 2",
@@ -5482,6 +5953,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [],
@@ -5521,8 +5993,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 49,
     "latest_repository_update": "2026-12-22T00:18:31Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "foxglove",
+    "publisher_url": "https://github.com/foxglove",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "bridge",
+    "ros_evidence_url": "https://github.com/ros2/rosbag2"
   },
   {
     "id": "res-mujoco-menagerie",
@@ -5598,18 +6077,29 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Makefile",
       "OpenSCAD"
     ],
-    "license_spdx": "Per-Model Open Source",
-    "license_name": "Per-Robot Directory Open-Source Licenses (MIT, BSD-3-Clause, Apache-2.0)",
+    "license_spdx": "Apache-2.0 / Per-Model (MIT, BSD, Apache-2.0)",
+    "license_name": "Apache-2.0 repository tooling + per-model OSI licenses across 75 subdirectories",
     "license_url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
-    "license_verification_status": "verified_non_commercial_or_custom",
-    "license_notes": "Each robot directory bundles its upstream manufacturer/contributor license inside the combined LICENSE file.",
+    "license_verification_status": "verified_osi",
+    "license_notes": "Top-level repository content is Apache-2.0; each robot model directory carries its own upstream LICENSE file checked against all 75 subdirectories.",
     "repository_stars": 4690,
     "repository_forks": 690,
     "repository_open_issues": 94,
     "latest_repository_update": "2026-12-22T23:01:09Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "google-deepmind",
+    "publisher_url": "https://github.com/google-deepmind",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "per_model",
+    "license_breakdown": {
+      "code": "Apache-2.0 (repository tooling & build scripts)",
+      "data": "Per-model OSI licenses in subdirectory LICENSE files (MIT, BSD-3-Clause, BSD-3-Clause-Clear, Apache-2.0)"
+    },
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-gtsam",
@@ -5659,7 +6149,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [],
     "supported_platforms": [
@@ -5700,8 +6193,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 12,
     "latest_repository_update": "2026-12-24T14:33:01Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "borglab",
+    "publisher_url": "https://github.com/borglab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-ros2-controllers",
@@ -5749,6 +6249,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -5790,8 +6291,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 196,
     "latest_repository_update": "2026-12-21T21:10:27Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros-controls",
+    "publisher_url": "https://github.com/ros-controls",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-image-pipeline",
@@ -5841,6 +6349,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -5882,8 +6391,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 80,
     "latest_repository_update": "2026-12-16T21:59:39Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros-perception",
+    "publisher_url": "https://github.com/ros-perception",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-stvl",
@@ -5933,6 +6449,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Humble",
       "Jazzy",
       "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -5972,8 +6489,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 15,
     "latest_repository_update": "2026-12-15T05:28:33Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "SteveMacenski",
+    "publisher_url": "https://github.com/SteveMacenski",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-fast-planner",
@@ -6058,8 +6582,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 84,
     "latest_repository_update": "2024-10-24T13:12:43Z",
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "HKUST-Aerial-Robotics",
+    "publisher_url": "https://github.com/HKUST-Aerial-Robotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-moveit-task-constructor",
@@ -6106,6 +6637,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -6139,7 +6672,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "BSD-3-Clause",
     "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
-    "license_url": "https://github.com/moveit/moveit_task_constructor/blob/ros2/LICENSE",
+    "license_url": "https://github.com/moveit/moveit_task_constructor/blob/ros2/LICENSE.txt",
     "license_verification_status": "verified_osi",
     "license_notes": null,
     "repository_stars": 302,
@@ -6147,8 +6680,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 114,
     "latest_repository_update": "2026-11-23T20:24:08Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "moveit",
+    "publisher_url": "https://github.com/moveit",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-unitree-rl-gym",
@@ -6236,8 +6776,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 67,
     "latest_repository_update": "2025-07-25T10:20:22Z",
     "maintenance_status": "maintained",
-    "metadata_checked_at": "2026-12-24T17:30:00Z",
-    "last_verified_at": "2026-12-24T17:30:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "unitreerobotics",
+    "publisher_url": "https://github.com/unitreerobotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-depthai-ros",
@@ -6272,7 +6819,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "ros2-driver"
     ],
     "source_url": "https://github.com/luxonis/depthai-ros",
-    "documentation_url": "https://docs.luxonis.com/software/ros/depthai-ros/intro/",
+    "documentation_url": "https://github.com/luxonis/depthai-ros",
     "demo_url": null,
     "frameworks": [
       "ROS 2",
@@ -6287,6 +6834,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -6327,8 +6876,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 216,
     "latest_repository_update": "2026-12-09T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "luxonis",
+    "publisher_url": "https://github.com/luxonis",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-ouster-ros",
@@ -6376,8 +6932,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Iron",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -6418,8 +6975,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 111,
     "latest_repository_update": "2026-12-03T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ouster-lidar",
+    "publisher_url": "https://github.com/ouster-lidar",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-dynamixel-sdk",
@@ -6465,7 +7029,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "Gazebo"
@@ -6507,8 +7074,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 30,
     "latest_repository_update": "2026-12-23T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ROBOTIS-GIT",
+    "publisher_url": "https://github.com/ROBOTIS-GIT",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-imu-tools",
@@ -6555,6 +7129,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -6593,8 +7169,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 2,
     "latest_repository_update": "2026-12-18T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "CCNYRoboticsLab",
+    "publisher_url": "https://github.com/CCNYRoboticsLab",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-robot-localization",
@@ -6628,8 +7211,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "gps-rtk",
       "odometry"
     ],
-    "source_url": "https://docs.ros.org/en/ros2_packages/humble/api/robot_localization/",
-    "documentation_url": "https://docs.ros.org/en/ros2_packages/humble/api/robot_localization/",
+    "source_url": "https://docs.ros.org/en/rolling/p/robot_localization/",
+    "documentation_url": "https://docs.ros.org/en/rolling/p/robot_localization/",
     "demo_url": null,
     "frameworks": [
       "ROS 2",
@@ -6644,8 +7227,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Iron",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -6686,8 +7270,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 96,
     "latest_repository_update": "2026-11-02T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "cra-ros-pkg",
+    "publisher_url": "https://github.com/cra-ros-pkg",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-kiss-icp",
@@ -6778,8 +7369,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 18,
     "latest_repository_update": "2026-06-09T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "PRBonn",
+    "publisher_url": "https://github.com/PRBonn",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/PRBonn/kiss-icp/tree/main/ros"
   },
   {
     "id": "res-fast-lio",
@@ -6826,7 +7424,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "livox_ros_driver2"
     ],
     "supported_ros_distributions": [
-      "Humble"
+      "ROS 1 (Noetic)",
+      "Humble (Community Port)"
     ],
     "simulators": [
       "Gazebo"
@@ -6856,17 +7455,23 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "C++"
     ],
     "license_spdx": "GPL-2.0",
-    "license_name": "GNU General Public License v2.0",
-    "license_url": "https://github.com/hku-mars/FAST_LIO/blob/HEAD/LICENSE",
+    "license_name": "GNU General Public License v2.0 (root LICENSE; package.xml lists BSD)",
+    "license_url": "https://github.com/hku-mars/FAST_LIO/blob/main/LICENSE",
     "license_verification_status": "verified_osi",
-    "license_notes": "Verified GPL-2.0 license from hku-mars/FAST_LIO repository metadata.",
+    "license_notes": "Root repository LICENSE file specifies GPL-2.0 while legacy package.xml lists BSD.",
     "repository_stars": 5516,
     "repository_forks": 1774,
     "repository_open_issues": 5,
     "latest_repository_update": "2026-10-25T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "hku-mars",
+    "publisher_url": "https://github.com/hku-mars",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "community_port",
+    "ros_evidence_url": "https://github.com/hku-mars/FAST_LIO/blob/ROS2/README.md"
   },
   {
     "id": "res-isaac-ros-visual-slam",
@@ -6943,18 +7548,28 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "C++",
       "Python"
     ],
-    "license_spdx": "Apache-2.0",
-    "license_name": "Apache License 2.0",
-    "license_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam/blob/HEAD/LICENSE",
-    "license_verification_status": "verified_osi",
-    "license_notes": "Verified Apache-2.0 license from NVIDIA-ISAAC-ROS/isaac_ros_visual_slam repository metadata.",
+    "license_spdx": "Apache-2.0 (Wrapper) / NVIDIA Isaac ROS Runtime",
+    "license_name": "Apache-2.0 ROS 2 wrapper + proprietary NVIDIA cuVSLAM / Isaac ROS runtime",
+    "license_url": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam/blob/main/LICENSE",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "ROS 2 wrapper code is Apache-2.0, while the underlying cuVSLAM binary library executes under NVIDIA Isaac ROS / GPU runtime restrictions.",
     "repository_stars": 1516,
     "repository_forks": 215,
     "repository_open_issues": 77,
     "latest_repository_update": "2026-12-22T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "NVIDIA-ISAAC-ROS",
+    "publisher_url": "https://github.com/NVIDIA-ISAAC-ROS",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_breakdown": {
+      "code": "Apache-2.0 (ROS 2 wrapper node)",
+      "runtime": "NVIDIA Isaac ROS / cuVSLAM binary libraries restricted to NVIDIA GPUs"
+    },
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_visual_slam/index.html"
   },
   {
     "id": "res-plotjuggler",
@@ -7003,6 +7618,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -7045,8 +7662,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 17,
     "latest_repository_update": "2026-12-23T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "PlotJuggler",
+    "publisher_url": "https://github.com/PlotJuggler",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-foxglove-sdk",
@@ -7092,7 +7716,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [
       "Humble",
-      "Jazzy"
+      "Jazzy",
+      "Kilted",
+      "Lyrical",
+      "Rolling"
     ],
     "simulators": [
       "Gazebo",
@@ -7135,8 +7762,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 33,
     "latest_repository_update": "2026-12-24T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "foxglove",
+    "publisher_url": "https://github.com/foxglove",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-ros-gz",
@@ -7184,6 +7818,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -7223,8 +7859,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 67,
     "latest_repository_update": "2026-12-24T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "gazebosim",
+    "publisher_url": "https://github.com/gazebosim",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   },
   {
     "id": "res-px4-ros-com",
@@ -7311,8 +7954,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 70,
     "latest_repository_update": "2025-11-21T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "PX4",
+    "publisher_url": "https://github.com/PX4",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/PX4/px4_ros_com/blob/main/README.md"
   },
   {
     "id": "res-mrs-uav-system",
@@ -7360,8 +8010,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Eigen3"
     ],
     "supported_ros_distributions": [
-      "Humble",
-      "Rolling"
+      "Jazzy",
+      "ROS 1 (Noetic)"
     ],
     "simulators": [
       "Gazebo"
@@ -7402,8 +8052,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 0,
     "latest_repository_update": "2026-12-17T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ctu-mrs",
+    "publisher_url": "https://github.com/ctu-mrs",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/ctu-mrs/mrs_uav_system/blob/ros2/README.md"
   },
   {
     "id": "res-ocs2",
@@ -7452,7 +8109,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "HPIPM"
     ],
     "supported_ros_distributions": [
-      "Humble"
+      "Jazzy",
+      "ROS 1 (Noetic)"
     ],
     "simulators": [
       "Gazebo",
@@ -7483,7 +8141,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "BSD-3-Clause",
     "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
-    "license_url": "https://github.com/leggedrobotics/ocs2/blob/HEAD/LICENSE",
+    "license_url": "https://github.com/leggedrobotics/ocs2/blob/main/LICENCE.txt",
     "license_verification_status": "verified_osi",
     "license_notes": "Verified BSD-3-Clause license from leggedrobotics/ocs2 repository metadata.",
     "repository_stars": 1558,
@@ -7491,8 +8149,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 55,
     "latest_repository_update": "2026-09-29T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "leggedrobotics",
+    "publisher_url": "https://github.com/leggedrobotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/leggedrobotics/ocs2/blob/ros2/README.md"
   },
   {
     "id": "res-bullet3",
@@ -7568,7 +8233,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "license_spdx": "Zlib",
     "license_name": "zlib License",
-    "license_url": "https://github.com/bulletphysics/bullet3/blob/HEAD/LICENSE",
+    "license_url": "https://github.com/bulletphysics/bullet3/blob/master/LICENSE.txt",
     "license_verification_status": "verified_osi",
     "license_notes": "Top-level master/LICENSE.txt verified as permissive zlib license (third-party Extras noted inside file).",
     "repository_stars": 15016,
@@ -7576,15 +8241,22 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 464,
     "latest_repository_update": "2026-10-09T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "bulletphysics",
+    "publisher_url": "https://github.com/bulletphysics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-openpilot",
     "title": "comma.ai openpilot (Autonomous Driving OS)",
     "slug": "openpilot",
     "short_description": "Production-deployed open robotics driving system delivering end-to-end neural path planning, lane-centering, and ACC across 300+ vehicle models.",
-    "full_description": "Built on an autonomous robotics architecture with Cereal Cap’n Proto messaging, neural vision policies, Kalman localization, and CAN bus actuation.",
+    "full_description": "Built on an autonomous robotics architecture with Cereal Cap\u2019n Proto messaging, neural vision policies, Kalman localization, and CAN bus actuation.",
     "what_it_does": "Runs real-time vision-based steering and longitudinal control pipelines alongside hardware-in-the-loop replay tools.",
     "main_features": [
       "End-to-end temporal neural driving policy running on embedded Snapdragon/GPU",
@@ -7662,8 +8334,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 251,
     "latest_repository_update": "2026-12-24T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "commaai",
+    "publisher_url": "https://github.com/commaai",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-kalibr",
@@ -7711,7 +8390,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "OpenCV"
     ],
     "supported_ros_distributions": [
-      "Humble"
+      "ROS 1 (Kinetic / Melodic / Noetic)"
     ],
     "simulators": [],
     "supported_platforms": [
@@ -7738,18 +8417,24 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "C++",
       "Python"
     ],
-    "license_spdx": null,
-    "license_name": "Unspecified root license",
-    "license_url": null,
-    "license_verification_status": "unverified_no_license",
-    "license_notes": "No root LICENSE file detected in ethz-asl/kalibr GitHub metadata; inspect component package.xml files (BSD) before commercial use.",
+    "license_spdx": "BSD-4-Clause",
+    "license_name": "BSD 4-Clause Original License (advertising clause)",
+    "license_url": "https://github.com/ethz-asl/kalibr/blob/master/LICENSE",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Verified in ethz-asl/kalibr LICENSE: includes the 4th BSD advertising clause ('All advertising materials... must display acknowledgement'), so not OSI-approved BSD-3-Clause.",
     "repository_stars": 5877,
     "repository_forks": 1634,
     "repository_open_issues": 146,
     "latest_repository_update": "2024-03-30T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ethz-asl",
+    "publisher_url": "https://github.com/ethz-asl",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "ros1_only",
+    "ros_evidence_url": "https://github.com/ethz-asl/kalibr/blob/master/aslam_offline_calibration/kalibr/package.xml"
   },
   {
     "id": "res-mujoco-mpc",
@@ -7833,8 +8518,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 70,
     "latest_repository_update": "2026-12-23T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "google-deepmind",
+    "publisher_url": "https://github.com/google-deepmind",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-brax",
@@ -7921,8 +8613,15 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 123,
     "latest_repository_update": "2026-12-21T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "google",
+    "publisher_url": "https://github.com/google",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
   },
   {
     "id": "res-rmw-zenoh",
@@ -7970,6 +8669,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_ros_distributions": [
       "Humble",
       "Jazzy",
+      "Kilted",
+      "Lyrical",
       "Rolling"
     ],
     "simulators": [
@@ -8010,7 +8711,14 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "repository_open_issues": 63,
     "latest_repository_update": "2026-12-23T12:00:00Z",
     "maintenance_status": "active",
-    "metadata_checked_at": "2026-12-24T23:55:00Z",
-    "last_verified_at": "2026-12-24T23:55:00Z"
+    "metadata_checked_at": "2026-12-25T00:00:00Z",
+    "last_verified_at": "2026-12-25T00:00:00Z",
+    "publisher_name": "ros2",
+    "publisher_url": "https://github.com/ros2",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "license_scope": "single",
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
   }
 ];

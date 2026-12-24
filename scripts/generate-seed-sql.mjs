@@ -77,34 +77,55 @@ for (const r of resources) {
   lines.push(`INSERT INTO public.resources (
   title, slug, short_description, full_description, what_it_does, main_features,
   resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
-  documentation_url, demo_url, programming_languages, frameworks, dependencies,
-  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
   hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
-  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
-  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
-  last_verified_at, publication_status, featured
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
 ) VALUES (
   ${sqlStr(r.title)}, ${sqlStr(r.slug)}, ${sqlStr(r.short_description)}, ${sqlStr(r.full_description)}, ${sqlStr(r.what_it_does)}, ${sqlArr(r.main_features)},
   ${sqlStr(r.resource_type)}::public.resource_type_enum, ${sqlStr(r.primary_domain)}::public.robotics_domain_enum, ${sqlArr(r.secondary_domains, 'public.robotics_domain_enum[]')},
   ${sqlStr(r.source_url)}, ${sqlStr(r.github_url)}, ${sqlStr(r.github_owner)}, ${sqlStr(r.github_repo)},
+  ${sqlStr(r.publisher_name ?? null)}, ${sqlStr(r.publisher_url ?? null)},
   ${sqlStr(r.documentation_url)}, ${sqlStr(r.demo_url)}, ${sqlArr(r.programming_languages)}, ${sqlArr(r.frameworks)}, ${sqlArr(r.dependencies)},
-  ${sqlArr(r.supported_ros_distributions)}, ${sqlArr(r.simulators)}, ${sqlArr(r.supported_platforms)}, ${sqlArr(r.supported_operating_systems)},
+  ${sqlArr(r.supported_ros_distributions)}, ${sqlStr(r.ros_support_tier ?? null)}, ${sqlStr(r.ros_evidence_url ?? null)},
+  ${sqlArr(r.simulators)}, ${sqlArr(r.supported_platforms)}, ${sqlArr(r.supported_operating_systems)},
   ${sqlArr(r.hardware_requirements)}, ${sqlStr(r.installation_notes)}, ${sqlStr(r.difficulty_level)}::public.difficulty_level_enum,
   ${sqlStr(r.license_name)}, ${sqlStr(r.license_spdx)}, ${sqlStr(r.license_url)},
-  ${sqlStr(r.license_verification_status)}::public.license_verification_enum, ${sqlStr(r.license_notes)},
+  ${sqlStr(r.license_verification_status)}::public.license_verification_enum, ${sqlStr(r.license_scope ?? 'single')},
+  ${r.license_breakdown ? `${sqlStr(JSON.stringify(r.license_breakdown))}::jsonb` : 'NULL'}, ${sqlStr(r.license_notes)},
   ${r.repository_stars ?? 'NULL'}, ${r.repository_forks ?? 'NULL'}, ${r.repository_open_issues ?? 'NULL'},
   ${sqlStr(r.latest_repository_update)}, ${sqlStr(r.maintenance_status)}::public.maintenance_status_enum,
-  ${sqlStr(r.metadata_checked_at)}, ${sqlStr(r.last_verified_at)}, ${sqlStr(r.publication_status)}::public.publication_status_enum, ${r.featured ? 'TRUE' : 'FALSE'}
+  ${sqlStr(r.metadata_checked_at)}, ${sqlStr(r.last_verified_at)},
+  ${sqlStr(r.verification_method ?? 'automated_check')}, ${sqlStr(r.human_verified_at ?? null)},
+  ${sqlStr(r.publication_status)}::public.publication_status_enum, ${r.featured ? 'TRUE' : 'FALSE'}
 ) ON CONFLICT (slug) DO UPDATE SET
   title = EXCLUDED.title,
   short_description = EXCLUDED.short_description,
   full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
   repository_stars = EXCLUDED.repository_stars,
   repository_forks = EXCLUDED.repository_forks,
   repository_open_issues = EXCLUDED.repository_open_issues,
   latest_repository_update = EXCLUDED.latest_repository_update,
   metadata_checked_at = EXCLUDED.metadata_checked_at,
-  last_verified_at = EXCLUDED.last_verified_at;`);
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;`);
 
   for (const catSlug of r.categories || []) {
     lines.push(

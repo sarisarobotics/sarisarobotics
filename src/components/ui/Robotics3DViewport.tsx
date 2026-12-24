@@ -20,8 +20,8 @@ const MODE_META: Record<
   uav: {
     label: 'UAV Quadrotor',
     stack: 'PX4 · ArduPilot · MAVLink',
-    href: '/resources/px4-autopilot',
-    toolHref: '/workbench?tool=quaternion',
+    href: '/resources/px4-autopilot/',
+    toolHref: '/workbench/?tool=quaternion',
     toolLabel: 'Pose Math',
     frameLabel: 'TF: map → base_link (PX4 SITL)',
     fallbackImg: '/images/robotics/drone.jpg',
@@ -30,8 +30,8 @@ const MODE_META: Record<
   arm: {
     label: '6-DOF Arm',
     stack: 'MoveIt 2 · ros2_control',
-    href: '/resources/moveit-2',
-    toolHref: '/workbench?tool=inertia',
+    href: '/resources/moveit-2/',
+    toolHref: '/workbench/?tool=inertia',
     toolLabel: 'URDF Inertia',
     frameLabel: 'TF: world → tool0 (6-DOF IK)',
     fallbackImg: '/images/robotics/arm.jpg',
@@ -40,8 +40,8 @@ const MODE_META: Record<
   rover: {
     label: 'AMR Rover',
     stack: 'Nav2 · SLAM Toolbox',
-    href: '/resources/nav2',
-    toolHref: '/workbench?tool=diffdrive',
+    href: '/resources/nav2/',
+    toolHref: '/workbench/?tool=diffdrive',
     toolLabel: 'Diff-Drive',
     frameLabel: 'TF: odom → lidar_link (360° Scan)',
     fallbackImg: '/images/robotics/rover.jpg',
@@ -475,17 +475,16 @@ export default function Robotics3DViewport() {
 
   return (
     <div className="sr-reticle relative overflow-hidden rounded-[4px] border border-slate-800 bg-[#0b0f17] shadow-xl">
-      {/* Top Viewport Toolbar with Tactile Switch Selector */}
-      <div className="flex flex-col gap-2 border-b border-slate-800 bg-[#070a10] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 bg-[#1D1D1F] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-orange-500 ring-4 ring-orange-500/20" aria-hidden="true"></span>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
-            3D TF Telemetry Inspector
+          <span className="h-2 w-2 rounded-full bg-[#2997FF]" aria-hidden="true"></span>
+          <span className="font-mono text-[12px] font-semibold uppercase tracking-wider text-white">
+            3D TF Kinematics Viewer
           </span>
         </div>
 
         <div
-          className="inline-flex rounded-[4px] border border-slate-800 bg-[#111827] p-0.5"
+          className="inline-flex rounded-full bg-black p-1"
           role="tablist"
           aria-label="Select 3D robotics model"
         >
@@ -496,10 +495,10 @@ export default function Robotics3DViewport() {
               role="tab"
               aria-selected={mode === key}
               onClick={() => handleModeChange(key)}
-              className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-full px-3 text-[12px] font-semibold transition-colors ${
                 mode === key
-                  ? 'bg-[#c2410c] text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-[#2997FF] text-black'
+                  : 'text-[#A1A1A6] hover:text-white'
               }`}
             >
               {MODE_META[key].label}
@@ -509,9 +508,14 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Interactive 3D Canvas Area */}
-      <div className="relative h-44 sm:h-64 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(234,88,12,0.14),rgba(11,15,23,0.98)_74%)]">
+      <div className="relative h-56 sm:h-72 w-full bg-[#000000]">
         {webglReady ? (
-          <div ref={mountRef} className="h-full w-full" aria-label={`${currentMeta.label} interactive 3D viewport`} />
+          <div
+            ref={mountRef}
+            role="img"
+            className="h-full w-full"
+            aria-label={`${currentMeta.label} 3D model displaying ${currentMeta.frameLabel} with quaternion [${liveQuat.x.toFixed(3)}, ${liveQuat.y.toFixed(3)}, ${liveQuat.z.toFixed(3)}, ${liveQuat.w.toFixed(3)}] and readout ${simReadout}`}
+          />
         ) : (
           <img
             src={currentMeta.fallbackImg}
@@ -520,18 +524,18 @@ export default function Robotics3DViewport() {
           />
         )}
 
-        {/* Top Telemetry & Camera Control Row (non-overlapping at 375px mobile) */}
-        <div className="pointer-events-none absolute inset-x-3 top-2.5 flex items-center justify-between gap-2">
-          <div className="min-w-0 truncate rounded border border-slate-700/80 bg-navy-950/90 px-2 py-1 font-mono text-[10px] font-medium text-cyan-300">
+        {/* Top Telemetry & Camera Control Row */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+          <div className="min-w-0 truncate rounded-full bg-[#1D1D1F]/90 px-3 py-1 font-mono text-[12px] font-medium text-[#2997FF]">
             {currentMeta.frameLabel}
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-1 shrink-0">
+          <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               aria-label="Zoom in 3D view"
               onClick={() => zoomCamRef.current?.(-0.65)}
-              className="rounded border border-slate-700 bg-navy-950/90 px-2 py-1 font-mono text-[10px] font-bold text-slate-200 hover:border-cyan-400 hover:text-white"
+              className="min-h-[36px] min-w-[36px] rounded-full bg-[#1D1D1F]/90 px-2.5 text-[12px] font-bold text-[#F5F5F7] hover:text-[#2997FF]"
             >
               +
             </button>
@@ -539,75 +543,75 @@ export default function Robotics3DViewport() {
               type="button"
               aria-label="Zoom out 3D view"
               onClick={() => zoomCamRef.current?.(0.65)}
-              className="rounded border border-slate-700 bg-navy-950/90 px-2 py-1 font-mono text-[10px] font-bold text-slate-200 hover:border-cyan-400 hover:text-white"
+              className="min-h-[36px] min-w-[36px] rounded-full bg-[#1D1D1F]/90 px-2.5 text-[12px] font-bold text-[#F5F5F7] hover:text-[#2997FF]"
             >
               −
             </button>
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Resume 3D simulation motion' : 'Pause 3D simulation motion'}
-              className="rounded border border-slate-700 bg-navy-950/90 px-2 py-1 font-mono text-[10px] font-semibold text-slate-200 hover:border-cyan-400 hover:text-white"
+              aria-label={paused ? 'Resume 3D motion' : 'Pause 3D motion'}
+              className="min-h-[36px] rounded-full bg-[#1D1D1F]/90 px-3 text-[12px] font-semibold text-[#F5F5F7] hover:text-[#2997FF]"
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
             <button
               type="button"
               onClick={() => resetCamRef.current?.()}
-              className="rounded border border-slate-700 bg-navy-950/90 px-2 py-1 font-mono text-[10px] font-semibold text-slate-200 hover:border-cyan-400 hover:text-white"
+              className="min-h-[36px] rounded-full bg-[#1D1D1F]/90 px-3 text-[12px] font-semibold text-[#F5F5F7] hover:text-[#2997FF]"
             >
               Reset
             </button>
           </div>
         </div>
 
-        {/* Live Telemetry & Orbit Affordance */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between gap-2 text-[10px] font-mono">
-          <span className="rounded border border-slate-800 bg-navy-950/85 px-2 py-0.5 text-cyan-200">
+        {/* Live Readout */}
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 text-[12px] font-mono">
+          <span className="rounded-full bg-[#1D1D1F]/90 px-3 py-1 text-[#F5F5F7]">
             {simReadout}
           </span>
-          <span className="hidden sm:inline rounded border border-slate-800 bg-navy-950/75 px-2 py-0.5 text-slate-400">
-            Drag to orbit · +/− zoom
+          <span className="hidden sm:inline rounded-full bg-[#1D1D1F]/80 px-3 py-1 text-[#A1A1A6]">
+            Drag to orbit &middot; +/- zoom
           </span>
         </div>
       </div>
 
-      {/* Live Quaternion / Joint State Readout & ROS2 CLI Copy Bar */}
-      <div className="border-t border-slate-800 bg-[#070a10] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
-        <div className="text-slate-300 truncate">
-          <span className="text-orange-400 font-semibold">q:</span> [{liveQuat.x.toFixed(3)}, {liveQuat.y.toFixed(3)}, {liveQuat.z.toFixed(3)}, {liveQuat.w.toFixed(3)}]
+      {/* Text Alternative & Quaternion Readout (WCAG 2.2 AA Accessible Equivalent) */}
+      <div className="border-t border-white/[0.1] bg-[#1D1D1F] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px]">
+        <div className="font-mono text-[#F5F5F7]">
+          <span className="text-[#2997FF] font-semibold">State ({currentMeta.frameLabel}):</span> q = [{liveQuat.x.toFixed(3)}, {liveQuat.y.toFixed(3)}, {liveQuat.z.toFixed(3)}, {liveQuat.w.toFixed(3)}] &middot; {simReadout}
         </div>
         <button
           type="button"
           onClick={handleCopyTf}
-          className="rounded-[3px] border border-slate-700 bg-[#111827] px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300 hover:border-orange-500 hover:text-white"
+          className="min-h-[36px] rounded-full bg-black px-3.5 font-mono text-[12px] font-semibold text-[#2997FF] hover:text-white"
         >
           {copiedTf ? 'Copied ROS2 CLI ✓' : 'Copy ROS2 TF CLI'}
         </button>
       </div>
 
-      {/* Interactive Parameter Control Bar (Real Joint / Attitude / Velocity Scrubbing) */}
-      <div className="border-t border-slate-800 bg-[#0b0f17] px-3.5 py-2.5 text-[11px]">
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center">
+      {/* Interactive Parameter Control Bar */}
+      <div className="border-t border-white/[0.1] bg-black px-4 py-3 text-[12px]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
           <div className="sm:col-span-3 flex items-center gap-2">
             <button
               type="button"
               aria-pressed={manualControl}
               onClick={() => setManualControl((m) => !m)}
-              className={`rounded px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide transition-colors ${
+              className={`min-h-[36px] rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
                 manualControl
-                  ? 'bg-amber-500 text-navy-950'
-                  : 'border border-slate-700 bg-navy-900 text-slate-300 hover:border-cyan-400'
+                  ? 'bg-[#2997FF] text-black'
+                  : 'bg-[#1D1D1F] text-[#F5F5F7] hover:text-[#2997FF]'
               }`}
             >
               {manualControl ? 'Manual Pose' : 'Auto Demo'}
             </button>
           </div>
 
-          <div className="sm:col-span-9 grid grid-cols-2 gap-3">
-            <label className="flex items-center gap-2 font-mono text-[10px] text-slate-300">
-              <span className="shrink-0 text-slate-400">
-                {mode === 'uav' ? 'Pitch' : mode === 'arm' ? 'J1 Yaw' : 'Wheel'}
+          <div className="sm:col-span-9 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="flex items-center gap-2 text-[12px] text-[#F5F5F7]">
+              <span className="shrink-0 text-[#A1A1A6]">
+                {mode === 'uav' ? 'Pitch (deg)' : mode === 'arm' ? 'J1 Yaw (deg)' : 'Wheel'}
               </span>
               <input
                 type="range"
@@ -619,13 +623,13 @@ export default function Robotics3DViewport() {
                   setManualControl(true);
                   setParamA(Number(e.target.value));
                 }}
-                className="w-full accent-cyan-400 cursor-pointer"
+                className="w-full accent-[#2997FF] cursor-pointer"
               />
             </label>
 
-            <label className="flex items-center gap-2 font-mono text-[10px] text-slate-300">
-              <span className="shrink-0 text-slate-400">
-                {mode === 'uav' ? 'Alt' : mode === 'arm' ? 'J2 Shld' : 'Scan Hz'}
+            <label className="flex items-center gap-2 text-[12px] text-[#F5F5F7]">
+              <span className="shrink-0 text-[#A1A1A6]">
+                {mode === 'uav' ? 'Alt (m)' : mode === 'arm' ? 'J2 Shoulder' : 'Scan Hz'}
               </span>
               <input
                 type="range"
@@ -637,22 +641,22 @@ export default function Robotics3DViewport() {
                   setManualControl(true);
                   setParamB(Number(e.target.value));
                 }}
-                className="w-full accent-cyan-400 cursor-pointer"
+                className="w-full accent-[#2997FF] cursor-pointer"
               />
             </label>
           </div>
         </div>
       </div>
 
-      {/* Bottom Viewport Telemetry Footer with Direct Stack + Workbench Links */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 bg-navy-950 px-3.5 py-2 text-xs">
-        <span className="font-mono text-[11px] font-medium text-slate-300">{currentMeta.stack}</span>
-        <div className="flex items-center gap-3 font-mono text-[11px]">
-          <a href={currentMeta.toolHref} className="text-slate-400 hover:text-cyan-300 transition-colors">
+      {/* Bottom Telemetry Links */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.1] bg-[#1D1D1F] px-4 py-3 text-[12px]">
+        <span className="font-medium text-[#F5F5F7]">{currentMeta.stack}</span>
+        <div className="flex items-center gap-4">
+          <a href={currentMeta.toolHref} className="text-[#A1A1A6] hover:text-[#2997FF] transition-colors">
             {currentMeta.toolLabel} &rarr;
           </a>
-          <a href={currentMeta.href} className="font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
-            View stack card &rarr;
+          <a href={currentMeta.href} className="font-semibold text-[#2997FF] hover:underline">
+            View resource card &rarr;
           </a>
         </div>
       </div>

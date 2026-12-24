@@ -1,40 +1,44 @@
 ---
 import { formatVerificationBadgeLabel } from '../../lib/verification';
-import type { LicenseVerificationStatus } from '../../types/robotics';
+import type { LicenseVerificationStatus, RoboticsResource } from '../../types/robotics';
 
 interface Props {
   status: LicenseVerificationStatus;
   spdx?: string | null;
+  licenseScope?: RoboticsResource['license_scope'];
   compact?: boolean;
 }
 
-const { status, spdx, compact = false } = Astro.props;
+const { status, spdx, licenseScope = 'single', compact = false } = Astro.props;
 
-const config = {
+const styleMap: Record<LicenseVerificationStatus, { classes: string; dot: string }> = {
   verified_osi: {
-    classes: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-    dot: 'bg-emerald-600',
-    label: formatVerificationBadgeLabel('verified_osi', spdx, compact)
+    classes: 'bg-[#E8F5E9] text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]',
+    dot: 'bg-[#15803D] dark:bg-[#34D399]'
+  },
+  verified_open_content: {
+    classes: 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]',
+    dot: 'bg-[#0066CC] dark:bg-[#2997FF]'
   },
   verified_non_commercial_or_custom: {
-    classes: 'border-amber-300 bg-amber-50 text-amber-900',
-    dot: 'bg-amber-600',
-    label: formatVerificationBadgeLabel('verified_non_commercial_or_custom', spdx, compact)
+    classes: 'bg-[#FEF3C7] text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]',
+    dot: 'bg-[#B45309] dark:bg-[#FBBF24]'
   },
   unverified_no_license: {
-    classes: 'border-slate-300 bg-slate-100 text-slate-800',
-    dot: 'bg-slate-600',
-    label: formatVerificationBadgeLabel('unverified_no_license', spdx, compact)
+    classes: 'bg-[#F5F5F7] text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]',
+    dot: 'bg-[#6E6E73] dark:bg-[#A1A1A6]'
   },
   unverified_pending: {
-    classes: 'border-slate-300 bg-slate-100 text-slate-700',
-    dot: 'bg-slate-500',
-    label: formatVerificationBadgeLabel('unverified_pending', spdx, compact)
+    classes: 'bg-[#F5F5F7] text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]',
+    dot: 'bg-[#6E6E73] dark:bg-[#A1A1A6]'
   }
-}[status];
+};
+
+const style = styleMap[status];
+const label = formatVerificationBadgeLabel(status, spdx, compact, licenseScope);
 ---
 
-<span class={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${config.classes}`}>
-  <span class={`h-1.5 w-1.5 rounded-full ${config.dot}`} aria-hidden="true"></span>
-  <span>{config.label}</span>
+<span class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium ${style.classes}`}>
+  <span class={`h-1.5 w-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true"></span>
+  <span>{label}</span>
 </span>

@@ -1,11 +1,7 @@
 ---
-import { getHubId } from '../../lib/hub';
-import { getVerificationEvidence } from '../../lib/verification';
-import {
-  DOMAIN_LABELS,
-  RESOURCE_TYPE_LABELS,
-  type RoboticsResource
-} from '../../types/robotics';
+import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
+import { getPublisherInfo } from '../../lib/hub';
+import { DOMAIN_LABELS, RESOURCE_TYPE_LABELS, type RoboticsResource } from '../../types/robotics';
 import LicenseBadge from './LicenseBadge.astro';
 
 interface Props {
@@ -14,81 +10,70 @@ interface Props {
 }
 
 const { resource, curatorNote } = Astro.props;
-const hubId = getHubId(resource);
-const evidence = getVerificationEvidence(resource);
-const topPills = [
-  ...resource.programming_languages.slice(0, 1),
-  ...resource.frameworks.slice(0, 1),
-  ...resource.supported_ros_distributions.slice(0, 1).map((d) => `ROS ${d}`)
-].slice(0, 3);
+const publisher = getPublisherInfo(resource);
+const rosText =
+  resource.supported_ros_distributions.length > 0
+    ? `ROS: ${resource.supported_ros_distributions.join(', ')}${
+        resource.ros_support_tier && resource.ros_support_tier !== 'not_applicable'
+          ? ` (${ROS_SUPPORT_TIER_LABELS[resource.ros_support_tier]})`
+          : ''
+      }`
+    : null;
 ---
 
-<article class="sr-card sr-3d-tilt group flex flex-col justify-between p-5">
+<article class="sr-card group flex flex-col justify-between p-6">
   <div>
-    <div class="flex items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-1.5 min-w-0">
-        <span class="rounded bg-navy-950 px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wide text-white shrink-0">
-          {RESOURCE_TYPE_LABELS[resource.resource_type]}
-        </span>
-        <span class="truncate text-[11px] font-medium text-slate-500">
-          {DOMAIN_LABELS[resource.primary_domain]}
-        </span>
-      </div>
+    <div class="flex items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+      <span>{RESOURCE_TYPE_LABELS[resource.resource_type]} &middot; {DOMAIN_LABELS[resource.primary_domain]}</span>
       {resource.repository_stars !== null && (
-        <span
-          class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-600 shrink-0"
-          title="Verified GitHub repository stars"
-        >
-          <svg class="h-3.5 w-3.5 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-          </svg>
-          {resource.repository_stars.toLocaleString('en-US')}
+        <span class="tabular-nums" title="GitHub stars at last check">
+          ★ {resource.repository_stars.toLocaleString('en-US')}
         </span>
       )}
     </div>
 
-    <p class="mt-3 truncate font-mono text-[11px] font-semibold text-[#c2410c]">{hubId}</p>
-
-    <h3 class="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-[#c2410c] transition-colors">
-      <a href={`/resources/${resource.slug}`} class="focus:outline-none">
+    <h3 class="mt-2.5 text-[21px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+      <a
+        href={`/resources/${resource.slug}/`}
+        class="hover:text-[#0066CC] dark:hover:text-[#2997FF] transition-colors focus:outline-none"
+      >
         {resource.title}
       </a>
     </h3>
 
-    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+    <p class="mt-1 text-[12px] text-[#6E6E73] dark:text-[#A1A1A6] truncate">
+      {publisher.name}
+    </p>
+
+    <p class="mt-2.5 line-clamp-2 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
       {resource.short_description}
     </p>
 
     {curatorNote && (
-      <p class="mt-2.5 rounded-lg border border-sky-100 bg-sky-50/70 px-2.5 py-1.5 text-xs text-sky-900">
-        <span class="font-semibold">Curator note:</span> {curatorNote}
+      <p class="mt-3 rounded-xl bg-[#F5F5F7] px-3 py-2 text-[13px] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
+        {curatorNote}
       </p>
     )}
 
-    {topPills.length > 0 && (
-      <div class="mt-3.5 flex flex-wrap gap-1.5">
-        {topPills.map((pill) => (
-          <span class="max-w-36 truncate rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700">
-            {pill}
-          </span>
-        ))}
-      </div>
+    {rosText && (
+      <p class="mt-3 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+        {rosText}
+      </p>
     )}
   </div>
 
-  <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-    <div class="flex items-center gap-1.5 min-w-0">
-      <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} compact={true} />
-      <span class="hidden sm:inline font-mono text-[10px] text-slate-500" title={`Evidence: ${evidence.sourceMethod}`}>
-        · {evidence.checkedDate}
-      </span>
-    </div>
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
+    <LicenseBadge
+      status={resource.license_verification_status}
+      spdx={resource.license_spdx}
+      licenseScope={resource.license_scope}
+      compact={false}
+    />
     <a
-      href={`/resources/${resource.slug}`}
-      class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#c2410c] hover:text-navy-950 shrink-0"
+      href={`/resources/${resource.slug}/`}
+      class="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
     >
-      View card
-      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+      View details <span aria-hidden="true">&rarr;</span>
     </a>
   </div>
 </article>

@@ -4,27 +4,24 @@ import RoboticsWorkbench from '../components/tools/RoboticsWorkbench';
 ---
 
 <BaseLayout
-  title="Robotics Engineering Workbench — Browser-Local Pose, URDF, Kinematics, UAV & Sensor Tools"
-  description="Six browser-local engineering instruments for robotics engineers: ROS REP-103 quaternion to Euler converter, URDF inertia tensor generator, differential-drive kinematics, UAV thrust & flight endurance estimator, sensor bandwidth sizing, and Hub YAML builder."
-  canonicalPath="/workbench"
+  title="Robotics Engineering Workbench — Pose, URDF, Kinematics, UAV & Sensor Tools"
+  description="Browser-local engineering calculators for robotics engineers: ROS REP-103 quaternion to Euler converter, URDF inertia tensor generator, differential-drive kinematics, UAV thrust & flight endurance estimator, sensor bandwidth sizing, Hub YAML builder, and 3D TF inspector."
+  canonicalPath="/workbench/"
 >
-  <section class="sr-grid-light border-b border-stone-300">
-    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
-        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 text-white">6 INSTRUMENTS · LOCAL CLIENT</span>
-        <span class="text-slate-600">ROS REP-103 · URDF · NAV2 · PX4</span>
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <div class="max-w-3xl">
+        <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+          Robotics Engineering Workbench
+        </h1>
+        <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+          Browser-local calculators for transforms, URDF inertia, wheel limits, UAV thrust margin, sensor budgets, and interactive TF frames. Zero uploads or server tracking.
+        </p>
       </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
-        SARISA Robotics Workbench
-      </h1>
-      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
-        Browser-local calculation utilities built for autonomy, controls, and field engineers. Compute transforms,
-        inertia tensors, wheel-drive kinematics, multirotor endurance, and rosbag bandwidth without server uploads.
-      </p>
-    </div>
-  </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <RoboticsWorkbench client:load />
+      <div class="mt-10">
+        <RoboticsWorkbench client:idle />
+      </div>
+    </div>
   </section>
 </BaseLayout>

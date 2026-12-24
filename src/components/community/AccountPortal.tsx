@@ -38,7 +38,8 @@ interface AccountPortalProps {
 }
 
 export default function AccountPortal({ allResources }: AccountPortalProps) {
-  const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
   const [configured, setConfigured] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
@@ -74,30 +75,47 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
   const resourceMap = new Map(allResources.map((r) => [r.slug, r]));
 
   const refreshAll = async () => {
-    setLoading(true);
-    const session = await getCommunitySession();
-    setConfigured(session.configured);
-    setUserId(session.userId);
-    setEmail(session.email);
+    setSyncing(true);
+    setSyncError(null);
+    const localBm = await loadBookmarks(null);
+    const localCols = await loadPersonalCollections(null);
+    setBookmarks(localBm);
+    setCollections(localCols);
 
-    const [bm, cols] = await Promise.all([
-      loadBookmarks(session.userId),
-      loadPersonalCollections(session.userId)
-    ]);
-    setBookmarks(bm);
-    setCollections(cols);
-
-    if (session.userId) {
-      const [prof, subs] = await Promise.all([
-        loadMyProfile(session.userId),
-        loadMySubmissions(session.userId)
+    try {
+      const session = await Promise.race([
+        getCommunitySession(),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('Account session check timed out after 4s.')), 4000)
+        )
       ]);
-      if (prof) setProfile(prof);
-      setSubmissions(subs);
-    } else {
-      setSubmissions([]);
+      setConfigured(session.configured);
+      setUserId(session.userId);
+      setEmail(session.email);
+
+      if (session.userId) {
+        const [bm, cols, prof, subs] = await Promise.all([
+          loadBookmarks(session.userId),
+          loadPersonalCollections(session.userId),
+          loadMyProfile(session.userId),
+          loadMySubmissions(session.userId)
+        ]);
+        setBookmarks(bm);
+        setCollections(cols);
+        if (prof) setProfile(prof);
+        setSubmissions(subs);
+      } else {
+        setSubmissions([]);
+      }
+    } catch (err) {
+      setSyncError(
+        err instanceof Error
+          ? `${err.message} Using local browser storage instead.`
+          : 'Unable to reach Supabase Auth right now. Using local browser workspace.'
+      );
+    } finally {
+      setSyncing(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -154,16 +172,21 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
     );
   };
 
-  if (loading) {
-    return (
-      <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-600">
-        Loading community workspace...
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-8">
+      {syncError && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+          <span>{syncError}</span>
+          <button
+            type="button"
+            onClick={() => refreshAll()}
+            className="rounded-md border border-amber-400 bg-white px-2.5 py-1 font-semibold hover:bg-amber-100"
+          >
+            Retry sync
+          </button>
+        </div>
+      )}
+
       {/* Storage / Account Status Banner */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -175,8 +198,10 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
           <div>
             <p className="text-sm font-semibold text-navy-900">
               {userId
-                ? `Signed in as ${email} (Supabase Cloud Sync Active)`
-                : 'Local Browser Workspace (Bookmarks & Scratchpad Collections)'}
+                ? `Signed in as ${email} (Cloud Sync Active)`
+                : syncing
+                  ? 'Signed out · Checking cloud session (Local workspace ready)'
+                  : 'Signed out · Local Browser Workspace Active'}
             </p>
             <p className="text-xs text-slate-600">
               {userId
@@ -279,7 +304,7 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
               <Bookmark className="h-5 w-5 text-blue-700" />
               Saved Bookmarks ({bookmarks.length})
             </h2>
-            <a href="/explore" className="text-xs font-semibold text-blue-700 hover:underline">
+            <a href="/explore/" className="text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
               Browse resources &rarr;
             </a>
           </div>
@@ -530,7 +555,7 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
                 <Inbox className="h-5 w-5 text-blue-700" />
                 My Resource Contributions ({submissions.length})
               </h2>
-              <a href="/submit" className="text-xs font-semibold text-blue-700 hover:underline">
+              <a href="/submit/" className="text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
                 Submit another &rarr;
               </a>
             </div>

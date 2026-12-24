@@ -20,7 +20,8 @@ export function synthesizeDeterministicBrief(
       ? `supporting ${resource.supported_ros_distributions.join(', ')}`
       : 'usable without a ROS runtime dependency';
 
-  const bestFor = `${resource.title} is a ${resource.difficulty_level}-level ${RESOURCE_TYPE_LABELS[resource.resource_type].toLowerCase()} in ${DOMAIN_LABELS[resource.primary_domain]}, ${rosSummary}. ${
+  const article = /^[aeiou]/i.test(resource.difficulty_level) ? 'an' : 'a';
+  const bestFor = `${resource.title} is ${article} ${resource.difficulty_level}-level ${RESOURCE_TYPE_LABELS[resource.resource_type].toLowerCase()} in ${DOMAIN_LABELS[resource.primary_domain]}, ${rosSummary}. ${
     resource.what_it_does || resource.short_description
   }`;
 

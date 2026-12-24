@@ -23,19 +23,22 @@ export async function submitResourceSuggestion(
     };
   }
 
+  const emailHandle = input.submitter_email.trim().split('@')[0] || 'Contributor';
+  const fallbackDesc = `${input.resource_name.trim()} submitted for verification at ${input.resource_url.trim()}.`;
+
   const sanitizedPayload = {
     resource_name: input.resource_name.trim(),
     resource_url: input.resource_url.trim(),
     github_url: input.github_url?.trim() || null,
     resource_type: input.resource_type,
-    primary_domain: input.primary_domain,
-    description: input.description.trim(),
+    primary_domain: input.primary_domain || 'mobile_robotics',
+    description: input.description?.trim() ? input.description.trim() : fallbackDesc,
     documentation_url: input.documentation_url?.trim() || null,
     suggested_tags: input.suggested_tags
       .map((t) => t.trim().toLowerCase())
       .filter(Boolean)
       .slice(0, 12),
-    submitter_name: input.submitter_name.trim(),
+    submitter_name: input.submitter_name?.trim() || emailHandle,
     submitter_email: input.submitter_email.trim(),
     submitter_affiliation: input.submitter_affiliation?.trim() || null,
     submitter_notes: input.submitter_notes?.trim() || null,

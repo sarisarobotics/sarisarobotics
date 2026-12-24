@@ -1,348 +1,354 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Robotics3DViewport from '../components/ui/Robotics3DViewport';
-import RoboticsHubExplorer from '../components/hub/RoboticsHubExplorer';
-import {
-  computePlatformMetrics,
-  getCategories,
-  getCollections,
-  getEngineeringGuides,
-  getLearningPaths,
-  getPublishedResources
-} from '../services/catalog';
+import LicenseBadge from '../components/ui/LicenseBadge.astro';
+import { getPublishedResources } from '../services/catalog';
 
-const [resources, categories, collections, guides, paths] = await Promise.all([
-  getPublishedResources(),
-  getCategories(),
-  getCollections(),
-  getEngineeringGuides(),
-  getLearningPaths()
-]);
+const resources = await getPublishedResources();
 
-const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);
+const featuredOrder = ['ros2', 'nav2', 'px4-autopilot', 'mujoco', 'lerobot', 'openvla'];
+const featuredMap = new Map(resources.map((r) => [r.slug, r]));
+const featuredProjects = featuredOrder
+  .map((slug) => featuredMap.get(slug))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
 
-const aerialResources = resources
-  .filter((r) => r.primary_domain === 'aerial_robotics')
-  .sort((a, b) => (b.repository_stars ?? 0) - (a.repository_stars ?? 0))
-  .slice(0, 3);
-
-const categoryCounts = new Map<string, number>();
-for (const r of resources) {
-  for (const c of r.categories) {
-    categoryCounts.set(c, (categoryCounts.get(c) ?? 0) + 1);
+if (featuredProjects.length < 6) {
+  for (const r of resources) {
+    if (featuredProjects.length >= 6) break;
+    if (!featuredProjects.some((item) => item.slug === r.slug)) {
+      featuredProjects.push(r);
+    }
   }
 }
 
-const workbenchShortcuts = [
-  { href: '/workbench?tool=quaternion', badge: 'INST-01 · REP-103', title: 'Quaternion ↔ Euler RPY' },
-  { href: '/workbench?tool=inertia', badge: 'INST-02 · URDF', title: 'URDF Inertia Tensor' },
-  { href: '/workbench?tool=bandwidth', badge: 'INST-03 · MCAP', title: 'Sensor Link Bandwidth' },
-  { href: '/workbench?tool=diffdrive', badge: 'INST-04 · NAV2', title: 'Diff-Drive Kinematics' },
-  { href: '/workbench?tool=uav', badge: 'INST-05 · PX4', title: 'UAV Thrust & Endurance' },
-  { href: '/workbench?tool=yaml', badge: 'INST-06 · HUB', title: 'Robotics Card YAML' }
+const goalCards = [
+  {
+    title: 'Mobile robot',
+    summary: 'Autonomous ground navigation, LiDAR SLAM, costmaps, and ros2_control stacks.',
+    href: '/explore/?domain=mobile_robotics'
+  },
+  {
+    title: 'Drone',
+    summary: 'PX4 and ArduPilot flight control, MAVLink companions, VIO, and SITL workflows.',
+    href: '/explore/?domain=aerial_robotics'
+  },
+  {
+    title: 'Robot arm',
+    summary: 'MoveIt 2 kinematics, URDF inertia models, manipulation policies, and grippers.',
+    href: '/explore/?domain=manipulation'
+  },
+  {
+    title: 'Simulation',
+    summary: 'Physics engines, sensor plugins, USD worlds, and reinforcement learning benchmarks.',
+    href: '/explore/?type=simulator'
+  }
+];
+
+const learningSteps = [
+  { step: '01', title: 'Math & Linux', detail: 'Rigid-body frames, quaternions, C++/Python tooling.' },
+  { step: '02', title: 'Simulate', detail: 'Gazebo and MuJoCo headless reproducibility.' },
+  { step: '03', title: 'Clone a robot', detail: 'Inspect URDF inertia and launch full SITL stacks.' },
+  { step: '04', title: 'Master ROS 2', detail: 'Nav2 plugins, QoS tuning, and ros2_control.' },
+  { step: '05', title: 'Embodied AI', detail: 'Teleoperation datasets, VLA policies, and sim-to-real.' }
+];
+
+const exampleSearches = [
+  { label: 'ROS 2 Nav2', q: 'nav2' },
+  { label: 'PX4 Gazebo', q: 'px4 gazebo' },
+  { label: 'OpenVLA', q: 'openvla' }
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'SARISA Robotics',
-  url: 'https://sarisarobotics.pages.dev',
+  url: 'https://sarisarobotics.pages.dev/',
   description:
-    'The License-Verified Open Robotics Hub founded by Sarisa Sai Dinesh for ROS 2 stacks, VLA models, UAV flight controllers, physics simulators, datasets, and browser engineering utilities.',
+    'Find license-verified open-source robotics software, ROS 2 stacks, simulators, hardware, and local engineering tools.',
   creator: {
     '@type': 'Person',
     name: 'Sarisa Sai Dinesh'
   },
   potentialAction: {
     '@type': 'SearchAction',
-    target: 'https://sarisarobotics.pages.dev/explore?q={search_term_string}',
+    target: 'https://sarisarobotics.pages.dev/explore/?q={search_term_string}',
     'query-input': 'required name=search_term_string'
   }
 };
 ---
 
 <BaseLayout
-  title="SARISA Robotics — Verified Open Stacks for ROS 2, Aerial & Physical AI"
-  description="License-verified open robotics hub founded by Sarisa Sai Dinesh. Find verified ROS 2 stacks, VLA models, PX4/ArduPilot UAV tools, Gazebo/MuJoCo simulators, datasets, and local browser utilities."
+  title="SARISA Robotics — Find robotics software you can trust."
+  description="License-verified open robotics software, simulators, hardware, and browser engineering tools curated by Sarisa Sai Dinesh."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <!-- 1. Drafting-Table Hardware Hero + Oscilloscope 3D TF Telemetry Inspector -->
-  <section class="sr-grid-light border-b border-stone-300">
-    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-        <!-- Left: Unmistakable Robotics Databook Positioning + Command Search -->
-        <div class="min-w-0 lg:col-span-6">
-          <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest">
-            <span class="rounded-[3px] bg-navy-950 px-2 py-0.5 text-white">HUB // V2</span>
-            <span class="text-[#c2410c]">SPDX AUDITED ROBOTICS REGISTRY</span>
+  <!-- 1. Hero -->
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container text-center">
+      <h1 class="mx-auto max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        Find robotics software you can trust.
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Every package checked for upstream license status, ROS distro compatibility, and simulator support.
+      </p>
+
+      <form id="home-hero-form" action="/explore/" method="get" role="search" class="mx-auto mt-8 max-w-2xl">
+        <label for="home-hero-search" class="sr-only">Search robotics software, packages, and simulators</label>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:rounded-full sm:bg-[#F5F5F7] sm:p-1.5 dark:sm:bg-[#1D1D1F]">
+          <input
+            id="home-hero-search"
+            name="q"
+            type="search"
+            placeholder="Search ROS 2 stacks, PX4, MuJoCo, URDF, datasets..."
+            class="min-h-[48px] flex-1 rounded-full bg-[#F5F5F7] px-6 text-[17px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] sm:bg-transparent dark:sm:bg-transparent"
+          />
+          <button type="submit" class="sr-btn-primary shrink-0 sm:min-h-[46px]">
+            Search
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[14px]">
+        <span class="text-[#6E6E73] dark:text-[#A1A1A6]">Examples:</span>
+        {exampleSearches.map((item) => (
+          <a
+            href={`/explore/?q=${encodeURIComponent(item.q)}`}
+            class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3.5 text-[14px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:text-[#2997FF] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Four Goal Cards -->
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <div class="max-w-2xl">
+        <h2 class="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+          Start from what you are building.
+        </h2>
+        <p class="mt-3 text-[17px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+          Filter directly to verified middleware, firmware, and simulation environments by robot architecture.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {goalCards.map((goal) => (
+          <a
+            href={goal.href}
+            class="sr-card group flex flex-col justify-between p-6"
+          >
+            <div>
+              <h3 class="text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] group-hover:text-[#0066CC] dark:text-[#F5F5F7] dark:group-hover:text-[#2997FF] transition-colors">
+                {goal.title}
+              </h3>
+              <p class="mt-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {goal.summary}
+              </p>
+            </div>
+            <span class="mt-5 inline-flex items-center gap-1 text-[14px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+              Explore <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Six Featured Projects -->
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+            Featured stacks.
+          </h2>
+          <p class="mt-3 text-[17px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Core frameworks and foundation projects checked against upstream repositories.
+          </p>
+        </div>
+        <a
+          href="/explore/"
+          class="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF] shrink-0"
+        >
+          Browse all {resources.length} resources &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((project) => (
+          <a
+            href={`/resources/${project.slug}/`}
+            class="sr-card group flex flex-col justify-between p-6"
+          >
+            <div>
+              <h3 class="text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] group-hover:text-[#0066CC] dark:text-[#F5F5F7] dark:group-hover:text-[#2997FF] transition-colors">
+                {project.title}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {project.short_description}
+              </p>
+            </div>
+
+            <div class="mt-5 space-y-3 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
+              <LicenseBadge
+                status={project.license_verification_status}
+                spdx={project.license_spdx}
+                licenseScope={project.license_scope}
+                compact={false}
+              />
+              <p class="text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {project.supported_ros_distributions.length > 0
+                  ? `ROS: ${project.supported_ros_distributions.join(', ')}`
+                  : 'Standalone / Engine-native'}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Wide Tool Preview + Decision Schematic -->
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <div class="sr-card grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <h2 class="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+            Browser engineering workbench.
+          </h2>
+          <p class="mt-4 text-[17px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Validate ENU vs NED frame conversions, URDF box/cylinder inertia tensors, differential-drive saturation limits, and UAV thrust margins locally—without uploading files.
+          </p>
+          <div class="mt-7">
+            <a href="/workbench/" class="sr-btn-primary">
+              Open Workbench
+            </a>
+          </div>
+        </div>
+
+        <!-- Decision-helping coordinate frame & math schematic (replaces decorative hero 3D) -->
+        <div class="lg:col-span-6 rounded-[14px] bg-[#F5F5F7] p-5 dark:bg-[#1D1D1F]">
+          <div class="flex items-center justify-between text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+            <span>Frame Check: ROS REP-103 (ENU) vs PX4 (NED)</span>
+            <code class="text-[12px] text-[#0066CC] dark:text-[#2997FF]">q = [w, x, y, z]</code>
           </div>
 
-          <h1 class="mt-2.5 text-[1.8rem] font-extrabold tracking-tight text-navy-950 leading-[1.1] sm:text-4xl lg:text-[2.55rem] lg:leading-[1.06]">
-            Verified Open Stacks for ROS 2, Aerial &amp; Physical AI.
-          </h1>
+          <svg
+            viewBox="0 0 420 170"
+            class="mt-3 w-full h-auto"
+            role="img"
+            aria-label="Coordinate frame comparison diagram showing ENU East-North-Up versus PX4 NED North-East-Down axes"
+          >
+            <!-- Left: ENU -->
+            <rect x="8" y="8" width="188" height="154" rx="12" fill="currentColor" class="text-white dark:text-black" />
+            <text x="24" y="32" font-size="12" font-weight="600" fill="currentColor" class="text-[#1D1D1F] dark:text-[#F5F5F7]">ROS 2 / Nav2 (ENU)</text>
+            <line x1="66" y1="120" x2="128" y2="120" stroke="#0066CC" stroke-width="2.5" />
+            <text x="134" y="124" font-size="12" font-weight="600" fill="#0066CC">X East</text>
+            <line x1="66" y1="120" x2="66" y2="62" stroke="#15803D" stroke-width="2.5" />
+            <text x="50" y="54" font-size="12" font-weight="600" fill="#15803D">Z Up</text>
+            <line x1="66" y1="120" x2="104" y2="82" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="108" y="80" font-size="12" fill="#B45309">Y North</text>
+            <circle cx="66" cy="120" r="4" fill="#1D1D1F" class="dark:fill-white" />
 
-          <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-            Audit real SPDX licenses, verify ROS 2 &amp; simulator compatibility across {metrics.totalResources} open robotics stacks, and run browser-local TF, URDF, and kinematics tools.
+            <!-- Right: NED -->
+            <rect x="224" y="8" width="188" height="154" rx="12" fill="currentColor" class="text-white dark:text-black" />
+            <text x="240" y="32" font-size="12" font-weight="600" fill="currentColor" class="text-[#1D1D1F] dark:text-[#F5F5F7]">PX4 uXRCE-DDS (NED)</text>
+            <line x1="286" y1="74" x2="346" y2="74" stroke="#B45309" stroke-width="2.5" />
+            <text x="352" y="78" font-size="12" font-weight="600" fill="#B45309">Y East</text>
+            <line x1="286" y1="74" x2="286" y2="132" stroke="#15803D" stroke-width="2.5" />
+            <text x="266" y="148" font-size="12" font-weight="600" fill="#15803D">Z Down</text>
+            <line x1="286" y1="74" x2="324" y2="48" stroke="#0066CC" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="328" y="50" font-size="12" fill="#0066CC">X North</text>
+            <circle cx="286" cy="74" r="4" fill="#1D1D1F" class="dark:fill-white" />
+          </svg>
+
+          <p class="mt-3 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Worked check: +90&deg; Yaw around Z &rarr; <code class="text-[#1D1D1F] dark:text-[#F5F5F7]">[w=0.7071, x=0, y=0, z=0.7071]</code>
           </p>
-
-          <!-- Clean Command Search Bar -->
-          <form action="/explore" method="get" role="search" class="mt-4">
-            <label for="hero-universal-search" class="sr-only">
-              Search robotics projects, tools, frameworks, simulators
-            </label>
-            <div class="flex items-center rounded-[4px] border border-slate-400 bg-white p-1 shadow-xs focus-within:border-[#c2410c] focus-within:ring-2 focus-within:ring-[#c2410c]/20">
-              <svg
-                class="ml-2.5 h-4 w-4 text-slate-500 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <input
-                id="hero-universal-search"
-                name="q"
-                type="search"
-                placeholder="Search robotics projects, tools, frameworks, simulators..."
-                class="h-10 min-w-0 flex-1 bg-transparent px-2.5 text-sm text-navy-950 placeholder:text-slate-400 focus:outline-none"
-              />
-              <button
-                type="submit"
-                class="h-9 rounded-[3px] bg-navy-950 px-3.5 sm:px-4 font-mono text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#c2410c] transition-colors shrink-0"
-              >
-                Search
-              </button>
-            </div>
-            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-              <span class="font-mono text-[10.5px] uppercase text-slate-500">Try:</span>
-              {['ROS2 navigation', 'OpenVLA', 'PX4 Gazebo', 'GTSAM'].map((q) => (
-                <a
-                  href={`/explore?q=${encodeURIComponent(q)}`}
-                  class="rounded-[3px] border border-stone-300 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-navy-950 hover:border-[#c2410c] hover:text-[#c2410c] transition-colors"
-                >
-                  {q}
-                </a>
-              ))}
-            </div>
-          </form>
-
-          <p class="mt-3.5 font-mono text-[11px] text-slate-600">
-            Curated by <a href="/about" class="font-semibold text-navy-950 underline decoration-stone-400 underline-offset-2 hover:text-[#c2410c]">Sarisa Sai Dinesh</a>
-            <span class="mx-1.5 text-stone-400">·</span>
-            <a href="/verification" class="font-semibold text-emerald-800 hover:underline">Inspect audit methodology &rarr;</a>
-          </p>
-        </div>
-
-        <!-- Right: Embedded Obsidian Oscilloscope 3D TF Telemetry Inspector -->
-        <div class="min-w-0 lg:col-span-6">
-          <Robotics3DViewport client:load />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. High-Density Verification Telemetry Strip -->
-  <section class="border-b border-stone-300 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <dl class="grid grid-cols-2 divide-y divide-stone-200 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
-        <div class="py-3 pr-3 sm:px-5 sm:pl-0">
-          <dt class="sr-eyebrow text-slate-500">Hub Registry</dt>
-          <dd class="mt-0.5 flex items-baseline gap-2">
-            <span class="font-mono text-xl font-bold text-navy-950">{metrics.totalResources}</span>
-            <a href="/explore" class="text-xs font-semibold text-slate-700 hover:text-[#c2410c]">Audited Stacks &rarr;</a>
-          </dd>
+  <!-- 5. Learning Path in 5 Steps -->
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+            Structured robotics roadmap.
+          </h2>
+          <p class="mt-3 text-[17px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Five sequential stages from rigid-body math to real-world autonomy.
+          </p>
         </div>
-        <div class="py-3 pl-3 sm:px-5">
-          <dt class="sr-eyebrow text-slate-500">SPDX Verified</dt>
-          <dd class="mt-0.5 flex items-baseline gap-2">
-            <span class="font-mono text-xl font-bold text-emerald-700">{metrics.verifiedOpenSourceCount}</span>
-            <a href="/verification" class="text-xs font-semibold text-emerald-800 hover:underline">OSI Audited &rarr;</a>
-          </dd>
-        </div>
-        <div class="py-3 pr-3 sm:px-5">
-          <dt class="sr-eyebrow text-slate-500">Workbench</dt>
-          <dd class="mt-0.5 flex items-baseline gap-2">
-            <span class="font-mono text-xl font-bold text-[#c2410c]">6</span>
-            <a href="/workbench" class="text-xs font-semibold text-slate-700 hover:text-[#c2410c]">Local Tools &rarr;</a>
-          </dd>
-        </div>
-        <div class="py-3 pl-3 sm:px-5 sm:pr-0">
-          <dt class="sr-eyebrow text-slate-500">Roadmaps</dt>
-          <dd class="mt-0.5 flex items-baseline gap-2">
-            <span class="font-mono text-xl font-bold text-navy-950">{metrics.guidesCount + metrics.learningPathsCount}</span>
-            <a href="/learning-paths" class="text-xs font-semibold text-slate-700 hover:text-[#c2410c]">Paths &amp; Guides &rarr;</a>
-          </dd>
-        </div>
-      </dl>
+        <a
+          href="/learning-paths/"
+          class="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF] shrink-0"
+        >
+          View full curriculum &rarr;
+        </a>
+      </div>
+
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {learningSteps.map((s) => (
+          <li class="sr-card p-5">
+            <span class="text-[13px] font-semibold text-[#0066CC] dark:text-[#2997FF]">{s.step}</span>
+            <h3 class="mt-2 text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {s.title}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
+              {s.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- 3. Core Discovery Loop: Live Filtered Registry + Horizontal Mobile Domain Strip -->
-  <section class="border-b border-stone-300 py-7 sm:py-9">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
-      <div id="sarisa-recent-bar" class="hidden rounded-[4px] border border-stone-300 bg-white px-3.5 py-2">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">Recent:</span>
-          <div id="sarisa-recent-links" class="flex flex-wrap gap-1.5"></div>
-        </div>
-      </div>
-
-      <div>
-        <p class="sr-eyebrow text-[#c2410c]">Verified Registry</p>
-        <h2 class="mt-0.5 text-xl font-bold tracking-tight text-navy-950 sm:text-2xl">
-          Models, Robot Stacks, Packages &amp; Datasets
+  <!-- 6. How We Verify -->
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <div class="max-w-2xl">
+        <h2 class="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
+          How we verify every listing.
         </h2>
       </div>
 
-      <RoboticsHubExplorer client:load resources={resources} />
-
-      <!-- Compact Single-Row Horizontal Category Bar on Mobile / Clean 3-Col Index on Desktop -->
-      <div class="border-t border-stone-300/80 pt-5">
-        <div class="mb-2.5 flex items-center justify-between gap-2">
-          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-navy-950">
-            Explore Robotics Categories
-          </h2>
-          <a href="/community" class="font-mono text-[11px] font-semibold text-slate-600 hover:text-[#c2410c]">
-            Maintainer Orgs &rarr;
-          </a>
+      <div class="mt-10 grid gap-5 sm:grid-cols-3">
+        <div class="sr-card p-6">
+          <h3 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Separate license tiers</h3>
+          <p class="mt-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Software (OSI), open content (CC), restricted runtime/weights, and unverified repositories are labeled distinctly.
+          </p>
         </div>
-        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
-          {categories.map((cat) => (
-            <a
-              href={`/${cat.slug}`}
-              class="sr-card shrink-0 sm:min-w-0 overflow-hidden group flex items-center justify-between gap-2.5 px-3 py-2 hover:border-t-[#c2410c]"
-            >
-              <span class="whitespace-nowrap sm:truncate text-xs sm:text-sm font-bold text-navy-950 group-hover:text-[#c2410c] transition-colors">
-                {cat.name}
-              </span>
-              <span class="shrink-0 rounded-[3px] bg-[#f4f3ef] px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-[#c2410c]">
-                {categoryCounts.get(cat.slug) ?? 0}
-              </span>
-            </a>
-          ))}
+
+        <div class="sr-card p-6">
+          <h3 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Evidence-backed ROS support</h3>
+          <p class="mt-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            ROS 2 distros link directly to upstream manifests and distinguish official releases, community ports, and ROS 1 packages.
+          </p>
+        </div>
+
+        <div class="sr-card p-6">
+          <h3 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Transparent timestamps</h3>
+          <p class="mt-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Automated repository checks never masquerade as manual human audits—dates and sources remain inspectable on every card.
+          </p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 4. Focused Instrument Dock: Workbench + Compare + Aerial UAS Specialty -->
-  <section class="bg-white py-7 sm:py-9">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-5 lg:grid-cols-12">
-        <!-- Left 7 cols: 6-Instrument Engineering Workbench & Stack Diffs -->
-        <div class="min-w-0 lg:col-span-7 rounded-[4px] border border-stone-300 bg-[#f4f3ef]/60 p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="sr-eyebrow text-[#c2410c]">Browser Instruments</p>
-              <h2 class="mt-0.5 text-lg font-bold text-navy-950">
-                Workbench Tools &amp; Stack Comparator
-              </h2>
-            </div>
-            <div class="flex items-center gap-2">
-              <a
-                href="/compare"
-                class="rounded-[4px] border border-stone-300 bg-white px-2.5 py-1.5 font-mono text-[11px] font-semibold text-navy-950 hover:border-[#c2410c]"
-              >
-                Compare Stacks
-              </a>
-              <a
-                href="/workbench"
-                class="rounded-[4px] bg-navy-950 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-white hover:bg-[#c2410c]"
-              >
-                Workbench &rarr;
-              </a>
-            </div>
-          </div>
-
-          <div class="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
-            {workbenchShortcuts.map((tool) => (
-              <a href={tool.href} class="sr-card w-44 shrink-0 sm:w-auto sm:shrink px-3 py-2 group">
-                <span class="font-mono text-[9.5px] font-bold uppercase text-[#c2410c]">{tool.badge}</span>
-                <p class="mt-0.5 text-xs font-bold text-navy-950 group-hover:text-[#c2410c] whitespace-nowrap sm:whitespace-normal">
-                  {tool.title}
-                </p>
-              </a>
-            ))}
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-2.5 text-xs font-mono">
-            <a href="/architectures" class="font-semibold text-navy-950 hover:text-[#c2410c]">
-              5 Reference Architectures &rarr;
-            </a>
-            <a href="/case-studies" class="font-semibold text-[#c2410c] hover:underline">
-              4 Failure-Mode Case Studies &rarr;
-            </a>
-          </div>
-        </div>
-
-        <!-- Right 5 cols: Signature Aerial UAS Vertical & Submission Queue -->
-        <div class="min-w-0 lg:col-span-5 rounded-[4px] border border-slate-800 bg-[#0b0f17] p-4 sm:p-5 text-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <p class="sr-eyebrow text-orange-400">Signature Specialty</p>
-              <a href="/aerial-robotics" class="font-mono text-[11px] font-semibold text-teal-300 hover:underline">
-                Open Aerial UAS &rarr;
-              </a>
-            </div>
-            <h2 class="mt-1 text-lg font-bold tracking-tight text-white">
-              Aerial Robotics &amp; UAS Ecosystem
-            </h2>
-            <div class="mt-3 space-y-2">
-              {aerialResources.map((r) => (
-                <a
-                  href={`/resources/${r.slug}`}
-                  class="flex items-center justify-between gap-2 rounded-[4px] border border-slate-800 bg-[#111827] px-3 py-2 text-xs hover:border-orange-500 transition-colors"
-                >
-                  <span class="font-semibold text-white truncate">{r.title}</span>
-                  <span class="shrink-0 font-mono text-[10px] text-teal-300">{r.license_spdx || 'Spec'}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs">
-            <span class="text-slate-400">Submit a stack for SPDX moderation</span>
-            <a
-              href="/submit"
-              class="rounded-[4px] bg-[#c2410c] px-3 py-1.5 font-mono text-[11px] font-semibold text-white hover:bg-[#ea580c]"
-            >
-              Submit Stack &rarr;
-            </a>
-          </div>
-        </div>
+      <div class="mt-8">
+        <a
+          href="/verification/"
+          class="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+        >
+          Read verification standards &rarr;
+        </a>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script is:inline>
-  (() => {
-    try {
-      const raw = localStorage.getItem('sarisa_recent_v1');
-      if (!raw) return;
-      const items = JSON.parse(raw);
-      if (!Array.isArray(items) || items.length === 0) return;
-
-      const bar = document.getElementById('sarisa-recent-bar');
-      const box = document.getElementById('sarisa-recent-links');
-      if (!bar || !box) return;
-
-      const esc = (s) =>
-        String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-      box.innerHTML = items
-        .slice(0, 5)
-        .map(
-          (i) =>
-            `<a href="/resources/${esc(i.slug)}" class="rounded-[3px] border border-stone-300 bg-[#f4f3ef] px-2 py-0.5 font-mono text-[11px] font-medium text-navy-950 hover:border-[#c2410c] hover:text-[#c2410c] transition-colors">${esc(i.hubId || i.title)}</a>`
-        )
-        .join('');
-      bar.classList.remove('hidden');
-    } catch {
-      // Ignore storage errors
-    }
-  })();
-</script>

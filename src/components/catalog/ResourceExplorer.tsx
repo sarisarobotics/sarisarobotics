@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Filter,
   RotateCcw,
@@ -24,12 +24,13 @@ import {
 } from '../../types/robotics';
 import { extractFacetOptions, filterAndSortResources } from '../../lib/search';
 import { getHubId } from '../../lib/hub';
-import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../lib/verification';
+import { formatVerificationBadgeLabel } from '../../lib/verification';
 import { parseNaturalLanguageQuery } from '../../lib/nl-search';
-import { getSupabaseClient } from '../../lib/supabase';
+import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
 
 interface ResourceExplorerProps {
   initialResources: RoboticsResource[];
+  totalResourcesCount?: number;
   initialFilters?: SearchFilters;
   presetScopeLabel?: string;
 }
@@ -55,10 +56,13 @@ function computeUpdatedAfterIso(windowKey: string): string | undefined {
 
 export default function ResourceExplorer({
   initialResources,
+  totalResourcesCount,
   initialFilters = {},
   presetScopeLabel
 }: ResourceExplorerProps) {
   const [resources, setResources] = useState<RoboticsResource[]>(initialResources);
+  const [fullCatalogLoaded, setFullCatalogLoaded] = useState<boolean>(false);
+  const catalogFetchPromiseRef = useRef<Promise<void> | null>(null);
   const [filters, setFilters] = useState<SearchFilters>({
     sort: 'relevant',
     ...initialFilters
@@ -67,6 +71,94 @@ export default function ResourceExplorer({
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+
+  const ensureFullCatalog = useCallback(async () => {
+    if (fullCatalogLoaded) return;
+    if (catalogFetchPromiseRef.current) {
+      await catalogFetchPromiseRef.current;
+      return;
+    }
+
+    const curatedBySlug = new Map(initialResources.map((r) => [r.slug, r]));
+    catalogFetchPromiseRef.current = (async () => {
+      try {
+        const resp = await fetch('/hub-catalog.json');
+        if (resp.ok) {
+          const allSlim = (await resp.json()) as RoboticsResource[];
+          if (Array.isArray(allSlim) && allSlim.length > 0) {
+            for (const item of allSlim) curatedBySlug.set(item.slug, item);
+            setResources(allSlim);
+            setFullCatalogLoaded(true);
+          }
+        }
+      } catch {
+        // Keep SSR initial slice if offline
+      }
+
+      try {
+        const { getSupabaseClient } = await import('../../lib/supabase');
+        const supabase = getSupabaseClient();
+        if (!supabase) return;
+        const { data, error } = await supabase
+          .from('resources')
+          .select('*, resource_categories(categories(slug)), resource_tags(tags(slug))')
+          .eq('publication_status', 'published');
+        if (error || !data || data.length === 0) return;
+
+        const mapped: RoboticsResource[] = data.map((row: Record<string, unknown>) => {
+          const slug = String(row.slug || '');
+          const curated = curatedBySlug.get(slug);
+          return {
+            ...(row as unknown as RoboticsResource),
+            ...(curated
+              ? {
+                  publisher_name: curated.publisher_name,
+                  publisher_url: curated.publisher_url,
+                  license_spdx: curated.license_spdx,
+                  license_name: curated.license_name,
+                  license_url: curated.license_url,
+                  license_verification_status: curated.license_verification_status,
+                  license_scope: curated.license_scope,
+                  license_breakdown: curated.license_breakdown,
+                  license_notes: curated.license_notes,
+                  supported_ros_distributions: curated.supported_ros_distributions,
+                  ros_support_tier: curated.ros_support_tier,
+                  ros_evidence_url: curated.ros_evidence_url,
+                  verification_method: curated.verification_method,
+                  human_verified_at: curated.human_verified_at,
+                  metadata_checked_at: curated.metadata_checked_at,
+                  last_verified_at: curated.last_verified_at
+                }
+              : {}),
+            categories: ((row.resource_categories as Array<{ categories?: { slug?: string } }>) || [])
+              .map((x) => x.categories?.slug)
+              .filter((x): x is string => Boolean(x)),
+            tags: ((row.resource_tags as Array<{ tags?: { slug?: string } }>) || [])
+              .map((x) => x.tags?.slug)
+              .filter((x): x is string => Boolean(x)),
+            secondary_domains: (row.secondary_domains as RoboticsDomain[]) || [],
+            main_features: [],
+            programming_languages: (row.programming_languages as string[]) || [],
+            frameworks: (row.frameworks as string[]) || [],
+            dependencies: [],
+            supported_ros_distributions:
+              curated?.supported_ros_distributions ??
+              ((row.supported_ros_distributions as string[]) || []),
+            simulators: (row.simulators as string[]) || [],
+            supported_platforms: (row.supported_platforms as string[]) || [],
+            supported_operating_systems: (row.supported_operating_systems as string[]) || [],
+            hardware_requirements: (row.hardware_requirements as string[]) || []
+          };
+        });
+        setResources(mapped);
+        setFullCatalogLoaded(true);
+      } catch {
+        // Fallback silently to static catalog
+      }
+    })();
+
+    await catalogFetchPromiseRef.current;
+  }, [fullCatalogLoaded, initialResources]);
 
   function toggleCompareSlug(slug: string) {
     setCompareSlugs((prev) =>
@@ -78,11 +170,14 @@ export default function ResourceExplorer({
     );
   }
 
-  // Sync URL query params on mount (only when query params exist) & refresh live Supabase rows
+  // Sync URL query params and any pre-hydration typed search query on mount; load hub-catalog on demand
   useEffect(() => {
+    let hasInitialInteraction = false;
+    const next: SearchFilters = { ...initialFilters, sort: initialFilters.sort || 'relevant' };
+
     if (typeof window !== 'undefined' && window.location.search) {
       const sp = new URLSearchParams(window.location.search);
-      const next: SearchFilters = { ...initialFilters, sort: initialFilters.sort || 'relevant' };
+      if (sp.toString()) hasInitialInteraction = true;
       if (sp.get('q')) next.query = sp.get('q') || '';
       if (sp.get('type')) next.resourceType = sp.get('type') as ResourceType;
       if (sp.get('domain')) next.domain = sp.get('domain') as RoboticsDomain;
@@ -101,40 +196,19 @@ export default function ResourceExplorer({
         setUpdatedWindow(sp.get('updated') || '');
         next.updatedAfter = computeUpdatedAfterIso(sp.get('updated') || '');
       }
-      setFilters(next);
     }
 
-    const supabase = getSupabaseClient();
-    if (!supabase) return;
+    const searchInput = document.getElementById('explorer-search-query') as HTMLInputElement | null;
+    if (searchInput && searchInput.value && !next.query) {
+      next.query = searchInput.value;
+      hasInitialInteraction = true;
+    }
 
-    supabase
-      .from('resources')
-      .select('*, resource_categories(categories(slug)), resource_tags(tags(slug))')
-      .eq('publication_status', 'published')
-      .then(({ data, error }) => {
-        if (error || !data || data.length === 0) return;
-        const mapped: RoboticsResource[] = data.map((row: Record<string, unknown>) => ({
-          ...(row as unknown as RoboticsResource),
-          categories: ((row.resource_categories as Array<{ categories?: { slug?: string } }>) || [])
-            .map((x) => x.categories?.slug)
-            .filter((x): x is string => Boolean(x)),
-          tags: ((row.resource_tags as Array<{ tags?: { slug?: string } }>) || [])
-            .map((x) => x.tags?.slug)
-            .filter((x): x is string => Boolean(x)),
-          secondary_domains: (row.secondary_domains as RoboticsDomain[]) || [],
-          main_features: (row.main_features as string[]) || [],
-          programming_languages: (row.programming_languages as string[]) || [],
-          frameworks: (row.frameworks as string[]) || [],
-          dependencies: (row.dependencies as string[]) || [],
-          supported_ros_distributions: (row.supported_ros_distributions as string[]) || [],
-          simulators: (row.simulators as string[]) || [],
-          supported_platforms: (row.supported_platforms as string[]) || [],
-          supported_operating_systems: (row.supported_operating_systems as string[]) || [],
-          hardware_requirements: (row.hardware_requirements as string[]) || []
-        }));
-        setResources(mapped);
-      });
-  }, []);
+    if (hasInitialInteraction) {
+      setFilters(next);
+      void ensureFullCatalog();
+    }
+  }, [ensureFullCatalog, initialFilters]);
 
   // Update URL search query cleanly on filter updates
   useEffect(() => {
@@ -184,9 +258,27 @@ export default function ResourceExplorer({
   );
 
   const visibleResources = filteredResources.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredResources.length;
+  const canRevealMoreFromServer =
+    !fullCatalogLoaded &&
+    Boolean(totalResourcesCount && totalResourcesCount > visibleCount) &&
+    !filters.query &&
+    !filters.rosDistro &&
+    !filters.licenseStatus &&
+    !filters.language &&
+    !filters.framework &&
+    !filters.simulator &&
+    !filters.hardware &&
+    !filters.operatingSystem &&
+    !filters.difficulty &&
+    !filters.maintenanceStatus &&
+    !filters.tag;
+  const hasMore = visibleCount < filteredResources.length || canRevealMoreFromServer;
+  const remainingCount = canRevealMoreFromServer
+    ? (totalResourcesCount || initialResources.length) - visibleCount
+    : filteredResources.length - visibleCount;
 
   const updateFilter = <K extends keyof SearchFilters>(key: K, value: SearchFilters[K]) => {
+    void ensureFullCatalog();
     setVisibleCount(PAGE_SIZE);
     setFilters((prev) => ({ ...prev, [key]: value }));
   };
@@ -260,7 +352,7 @@ export default function ResourceExplorer({
           <Filter className="h-4 w-4 text-blue-700" aria-hidden="true" />
           <span>Technical Filters</span>
           {activeFilterCount > 0 && (
-            <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="rounded-full bg-[#0066CC] px-2.5 py-0.5 text-[12px] font-semibold text-white dark:bg-[#2997FF] dark:text-[#000000]">
               {activeFilterCount}
             </span>
           )}
@@ -272,7 +364,7 @@ export default function ResourceExplorer({
             className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            Reset
+            Clear all
           </button>
         )}
       </div>
@@ -280,7 +372,7 @@ export default function ResourceExplorer({
       {!initialFilters.resourceType &&
         renderFilterSelect(
           'filter-type',
-          'Resource Type',
+          'Type',
           filters.resourceType,
           (v) => updateFilter('resourceType', v as ResourceType | ''),
           Object.entries(RESOURCE_TYPE_LABELS).map(([value, label]) => ({ value, label }))
@@ -289,43 +381,56 @@ export default function ResourceExplorer({
       {!initialFilters.domain &&
         renderFilterSelect(
           'filter-domain',
-          'Robotics Domain',
+          'Domain',
           filters.domain,
           (v) => updateFilter('domain', v as RoboticsDomain | ''),
           Object.entries(DOMAIN_LABELS).map(([value, label]) => ({ value, label }))
         )}
 
       {renderFilterSelect(
-        'filter-language',
-        'Programming Language',
-        filters.language,
-        (v) => updateFilter('language', v),
-        facets.languages.map((l) => ({ value: l, label: l }))
-      )}
-
-      {renderFilterSelect(
-        'filter-framework',
-        'Framework / Stack',
-        filters.framework,
-        (v) => updateFilter('framework', v),
-        facets.frameworks.map((f) => ({ value: f, label: f }))
-      )}
-
-      {renderFilterSelect(
         'filter-ros',
-        'ROS Distribution',
+        'ROS version',
         filters.rosDistro,
         (v) => updateFilter('rosDistro', v),
         facets.rosDistributions.map((r) => ({ value: r, label: r }))
       )}
 
+      {renderFilterSelect(
+        'filter-license',
+        'License',
+        filters.licenseStatus,
+        (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
+        [
+          { value: 'verified_osi', label: 'Open source (OSI)' },
+          { value: 'verified_open_content', label: 'Open content (CC)' },
+          { value: 'verified_non_commercial_or_custom', label: 'Restricted' },
+          { value: 'unverified_no_license', label: 'Not verified' }
+        ]
+      )}
+
+      {renderFilterSelect(
+        'filter-language',
+        'Language',
+        filters.language,
+        (v) => updateFilter('language', v),
+        facets.languages.map((l) => ({ value: l, label: l }))
+      )}
+
       <details className="border-t border-slate-200 pt-3 group">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-600 hover:text-navy-950">
-          <span>Advanced Specs &amp; Compliance</span>
-          <span className="font-mono text-[11px] text-blue-600 group-open:hidden">+ More</span>
-          <span className="font-mono text-[11px] text-slate-400 hidden group-open:inline">− Less</span>
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          <span>More filters</span>
+          <span className="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF] group-open:hidden">+ Expand</span>
+          <span className="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] hidden group-open:inline">&minus; Hide</span>
         </summary>
         <div className="mt-3 space-y-3.5">
+          {renderFilterSelect(
+            'filter-framework',
+            'Framework',
+            filters.framework,
+            (v) => updateFilter('framework', v),
+            facets.frameworks.map((f) => ({ value: f, label: f }))
+          )}
+
           {renderFilterSelect(
             'filter-simulator',
             'Simulator',
@@ -336,7 +441,7 @@ export default function ResourceExplorer({
 
           {renderFilterSelect(
             'filter-hardware',
-            'Hardware Requirement',
+            'Hardware',
             filters.hardware,
             (v) => updateFilter('hardware', v),
             facets.hardware.map((h) => ({ value: h, label: h }))
@@ -352,18 +457,10 @@ export default function ResourceExplorer({
 
           {renderFilterSelect(
             'filter-difficulty',
-            'Difficulty Level',
+            'Difficulty',
             filters.difficulty,
             (v) => updateFilter('difficulty', v as DifficultyLevel | ''),
             Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ value, label }))
-          )}
-
-          {renderFilterSelect(
-            'filter-license',
-            'License Verification',
-            filters.licenseStatus,
-            (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
-            Object.entries(LICENSE_STATUS_LABELS).map(([value, label]) => ({ value, label }))
           )}
 
           {renderFilterSelect(
@@ -399,33 +496,42 @@ export default function ResourceExplorer({
   );
 
   return (
-    <div className="min-w-0 max-w-full space-y-6">
+    <div
+      className="min-w-0 max-w-full space-y-6"
+      onMouseEnter={() => void ensureFullCatalog()}
+      onFocusCapture={() => void ensureFullCatalog()}
+    >
       {/* Top Search & Sort Control Bar */}
-      <div className="sr-card min-w-0 max-w-full overflow-hidden border border-slate-200 bg-white p-4 sm:p-5">
+      <div className="sr-card min-w-0 max-w-full p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <label htmlFor="explorer-search-query" className="sr-only">
               Search robotics projects, frameworks, simulators, hardware
             </label>
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6E73] dark:text-[#A1A1A6]"
               aria-hidden="true"
             />
             <input
               id="explorer-search-query"
               type="search"
               value={filters.query || ''}
+              onFocus={() => void ensureFullCatalog()}
               onChange={(e) => updateFilter('query', e.target.value)}
-              placeholder="Search robotics projects, tools, frameworks, simulators (e.g., ROS2 navigation, PX4 Gazebo)..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-navy-950 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+              placeholder="Search ROS 2 stacks, PX4, MuJoCo, sensors..."
+              className="min-h-[44px] w-full rounded-full bg-[#F5F5F7] py-2.5 pl-11 pr-4 text-[15px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder:text-[#A1A1A6] dark:focus:ring-[#2997FF]"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <button
               type="button"
-              onClick={() => setMobileFiltersOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-[6px] border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 lg:hidden"
+              onClick={() => {
+                void ensureFullCatalog();
+                setMobileFiltersOpen(true);
+              }}
+              aria-expanded={mobileFiltersOpen}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F5F5F7] px-4 text-[14px] font-medium text-[#1D1D1F] hover:bg-[#E8E8ED] dark:bg-black dark:text-[#F5F5F7] lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
@@ -440,25 +546,25 @@ export default function ResourceExplorer({
                   filters.licenseStatus === 'verified_osi' ? '' : 'verified_osi'
                 )
               }
-              className={`inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-2 font-mono text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 filters.licenseStatus === 'verified_osi'
-                  ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400'
+                  ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                  : 'bg-[#E8F5E9] text-[#14532D] hover:opacity-90 dark:bg-[#062E1B] dark:text-[#6EE7B7]'
               }`}
             >
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              OSI Verified
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Open source (OSI)
             </button>
 
-            <div className="flex min-w-0 flex-1 sm:flex-initial items-center gap-2">
-              <label htmlFor="explorer-sort" className="hidden sm:inline font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
-                Sort by
+            <div className="flex w-full sm:w-auto items-center gap-2">
+              <label htmlFor="explorer-sort" className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+                Sort
               </label>
               <select
                 id="explorer-sort"
                 value={filters.sort || 'relevant'}
                 onChange={(e) => updateFilter('sort', e.target.value as SortOption)}
-                className="w-full sm:w-auto max-w-full min-w-0 rounded-[6px] border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-medium text-navy-950 focus:border-blue-600 focus:outline-none"
+                className="min-h-[44px] flex-1 sm:flex-initial sm:w-auto min-w-0 rounded-full bg-[#F5F5F7] px-4 text-[14px] font-medium text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:focus:ring-[#2997FF]"
               >
                 <option value="relevant">Most relevant</option>
                 <option value="recently_updated">Recently updated</option>
@@ -470,9 +576,8 @@ export default function ResourceExplorer({
           </div>
         </div>
 
-        {/* Quick 1-Tap Filter Chips (Mobile + Desktop horizontal bar) */}
-        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 text-[13px]">
+          <span className="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] shrink-0 mr-1">
             Quick:
           </span>
           {!initialFilters.resourceType &&
@@ -481,10 +586,10 @@ export default function ResourceExplorer({
                 key={rt}
                 type="button"
                 onClick={() => updateFilter('resourceType', filters.resourceType === rt ? '' : rt)}
-                className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold shrink-0 transition-colors ${
+                className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                   filters.resourceType === rt
-                    ? 'border-navy-950 bg-navy-950 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400'
+                    ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
                 }`}
               >
                 {RESOURCE_TYPE_LABELS[rt]}
@@ -495,10 +600,10 @@ export default function ResourceExplorer({
               key={preset}
               type="button"
               onClick={() => updateFilter('query', filters.query === preset ? '' : preset)}
-              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium shrink-0 transition-colors ${
+              className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                 filters.query === preset
-                  ? 'border-sky-600 bg-sky-50 text-sky-800'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-sky-400'
+                  ? 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
               }`}
             >
               {preset}
@@ -523,15 +628,27 @@ export default function ResourceExplorer({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Mobile collapsible filter drawer */}
+        {/* Mobile Filter Bottom Sheet Drawer (< lg) */}
         {mobileFiltersOpen && (
-          <aside className="sr-card p-5 lg:hidden">
-            {filterSidebar}
-          </aside>
+          <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filter robotics resources">
+            <div className="max-h-[82vh] overflow-y-auto rounded-t-[24px] bg-white p-6 shadow-2xl dark:bg-[#1D1D1F]">
+              <div className="mb-4 flex items-center justify-between border-b border-black/[0.08] pb-3 dark:border-white/[0.1]">
+                <h2 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Filters</h2>
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#F5F5F7] px-4 text-[14px] font-medium text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]"
+                >
+                  Done ({filteredResources.length})
+                </button>
+              </div>
+              {filterSidebar}
+            </div>
+          </div>
         )}
 
-        {/* Desktop Filter Sidebar (scrollable inside viewport so tall filter groups never clip) */}
-        <aside className="hidden lg:block lg:col-span-3">
+        {/* Desktop Filter Sidebar */}
+        <aside className="hidden lg:block lg:col-span-3" aria-label="Catalog filters">
           <div className="sr-card lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto p-5">
             {filterSidebar}
           </div>
@@ -539,32 +656,38 @@ export default function ResourceExplorer({
 
         {/* Results Grid */}
         <div className="min-w-0 lg:col-span-9">
-          <div className="mb-4 space-y-2.5 text-sm text-slate-600">
+          <h2 className="sr-only">Matching robotics resources</h2>
+          <div className="mb-5 space-y-3 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p>
-                Showing <strong className="font-semibold text-navy-950">{filteredResources.length}</strong>{' '}
-                verified {filteredResources.length === 1 ? 'resource' : 'resources'}
+                Showing{' '}
+                <strong className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  {resources.length === initialResources.length && totalResourcesCount && activeFilterCount === 0 && !filters.query
+                    ? totalResourcesCount
+                    : filteredResources.length}
+                </strong>{' '}
+                verified {(filteredResources.length === 1 && !totalResourcesCount) ? 'resource' : 'resources'}
                 {presetScopeLabel ? ` in ${presetScopeLabel}` : ''}
               </p>
               {activeFilterChips.length > 0 && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="font-mono text-xs font-semibold text-sky-700 hover:text-navy-950"
+                  className="min-h-[36px] text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
                 >
-                  Reset all ({activeFilterChips.length})
+                  Clear all ({activeFilterChips.length})
                 </button>
               )}
             </div>
 
             {activeFilterChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {activeFilterChips.map((chip) => (
                   <button
                     key={chip.key}
                     type="button"
                     onClick={chip.clear}
-                    className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-900 hover:border-sky-400"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[#E6F2FF] px-3 text-[12px] font-medium text-[#004488] hover:opacity-90 dark:bg-[#0A2540] dark:text-[#7DD3FC]"
                     title="Click to remove filter"
                   >
                     <span>{chip.label}</span>
@@ -576,11 +699,11 @@ export default function ResourceExplorer({
           </div>
 
           {filteredResources.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="text-lg font-bold text-navy-950">
+            <div className="sr-card p-8 text-center">
+              <p className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 No matching robotics resources found
               </p>
-              <p className="mt-2 mx-auto max-w-md text-sm text-slate-600">
+              <p className="mt-2 mx-auto max-w-md text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {activeFilterChips.length > 0
                   ? `Your current ${activeFilterChips.length} active constraint${activeFilterChips.length === 1 ? '' : 's'} left 0 intersecting entries. Remove one constraint below or reset all:`
                   : 'Try broadening your search keyword or checking our Robotics Hub registries.'}
@@ -592,24 +715,24 @@ export default function ResourceExplorer({
                       key={`empty-${chip.key}`}
                       type="button"
                       onClick={chip.clear}
-                      className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                      className="inline-flex min-h-[36px] items-center rounded-full bg-[#FEF3C7] px-3.5 text-[12px] font-medium text-[#78350F] hover:opacity-90 dark:bg-[#3B2204] dark:text-[#FCD34D]"
                     >
                       Remove {chip.label} &times;
                     </button>
                   ))}
                 </div>
               )}
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="rounded-lg bg-navy-950 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
+                  className="sr-btn-primary"
                 >
                   Clear all filters
                 </button>
                 <a
-                  href="/submit"
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  href="/submit/"
+                  className="sr-btn-secondary"
                 >
                   Suggest missing resource
                 </a>
@@ -617,41 +740,37 @@ export default function ResourceExplorer({
             </div>
           ) : (
             <>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 {visibleResources.map((r) => (
                   <article
                     key={r.id}
-                    className="sr-card group flex flex-col justify-between p-5"
+                    className="sr-card group flex flex-col justify-between p-6"
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-md bg-navy-950 px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wide text-white">
-                            {RESOURCE_TYPE_LABELS[r.resource_type]}
-                          </span>
-                          <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700">
-                            {DOMAIN_LABELS[r.primary_domain]}
-                          </span>
-                        </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <span>{RESOURCE_TYPE_LABELS[r.resource_type]} &middot; {DOMAIN_LABELS[r.primary_domain]}</span>
                         {r.repository_stars !== null && (
-                          <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-slate-600">
+                          <span className="inline-flex items-center gap-1 tabular-nums">
                             <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" aria-hidden="true" />
                             {r.repository_stars.toLocaleString('en-US')}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-3 truncate font-mono text-[11px] font-semibold text-[#c2410c]">
-                        {getHubId(r)}
-                      </p>
-
-                      <h3 className="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-[#c2410c] transition-colors">
-                        <a href={`/resources/${r.slug}`}>
+                      <h3 className="mt-2.5 text-[21px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <a
+                          href={`/resources/${r.slug}/`}
+                          className="hover:text-[#0066CC] dark:hover:text-[#2997FF] transition-colors"
+                        >
                           {r.title}
                         </a>
                       </h3>
 
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-1 truncate text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                        {getHubId(r)}
+                      </p>
+
+                      <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
                         {r.short_description}
                       </p>
 
@@ -659,7 +778,7 @@ export default function ResourceExplorer({
                         {r.programming_languages.slice(0, 1).map((lang) => (
                           <span
                             key={lang}
-                            className="max-w-36 truncate rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700"
+                            className="max-w-36 truncate rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]"
                           >
                             {lang}
                           </span>
@@ -667,62 +786,63 @@ export default function ResourceExplorer({
                         {r.frameworks.slice(0, 1).map((fw) => (
                           <span
                             key={fw}
-                            className="max-w-36 truncate rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-blue-800"
+                            className="max-w-36 truncate rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]"
                           >
                             {fw}
                           </span>
                         ))}
-                        {r.supported_ros_distributions.slice(0, 1).map((distro) => (
-                          <span
-                            key={distro}
-                            className="max-w-36 truncate rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] text-slate-700"
-                          >
-                            ROS {distro}
+                        {r.supported_ros_distributions.length > 0 && (
+                          <span className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
+                            ROS: {r.supported_ros_distributions.join(', ')}
+                            {r.ros_support_tier && r.ros_support_tier !== 'not_applicable'
+                              ? ` (${ROS_SUPPORT_TIER_LABELS[r.ros_support_tier]})`
+                              : ''}
                           </span>
-                        ))}
+                        )}
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-4 text-[12px] dark:border-white/[0.08]">
                       <div className="flex items-center gap-1.5 min-w-0">
                         {r.license_verification_status === 'verified_osi' ? (
-                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-900">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5E9] px-3 py-1 text-[12px] font-medium text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
                             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true)}</span>
+                            <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
+                          </span>
+                        ) : r.license_verification_status === 'verified_open_content' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F2FF] px-3 py-1 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                            <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
                           </span>
                         ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-amber-900">
-                            <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true)}</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-3 py-1 text-[12px] font-medium text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]">
+                            <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-800">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F7] px-3 py-1 text-[12px] font-medium text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]">
                             <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true)}</span>
+                            <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
                           </span>
                         )}
-                        <span className="hidden sm:inline font-mono text-[10px] text-slate-500 shrink-0">
-                          · {getVerificationEvidence(r).checkedDate}
-                        </span>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => toggleCompareSlug(r.slug)}
                           aria-pressed={compareSlugs.includes(r.slug)}
-                          className={`rounded-[3px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold transition-colors ${
+                          className={`inline-flex min-h-[36px] items-center rounded-full px-3 text-[12px] font-medium transition-colors ${
                             compareSlugs.includes(r.slug)
-                              ? 'border-[#c2410c] bg-[#c2410c] text-white'
-                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-navy-950 hover:text-navy-950'
+                              ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                              : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]'
                           }`}
                         >
-                          {compareSlugs.includes(r.slug) ? '✓ Selected' : '+ Compare'}
+                          {compareSlugs.includes(r.slug) ? 'Selected' : 'Compare'}
                         </button>
                         <a
-                          href={`/resources/${r.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#c2410c] hover:text-navy-950"
+                          href={`/resources/${r.slug}/`}
+                          className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
                         >
-                          View card <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                          Details <span aria-hidden="true">&rarr;</span>
                         </a>
                       </div>
                     </div>
@@ -731,33 +851,33 @@ export default function ResourceExplorer({
               </div>
 
               {compareSlugs.length > 0 && (
-                <div className="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-slate-800 bg-[#0b0f17] px-4 py-3 text-white shadow-xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                    <span className="text-orange-400 font-bold">COMPARE TRAY ({compareSlugs.length}/4):</span>
+                <div className="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#1D1D1F] px-5 py-3.5 text-white shadow-xl dark:bg-[#F5F5F7] dark:text-[#000000]">
+                  <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                    <span className="font-semibold">Compare ({compareSlugs.length}/4):</span>
                     {compareSlugs.map((slug) => (
                       <button
                         key={slug}
                         type="button"
                         onClick={() => toggleCompareSlug(slug)}
-                        className="rounded-[3px] border border-slate-700 bg-[#111827] px-2 py-0.5 text-slate-200 hover:border-orange-500"
+                        className="inline-flex min-h-[32px] items-center rounded-full bg-white/15 px-3 text-[12px] font-medium hover:bg-white/25 dark:bg-black/10"
                       >
                         {slug} &times;
                       </button>
                     ))}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setCompareSlugs([])}
-                      className="font-mono text-[11px] text-slate-400 hover:text-white"
+                      className="min-h-[36px] px-2 text-[13px] text-[#A1A1A6] hover:text-white dark:text-[#6E6E73] dark:hover:text-black"
                     >
                       Clear
                     </button>
                     <a
-                      href={`/compare?items=${encodeURIComponent(compareSlugs.join(','))}`}
-                      className="rounded-[3px] bg-[#c2410c] px-3.5 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#ea580c]"
+                      href={`/compare/?items=${encodeURIComponent(compareSlugs.join(','))}`}
+                      className="sr-btn-primary"
                     >
-                      Compare Now &rarr;
+                      Compare &rarr;
                     </a>
                   </div>
                 </div>
@@ -767,10 +887,13 @@ export default function ResourceExplorer({
                 <div className="mt-8 text-center">
                   <button
                     type="button"
-                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                    className="rounded-lg border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-navy-900 hover:border-blue-500 hover:bg-slate-50 transition-colors"
+                    onClick={async () => {
+                      await ensureFullCatalog();
+                      setVisibleCount((c) => c + PAGE_SIZE);
+                    }}
+                    className="sr-btn-secondary"
                   >
-                    Load more resources ({filteredResources.length - visibleCount} remaining)
+                    Load more ({remainingCount} remaining)
                   </button>
                 </div>
               )}

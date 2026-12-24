@@ -7,269 +7,103 @@ const { currentPath = '/' } = Astro.props;
 
 function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return currentPath === href || currentPath.startsWith(`${href.replace(/\/$/, '')}/`);
 }
 
-const discoverLinks = [
-  { href: '/explore', label: 'Universal Hub Catalogue', desc: 'All 90 audited stacks & deep filters' },
-  { href: '/projects', label: 'Robot Systems', desc: 'Mobile AMRs, arms, quadrupeds & rovers' },
-  { href: '/software', label: 'ROS 2 & Software', desc: 'Nav2, MoveIt 2, control & middleware' },
-  { href: '/ai-robotics', label: 'VLA & AI Perception', desc: 'OpenVLA, openpi, LeRobot, SLAM & VIO' },
-  { href: '/simulators', label: 'Simulators & Twins', desc: 'Gazebo, MuJoCo, Genesis & Isaac Sim' },
-  { href: '/hardware', label: 'Hardware & Sensors', desc: 'LiDAR, stereo/RGB-D, Pixhawk & Jetson' },
-  { href: '/datasets', label: 'Datasets & Benchmarks', desc: 'Open-X, PushT, EuRoC & nuScenes' },
-  { href: '/research', label: 'Research & Codebases', desc: 'Papers & benchmark implementations' }
-];
-
-const toolLinks = [
-  { href: '/architectures', label: 'Reference Architectures', desc: '5 end-to-end ROS 2, PX4 & VLA blueprints' },
-  { href: '/discover', label: 'Architecture Builder & AI', desc: 'Synthesize stacks, BOMs & roadmaps' },
-  { href: '/workbench', label: 'Robotics Workbench', desc: '6 tools: TF, URDF, Diff-Drive & UAV' },
-  { href: '/compare', label: 'Compare Stacks', desc: 'Side-by-side matrix with diff highlights' },
-  { href: '/case-studies', label: 'Engineering Case Studies', desc: 'Failure-mode diagnostics & tuning analyses' }
-];
-
-const learnLinks = [
-  { href: '/learning-paths', label: 'Project Learning Paths', desc: '7 project tracks from math to deployment' },
-  { href: '/tutorials', label: 'Guides & Sim Workflows', desc: '13 ROS 2, PX4 SITL & MuJoCo guides' },
-  { href: '/collections', label: 'Curated Collections', desc: 'Editorial multi-layer bundles' },
-  { href: '/verification', label: 'Verification & Audit Spec', desc: 'SPDX proof gates & weekly freshness CI' },
-  { href: '/community', label: 'Maintainers & Community', desc: 'Upstream labs, contributors & steward' },
-  { href: '/about', label: 'About SARISA Robotics', desc: 'Founded by Sarisa Sai Dinesh' }
+const navLinks = [
+  { href: '/explore/', label: 'Explore' },
+  { href: '/workbench/', label: 'Tools' },
+  { href: '/learning-paths/', label: 'Learn' },
+  { href: '/about/', label: 'About' }
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-stone-300 bg-[#f4f3ef]/95 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 lg:px-8">
-    <!-- Brand Identity -->
-    <a href="/" class="flex items-center gap-2.5 text-navy-950 group shrink-0">
-      <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="8" fill="#0F172A" />
-        <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#EA580C" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M32 14V32M32 32L46 22.5M32 32L18 22.5M32 32V50" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
-        <circle cx="32" cy="32" r="4.5" fill="#F97316" />
+<header class="sticky top-0 z-40 h-[52px] border-b border-black/[0.08] bg-white/92 backdrop-blur-md dark:border-white/[0.1] dark:bg-black/90">
+  <div class="sr-container flex h-full items-center justify-between gap-3">
+    <!-- Brand Mark -->
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] items-center gap-2.5 text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF] transition-colors shrink-0"
+    >
+      <svg class="h-6 w-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0066CC" />
+        <path d="M9 11.5L16 7L23 11.5V20.5L16 25L9 20.5V11.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round" />
+        <path d="M16 7V16M16 16L23 11.5M16 16L9 11.5M16 16V25" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="16" cy="16" r="2.2" fill="#FFFFFF" />
       </svg>
-      <div class="flex flex-col leading-none">
-        <span class="text-sm font-bold tracking-tight text-navy-950 group-hover:text-[#c2410c] transition-colors whitespace-nowrap">
-          SARISA Robotics
-        </span>
-        <span class="hidden sm:block font-mono text-[9.5px] font-semibold uppercase tracking-widest text-slate-500">
-          Verified Robotics Hub
-        </span>
-      </div>
+      <span class="text-[15px] font-semibold tracking-tight whitespace-nowrap">
+        SARISA Robotics
+      </span>
     </a>
 
-    <!-- Focused 4-Pillar Navigation -->
-    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1.5">
-      <!-- 1. Discover -->
-      <div class="relative" data-nav-group>
-        <button
-          type="button"
-          data-menu-trigger="discover-popover"
-          aria-expanded="false"
-          aria-controls="discover-popover"
-          class:list={[
-            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-            isActive('/explore') || isActive('/projects') || isActive('/software') || isActive('/simulators') || isActive('/ai-robotics') || isActive('/hardware') || isActive('/datasets') || isActive('/research')
-              ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
-          ]}
-        >
-          <span>Discover</span>
-          <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-
-        <div
-          id="discover-popover"
-          data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-[32rem] rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
-        >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-            Browse Verified Hub Registries
-          </p>
-          <div class="grid grid-cols-2 gap-1.5">
-            {discoverLinks.map((item) => (
-              <a
-                href={item.href}
-                class:list={[
-                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
-                ]}
-              >
-                <span class="text-xs font-bold leading-snug">{item.label}</span>
-                <span class="text-[11px] leading-snug text-slate-500">{item.desc}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Engineering / Tools -->
-      <div class="relative" data-nav-group>
-        <button
-          type="button"
-          data-menu-trigger="tools-popover"
-          aria-expanded="false"
-          aria-controls="tools-popover"
-          class:list={[
-            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-            isActive('/workbench') || isActive('/compare') || isActive('/discover') || isActive('/architectures') || isActive('/case-studies')
-              ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
-          ]}
-        >
-          <span>Tools</span>
-          <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-
-        <div
-          id="tools-popover"
-          data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-80 rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
-        >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-            Engineering Suite &amp; Architectures
-          </p>
-          <div class="flex flex-col gap-1">
-            {toolLinks.map((item) => (
-              <a
-                href={item.href}
-                class:list={[
-                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
-                ]}
-              >
-                <span class="text-xs font-bold leading-snug">{item.label}</span>
-                <span class="text-[11px] leading-snug text-slate-500">{item.desc}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Aerial Specialty -->
-      <a
-        href="/aerial-robotics"
-        class:list={[
-          'inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-          isActive('/aerial-robotics')
-            ? 'bg-navy-950 text-white'
-            : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
-        ]}
-      >
-        <span>Aerial UAS</span>
-      </a>
-
-      <!-- 4. Learn -->
-      <div class="relative" data-nav-group>
-        <button
-          type="button"
-          data-menu-trigger="learn-popover"
-          aria-expanded="false"
-          aria-controls="learn-popover"
-          class:list={[
-            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-            isActive('/learning-paths') || isActive('/tutorials') || isActive('/collections') || isActive('/verification') || isActive('/community') || isActive('/about')
-              ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
-          ]}
-        >
-          <span>Learn</span>
-          <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-
-        <div
-          id="learn-popover"
-          data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-80 rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
-        >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-            Learning Roadmaps &amp; Audit Policy
-          </p>
-          <div class="flex flex-col gap-1">
-            {learnLinks.map((item) => (
-              <a
-                href={item.href}
-                class:list={[
-                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
-                ]}
-              >
-                <span class="text-xs font-bold leading-snug">{item.label}</span>
-                <span class="text-[11px] leading-snug text-slate-500">{item.desc}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
+    <!-- Minimal 4-Link Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => {
+        const active =
+          link.href === '/explore/'
+            ? isActive('/explore') || isActive('/projects') || isActive('/software') || isActive('/simulators') || isActive('/ai-robotics') || isActive('/aerial-robotics') || isActive('/hardware') || isActive('/datasets') || isActive('/research')
+            : link.href === '/workbench/'
+            ? isActive('/workbench') || isActive('/compare') || isActive('/discover') || isActive('/architectures') || isActive('/case-studies')
+            : link.href === '/learning-paths/'
+            ? isActive('/learning-paths') || isActive('/tutorials') || isActive('/guides') || isActive('/collections') || isActive('/verification')
+            : isActive('/about');
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[14px] transition-colors whitespace-nowrap',
+              active
+                ? 'font-semibold text-[#0066CC] dark:text-[#2997FF]'
+                : 'font-normal text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]'
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
 
-    <!-- Right Actions: Unified Search + Theme Toggle + Bookmarks + Submit -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <!-- Actions: Search Icon, Theme Switch, Submit Pill, Mobile Menu -->
+    <div class="flex items-center gap-1.5">
       <button
         id="header-search-trigger"
         type="button"
-        title="Quick search (⌘K / Ctrl+K)"
-        aria-label="Open quick search"
+        aria-label="Search robotics index"
         aria-controls="header-search-dialog"
-        class="inline-flex h-9 items-center gap-2 rounded-[4px] border border-stone-300 bg-white px-2.5 sm:px-3 text-xs font-medium text-slate-700 hover:border-navy-950 transition-colors shrink-0"
+        title="Search (⌘K)"
+        class="inline-flex h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F] transition-colors shrink-0"
       >
-        <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
+        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m21 21-4.35-4.35" stroke-linecap="round" />
         </svg>
-        <span class="hidden sm:inline text-slate-600">Search</span>
-        <kbd class="hidden md:inline-block rounded-[3px] border border-stone-300 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
-          ⌘K
-        </kbd>
+        <span class="sr-only">Search</span>
       </button>
 
-      <!-- Light / Dark Mode Switcher -->
       <button
         id="theme-toggle"
         type="button"
         aria-label="Toggle Light and Dark Mode"
-        title="Switch Light / Dark theme"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-stone-300 bg-white text-slate-700 hover:border-[#c2410c] hover:text-[#c2410c] transition-colors shrink-0"
+        title="Switch Light / Dark mode"
+        class="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F] transition-colors shrink-0"
       >
-        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>
-        <svg class="hidden h-4 w-4 dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
         </svg>
       </button>
 
       <a
-        href="/account"
-        title="Bookmarks & Account"
-        aria-label="Saved bookmarks and account"
+        href="/submit/"
         class:list={[
-          'hidden md:inline-flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors shrink-0',
-          isActive('/account')
-            ? 'border-navy-950 bg-navy-950 text-white'
-            : 'border-stone-300 bg-white text-slate-700 hover:border-navy-950'
-        ]}
-      >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-        </svg>
-      </a>
-
-      <a
-        href="/submit"
-        class:list={[
-          'hidden sm:inline-flex h-9 items-center rounded-[4px] px-3.5 font-mono text-[11.5px] font-semibold uppercase tracking-wide transition-colors whitespace-nowrap shrink-0',
+          'hidden sm:inline-flex min-h-[36px] items-center justify-center rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0',
           isActive('/submit')
-            ? 'bg-navy-950 text-white'
-            : 'bg-[#c2410c] text-white hover:bg-[#9a3412]'
+            ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+            : 'bg-[#0066CC] text-white hover:bg-[#0055AD] dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold dark:hover:bg-[#5CB0FF]'
         ]}
       >
         Submit
@@ -280,165 +114,104 @@ const learnLinks = [
         type="button"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-stone-300 bg-white text-slate-700 hover:bg-slate-100 lg:hidden"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F] md:hidden"
       >
-        <span class="sr-only">Open navigation menu</span>
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Structured Mobile Navigation Drawer -->
-  <div id="mobile-nav-drawer" class="hidden border-t border-stone-300 bg-white px-4 py-4 lg:hidden max-h-[80vh] overflow-y-auto">
-    <form action="/explore" method="get" role="search" class="mb-4">
-      <label for="mobile-search-input" class="sr-only">Search robotics resources</label>
-      <div class="flex gap-2">
-        <input
-          id="mobile-search-input"
-          name="q"
-          type="search"
-          placeholder="Search ROS 2, PX4, OpenVLA, Gazebo..."
-          class="flex-1 min-w-0 rounded-[4px] border border-stone-300 bg-slate-50 px-3 py-2 text-sm text-navy-950 focus:border-[#c2410c] focus:outline-none"
-        />
-        <button type="submit" class="rounded-[4px] bg-navy-950 px-3.5 py-2 text-sm font-semibold text-white shrink-0">
-          Go
-        </button>
-      </div>
-    </form>
-
-    <nav aria-label="Mobile navigation" class="space-y-4">
-      <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Discover &amp; Domains
-        </p>
-        <div class="grid grid-cols-2 gap-1.5">
-          {discoverLinks.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
-              ]}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Tools, Architectures &amp; Specialties
-        </p>
-        <div class="grid grid-cols-2 gap-1.5">
-          <a
-            href="/aerial-robotics"
-            class:list={[
-              'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
-              isActive('/aerial-robotics') ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
-            ]}
-          >
-            Aerial UAS
-          </a>
-          {toolLinks.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
-              ]}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Learn, Verification &amp; Account
-        </p>
-        <div class="grid grid-cols-2 gap-1.5">
-          {learnLinks.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
-              ]}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a href="/account" class="rounded-[4px] bg-slate-50 px-2.5 py-2 text-xs font-semibold text-navy-950">
-            Bookmarks
-          </a>
-          <a href="/submit" class="rounded-[4px] bg-[#c2410c] px-2.5 py-2 text-xs font-semibold text-white">
-            Submit Resource
-          </a>
-        </div>
-      </div>
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-black/[0.08] bg-white px-4 py-5 dark:border-white/[0.1] dark:bg-[#000000] md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="sr-container flex flex-col gap-1 px-0">
+      <a href="/explore/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        Explore <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/workbench/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        Tools &amp; Workbench <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/compare/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        Compare Stacks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/learning-paths/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        Learn <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/about/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        About <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/account/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
+        Saved Bookmarks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+      </a>
+      <a href="/submit/" class="mt-3 sr-btn-primary w-full text-center">
+        Submit a Resource
+      </a>
     </nav>
   </div>
 </header>
 
-<!-- Unified Quick Search Command Dialog (⌘K / Ctrl+K) -->
+<!-- Instant Search Dialog (⌘K / Ctrl+K) -->
 <dialog
   id="header-search-dialog"
-  aria-label="Quick robotics ecosystem search"
-  class="m-auto w-[calc(100%-1.5rem)] max-w-xl rounded-[6px] border border-stone-300 bg-white p-0 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs"
+  aria-label="Quick robotics search"
+  class="m-auto w-full max-w-xl rounded-[18px] bg-white p-0 text-[#1D1D1F] shadow-2xl backdrop:bg-black/60 dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
 >
-  <form action="/explore" method="get" role="search" class="p-4 sm:p-5">
-    <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200">
-      <label for="header-search-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-        Search SARISA Robotics Hub (Stacks, Architectures, Case Studies, Guides)
+  <form action="/explore/" method="get" role="search" class="p-5">
+    <div class="flex items-center justify-between gap-2 pb-3">
+      <label for="header-search-input" class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+        Search SARISA Robotics
       </label>
       <button
-        id="header-search-close"
         type="button"
-        class="rounded-[3px] border border-stone-300 px-2 py-0.5 font-mono text-[11px] text-slate-500 hover:bg-slate-100"
+        id="header-search-close"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[13px] font-medium text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-black dark:hover:text-[#F5F5F7]"
       >
-        ESC
+        Esc
       </button>
     </div>
-    <div class="mt-3 flex gap-2">
+
+    <div class="flex gap-2">
       <input
         id="header-search-input"
         name="q"
         type="search"
-        placeholder="Search ROS 2, PX4, Gazebo, OpenVLA, Architectures..."
-        class="flex-1 min-w-0 rounded-[4px] border border-stone-300 bg-slate-50 px-3.5 py-2.5 text-sm text-navy-950 placeholder:text-slate-400 focus:border-[#c2410c] focus:outline-none"
+        placeholder="Search ROS 2 packages, PX4, MuJoCo, URDF..."
+        autocomplete="off"
+        class="min-h-[44px] flex-1 rounded-full bg-[#F5F5F7] px-5 text-[15px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] dark:focus:ring-[#2997FF]"
       />
-      <button type="submit" class="rounded-[4px] bg-[#c2410c] px-4 py-2.5 font-mono text-xs font-semibold uppercase text-white hover:bg-[#9a3412] shrink-0">
+      <button type="submit" class="sr-btn-primary shrink-0">
         Search
       </button>
     </div>
-    <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-      <span class="text-slate-500 mr-1">Quick:</span>
-      {['ROS2 navigation', 'OpenVLA', 'PX4 Gazebo', 'MoveIt 2'].map((q) => (
+
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+      <span class="text-[#6E6E73] dark:text-[#A1A1A6]">Try:</span>
+      {[
+        { label: 'Nav2', q: 'nav2' },
+        { label: 'PX4', q: 'px4' },
+        { label: 'MuJoCo', q: 'mujoco' },
+        { label: 'OpenVLA', q: 'openvla' }
+      ].map((chip) => (
         <a
-          href={`/explore?q=${encodeURIComponent(q)}`}
-          class="rounded-[3px] border border-stone-300 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 hover:border-[#c2410c] hover:text-[#c2410c]"
+          href={`/explore/?q=${encodeURIComponent(chip.q)}`}
+          class="inline-flex min-h-[32px] items-center rounded-full bg-[#F5F5F7] px-3 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
         >
-          {q}
+          {chip.label}
         </a>
       ))}
-      <a href="/architectures" class="rounded-[3px] border border-orange-300 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c2410c]">
-        Architectures &rarr;
-      </a>
-      <a href="/workbench" class="rounded-[3px] border border-stone-300 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-navy-950">
-        Workbench &rarr;
-      </a>
     </div>
-    <div id="header-search-results" class="mt-3 max-h-72 overflow-y-auto divide-y divide-stone-200 hidden" aria-live="polite"></div>
+
+    <div id="header-search-results" class="mt-4 max-h-72 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/[0.1] hidden" aria-live="polite"></div>
   </form>
 </dialog>
 
 <script is:inline>
   (() => {
-    // Theme toggle persistence & state sync
     const themeBtn = document.getElementById('theme-toggle');
     const syncThemeButton = () => {
       const isDark = document.documentElement.classList.contains('dark');
@@ -456,48 +229,15 @@ const learnLinks = [
       });
     }
 
-    const btn = document.getElementById('mobile-menu-toggle');
+    const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
-    if (btn && drawer) {
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!expanded));
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
         drawer.classList.toggle('hidden');
       });
     }
-
-    const triggers = document.querySelectorAll('[data-menu-trigger]');
-    const panels = document.querySelectorAll('[data-menu-panel]');
-
-    const closeAllMenus = () => {
-      panels.forEach((p) => p.classList.add('hidden'));
-      triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
-    };
-
-    triggers.forEach((t) => {
-      t.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const targetId = t.getAttribute('data-menu-trigger');
-        const panel = targetId ? document.getElementById(targetId) : null;
-        if (!panel) return;
-        const wasHidden = panel.classList.contains('hidden');
-        closeAllMenus();
-        if (wasHidden) {
-          panel.classList.remove('hidden');
-          t.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-nav-group]')) {
-        closeAllMenus();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllMenus();
-    });
 
     const trigger = document.getElementById('header-search-trigger');
     const dialog = document.getElementById('header-search-dialog');
@@ -530,46 +270,36 @@ const learnLinks = [
       if (!data) return;
 
       const hits = [];
-      for (const arch of data.architectures || []) {
-        if ((arch.title + ' ' + arch.summary).toLowerCase().includes(q)) {
-          hits.push({ badge: 'ARCH', title: arch.title, sub: arch.summary, href: arch.href });
-        }
-      }
-      for (const cs of data.caseStudies || []) {
-        if ((cs.title + ' ' + cs.summary).toLowerCase().includes(q)) {
-          hits.push({ badge: 'CASE', title: cs.title, sub: cs.summary, href: cs.href });
+      for (const res of data.resources || []) {
+        const hay = `${res.hubId} ${res.title} ${res.type} ${res.domain} ${(res.tags || []).join(' ')} ${(res.frameworks || []).join(' ')}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ badge: res.spdx || res.type, title: res.title, sub: `${res.type} · ${res.domain}`, href: res.href });
         }
       }
       for (const tool of data.workbench || []) {
         if ((tool.title + ' ' + tool.summary).toLowerCase().includes(q)) {
-          hits.push({ badge: 'TOOL', title: tool.title, sub: tool.summary, href: tool.href });
-        }
-      }
-      for (const res of data.resources || []) {
-        const hay = `${res.hubId} ${res.title} ${res.type} ${res.domain} ${(res.tags || []).join(' ')} ${(res.frameworks || []).join(' ')}`.toLowerCase();
-        if (hay.includes(q)) {
-          hits.push({ badge: res.hubId, title: res.title, sub: `${res.type} · ${res.spdx || 'Check license'}`, href: res.href });
+          hits.push({ badge: 'Tool', title: tool.title, sub: tool.summary, href: tool.href });
         }
       }
       for (const guide of data.guides || []) {
         if ((guide.title + ' ' + guide.summary).toLowerCase().includes(q)) {
-          hits.push({ badge: 'GUIDE', title: guide.title, sub: guide.summary, href: guide.href });
+          hits.push({ badge: 'Guide', title: guide.title, sub: guide.summary, href: guide.href });
         }
       }
 
-      const top = hits.slice(0, 8);
+      const top = hits.slice(0, 7);
       resultsBox.classList.remove('hidden');
       if (top.length === 0) {
-        resultsBox.innerHTML = `<p class="py-3 text-xs text-slate-500">No instant Hub matches — press <strong>Search</strong> for deep semantic &amp; filter discovery.</p>`;
+        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">No instant matches. Press Search to run a full filter query.</p>`;
         return;
       }
       resultsBox.innerHTML = top
         .map(
           (item) =>
-            `<a href="${escapeHtml(item.href)}" class="flex items-center justify-between gap-3 py-2.5 px-2 rounded-[4px] hover:bg-slate-100 transition-colors">` +
-            `<div class="min-w-0"><p class="truncate text-xs font-bold text-navy-950">${escapeHtml(item.title)}</p>` +
-            `<p class="truncate text-[11px] text-slate-500">${escapeHtml(item.sub)}</p></div>` +
-            `<span class="shrink-0 rounded-[3px] bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#c2410c]">${escapeHtml(item.badge)}</span>` +
+            `<a href="${escapeHtml(item.href)}" class="flex min-h-[44px] items-center justify-between gap-3 py-2.5 px-2 rounded-xl hover:bg-[#F5F5F7] dark:hover:bg-black transition-colors">` +
+            `<div class="min-w-0"><p class="truncate text-[14px] font-semibold">${escapeHtml(item.title)}</p>` +
+            `<p class="truncate text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">${escapeHtml(item.sub)}</p></div>` +
+            `<span class="shrink-0 rounded-full bg-[#F5F5F7] dark:bg-black px-2.5 py-1 text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">${escapeHtml(item.badge)}</span>` +
             `</a>`
         )
         .join('');
@@ -581,13 +311,11 @@ const learnLinks = [
         loadHubIndex();
         setTimeout(() => input && input.focus(), 20);
       } else {
-        window.location.href = '/explore';
+        window.location.href = '/explore/';
       }
     };
 
-    if (input) {
-      input.addEventListener('input', (e) => renderLiveHits(e.target.value));
-    }
+    if (input) input.addEventListener('input', (e) => renderLiveHits(e.target.value));
     if (trigger) trigger.addEventListener('click', openDialog);
     if (closeBtn && dialog) closeBtn.addEventListener('click', () => dialog.close());
     if (dialog) {
@@ -600,6 +328,12 @@ const learnLinks = [
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openDialog();
+      } else if (e.key === 'Escape') {
+        if (dialog && dialog.open) dialog.close();
+        if (drawer && !drawer.classList.contains('hidden')) {
+          drawer.classList.add('hidden');
+          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        }
       }
     });
   })();

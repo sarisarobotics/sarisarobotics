@@ -2,28 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AccountPortal from '../components/community/AccountPortal';
 import { getPublishedResources } from '../services/catalog';
+import { stripHeavyResourceFields } from '../lib/search';
 
-const resources = await getPublishedResources();
+const resources = (await getPublishedResources()).map(stripHeavyResourceFields);
 ---
 
 <BaseLayout
-  title="My Account, Bookmarks & Collections"
-  description="Manage saved robotics bookmarks, personal engineering collections, developer profile, and submitted resource status on SARISA Robotics."
-  canonicalPath="/account"
+  title="Bookmarks & Personal Collections"
+  description="Manage saved robotics bookmarks, personal collections, developer profile, and submitted suggestions on SARISA Robotics."
+  canonicalPath="/account/"
 >
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Community Workspace</p>
-      <h1 class="mt-1 text-3xl font-bold tracking-tight text-navy-900">
-        Account, Bookmarks &amp; Personal Collections
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+    <div class="sr-container">
+      <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        Saved Bookmarks
       </h1>
-      <p class="mt-2 max-w-3xl text-sm text-slate-600">
-        Save verified robotics resources, organize personal stacks, maintain your developer profile, and track community submissions.
+      <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Save verified robotics resources locally in your browser or sync collections with your account.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <AccountPortal client:load allResources={resources} />
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <AccountPortal client:load allResources={resources} />
+    </div>
   </section>
 </BaseLayout>

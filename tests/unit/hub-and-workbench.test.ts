@@ -7,6 +7,7 @@ import {
   estimateSensorBandwidth,
   estimateUavFlight,
   eulerDegToQuaternion,
+  generateWorkbenchCardYaml,
   quaternionToEuler
 } from '../../src/lib/robotics-math';
 import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../src/lib/verification';
@@ -19,7 +20,7 @@ describe('Hugging Face-style Robotics Hub helpers', () => {
 
     expect(getHubId(px4)).toBe('PX4/PX4-Autopilot');
     expect(getHubId(pusht)).toBe('lerobot/pusht');
-    expect(getHubId(kitti)).toBe('sarisarobotics/kitti-vision-benchmark');
+    expect(getHubId(kitti)).toBe('KIT & TTIC');
   });
 
   it('classifies resources deterministically across Hub buckets', () => {
@@ -44,8 +45,9 @@ describe('Hugging Face-style Robotics Hub helpers', () => {
     expect(snippets.some((s) => s.code.includes('openvla/openvla-7b'))).toBe(true);
     expect(yaml).toContain('hub_id: "openvla/openvla"');
     expect(yaml).toContain('license_spdx: "MIT"');
-    expect(formatVerificationBadgeLabel('verified_osi', 'MIT', true)).toBe('OSI-Approved (MIT)');
-    expect(evidence.sourceMethod).toBe('GitHub REST API + SPDX File');
+    expect(formatVerificationBadgeLabel('verified_osi', 'MIT', true)).toBe('Open source (OSI) · MIT');
+    expect(formatVerificationBadgeLabel('verified_open_content', 'CC-BY-4.0', true)).toBe('Open content (CC) · CC-BY-4.0');
+    expect(evidence.sourceMethod).toBe('GitHub API + Upstream LICENSE');
     expect(evidence.checkedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
@@ -141,5 +143,118 @@ describe('Robotics Workbench all 6 deterministic instruments', () => {
     });
     expect(weak.regime).toBe('underpowered');
     expect(weak.maxAgilePayloadKg).toBe(0);
+  });
+
+  it('EDGE CASES: handles zero, negative, huge inputs, gimbal lock, non-normalized quaternions, sphere & YAML across all 6 Workbench tools', () => {
+    const zeroQuat = quaternionToEuler({ x: 0, y: 0, z: 0, w: 0 });
+    expect(zeroQuat.norm).toBe(0);
+    expect(zeroQuat.normalized).toEqual({ x: 0, y: 0, z: 0, w: 1 });
+    expect(zeroQuat.rollDeg).toBe(0);
+
+    const unnorm = quaternionToEuler({ x: 0, y: 0, z: 5, w: 5 });
+    expect(unnorm.norm).toBeCloseTo(Math.hypot(5, 5), 5);
+    expect(unnorm.yawDeg).toBeCloseTo(90, 4);
+    expect(unnorm.normalized.w).toBeCloseTo(Math.SQRT1_2, 6);
+
+    const qPlus90 = eulerDegToQuaternion(0, 90, 35);
+    const ePlus90 = quaternionToEuler(qPlus90);
+    expect(ePlus90.pitchDeg).toBeCloseTo(90, 4);
+    expect(Number.isFinite(ePlus90.rollDeg)).toBe(true);
+    expect(Number.isFinite(ePlus90.yawDeg)).toBe(true);
+
+    const qMinus90 = eulerDegToQuaternion(15, -90, 45);
+    const eMinus90 = quaternionToEuler(qMinus90);
+    expect(eMinus90.pitchDeg).toBeCloseTo(-90, 4);
+    expect(Number.isFinite(eMinus90.rollDeg)).toBe(true);
+
+    const sphere = computeUrdfInertia({ shape: 'sphere', massKg: 10, radius: 0.5 });
+    expect(sphere.ixx).toBeCloseTo(1.0, 6);
+    expect(sphere.iyy).toBeCloseTo(1.0, 6);
+    expect(sphere.izz).toBeCloseTo(1.0, 6);
+
+    const negBox = computeUrdfInertia({ shape: 'box', massKg: -5, x: -1, y: 0, z: 2 });
+    expect(negBox.ixx).toBe(0);
+    expect(negBox.urdfXml).toContain('<mass value="0.0000" />');
+
+    const hugeBox = computeUrdfInertia({ shape: 'box', massKg: 10_000, x: 100, y: 100, z: 100 });
+    expect(Number.isFinite(hugeBox.ixx)).toBe(true);
+    expect(hugeBox.ixx).toBeGreaterThan(1e7);
+
+    const zeroCam = estimateSensorBandwidth({ mode: 'camera', width: 0, height: -100, fps: -5, bytesPerPixel: 0 });
+    expect(zeroCam.bytesPerSec).toBe(0);
+    expect(zeroCam.megabitsPerSec).toBe(0);
+
+    const hugeLidar = estimateSensorBandwidth({ mode: 'lidar', lidarPointsPerSec: 1e8, bytesPerPoint: 32 });
+    expect(hugeLidar.megabytesPerSec).toBeCloseTo(3200, 4);
+
+    const zeroDiff = computeDiffDriveKinematics({
+      wheelRadiusM: -1,
+      trackWidthM: 0,
+      maxWheelRpm: -10,
+      targetLinearMs: 0,
+      targetAngularRadS: 0
+    });
+    expect(zeroDiff.maxLinearMs).toBeGreaterThan(0);
+    expect(zeroDiff.wheelSaturationPct).toBe(0);
+
+    const reverseDiff = computeDiffDriveKinematics({
+      wheelRadiusM: 0.1,
+      trackWidthM: 0.5,
+      maxWheelRpm: 5000,
+      targetLinearMs: -2.0,
+      targetAngularRadS: 0
+    });
+    expect(reverseDiff.leftWheelRpm).toBeLessThan(0);
+    expect(reverseDiff.rightWheelRpm).toBeLessThan(0);
+
+    const zeroUav = estimateUavFlight({
+      auwKg: -2,
+      rotorCount: 0,
+      maxThrustPerRotorKg: -1,
+      batteryWh: 0,
+      hoverPowerW: -10,
+      avionicsW: -5
+    });
+    expect(zeroUav.thrustToWeight).toBeCloseTo(1, 5);
+    expect(zeroUav.estimatedHoverMinutes).toBeCloseTo(9.6, 4);
+
+    const heavyLifters = estimateUavFlight({
+      auwKg: 100,
+      rotorCount: 8,
+      maxThrustPerRotorKg: 50,
+      batteryWh: 10_000,
+      hoverPowerW: 4500,
+      avionicsW: 500
+    });
+    expect(heavyLifters.thrustToWeight).toBeCloseTo(4.0, 5);
+    expect(heavyLifters.regime).toBe('acro_high_tw');
+
+    const yaml = generateWorkbenchCardYaml({
+      owner: 'PX4',
+      repo: 'PX4-Autopilot',
+      title: 'PX4 "Autopilot"',
+      domain: 'Aerial Robotics',
+      license: 'BSD-3-Clause',
+      distros: 'Humble, Jazzy',
+      simulators: 'Gazebo',
+      sourceUrl: 'https://github.com/PX4/PX4-Autopilot'
+    });
+    expect(yaml).toContain('hub_id: "PX4/PX4-Autopilot"');
+    expect(yaml).toContain('license_spdx: "BSD-3-Clause"');
+    expect(yaml).toContain('  - "Jazzy"');
+    expect(yaml).toContain('schema: "sarisa-robotics-card/v1"');
+
+    const emptyYaml = generateWorkbenchCardYaml({
+      owner: '',
+      repo: '',
+      title: '',
+      domain: '',
+      license: '',
+      distros: '',
+      simulators: '',
+      sourceUrl: ''
+    });
+    expect(emptyYaml).toContain('hub_id: "upstream/robotics-stack"');
+    expect(emptyYaml).toContain('license_spdx: "Not verified"');
   });
 });
