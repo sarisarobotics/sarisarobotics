@@ -10,13 +10,15 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /sarisarobotics\.pages\.dev/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /SARISA Robotics/);
 
-    await expect(page.getByRole('heading', { name: 'Discover. Learn. Build.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Verified Open Stacks for ROS 2, Aerial & Physical AI/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Explore Robotics Categories' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Aerial Robotics & UAS Ecosystem' })).toBeVisible();
 
-    // Interactive 3D Robotics Viewport tabs & instrument controls
+    // Interactive 3D Robotics Kinematics Inspector + Manual Joint Sliders
     await page.getByRole('tab', { name: '6-DOF Arm' }).click();
     await expect(page.getByText(/MoveIt 2 · ros2_control/)).toBeVisible();
+    await page.getByLabel('Joint 1 Base Yaw').fill('45');
+    await expect(page.getByText(/J1 45°/)).toBeVisible();
     await page.getByRole('tab', { name: 'AMR Rover' }).click();
     await expect(page.getByText(/Nav2 · SLAM Toolbox/)).toBeVisible();
     await page.getByRole('button', { name: /Pause 3D simulation motion/i }).click();
@@ -45,6 +47,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
     await page.locator('#explorer-search-query').fill('nonexistent-robot-package-xyz');
     await expect(page.getByText('No matching robotics resources found')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Remove Query/i })).toBeVisible();
     await page.getByRole('button', { name: 'Clear all filters' }).click();
     await expect(page.getByText('No matching robotics resources found')).toBeHidden();
   });

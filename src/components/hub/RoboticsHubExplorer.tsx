@@ -124,18 +124,18 @@ export default function RoboticsHubExplorer({ resources }: Props) {
         </button>
       </div>
 
-      {/* Active Registry Subtitle & Direct Registry Link */}
+      {/* Active Registry Subtitle & Single Disciplined Registry Action */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-slate-600">
           {activeMeta
             ? `${activeMeta.label}: ${activeMeta.description}`
-            : 'Showing top verified robotics policies, autonomous systems, ROS 2 stacks, physics simulators, and benchmark datasets.'}
+            : `Showing top ${visibleItems.length} curated robotics stacks ranked by verification & engineering adoption.`}
         </p>
         <a
           href={activeMeta ? activeMeta.href : '/explore'}
-          className="font-mono text-xs font-semibold text-blue-600 hover:text-blue-800 whitespace-nowrap"
+          className="font-mono text-xs font-semibold text-sky-700 hover:text-navy-950 whitespace-nowrap"
         >
-          Explore {activeMeta ? activeMeta.shortLabel : `all ${totalPoolCount}`} &rarr;
+          {activeMeta ? `Filter ${activeMeta.shortLabel} (${bucketCounts.get(activeMeta.id) ?? 0})` : `Browse all ${totalPoolCount}`} &rarr;
         </a>
       </div>
 
@@ -203,9 +203,9 @@ export default function RoboticsHubExplorer({ resources }: Props) {
                         : 'border border-amber-200 bg-amber-50 text-amber-900'
                   }`}
                 >
-                  {isOsi ? `Verified ${r.license_spdx || 'OSI'}` : isCustom ? r.license_spdx || 'Custom' : 'Unverified'}
+                  {isOsi ? `✓ ${r.license_spdx || 'OSI Verified'}` : isCustom ? r.license_spdx || 'Custom' : '⚠ Unverified'}
                 </span>
-                <span className="font-mono text-[10.5px] font-semibold text-blue-600 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
+                <span className="font-mono text-[10.5px] font-semibold text-sky-700 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
                   View card &rarr;
                 </span>
               </div>

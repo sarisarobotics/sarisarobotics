@@ -189,22 +189,30 @@ export default function ResourceExplorer({
     });
   };
 
-  const activeFilterCount = [
-    filters.query,
-    !initialFilters.resourceType ? filters.resourceType : undefined,
-    !initialFilters.domain ? filters.domain : undefined,
-    filters.language,
-    filters.framework,
-    filters.rosDistro,
-    filters.simulator,
-    filters.hardware,
-    filters.operatingSystem,
-    filters.difficulty,
-    filters.licenseStatus,
-    filters.maintenanceStatus,
-    filters.tag,
-    updatedWindow
-  ].filter(Boolean).length;
+  const activeFilterChips = useMemo(() => {
+    const chips: Array<{ key: string; label: string; clear: () => void }> = [];
+    if (filters.query) chips.push({ key: 'q', label: `Query: "${filters.query}"`, clear: () => updateFilter('query', '') });
+    if (filters.resourceType && !initialFilters.resourceType) {
+      chips.push({ key: 'type', label: `Type: ${RESOURCE_TYPE_LABELS[filters.resourceType]}`, clear: () => updateFilter('resourceType', '') });
+    }
+    if (filters.domain && !initialFilters.domain) {
+      chips.push({ key: 'domain', label: `Domain: ${DOMAIN_LABELS[filters.domain]}`, clear: () => updateFilter('domain', '') });
+    }
+    if (filters.language) chips.push({ key: 'lang', label: `Lang: ${filters.language}`, clear: () => updateFilter('language', '') });
+    if (filters.framework) chips.push({ key: 'fw', label: `Framework: ${filters.framework}`, clear: () => updateFilter('framework', '') });
+    if (filters.rosDistro) chips.push({ key: 'ros', label: `ROS: ${filters.rosDistro}`, clear: () => updateFilter('rosDistro', '') });
+    if (filters.simulator) chips.push({ key: 'sim', label: `Sim: ${filters.simulator}`, clear: () => updateFilter('simulator', '') });
+    if (filters.hardware) chips.push({ key: 'hw', label: `Hardware: ${filters.hardware}`, clear: () => updateFilter('hardware', '') });
+    if (filters.operatingSystem) chips.push({ key: 'os', label: `OS: ${filters.operatingSystem}`, clear: () => updateFilter('operatingSystem', '') });
+    if (filters.difficulty) chips.push({ key: 'diff', label: `Level: ${DIFFICULTY_LABELS[filters.difficulty]}`, clear: () => updateFilter('difficulty', '') });
+    if (filters.licenseStatus) chips.push({ key: 'lic', label: `License: ${LICENSE_STATUS_LABELS[filters.licenseStatus]}`, clear: () => updateFilter('licenseStatus', '') });
+    if (filters.maintenanceStatus) chips.push({ key: 'maint', label: `Maintenance: ${filters.maintenanceStatus}`, clear: () => updateFilter('maintenanceStatus', '') });
+    if (filters.tag) chips.push({ key: 'tag', label: `#${filters.tag}`, clear: () => updateFilter('tag', '') });
+    if (updatedWindow) chips.push({ key: 'updated', label: `Updated: ${updatedWindow}`, clear: () => { setUpdatedWindow(''); updateFilter('updatedAfter', undefined); } });
+    return chips;
+  }, [filters, updatedWindow, initialFilters]);
+
+  const activeFilterCount = activeFilterChips.length;
 
   const renderFilterSelect = (
     id: string,
@@ -450,15 +458,36 @@ export default function ResourceExplorer({
           </div>
         </div>
 
-        {/* Quick Search Presets */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Try:</span>
-          {QUICK_SEARCH_PRESETS.map((preset) => (
+        {/* Quick 1-Tap Filter Chips (Mobile + Desktop horizontal bar) */}
+        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+            Quick:
+          </span>
+          {!initialFilters.resourceType &&
+            (['project', 'framework', 'simulator', 'dataset', 'sensor'] as ResourceType[]).map((rt) => (
+              <button
+                key={rt}
+                type="button"
+                onClick={() => updateFilter('resourceType', filters.resourceType === rt ? '' : rt)}
+                className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold shrink-0 transition-colors ${
+                  filters.resourceType === rt
+                    ? 'border-navy-950 bg-navy-950 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400'
+                }`}
+              >
+                {RESOURCE_TYPE_LABELS[rt]}
+              </button>
+            ))}
+          {QUICK_SEARCH_PRESETS.slice(0, 4).map((preset) => (
             <button
               key={preset}
               type="button"
-              onClick={() => updateFilter('query', preset)}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-400 hover:bg-white hover:text-blue-700 transition-colors"
+              onClick={() => updateFilter('query', filters.query === preset ? '' : preset)}
+              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium shrink-0 transition-colors ${
+                filters.query === preset
+                  ? 'border-sky-600 bg-sky-50 text-sky-800'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-sky-400'
+              }`}
             >
               {preset}
             </button>
@@ -498,48 +527,79 @@ export default function ResourceExplorer({
 
         {/* Results Grid */}
         <div className="lg:col-span-9">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-            <p>
-              Showing <strong className="font-semibold text-navy-900">{filteredResources.length}</strong>{' '}
-              verified {filteredResources.length === 1 ? 'resource' : 'resources'}
-              {presetScopeLabel ? ` in ${presetScopeLabel}` : ''}
-            </p>
-            {filters.tag && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
-                Tag: #{filters.tag}
+          <div className="mb-4 space-y-2.5 text-sm text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p>
+                Showing <strong className="font-semibold text-navy-950">{filteredResources.length}</strong>{' '}
+                verified {filteredResources.length === 1 ? 'resource' : 'resources'}
+                {presetScopeLabel ? ` in ${presetScopeLabel}` : ''}
+              </p>
+              {activeFilterChips.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => updateFilter('tag', '')}
-                  className="font-bold hover:text-blue-950"
-                  aria-label="Clear tag filter"
+                  onClick={resetFilters}
+                  className="font-mono text-xs font-semibold text-sky-700 hover:text-navy-950"
                 >
-                  &times;
+                  Reset all ({activeFilterChips.length})
                 </button>
-              </span>
+              )}
+            </div>
+
+            {activeFilterChips.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {activeFilterChips.map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    onClick={chip.clear}
+                    className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-900 hover:border-sky-400"
+                    title="Click to remove filter"
+                  >
+                    <span>{chip.label}</span>
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                ))}
+              </div>
             )}
           </div>
 
           {filteredResources.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <p className="text-lg font-semibold text-navy-900">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+              <p className="text-lg font-bold text-navy-950">
                 No matching robotics resources found
               </p>
               <p className="mt-2 mx-auto max-w-md text-sm text-slate-600">
-                Try broadening your filter combination, clearing specific ROS distribution or simulator constraints, or searching a single technical keyword.
+                {activeFilterChips.length > 0
+                  ? `Your current ${activeFilterChips.length} active constraint${activeFilterChips.length === 1 ? '' : 's'} left 0 intersecting entries. Remove one constraint below or reset all:`
+                  : 'Try broadening your search keyword or checking our Robotics Hub registries.'}
               </p>
+              {activeFilterChips.length > 0 && (
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {activeFilterChips.map((chip) => (
+                    <button
+                      key={`empty-${chip.key}`}
+                      type="button"
+                      onClick={chip.clear}
+                      className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                    >
+                      Remove {chip.label} &times;
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white hover:bg-navy-800"
+                  className="rounded-lg bg-navy-950 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
                 >
                   Clear all filters
                 </button>
                 <a
                   href="/submit"
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
-                  Suggest a missing resource
+                  Suggest missing resource
                 </a>
               </div>
             </div>

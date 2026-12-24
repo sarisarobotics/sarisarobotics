@@ -5343,5 +5343,903 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "maintenance_status": "active",
     "metadata_checked_at": "2026-12-24T17:00:00Z",
     "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-rerun",
+    "title": "Rerun (Robotics Multimodal SDK & Viewer)",
+    "slug": "rerun-robotics",
+    "short_description": "Open-source Rust/Python/C++ SDK and native 3D multimodal viewer for visualizing point clouds, TF frames, cameras, plots, and robot episodes.",
+    "full_description": "Rerun logs time-indexed tensors, point clouds, depth images, 3D meshes, transforms, and scalar diagnostics cleanly from Python, Rust, or C++ with sub-millisecond memory overhead and deterministic playback across MCAP and .rrd recordings.",
+    "what_it_does": "Streams, logs, and scrubs multi-sensor robotics perception, SLAM trajectories, and LeRobot VLA episodes interactively in 3D.",
+    "main_features": [
+      "Time-series 3D spatial viewer supporting point clouds, pinhole cameras, and TF transforms",
+      "High-throughput zero-copy Rust core with ergonomic Python and C++ SDK bindings",
+      "Native LeRobot, URDF mesh, and ROS 2 bridge logging integrations",
+      "Cross-platform native binary and embeddable WebAssembly viewer"
+    ],
+    "resource_type": "engineering_tool",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "simulation",
+      "datasets_research",
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "ai-robotics",
+      "datasets"
+    ],
+    "tags": [
+      "rerun",
+      "visualization",
+      "point-cloud",
+      "lerobot",
+      "robotics-data",
+      "rust"
+    ],
+    "source_url": "https://rerun.com",
+    "documentation_url": "https://rerun.io/docs",
+    "demo_url": null,
+    "frameworks": [
+      "Rerun SDK",
+      "LeRobot",
+      "ROS 2"
+    ],
+    "dependencies": [
+      "Python 3.9+ / Rust / C++17"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "MuJoCo",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Mobile robots",
+      "Manipulators",
+      "Humanoids",
+      "Aerial systems"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard OpenGL / Vulkan / WebGPU host for 3D viewer"
+    ],
+    "installation_notes": "Install via pip install rerun-sdk or cargo install rerun-cli.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/rerun-io/rerun",
+    "github_owner": "rerun-io",
+    "github_repo": "rerun",
+    "programming_languages": [
+      "Rust",
+      "Python",
+      "C++",
+      "TypeScript"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0 / MIT Dual License",
+    "license_url": "https://github.com/rerun-io/rerun/blob/main/LICENSE-APACHE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 12053,
+    "repository_forks": 952,
+    "repository_open_issues": 1217,
+    "latest_repository_update": "2026-12-23T15:32:41Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-mcap",
+    "title": "MCAP (ROS 2 Recording Container)",
+    "slug": "foxglove-mcap",
+    "short_description": "Modular, schema-embedded, high-speed container file format powering rosbag2 default recording and multi-framework telemetry playback.",
+    "full_description": "MCAP replaces fragmented binary bag formats with indexed, chunked, crash-resilient storage holding self-describing Protobuf, JSON Schema, OMG IDL, and ROS 2 CDR schemas directly inside the recording file.",
+    "what_it_does": "Stores compressed multi-topic sensor streams, images, LiDAR clouds, and logs in self-contained portable files readable without installing workspace messages.",
+    "main_features": [
+      "Default rosbag2 storage backend in modern ROS 2 distributions",
+      "Crash-resilient chunked writes with LZ4/Zstd compression and fast time-range indexing",
+      "Schema-embedded messages across ROS 2, Protobuf, FlatBuffers, and JSON",
+      "Official C++, Python, Rust, Go, and TypeScript readers/writers"
+    ],
+    "resource_type": "library",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "datasets_research",
+      "ai_perception"
+    ],
+    "categories": [
+      "software",
+      "datasets"
+    ],
+    "tags": [
+      "mcap",
+      "rosbag2",
+      "serialization",
+      "telemetry",
+      "foxglove",
+      "rust"
+    ],
+    "source_url": "https://mcap.dev",
+    "documentation_url": "https://mcap.dev/docs",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "rosbag2",
+      "MCAP"
+    ],
+    "dependencies": [
+      "zstd",
+      "lz4"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [],
+    "supported_platforms": [
+      "All ROS 2 and embedded Linux robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard PC or companion computer NVMe/SD storage"
+    ],
+    "installation_notes": "Included in ROS 2 via ros-$ROS_DISTRO-rosbag2-storage-mcap or pip install mcap.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/foxglove/mcap",
+    "github_owner": "foxglove",
+    "github_repo": "mcap",
+    "programming_languages": [
+      "Rust",
+      "TypeScript",
+      "Python",
+      "C++"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/foxglove/mcap/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1181,
+    "repository_forks": 278,
+    "repository_open_issues": 49,
+    "latest_repository_update": "2026-12-22T00:18:31Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-mujoco-menagerie",
+    "title": "MuJoCo Menagerie (Verified Robot Models)",
+    "slug": "mujoco-menagerie",
+    "short_description": "Google DeepMind-curated collection of calibrated MJCF robot models (Franka, Unitree Go2/H1, UR5e, ALOHA, Shadow Hand) for MuJoCo.",
+    "full_description": "MuJoCo Menagerie collects tested XML/MJCF kinematics, inertials, mesh colliders, PD actuators, and scene presets for flagship robot arms, quadrupeds, humanoids, dexterous hands, and mobile bases.",
+    "what_it_does": "Provides ready-to-simulate physics models with accurate torque/actuator parameterization so simulation researchers start from validated robot dynamics.",
+    "main_features": [
+      "Calibrated MJCF descriptions for Franka FR3/Panda, UR5e/UR10e, ALOHA, Unitree G1/H1/Go2",
+      "Consistent gravity compensation, collision meshes, and torque actuator bounds",
+      "Ready-to-launch keyframe scenes compatible with MuJoCo, MJX, and Genesis"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "manipulators",
+      "humanoids"
+    ],
+    "categories": [
+      "simulators",
+      "projects"
+    ],
+    "tags": [
+      "mujoco",
+      "mjcf",
+      "urdf",
+      "quadruped",
+      "manipulator",
+      "humanoid"
+    ],
+    "source_url": "https://github.com/google-deepmind/mujoco_menagerie",
+    "documentation_url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "MuJoCo",
+      "MuJoCo MJX"
+    ],
+    "dependencies": [
+      "mujoco"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "Genesis"
+    ],
+    "supported_platforms": [
+      "Manipulators",
+      "Quadrupeds",
+      "Humanoids",
+      "Dexterous Hands"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard CPU; GPU optional with MuJoCo MJX"
+    ],
+    "installation_notes": "Clone repository or load individual robot directories directly in MuJoCo.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/google-deepmind/mujoco_menagerie",
+    "github_owner": "google-deepmind",
+    "github_repo": "mujoco_menagerie",
+    "programming_languages": [
+      "Python",
+      "Jupyter Notebook",
+      "Makefile",
+      "OpenSCAD"
+    ],
+    "license_spdx": "Per-Model Open Source",
+    "license_name": "Per-Robot Directory Open-Source Licenses (MIT, BSD-3-Clause, Apache-2.0)",
+    "license_url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Each robot directory bundles its upstream manufacturer/contributor license inside the combined LICENSE file.",
+    "repository_stars": 4690,
+    "repository_forks": 690,
+    "repository_open_issues": 94,
+    "latest_repository_update": "2026-12-22T23:01:09Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-gtsam",
+    "title": "GTSAM (Factor Graph SLAM Library)",
+    "slug": "gtsam",
+    "short_description": "Georgia Tech C++/Python factor-graph optimization library powering LIO-SAM, Kimera-VIO, and iSAM2 real-time state estimation.",
+    "full_description": "GTSAM models Lie-group SE(2)/SE(3) poses, IMU preintegration manifolds, GPS constraints, and landmarks as factor graphs solved incrementally with iSAM2 and Levenberg-Marquardt.",
+    "what_it_does": "Solves real-time incremental smoothing and mapping on SO(3)/SE(3) manifolds with tightly coupled IMU preintegration factors.",
+    "main_features": [
+      "Incremental iSAM2 solver maintaining sparse Bayes tree factorization",
+      "Forster IMU preintegration factors with continuous bias estimation",
+      "Native C++ header/library API and pybind11 Python bindings",
+      "Backbone for LIO-SAM, Kimera-VIO, and visual-inertial factor graphs"
+    ],
+    "resource_type": "library",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "aerial_robotics",
+      "mobile_robotics"
+    ],
+    "categories": [
+      "software",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "gtsam",
+      "factor-graph",
+      "slam",
+      "imu-preintegration",
+      "isam2",
+      "cpp"
+    ],
+    "source_url": "https://borglab.github.io/gtsam/",
+    "documentation_url": "https://borglab.github.io/gtsam/",
+    "demo_url": null,
+    "frameworks": [
+      "GTSAM",
+      "Eigen",
+      "ROS 2"
+    ],
+    "dependencies": [
+      "Eigen3",
+      "Boost",
+      "TBB (optional)",
+      "CMake"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [],
+    "supported_platforms": [
+      "AMRs",
+      "UAVs",
+      "Autonomous Vehicles",
+      "Legged robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard x86_64 / ARM64 compute"
+    ],
+    "installation_notes": "Install via Ubuntu PPA, ros-$ROS_DISTRO-gtsam, or CMake build from develop/release tag.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/borglab/gtsam",
+    "github_owner": "borglab",
+    "github_repo": "gtsam",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "SWIG"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "Simplified BSD License",
+    "license_url": "https://github.com/borglab/gtsam/blob/develop/LICENSE.BSD",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3838,
+    "repository_forks": 1030,
+    "repository_open_issues": 12,
+    "latest_repository_update": "2026-12-24T14:33:01Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-ros2-controllers",
+    "title": "ros2_controllers",
+    "slug": "ros2-controllers",
+    "short_description": "Official production controller suite for ros2_control: diff_drive_controller, joint_trajectory_controller, tricycle, and effort/velocity PIDs.",
+    "full_description": "Maintained by the ROS Controls working group, ros2_controllers implements deterministic real-time-safe controllers plugging cleanly into ros2_control hardware interfaces for wheeled bases and articulated arms.",
+    "what_it_does": "Converts ROS 2 /cmd_vel twists and FollowJointTrajectory actions into wheel and joint actuator commands with hardware odometry feedback.",
+    "main_features": [
+      "diff_drive_controller, ackermann_steering_controller, and mecanum controllers",
+      "joint_trajectory_controller with MoveIt 2 action-server integration",
+      "imu_sensor_broadcaster and force_torque_sensor_broadcaster",
+      "Real-time lock-free buffer execution via controller_manager"
+    ],
+    "resource_type": "software",
+    "primary_domain": "middleware",
+    "secondary_domains": [
+      "mobile_robotics",
+      "manipulators"
+    ],
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "ros2-control",
+      "diff-drive",
+      "controllers",
+      "actuators",
+      "ros2",
+      "cpp"
+    ],
+    "source_url": "https://control.ros.org",
+    "documentation_url": "https://control.ros.org/jazzy/doc/ros2_controllers/doc/controllers_index.html",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "ros2_control"
+    ],
+    "dependencies": [
+      "ros2_control",
+      "realtime_tools",
+      "control_toolbox"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo",
+      "MuJoCo"
+    ],
+    "supported_platforms": [
+      "Differential drive AMRs",
+      "Ackermann vehicles",
+      "6-DOF robot arms"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Standard ROS 2 controller host (RT_PREEMPT kernel recommended for kHz loops)"
+    ],
+    "installation_notes": "Install binaries via sudo apt install ros-$ROS_DISTRO-ros2-controllers.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/ros-controls/ros2_controllers",
+    "github_owner": "ros-controls",
+    "github_repo": "ros2_controllers",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/ros-controls/ros2_controllers/blob/master/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 886,
+    "repository_forks": 573,
+    "repository_open_issues": 196,
+    "latest_repository_update": "2026-12-21T21:10:27Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-image-pipeline",
+    "title": "ROS image_pipeline",
+    "slug": "ros-image-pipeline",
+    "short_description": "Core ROS 2 camera calibration, monochrome/color rectification, depth registration, and stereo disparity processing pipeline.",
+    "full_description": "Fills the critical link between raw hardware camera drivers and downstream VIO/ORB-SLAM3 or Nav2 perception nodes via standardized intrinsics calibration and GPU/CPU composable rectification.",
+    "what_it_does": "Calibrates camera distortion models, rectifies stereo pairs to epipolar alignment, computes depth/point clouds, and registers depth to RGB frames.",
+    "main_features": [
+      "Interactive checkerboard/circle camera_calibration GUI",
+      "Composable image_proc rectification and Bayer debayering",
+      "stereo_image_proc dense block matching and PointCloud2 export",
+      "depth_image_proc registered XYZRGB point cloud conversion"
+    ],
+    "resource_type": "software",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "middleware",
+      "hardware_sensors"
+    ],
+    "categories": [
+      "software",
+      "ai-robotics"
+    ],
+    "tags": [
+      "camera-calibration",
+      "rectification",
+      "stereo",
+      "depth",
+      "ros2",
+      "perception"
+    ],
+    "source_url": "https://docs.ros.org/en/rolling/p/image_pipeline/",
+    "documentation_url": "https://docs.ros.org/en/rolling/p/image_pipeline/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "OpenCV",
+      "image_transport"
+    ],
+    "dependencies": [
+      "cv_bridge",
+      "image_transport",
+      "OpenCV"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "USB cameras",
+      "Global shutter stereo rigs",
+      "RGB-D setups"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Standard robotics compute host with USB/MIPI/GigE camera"
+    ],
+    "installation_notes": "Install via sudo apt install ros-$ROS_DISTRO-image-pipeline.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/ros-perception/image_pipeline",
+    "github_owner": "ros-perception",
+    "github_repo": "image_pipeline",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "C",
+      "CMake"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD License",
+    "license_url": "https://github.com/ros-perception/image_pipeline/blob/rolling/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 983,
+    "repository_forks": 795,
+    "repository_open_issues": 80,
+    "latest_repository_update": "2026-12-16T21:59:39Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-stvl",
+    "title": "Spatio-Temporal Voxel Layer (STVL)",
+    "slug": "spatio-temporal-voxel-layer",
+    "short_description": "3D OpenVDB voxel costmap plugin for ROS 2 Nav2 tracking overhanging obstacles and time-decaying depth/LiDAR detections.",
+    "full_description": "Written by Steve Macenski, STVL replaces heavy dense 3D voxel grids inside Nav2 with sparse OpenVDB grids supporting frustum raycasting, temporal decay, and dynamic obstacle clearing.",
+    "what_it_does": "Maintains sparse 3D obstacle memory around mobile robots for forks, cables, tables, and fast dynamic environments inside Nav2.",
+    "main_features": [
+      "Sparse OpenVDB voxel backing minimizing RAM and CPU update latency",
+      "Sensor-frustum clearing matching RealSense/Orbbec and 3D LiDAR FoVs",
+      "Temporal decay models automatically forgetting transient dynamic objects",
+      "Drop-in pluginlib integration for nav2_costmap_2d"
+    ],
+    "resource_type": "library",
+    "primary_domain": "mobile_robotics",
+    "secondary_domains": [
+      "ai_perception",
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "ai-robotics"
+    ],
+    "tags": [
+      "nav2",
+      "costmap",
+      "voxel",
+      "openvdb",
+      "obstacle-avoidance",
+      "ros2"
+    ],
+    "source_url": "https://github.com/SteveMacenski/spatio_temporal_voxel_layer",
+    "documentation_url": "https://github.com/SteveMacenski/spatio_temporal_voxel_layer/blob/ros2/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "OpenVDB"
+    ],
+    "dependencies": [
+      "nav2_costmap_2d",
+      "openvdb",
+      "pcl_conversions"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Kilted",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Warehouse AMRs",
+      "Service robots",
+      "UGVs"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "AMRs equipped with RGB-D cameras or 3D LiDAR"
+    ],
+    "installation_notes": "Install via sudo apt install ros-$ROS_DISTRO-spatio-temporal-voxel-layer.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/SteveMacenski/spatio_temporal_voxel_layer",
+    "github_owner": "SteveMacenski",
+    "github_repo": "spatio_temporal_voxel_layer",
+    "programming_languages": [
+      "C++",
+      "CMake"
+    ],
+    "license_spdx": "LGPL-2.1",
+    "license_name": "GNU Lesser General Public License v2.1",
+    "license_url": "https://github.com/SteveMacenski/spatio_temporal_voxel_layer/blob/ros2/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 904,
+    "repository_forks": 242,
+    "repository_open_issues": 15,
+    "latest_repository_update": "2026-12-15T05:28:33Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-fast-planner",
+    "title": "Fast-Planner (Aerial Kinodynamic Trajectory Planner)",
+    "slug": "fast-planner",
+    "short_description": "HKUST Aerial Robotics Group real-time kinodynamic A* and B-spline trajectory optimizer for agile autonomous quadrotor flight in clutter.",
+    "full_description": "Fast-Planner bridges discrete Euclidean signed distance fields (ESDF), kinodynamic A* path searching, and non-uniform B-spline time-allocation refinement for smooth high-speed onboard quadrotor avoidance.",
+    "what_it_does": "Computes collision-free dynamically feasible B-spline position, velocity, and acceleration setpoints on companion computers in cluttered indoor/forest flight.",
+    "main_features": [
+      "Kinodynamic A* search + non-uniform B-spline trajectory optimization",
+      "Real-time local ESDF volumetric occupancy mapping from depth cameras",
+      "Perception-aware yaw planning maximizing visual feature safety",
+      "Foundational baseline behind EGO-Planner-v2"
+    ],
+    "resource_type": "research_paper",
+    "primary_domain": "aerial_robotics",
+    "secondary_domains": [
+      "ai_perception"
+    ],
+    "categories": [
+      "aerial-robotics",
+      "research"
+    ],
+    "tags": [
+      "uav",
+      "trajectory-planning",
+      "bspline",
+      "esdf",
+      "obstacle-avoidance",
+      "aerial"
+    ],
+    "source_url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner",
+    "documentation_url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "ROS",
+      "NLopt",
+      "Eigen"
+    ],
+    "dependencies": [
+      "NLopt",
+      "Armadillo",
+      "PCL",
+      "Eigen3"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "RotorS / Gazebo"
+    ],
+    "supported_platforms": [
+      "Quadrotors",
+      "MAV companion setups"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Companion onboard CPU (x86 NUC / Jetson) + stereo depth camera"
+    ],
+    "installation_notes": "Upstream targets ROS Noetic/Melodic catkin workspaces; use community ports or Docker for ROS 2.",
+    "difficulty_level": "research",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner",
+    "github_owner": "HKUST-Aerial-Robotics",
+    "github_repo": "Fast-Planner",
+    "programming_languages": [
+      "C++",
+      "Makefile",
+      "Python",
+      "CMake"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3488,
+    "repository_forks": 784,
+    "repository_open_issues": 84,
+    "latest_repository_update": "2024-10-24T13:12:43Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-moveit-task-constructor",
+    "title": "MoveIt Task Constructor (MTC)",
+    "slug": "moveit-task-constructor",
+    "short_description": "Hierarchical multi-stage manipulation planning framework extending MoveIt 2 for complex pick, place, handover, and constrained workflows.",
+    "full_description": "MoveIt Task Constructor composes elementary generators, propagators, and connectors into transparent hierarchical planning pipelines with RViz inspection per stage and failure diagnostics.",
+    "what_it_does": "Solves multi-step pick-and-place and tool-manipulation problems by chaining grasp candidates, approach motions, and Cartesian transitions inside MoveIt 2.",
+    "main_features": [
+      "Modular Generator, Propagator, and Connector task planning stages",
+      "Per-stage solution visualization and failure debugging inside RViz",
+      "Fallback and Alternative container strategies for robust grasping",
+      "Full C++ and Python authoring APIs on ROS 2"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "manipulators",
+    "secondary_domains": [
+      "industrial_robotics",
+      "middleware"
+    ],
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "moveit2",
+      "task-planning",
+      "pick-and-place",
+      "manipulation",
+      "ros2",
+      "cpp"
+    ],
+    "source_url": "https://moveit.github.io/moveit_task_constructor",
+    "documentation_url": "https://moveit.github.io/moveit_task_constructor/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "MoveIt 2"
+    ],
+    "dependencies": [
+      "moveit_core",
+      "moveit_ros_planning_interface",
+      "pybind11"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Industrial robot arms",
+      "Mobile manipulators",
+      "Dual-arm cells"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Standard ROS 2 workstation or industrial cell PC"
+    ],
+    "installation_notes": "Install via sudo apt install ros-$ROS_DISTRO-moveit-task-constructor-core or colcon workspace.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/moveit/moveit_task_constructor",
+    "github_owner": "moveit",
+    "github_repo": "moveit_task_constructor",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "C"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/moveit/moveit_task_constructor/blob/ros2/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 302,
+    "repository_forks": 197,
+    "repository_open_issues": 114,
+    "latest_repository_update": "2026-11-23T20:24:08Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
+  },
+  {
+    "id": "res-unitree-rl-gym",
+    "title": "Unitree RL Gym (Go2, H1, G1 Locomotion)",
+    "slug": "unitree-rl-gym",
+    "short_description": "Official BSD-3-Clause reinforcement learning locomotion training and sim-to-sim (Isaac Gym -> MuJoCo) deployment repo for Unitree robots.",
+    "full_description": "Unitree RL Gym provides ready-to-run PPO locomotion training configs for Go2 quadruped and H1 / H1_2 / G1 humanoid robots, alongside MuJoCo sim-to-sim verification and onboard deployment scripts.",
+    "what_it_does": "Trains bipedal humanoids and quadrupeds to walk across uneven terrain in GPU simulation and validates policies inside MuJoCo before real robot deployment.",
+    "main_features": [
+      "Turnkey PPO locomotion training configs for Unitree Go2, H1, H1_2, and G1",
+      "Built-in sim-to-sim MuJoCo policy evaluation before physical hardware execution",
+      "Clean PyTorch actor-critic deployment loop interfacing unitree_sdk2"
+    ],
+    "resource_type": "project",
+    "primary_domain": "humanoids",
+    "secondary_domains": [
+      "simulation",
+      "ai_perception"
+    ],
+    "categories": [
+      "projects",
+      "ai-robotics",
+      "simulators"
+    ],
+    "tags": [
+      "humanoid",
+      "quadruped",
+      "unitree",
+      "reinforcement-learning",
+      "mujoco",
+      "sim-to-real"
+    ],
+    "source_url": "https://github.com/unitreerobotics/unitree_rl_gym",
+    "documentation_url": "https://github.com/unitreerobotics/unitree_rl_gym/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "MuJoCo",
+      "rsl_rl"
+    ],
+    "dependencies": [
+      "Python 3.8+",
+      "PyTorch",
+      "Isaac Gym / MuJoCo",
+      "unitree_sdk2_python"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "Isaac Gym"
+    ],
+    "supported_platforms": [
+      "Unitree Go2",
+      "Unitree H1 / H1_2",
+      "Unitree G1"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA RTX GPU for training; CPU sufficient for MuJoCo policy evaluation"
+    ],
+    "installation_notes": "Configure conda environment per doc/setup_en.md and validate trained checkpoints with deploy_mujoco.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:30:00Z",
+    "updated_at": "2026-12-24T17:30:00Z",
+    "github_url": "https://github.com/unitreerobotics/unitree_rl_gym",
+    "github_owner": "unitreerobotics",
+    "github_repo": "unitree_rl_gym",
+    "programming_languages": [
+      "Python",
+      "C++",
+      "C",
+      "CMake"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "license_url": "https://github.com/unitreerobotics/unitree_rl_gym/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3723,
+    "repository_forks": 628,
+    "repository_open_issues": 67,
+    "latest_repository_update": "2025-07-25T10:20:22Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-24T17:30:00Z",
+    "last_verified_at": "2026-12-24T17:30:00Z"
   }
 ];
