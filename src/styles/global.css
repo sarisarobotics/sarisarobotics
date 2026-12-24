@@ -328,7 +328,7 @@ html.dark .border-orange-200,
 html.dark .border-orange-300 {
   border-color: rgba(41, 151, 255, 0.32);
 }
-html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#home-hero-search):not(#header-search-input),
 html.dark select,
 html.dark textarea {
   background-color: #000000;
