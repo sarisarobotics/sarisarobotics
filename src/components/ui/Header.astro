@@ -13,8 +13,22 @@ const navLinks = [
   { href: '/ai-robotics', label: 'AI & Robotics' },
   { href: '/aerial-robotics', label: 'Aerial Robotics' },
   { href: '/research', label: 'Research' },
-  { href: '/tutorials', label: 'Guides' },
-  { href: '/submit', label: 'Submit Resource' }
+  { href: '/tutorials', label: 'Guides' }
+];
+
+const utilityLeftLinks = [
+  { href: '/hardware', label: 'Hardware & Sensors' },
+  { href: '/datasets', label: 'Datasets' },
+  { href: '/collections', label: 'Collections' },
+  { href: '/learning-paths', label: 'Learning Paths' },
+  { href: '/discover', label: 'Smart Discovery', highlight: true },
+  { href: '/compare', label: 'Compare' }
+];
+
+const utilityRightLinks = [
+  { href: '/community', label: 'Community' },
+  { href: '/account', label: 'Bookmarks & Account' },
+  { href: '/admin', label: 'Admin' }
 ];
 
 function isActive(href: string): boolean {
@@ -23,76 +37,78 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-6">
-      <a href="/" class="flex items-center gap-2.5 text-navy-900 group shrink-0">
-        <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#0B192C" />
-          <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round" />
-          <path d="M32 14V32M32 32L46 22.5M32 32L18 22.5M32 32V50" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
-          <circle cx="32" cy="32" r="4" fill="#F8FAFC" />
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+  <!-- Primary Top Navigation Bar -->
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2.5 text-navy-950 group shrink-0">
+      <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="12" fill="#0A1628" />
+        <path d="M18 22.5L32 14L46 22.5V41.5L32 50L18 41.5V22.5Z" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M32 14V32M32 32L46 22.5M32 32L18 22.5M32 32V50" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+        <circle cx="32" cy="32" r="4" fill="#F8FAFC" />
+      </svg>
+      <div class="leading-tight">
+        <span class="block text-sm font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors whitespace-nowrap">
+          SARISA Robotics
+        </span>
+        <span class="hidden 2xl:block font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase whitespace-nowrap">
+          Open Robotics Engineering
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-0.5 min-w-0">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap',
+            isActive(item.href)
+              ? 'bg-navy-950 text-white font-semibold'
+              : 'text-slate-700 hover:bg-slate-100 hover:text-navy-950'
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button
+        id="header-search-trigger"
+        type="button"
+        title="Quick search (⌘K / Ctrl+K)"
+        aria-label="Open quick search"
+        aria-controls="header-search-dialog"
+        class="hidden md:inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-500 hover:border-slate-300 hover:bg-white hover:text-navy-950 transition-colors shrink-0"
+      >
+        <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
         </svg>
-        <div class="leading-tight">
-          <span class="block text-sm font-bold tracking-tight text-navy-900 group-hover:text-blue-700 transition-colors">
-            SARISA Robotics
-          </span>
-          <span class="block text-[11px] font-medium tracking-wide text-slate-500 uppercase">
-            Open Robotics Engineering
-          </span>
-        </div>
+        <kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+          ⌘K
+        </kbd>
+      </button>
+
+      <a
+        href="/submit"
+        class:list={[
+          'hidden sm:inline-flex h-9 items-center rounded-lg px-3.5 font-mono text-[11.5px] font-semibold uppercase tracking-wide transition-colors whitespace-nowrap shrink-0',
+          isActive('/submit')
+            ? 'bg-navy-950 text-white'
+            : 'bg-blue-600 text-white hover:bg-blue-700 shadow-xs'
+        ]}
+      >
+        Submit Resource
       </a>
-
-      <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-1">
-        {navLinks.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap',
-              item.href === '/submit'
-                ? 'ml-1 border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100'
-                : isActive(item.href)
-                  ? 'bg-navy-900 text-white'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-navy-900'
-            ]}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
-
-    <div class="flex items-center gap-2.5">
-      <form action="/explore" method="get" role="search" class="hidden md:flex items-center">
-        <label for="header-search-input" class="sr-only">Search robotics resources</label>
-        <div class="relative">
-          <svg
-            class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            id="header-search-input"
-            name="q"
-            type="search"
-            placeholder="Search ROS 2, SLAM, PX4..."
-            class="w-48 lg:w-56 rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
-          />
-        </div>
-      </form>
 
       <button
         id="mobile-menu-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-2 text-slate-700 hover:bg-slate-100 xl:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 xl:hidden"
       >
         <span class="sr-only">Open navigation menu</span>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -102,22 +118,44 @@ function isActive(href: string): boolean {
     </div>
   </div>
 
-  <!-- Secondary sub-bar for extra directory sections -->
-  <div class="hidden xl:block border-t border-slate-100 bg-slate-50/80">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs text-slate-600 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-4">
-        <span class="font-mono font-medium text-slate-500">TOOLS &amp; DIRECTORIES:</span>
-        <a href="/hardware" class="hover:text-blue-700 font-medium">Hardware &amp; Sensors</a>
-        <a href="/datasets" class="hover:text-blue-700 font-medium">Datasets</a>
-        <a href="/collections" class="hover:text-blue-700 font-medium">Collections</a>
-        <a href="/learning-paths" class="hover:text-blue-700 font-medium">Learning Paths</a>
-        <a href="/discover" class="hover:text-blue-700 font-semibold text-blue-700">Smart Discovery</a>
-        <a href="/compare" class="hover:text-blue-700 font-medium">Compare</a>
+  <!-- Secondary Utility Sub-bar -->
+  <div class="hidden xl:block border-t border-slate-200/80 bg-slate-50/80">
+    <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-4 text-xs sm:px-6 lg:px-8 overflow-x-auto">
+      <div class="flex items-center gap-5 whitespace-nowrap">
+        <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+          Directories &amp; Tools
+        </span>
+        {utilityLeftLinks.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors',
+              isActive(item.href)
+                ? 'text-blue-700 underline underline-offset-4'
+                : item.highlight
+                  ? 'text-blue-600 hover:text-blue-800'
+                  : 'text-slate-600 hover:text-navy-950'
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
-      <div class="flex items-center gap-4">
-        <a href="/community" class="hover:text-blue-700 font-medium">Community</a>
-        <a href="/account" class="hover:text-blue-700 font-medium">Bookmarks &amp; Account</a>
-        <a href="/admin" class="hover:text-blue-700 font-medium">Admin</a>
+
+      <div class="flex items-center gap-5 whitespace-nowrap">
+        {utilityRightLinks.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors',
+              isActive(item.href)
+                ? 'text-blue-700 underline underline-offset-4'
+                : 'text-slate-600 hover:text-navy-950'
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
     </div>
   </div>
@@ -132,31 +170,33 @@ function isActive(href: string): boolean {
           name="q"
           type="search"
           placeholder="Search robotics projects, frameworks..."
-          class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900"
+          class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
         />
-        <button type="submit" class="rounded-lg bg-navy-900 px-3.5 py-2 text-sm font-medium text-white">
+        <button type="submit" class="rounded-lg bg-navy-950 px-3.5 py-2 text-sm font-semibold text-white">
           Search
         </button>
       </div>
     </form>
+
+    <p class="mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+      Core Sections
+    </p>
     <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-1.5">
       {[
         ...navLinks,
-        { href: '/hardware', label: 'Hardware & Sensors' },
-        { href: '/datasets', label: 'Datasets' },
-        { href: '/collections', label: 'Collections' },
-        { href: '/learning-paths', label: 'Learning Paths' },
-        { href: '/discover', label: 'Smart Discovery' },
-        { href: '/compare', label: 'Compare' },
-        { href: '/community', label: 'Community' },
-        { href: '/account', label: 'My Bookmarks & Account' },
-        { href: '/admin', label: 'Admin Console' }
+        { href: '/submit', label: 'Submit Resource' },
+        ...utilityLeftLinks,
+        ...utilityRightLinks
       ].map((item) => (
         <a
           href={item.href}
           class:list={[
-            'rounded-md px-3 py-2 text-sm font-medium',
-            isActive(item.href) ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+            'rounded-lg px-3 py-2 text-sm font-medium',
+            item.href === '/submit'
+              ? 'bg-blue-600 text-white font-semibold'
+              : isActive(item.href)
+                ? 'bg-navy-950 text-white'
+                : 'text-slate-700 hover:bg-slate-100'
           ]}
         >
           {item.label}
@@ -165,6 +205,51 @@ function isActive(href: string): boolean {
     </nav>
   </div>
 </header>
+
+<!-- Accessible Quick Search Command Dialog (⌘K / Ctrl+K) -->
+<dialog
+  id="header-search-dialog"
+  aria-label="Quick robotics ecosystem search"
+  class="m-auto w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-950/50 backdrop:backdrop-blur-xs"
+>
+  <form action="/explore" method="get" role="search" class="p-4 sm:p-5">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+      <label for="header-search-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        Search SARISA Robotics Catalogue
+      </label>
+      <button
+        id="header-search-close"
+        type="button"
+        class="rounded-md border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500 hover:bg-slate-100"
+      >
+        ESC
+      </button>
+    </div>
+    <div class="mt-3 flex gap-2">
+      <input
+        id="header-search-input"
+        name="q"
+        type="search"
+        placeholder="Search ROS 2, PX4, Gazebo, SLAM, LiDAR..."
+        class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-navy-950 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+      />
+      <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+        Search
+      </button>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+      <span class="text-slate-400 mr-1">Shortcuts:</span>
+      {['ROS2 navigation', 'PX4 Gazebo', 'ORB-SLAM3', 'MoveIt 2'].map((q) => (
+        <a
+          href={`/explore?q=${encodeURIComponent(q)}`}
+          class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 hover:border-blue-400 hover:text-blue-700"
+        >
+          {q}
+        </a>
+      ))}
+    </div>
+  </form>
+</dialog>
 
 <script is:inline>
   (() => {
@@ -177,5 +262,34 @@ function isActive(href: string): boolean {
         drawer.classList.toggle('hidden');
       });
     }
+
+    const trigger = document.getElementById('header-search-trigger');
+    const dialog = document.getElementById('header-search-dialog');
+    const input = document.getElementById('header-search-input');
+    const closeBtn = document.getElementById('header-search-close');
+
+    const openDialog = () => {
+      if (dialog && typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+        setTimeout(() => input && input.focus(), 20);
+      } else {
+        window.location.href = '/explore';
+      }
+    };
+
+    if (trigger) trigger.addEventListener('click', openDialog);
+    if (closeBtn && dialog) closeBtn.addEventListener('click', () => dialog.close());
+    if (dialog) {
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openDialog();
+      }
+    });
   })();
 </script>

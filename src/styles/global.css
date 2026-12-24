@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-950: #07111e;
-  --color-navy-900: #0b192c;
+  --color-navy-950: #0a1628;
+  --color-navy-900: #0f233f;
   --color-navy-800: #132945;
   --color-navy-700: #1e3a5f;
   --color-robotics-600: #1d4ed8;
@@ -10,23 +10,25 @@
   --color-robotics-400: #60a5fa;
   --color-surface-50: #f8fafc;
   --color-surface-100: #f1f5f9;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #0f172a;
+    color: #0a1628;
     background-color: #f8fafc;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
   }
 
   main {
@@ -41,9 +43,47 @@
 
 .sr-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+.sr-light-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 35, 63, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 35, 63, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.sr-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(10, 22, 40, 0.03), 0 8px 24px rgba(10, 22, 40, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.sr-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px rgba(10, 22, 40, 0.05), 0 12px 28px rgba(37, 99, 235, 0.07);
+}
+
+.sr-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sr-card {
+    transition: none;
+  }
 }
 
 .prose-technical h2 {
