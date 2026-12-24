@@ -23,6 +23,7 @@ import {
   type SortOption
 } from '../../types/robotics';
 import { extractFacetOptions, filterAndSortResources } from '../../lib/search';
+import { getHubId } from '../../lib/hub';
 import { parseNaturalLanguageQuery } from '../../lib/nl-search';
 import { getSupabaseClient } from '../../lib/supabase';
 
@@ -549,7 +550,11 @@ export default function ResourceExplorer({
                         )}
                       </div>
 
-                      <h3 className="mt-3 text-base font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors">
+                      <p className="mt-3 truncate font-mono text-[11px] font-semibold text-blue-700">
+                        {getHubId(r)}
+                      </p>
+
+                      <h3 className="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors">
                         <a href={`/resources/${r.slug}`}>
                           {r.title}
                         </a>

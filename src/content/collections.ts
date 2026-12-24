@@ -45,6 +45,8 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
       'mujoco',
       'webots',
       'nvidia-isaac-sim',
+      'isaac-lab',
+      'genesis-world',
       'cosys-airsim',
       'drake'
     ],
@@ -136,9 +138,12 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     resource_slugs: [
       'so-arm100',
       'lerobot',
-      'moveit-2',
+      'openvla',
+      'openpi',
       'octo-robot-policy',
-      'open-x-embodiment'
+      'moveit-2',
+      'open-x-embodiment',
+      'lerobot-pusht'
     ],
     created_at: '2026-12-20T00:00:00Z',
     updated_at: '2026-12-23T00:00:00Z'
@@ -158,6 +163,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
       'articulated-robotics',
       'modern-robotics-textbook',
       'turtlebot-4',
+      'linorobot2',
       'gazebo-sim',
       'nasa-jpl-open-source-rover'
     ],

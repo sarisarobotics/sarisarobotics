@@ -65,7 +65,9 @@ INSERT INTO public.tags (slug, name) VALUES ('deep-learning', 'deep-learning') O
 INSERT INTO public.tags (slug, name) VALUES ('dense-slam', 'dense-slam') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('depth', 'depth') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('depth-camera', 'depth-camera') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('diffusion-policy', 'diffusion-policy') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('digital-twin', 'digital-twin') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('diy-robot', 'diy-robot') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('docker', 'docker') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('documentation', 'documentation') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('drake', 'drake') ON CONFLICT (slug) DO NOTHING;
@@ -81,16 +83,22 @@ INSERT INTO public.tags (slug, name) VALUES ('euroc', 'euroc') ON CONFLICT (slug
 INSERT INTO public.tags (slug, name) VALUES ('fast-lio', 'fast-lio') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('field-robotics', 'field-robotics') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('flight-controller', 'flight-controller') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('flow-matching', 'flow-matching') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('fmuv6x', 'fmuv6x') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('foundation-models', 'foundation-models') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gazebo', 'gazebo') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('genesis', 'genesis') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gps-denied', 'gps-denied') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('gpu-physics', 'gpu-physics') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('hkust', 'hkust') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('huggingface', 'huggingface') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('huggingface-dataset', 'huggingface-dataset') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('humanoid', 'humanoid') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('humanoids', 'humanoids') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('icp', 'icp') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('imitation-learning', 'imitation-learning') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('imu', 'imu') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('isaac-lab', 'isaac-lab') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('isaac-ros', 'isaac-ros') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('isaac-sim', 'isaac-sim') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('jax', 'jax') ON CONFLICT (slug) DO NOTHING;
@@ -103,6 +111,7 @@ INSERT INTO public.tags (slug, name) VALUES ('legged-robotics', 'legged-robotics
 INSERT INTO public.tags (slug, name) VALUES ('lerobot', 'lerobot') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('lidar', 'lidar') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('lidar-sim', 'lidar-sim') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('linorobot2', 'linorobot2') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('livox', 'livox') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('localization', 'localization') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('loop-closure', 'loop-closure') ON CONFLICT (slug) DO NOTHING;
@@ -122,6 +131,7 @@ INSERT INTO public.tags (slug, name) VALUES ('mobile-robot', 'mobile-robot') ON 
 INSERT INTO public.tags (slug, name) VALUES ('mobile-robots', 'mobile-robots') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('motion-planning', 'motion-planning') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('moveit2', 'moveit2') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('mpc', 'mpc') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('msckf', 'msckf') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('mujoco', 'mujoco') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('nasa-jpl', 'nasa-jpl') ON CONFLICT (slug) DO NOTHING;
@@ -134,14 +144,18 @@ INSERT INTO public.tags (slug, name) VALUES ('obstacle-avoidance', 'obstacle-avo
 INSERT INTO public.tags (slug, name) VALUES ('odometry', 'odometry') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('omniverse', 'omniverse') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('open-hardware', 'open-hardware') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('open-x-embodiment', 'open-x-embodiment') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('open3d', 'open3d') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('opencv', 'opencv') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('optimal-control', 'optimal-control') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('orb-slam3', 'orb-slam3') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('parquet', 'parquet') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('path-planning', 'path-planning') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pcb', 'pcb') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pcl', 'pcl') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('physical-ai', 'physical-ai') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('physics-engine', 'physics-engine') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('pi0', 'pi0') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pixhawk', 'pixhawk') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('point-cloud', 'point-cloud') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pointpillars', 'pointpillars') ON CONFLICT (slug) DO NOTHING;
@@ -151,6 +165,7 @@ INSERT INTO public.tags (slug, name) VALUES ('px4-sitl', 'px4-sitl') ON CONFLICT
 INSERT INTO public.tags (slug, name) VALUES ('python', 'python') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pytorch', 'pytorch') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('quadruped', 'quadruped') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('quadrupeds', 'quadrupeds') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('radar', 'radar') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('real-time', 'real-time') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('realsense', 'realsense') ON CONFLICT (slug) DO NOTHING;
@@ -174,11 +189,13 @@ INSERT INTO public.tags (slug, name) VALUES ('sdf', 'sdf') ON CONFLICT (slug) DO
 INSERT INTO public.tags (slug, name) VALUES ('sensor', 'sensor') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('sensor-driver', 'sensor-driver') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('sensor-fusion', 'sensor-fusion') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('sim-to-real', 'sim-to-real') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('simulation', 'simulation') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('simulator', 'simulator') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('sitl', 'sitl') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('slam', 'slam') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('slam-benchmark', 'slam-benchmark') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('slam-toolbox', 'slam-toolbox') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('space-robotics', 'space-robotics') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('stem', 'stem') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('stereo', 'stereo') ON CONFLICT (slug) DO NOTHING;
@@ -211,6 +228,7 @@ INSERT INTO public.tags (slug, name) VALUES ('v-rep', 'v-rep') ON CONFLICT (slug
 INSERT INTO public.tags (slug, name) VALUES ('velodyne', 'velodyne') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('vins', 'vins') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('vio', 'vio') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('vision-language-action', 'vision-language-action') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('visual-inertial', 'visual-inertial') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('visual-slam', 'visual-slam') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('vla', 'vla') ON CONFLICT (slug) DO NOTHING;
@@ -2277,6 +2295,285 @@ INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM pu
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'articulated-robotics' AND t.slug = 'urdf' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'articulated-robotics' AND t.slug = 'ros2-control' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'articulated-robotics' AND t.slug = 'maker' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'OpenVLA (Vision-Language-Action Model)', 'openvla', '7B open-source Vision-Language-Action model trained on Open X-Embodiment trajectories for generalizable multi-embodiment robot manipulation.', 'OpenVLA pairs SigLIP and DINOv2 visual encoders with a Llama 2 7B language backbone fine-tuned on 970k real-robot manipulation episodes from Open X-Embodiment. Open weights and Hugging Face Transformers checkpoints (openvla/openvla-7b) support LoRA parameter-efficient fine-tuning on custom robot hardware.', 'Maps camera RGB observations and natural-language manipulation instructions directly to 7-DoF continuous end-effector delta actions.', '{"Open-weight 7B Vision-Language-Action model hosted on Hugging Face Hub (openvla/openvla-7b)","4-bit quantized inference and LoRA/QLoRA fine-tuning recipes via PyTorch and PEFT","Trained across 970,000 trajectories from the Open X-Embodiment dataset","Built-in evaluation bridges for WidowX, Franka, and BridgeData V2 setups"}'::TEXT[],
+  'research_paper'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"manipulators","datasets_research"}'::public.robotics_domain_enum[],
+  'https://openvla.github.io/', 'https://github.com/openvla/openvla', 'openvla', 'openvla',
+  'https://huggingface.co/openvla/openvla-7b', NULL, '{"Python","Makefile"}'::TEXT[], '{"PyTorch","Hugging Face Transformers","Open X-Embodiment"}'::TEXT[], '{"Python 3.10+","PyTorch","transformers","timm","flash-attn"}'::TEXT[],
+  '{}'::TEXT[], '{"MuJoCo","Gazebo"}'::TEXT[], '{"Franka Emika","WidowX 250","Multi-embodiment robot arms"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"NVIDIA GPU (16+ GB VRAM for BF16/4-bit inference; A100/H100 for LoRA training)"}'::TEXT[], 'Install Python package via git clone + pip install -e . and load openvla/openvla-7b via Hugging Face AutoModelForVision2Seq.', 'advanced'::public.difficulty_level_enum,
+  'MIT License', 'MIT', 'https://github.com/openvla/openvla/blob/main/LICENSE',
+  'verified_osi'::public.license_verification_enum, NULL,
+  7443, 892, 124,
+  '2025-03-23T23:41:01Z', 'maintained'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'openvla' AND c.slug = 'ai-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'openvla' AND c.slug = 'research' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'vla' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'vision-language-action' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'huggingface' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'manipulation' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'pytorch' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openvla' AND t.slug = 'open-x-embodiment' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'openpi (π₀ & π₀.₅ Robotics VLA)', 'openpi', 'Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching π₀, π₀-FAST, and π₀.₅ models.', 'openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (π₀, π₀.₅) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.', 'Runs high-frequency chunked action generation from multi-camera images, robot proprioception states, and task prompts.', '{"Open-weight π₀, π₀-FAST, and π₀.₅ flow-matching and autoregressive VLA policies","Inference WebSocket server decoupling GPU policy execution from real-time robot loops","Out-of-the-box fine-tuning pipelines compatible with LeRobot dataset schemas","Dockerfile workflows and PyTorch / JAX checkpoint conversion"}'::TEXT[],
+  'framework'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"manipulators","datasets_research"}'::public.robotics_domain_enum[],
+  'https://github.com/Physical-Intelligence/openpi', 'https://github.com/Physical-Intelligence/openpi', 'Physical-Intelligence', 'openpi',
+  'https://github.com/Physical-Intelligence/openpi/blob/main/README.md', NULL, '{"Python","Shell","Dockerfile"}'::TEXT[], '{"JAX","PyTorch","LeRobot"}'::TEXT[], '{"Python 3.11+","uv","JAX / PyTorch","Docker"}'::TEXT[],
+  '{}'::TEXT[], '{"MuJoCo","Libero"}'::TEXT[], '{"ALOHA bimanual arms","UR5e","DROID Franka setups"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"NVIDIA RTX 4090+ (8+ GB VRAM inference) or A100/H100 for LoRA/full fine-tuning"}'::TEXT[], 'Clone with submodules (git clone --recurse-submodules) and sync environment with uv as documented in README.md.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', 'https://github.com/Physical-Intelligence/openpi/blob/main/LICENSE',
+  'verified_osi'::public.license_verification_enum, NULL,
+  15094, 2718, 396,
+  '2026-08-24T16:27:13Z', 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'openpi' AND c.slug = 'ai-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'openpi' AND c.slug = 'research' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'openpi' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'vla' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'pi0' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'flow-matching' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'manipulation' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'lerobot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'openpi' AND t.slug = 'physical-ai' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'NVIDIA Isaac Lab', 'isaac-lab', 'GPU-accelerated unified robot learning framework built on Isaac Sim for parallel reinforcement learning, locomotion, and manipulation.', 'Isaac Lab provides modular actuator models, vectorized GPU physics environments, domain randomization, and RL library integrations (rsl_rl, skrl, rl_games, Stable-Baselines3) to simulate thousands of quadruped, humanoid, and manipulator instances in parallel.', 'Accelerates sim-to-real RL and imitation learning policy training using GPU tensorized physics and photorealistic camera sensors.', '{"Massively parallel GPU environment vectorization over NVIDIA Isaac Sim PhysX","Unified wrappers for rsl_rl, skrl, rl_games, Robomimic, and Stable-Baselines3","Ready-to-train locomotion and dexterous hand manipulation benchmarks","ROS 2 & USD asset pipeline integration"}'::TEXT[],
+  'framework'::public.resource_type_enum, 'simulation'::public.robotics_domain_enum, '{"ai_perception","humanoids","manipulators"}'::public.robotics_domain_enum[],
+  'https://isaac-sim.github.io/IsaacLab', 'https://github.com/isaac-sim/IsaacLab', 'isaac-sim', 'IsaacLab',
+  'https://isaac-sim.github.io/IsaacLab/main/index.html', NULL, '{"Python","Jupyter Notebook","Jinja","Shell"}'::TEXT[], '{"PyTorch","NVIDIA Isaac Sim","rsl_rl","ROS 2"}'::TEXT[], '{"NVIDIA Isaac Sim","Python 3.10/3.11","PyTorch","CUDA"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"NVIDIA Isaac Sim"}'::TEXT[], '{"Quadrupeds","Humanoids","Multi-fingered hands","Mobile manipulators"}'::TEXT[], '{"Ubuntu Linux","Windows"}'::TEXT[],
+  '{"NVIDIA RTX GPU (8+ GB VRAM minimum; RTX 4080/4090 or L40S recommended)"}'::TEXT[], 'Install alongside Isaac Sim via pip (pip install isaacsim) or container workflow per official Isaac Lab docs.', 'intermediate'::public.difficulty_level_enum,
+  'BSD 3-Clause (with Isaac Sim / Omniverse runtime dependencies)', 'BSD-3-Clause', 'https://github.com/isaac-sim/IsaacLab/blob/main/LICENSE',
+  'verified_non_commercial_or_custom'::public.license_verification_enum, 'Core Isaac Lab source is BSD-3-Clause with additional Apache-2.0 / proprietary notices covering bundled NVIDIA Isaac Sim extensions.',
+  8955, 4083, 256,
+  '2026-12-24T05:07:48Z', 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'isaac-lab' AND c.slug = 'simulators' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'isaac-lab' AND c.slug = 'ai-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'isaac-lab' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'isaac-lab' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'reinforcement-learning' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'sim-to-real' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'gpu-physics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'humanoids' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'isaac-lab' AND t.slug = 'quadrupeds' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'Genesis Physics & Robotics Platform', 'genesis-world', 'Python-first generative and GPU-accelerated multi-physics simulation platform for robotics, soft bodies, and embodied AI learning.', 'Genesis combines rigid-body, MPM elastoplastic, SPH fluid, and FEM solvers inside a pure-Python Taichi/GPU engine built for extreme simulation throughput, differentiable physics research, and automated scene creation.', 'Simulates articulated rigid robots alongside deformable objects and liquids at high throughput purely through pip-installable Python APIs.', '{"Unified rigid-body, MPM deformable, SPH fluid, and cloth multi-physics engine","GPU-accelerated batched parallel environments directly accessible from Python","Built-in raytraced / rasterized headless camera rendering for visual policies","URDF, MJCF, and GLTF mesh import pipelines"}'::TEXT[],
+  'simulator'::public.resource_type_enum, 'simulation'::public.robotics_domain_enum, '{"ai_perception","manipulators"}'::public.robotics_domain_enum[],
+  'https://genesis-world.readthedocs.io', 'https://github.com/Genesis-Embodied-AI/genesis-world', 'Genesis-Embodied-AI', 'genesis-world',
+  'https://genesis-world.readthedocs.io/en/latest/', NULL, '{"Python","GLSL","HTML"}'::TEXT[], '{"Genesis","PyTorch","Taichi"}'::TEXT[], '{"Python 3.10+","PyTorch","taichi"}'::TEXT[],
+  '{}'::TEXT[], '{"Genesis"}'::TEXT[], '{"Manipulators","Legged robots","Mobile robots","Drones"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"CUDA GPU recommended for parallel multi-env training; CPU/Metal supported for prototyping"}'::TEXT[], 'Install directly via pip install genesis-world once PyTorch is installed.', 'intermediate'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', 'https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/LICENSE',
+  'verified_osi'::public.license_verification_enum, NULL,
+  30530, 2990, 166,
+  '2026-12-24T10:22:47Z', 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'genesis-world' AND c.slug = 'simulators' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'genesis-world' AND c.slug = 'ai-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'genesis-world' AND c.slug = 'research' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'genesis' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'physics-engine' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'embodied-ai' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'sim-to-real' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'python' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'genesis-world' AND t.slug = 'urdf' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'Pinocchio (Rigid-Body Dynamics Library)', 'pinocchio', 'Ultra-fast C++ and Python implementation of rigid-body dynamics algorithms and analytical derivatives for legged, humanoid, and arm control.', 'Developed by Willow / Inria / LAAS-CNRS teams, Pinocchio implements Featherstone articulated-body forward kinematics, inverse dynamics (RNEA), mass-matrix computation (CRBA), impulse dynamics, and exact analytical gradients for whole-body MPC and trajectory optimization.', 'Computes sub-microsecond kinematics, Jacobians, center-of-mass dynamics, and analytical derivatives directly from URDF models.', '{"URDF, SDF, and MJCF parser building analytical kinematic/dynamic trees in C++ and Python","Analytical first and second derivatives for nonlinear optimal control / MPC","Zero dynamic memory allocation options for hard real-time 1 kHz control loops","Native CMake, conda-forge, and ROS 2 package distribution"}'::TEXT[],
+  'library'::public.resource_type_enum, 'manipulators'::public.robotics_domain_enum, '{"humanoids","industrial_robotics","middleware"}'::public.robotics_domain_enum[],
+  'http://stack-of-tasks.github.io/pinocchio/', 'https://github.com/stack-of-tasks/pinocchio', 'stack-of-tasks', 'pinocchio',
+  'https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/', NULL, '{"C++","Python","CMake","C"}'::TEXT[], '{"Pinocchio","ROS 2","CasADi","Crocoddyl"}'::TEXT[], '{"Eigen3","Boost","urdfdom","CMake"}'::TEXT[],
+  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"MuJoCo","Gazebo"}'::TEXT[], '{"Humanoids","Quadrupeds","6-DOF/7-DOF manipulators"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"Standard x86_64 or ARM64 CPU; runs on real-time Linux RT_PREEMPT control PCs"}'::TEXT[], 'Install via apt (ros-$ROS_DISTRO-pinocchio), conda install -c conda-forge pinocchio, or pip install pin.', 'intermediate'::public.difficulty_level_enum,
+  'BSD 2-Clause "Simplified" License', 'BSD-2-Clause', 'https://github.com/stack-of-tasks/pinocchio/blob/devel/LICENSE',
+  'verified_osi'::public.license_verification_enum, NULL,
+  3947, 611, 135,
+  '2026-12-23T09:44:35Z', 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, FALSE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'pinocchio' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'pinocchio' AND c.slug = 'research' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'dynamics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'kinematics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'mpc' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'urdf' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'humanoids' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'cpp' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'pinocchio' AND t.slug = 'control' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'Linorobot2 (ROS 2 Autonomous Mobile Robot)', 'linorobot2', 'Modular open-source ROS 2 framework for building 2WD, 4WD, and Mecanum autonomous mobile robots with Gazebo, SLAM Toolbox, and Nav2.', 'Linorobot2 provides complete URDF kinematics, micro-ROS ESP32/Teensy firmware bridges, Gazebo simulation worlds, laser odometry/IMU fusion, SLAM Toolbox mapping, and pre-tuned Nav2 navigation launch files.', 'Gives builders and students a turnkey open-source AMR reference architecture bridging microcontrollers cleanly into ROS 2 Nav2.', '{"Supports 2WD differential drive, 4WD skid-steer, and Mecanum omnidirectional bases","Ready-to-run Gazebo simulation, SLAM Toolbox mapping, and Nav2 waypoint launch files","Companion micro-ROS hardware firmware configuration with robot_localization EKF","Dockerized and colcon-native setup across Ubuntu + Raspberry Pi / Jetson"}'::TEXT[],
+  'project'::public.resource_type_enum, 'mobile_robotics'::public.robotics_domain_enum, '{"simulation","learning_guides"}'::public.robotics_domain_enum[],
+  'https://github.com/linorobot/linorobot2', 'https://github.com/linorobot/linorobot2', 'linorobot', 'linorobot2',
+  'https://github.com/linorobot/linorobot2/blob/jazzy/README.md', NULL, '{"Python","Shell","Dockerfile","CMake"}'::TEXT[], '{"ROS 2","Nav2","SLAM Toolbox","micro-ROS"}'::TEXT[], '{"ROS 2 Humble/Jazzy","Gazebo","robot_localization","slam_toolbox"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"2WD, 4WD, and Mecanum DIY autonomous mobile robots"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Raspberry Pi 4/5 or Jetson Nano/Orin, Teensy/ESP32 MCU, 2D LiDAR + IMU"}'::TEXT[], 'Follow the Jazzy/Humble installer scripts in linorobot/linorobot2 README to set ROBOT_TYPE and launch Gazebo or hardware bringup.', 'beginner'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', 'https://github.com/linorobot/linorobot2/blob/jazzy/LICENSE',
+  'verified_osi'::public.license_verification_enum, NULL,
+  1122, 251, 55,
+  '2026-12-12T10:47:11Z', 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'linorobot2' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'linorobot2' AND c.slug = 'tutorials' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'linorobot2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'amr' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'nav2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'slam-toolbox' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'micro-ros' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'linorobot2' AND t.slug = 'diy-robot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_notes, repository_stars, repository_forks,
+  repository_open_issues, latest_repository_update, maintenance_status, metadata_checked_at,
+  last_verified_at, publication_status, featured
+) VALUES (
+  'LeRobot PushT Benchmark Dataset', 'lerobot-pusht', 'Canonical Hugging Face Parquet + video manipulation benchmark dataset (lerobot/pusht) for diffusion and ACT robot policy benchmarking.', 'Hosted natively on the Hugging Face Hub in standardized LeRobot v2/Parquet + MP4 format, lerobot/pusht captures 2D planar pushing trajectories with RGB observation streams, proprioceptive states, and continuous action trajectories.', 'Provides a compact, standardized benchmark dataset for validating visuomotor diffusion policies, ACT policies, and data-loader throughput in minutes.', '{"Standardized Hugging Face Hub dataset schema combining Parquet state tables and MP4 video frames","Direct streaming or one-line download via LeRobotDataset(\"lerobot/pusht\")","Reproducible Diffusion Policy & ACT training benchmark baseline","Permissive MIT license verified on dataset card"}'::TEXT[],
+  'dataset'::public.resource_type_enum, 'datasets_research'::public.robotics_domain_enum, '{"ai_perception","manipulators"}'::public.robotics_domain_enum[],
+  'https://huggingface.co/datasets/lerobot/pusht', NULL, NULL, NULL,
+  'https://huggingface.co/datasets/lerobot/pusht', NULL, '{"Python"}'::TEXT[], '{"LeRobot","Hugging Face Datasets","PyTorch"}'::TEXT[], '{"lerobot","datasets","torch"}'::TEXT[],
+  '{}'::TEXT[], '{"gym-pusht","MuJoCo"}'::TEXT[], '{"Visuomotor planar manipulation benchmarks"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"Standard PC; optional single GPU (8+ GB VRAM) for training diffusion policy baselines"}'::TEXT[], 'Load directly in Python via LeRobotDataset("lerobot/pusht") from huggingface/lerobot.', 'beginner'::public.difficulty_level_enum,
+  'MIT License', 'MIT', 'https://huggingface.co/datasets/lerobot/pusht',
+  'verified_osi'::public.license_verification_enum, 'MIT license declared explicitly on Hugging Face Dataset Card metadata (license:mit).',
+  NULL, NULL, NULL,
+  NULL, 'active'::public.maintenance_status_enum,
+  '2026-12-24T17:00:00Z', '2026-12-24T17:00:00Z', 'published'::public.publication_status_enum, FALSE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'lerobot-pusht' AND c.slug = 'datasets' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'lerobot-pusht' AND c.slug = 'ai-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'lerobot-pusht' AND c.slug = 'research' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'huggingface-dataset' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'lerobot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'diffusion-policy' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'parquet' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'manipulation' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'lerobot-pusht' AND t.slug = 'benchmark' ON CONFLICT DO NOTHING;
 
 -- Curated Collections
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('essential-ros2-autonomy-stack', 'Essential ROS 2 Autonomy Stack', 'Production middleware, navigation, manipulation, SLAM, and real-time control packages.', 'Building a modern autonomous robot in ROS 2 requires coordinating deterministic hardware interfaces, localization, path planning, and fault-tolerant task execution. This collection brings together the verified foundational repositories that power production ground robots and mobile manipulators.', 'Robotics software engineers and graduate researchers deploying ROS 2 Humble/Jazzy systems.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
@@ -2293,8 +2590,10 @@ INSERT INTO public.collection_resources (collection_id, resource_id, position, c
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 1, 'High-precision contact dynamics widely used in legged locomotion and RL.' FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'mujoco' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 2, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'webots' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 3, 'Note: core repo is Apache-2.0 while Omniverse/Kit runtime carries NVIDIA license terms.' FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'nvidia-isaac-sim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'cosys-airsim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'drake' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'isaac-lab' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'genesis-world' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 6, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'cosys-airsim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 7, NULL FROM public.collections c, public.resources r WHERE c.slug = 'best-open-source-robotics-simulators' AND r.slug = 'drake' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('open-source-uav-software-stack', 'Open-Source UAV & Aerial Autonomy Stack', 'Flight controllers, MAVLink SDKs, ROS bridges, trajectory planners, and aerial datasets.', 'Aerial autonomy spans real-time attitude stabilization on microcontrollers, offboard companion-computer mission logic, visual-inertial state estimation, and agile obstacle avoidance. These verified tools form the backbone of open-source multirotor, fixed-wing, and VTOL development.', 'UAV engineers, flight control developers, and aerial autonomy researchers.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 0, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-uav-software-stack' AND r.slug = 'px4-autopilot' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 1, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-uav-software-stack' AND r.slug = 'ardupilot' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
@@ -2323,16 +2622,20 @@ INSERT INTO public.collection_resources (collection_id, resource_id, position, c
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('open-source-manipulation-and-robot-ai', 'Open-Source Robotic Arms & Embodied AI', 'Affordable open-hardware manipulators, kinematics, and transformer-based robot policies.', 'Open-source 3D-printed arms combined with standardized imitation-learning frameworks and large multi-embodiment datasets have dramatically lowered the barrier to manipulation research. Explore hardware plans, control stacks, and foundation policy codebases.', 'Manipulation researchers, embodied AI developers, and makers.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 0, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'so-arm100' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 1, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'lerobot' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 2, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'moveit-2' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 3, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'octo-robot-policy' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'open-x-embodiment' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 2, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'openvla' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 3, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'openpi' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'octo-robot-policy' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'moveit-2' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 6, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'open-x-embodiment' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 7, NULL FROM public.collections c, public.resources r WHERE c.slug = 'open-source-manipulation-and-robot-ai' AND r.slug = 'lerobot-pusht' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('beginner-robotics-engineering-starter-kit', 'Beginner Robotics Engineering Starter Kit', 'Structured manuals, accessible simulators, and well-documented starter platforms.', 'Starting in robotics can feel overwhelming when tutorials mix outdated ROS 1 code with unverified hardware instructions. Every resource in this starter collection is actively maintained, cleanly documented, and suitable for building a solid engineering foundation.', 'Students, self-learners, and software engineers transitioning into robotics.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 0, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'ros2-documentation' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 1, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'articulated-robotics' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 2, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'modern-robotics-textbook' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 3, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'turtlebot-4' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'gazebo-sim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
-INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'nasa-jpl-open-source-rover' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'linorobot2' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'gazebo-sim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 6, NULL FROM public.collections c, public.resources r WHERE c.slug = 'beginner-robotics-engineering-starter-kit' AND r.slug = 'nasa-jpl-open-source-rover' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 
 -- Learning Paths
 INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('getting-started-with-ros2', 'Getting Started with ROS 2', 'Master nodes, topics, services, actions, DDS middleware, URDF robot modeling, and tf2 coordinate transforms using modern ROS 2 Jazzy/Humble conventions.', 'Students, C++/Python software engineers entering robotics', 'beginner'::public.difficulty_level_enum, 18, '{"Structure modular ROS 2 workspaces using colcon and ament_cmake/ament_python","Design coordinate frames compliant with REP-103 and REP-105","Author URDF/Xacro robot models and inspect transforms with tf2","Interface real sensors and differential-drive actuators cleanly"}'::TEXT[], TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;

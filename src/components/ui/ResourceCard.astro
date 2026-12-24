@@ -1,4 +1,5 @@
 ---
+import { getHubId } from '../../lib/hub';
 import {
   DOMAIN_LABELS,
   RESOURCE_TYPE_LABELS,
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { resource, curatorNote } = Astro.props;
+const hubId = getHubId(resource);
 const topPills = [
   ...resource.programming_languages.slice(0, 1),
   ...resource.frameworks.slice(0, 1),
@@ -43,7 +45,9 @@ const topPills = [
       )}
     </div>
 
-    <h3 class="mt-3 text-base font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors">
+    <p class="mt-3 truncate font-mono text-[11px] font-semibold text-blue-700">{hubId}</p>
+
+    <h3 class="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors">
       <a href={`/resources/${resource.slug}`} class="focus:outline-none">
         {resource.title}
       </a>

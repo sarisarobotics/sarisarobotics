@@ -20,8 +20,14 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await page.getByRole('tab', { name: 'AMR Rover' }).click();
     await expect(page.getByText(/Nav2 · SLAM Toolbox/)).toBeVisible();
 
+    // Interactive Hugging-Face-style Robotics Hub Registry Switcher tabs
+    await page.getByRole('tab', { name: /Models & VLA/i }).click();
+    await expect(page.getByRole('link', { name: /openvla\/openvla/i })).toBeVisible();
+    await page.getByRole('tab', { name: /Simulators/i }).click();
+    await expect(page.getByRole('link', { name: /Genesis-Embodied-AI\/genesis-world/i })).toBeVisible();
+
     await page.getByPlaceholder('Search robotics projects, tools, frameworks, simulators...').fill('Nav2');
-    await page.getByRole('button', { name: 'Search Ecosystem' }).click();
+    await page.getByRole('button', { name: 'Search Hub' }).click();
     await expect(page).toHaveURL(/\/explore\/?\?q=Nav2/);
     await expect(page.getByRole('link', { name: /Nav2 \(ROS 2 Navigation Framework\)/i })).toBeVisible();
     expect(errors).toEqual([]);
@@ -105,9 +111,12 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       '/account',
       '/discover',
       '/compare',
+      '/workbench',
       '/about',
       '/docs',
       '/contact',
+      '/hub-index.json',
+      '/llms.txt',
       '/robots.txt',
       '/sitemap-index.xml',
       '/favicon.ico'
@@ -136,5 +145,20 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();
     await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
+  });
+
+  test('workbench calculators, About founder credit, and Hub YAML card work cleanly', async ({ page }) => {
+    await page.goto('/about', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: 'Sarisa Sai Dinesh' })).toBeVisible();
+
+    await page.goto('/workbench', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /SARISA Robotics Workbench/i })).toBeVisible();
+    await page.getByRole('tab', { name: /URDF Inertia Tensor/i }).click();
+    await expect(page.locator('pre').filter({ hasText: '<inertial>' })).toBeVisible();
+
+    await page.goto('/resources/openvla', { waitUntil: 'networkidle' });
+    await expect(page.getByText('openvla/openvla').first()).toBeVisible();
+    await page.getByRole('tab', { name: 'YAML Card' }).click();
+    await expect(page.getByText(/hub_id: "openvla\/openvla"/)).toBeVisible();
   });
 });

@@ -3855,7 +3855,7 @@
     "license_name": null,
     "license_url": null,
     "license_verification_status": "unverified_no_license",
-    "license_notes": "No license specified \u2014 not verified as open source. No top-level LICENSE file exists in pixhawk/Hardware; check Dronecode Pixhawk standard licensing before commercial reproduction.",
+    "license_notes": "No license specified — not verified as open source. No top-level LICENSE file exists in pixhawk/Hardware; check Dronecode Pixhawk standard licensing before commercial reproduction.",
     "repository_stars": 1425,
     "repository_forks": 933,
     "repository_open_issues": 44,
@@ -4696,5 +4696,643 @@
     "maintenance_status": "active",
     "metadata_checked_at": "2026-12-23T18:35:00Z",
     "last_verified_at": "2026-12-23T18:35:00Z"
+  },
+  {
+    "id": "res-openvla",
+    "title": "OpenVLA (Vision-Language-Action Model)",
+    "slug": "openvla",
+    "short_description": "7B open-source Vision-Language-Action model trained on Open X-Embodiment trajectories for generalizable multi-embodiment robot manipulation.",
+    "full_description": "OpenVLA pairs SigLIP and DINOv2 visual encoders with a Llama 2 7B language backbone fine-tuned on 970k real-robot manipulation episodes from Open X-Embodiment. Open weights and Hugging Face Transformers checkpoints (openvla/openvla-7b) support LoRA parameter-efficient fine-tuning on custom robot hardware.",
+    "what_it_does": "Maps camera RGB observations and natural-language manipulation instructions directly to 7-DoF continuous end-effector delta actions.",
+    "main_features": [
+      "Open-weight 7B Vision-Language-Action model hosted on Hugging Face Hub (openvla/openvla-7b)",
+      "4-bit quantized inference and LoRA/QLoRA fine-tuning recipes via PyTorch and PEFT",
+      "Trained across 970,000 trajectories from the Open X-Embodiment dataset",
+      "Built-in evaluation bridges for WidowX, Franka, and BridgeData V2 setups"
+    ],
+    "resource_type": "research_paper",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "manipulators",
+      "datasets_research"
+    ],
+    "categories": [
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "vla",
+      "vision-language-action",
+      "huggingface",
+      "manipulation",
+      "pytorch",
+      "open-x-embodiment"
+    ],
+    "source_url": "https://openvla.github.io/",
+    "documentation_url": "https://huggingface.co/openvla/openvla-7b",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Open X-Embodiment"
+    ],
+    "dependencies": [
+      "Python 3.10+",
+      "PyTorch",
+      "transformers",
+      "timm",
+      "flash-attn"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Franka Emika",
+      "WidowX 250",
+      "Multi-embodiment robot arms"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA GPU (16+ GB VRAM for BF16/4-bit inference; A100/H100 for LoRA training)"
+    ],
+    "installation_notes": "Install Python package via git clone + pip install -e . and load openvla/openvla-7b via Hugging Face AutoModelForVision2Seq.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/openvla/openvla",
+    "github_owner": "openvla",
+    "github_repo": "openvla",
+    "programming_languages": [
+      "Python",
+      "Makefile"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/openvla/openvla/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 7443,
+    "repository_forks": 892,
+    "repository_open_issues": 124,
+    "latest_repository_update": "2025-03-23T23:41:01Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-openpi",
+    "title": "openpi (π₀ & π₀.₅ Robotics VLA)",
+    "slug": "openpi",
+    "short_description": "Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching π₀, π₀-FAST, and π₀.₅ models.",
+    "full_description": "openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (π₀, π₀.₅) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.",
+    "what_it_does": "Runs high-frequency chunked action generation from multi-camera images, robot proprioception states, and task prompts.",
+    "main_features": [
+      "Open-weight π₀, π₀-FAST, and π₀.₅ flow-matching and autoregressive VLA policies",
+      "Inference WebSocket server decoupling GPU policy execution from real-time robot loops",
+      "Out-of-the-box fine-tuning pipelines compatible with LeRobot dataset schemas",
+      "Dockerfile workflows and PyTorch / JAX checkpoint conversion"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "ai_perception",
+    "secondary_domains": [
+      "manipulators",
+      "datasets_research"
+    ],
+    "categories": [
+      "ai-robotics",
+      "research",
+      "software"
+    ],
+    "tags": [
+      "vla",
+      "pi0",
+      "flow-matching",
+      "manipulation",
+      "lerobot",
+      "physical-ai"
+    ],
+    "source_url": "https://github.com/Physical-Intelligence/openpi",
+    "documentation_url": "https://github.com/Physical-Intelligence/openpi/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "JAX",
+      "PyTorch",
+      "LeRobot"
+    ],
+    "dependencies": [
+      "Python 3.11+",
+      "uv",
+      "JAX / PyTorch",
+      "Docker"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo",
+      "Libero"
+    ],
+    "supported_platforms": [
+      "ALOHA bimanual arms",
+      "UR5e",
+      "DROID Franka setups"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "NVIDIA RTX 4090+ (8+ GB VRAM inference) or A100/H100 for LoRA/full fine-tuning"
+    ],
+    "installation_notes": "Clone with submodules (git clone --recurse-submodules) and sync environment with uv as documented in README.md.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/Physical-Intelligence/openpi",
+    "github_owner": "Physical-Intelligence",
+    "github_repo": "openpi",
+    "programming_languages": [
+      "Python",
+      "Shell",
+      "Dockerfile"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/Physical-Intelligence/openpi/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 15094,
+    "repository_forks": 2718,
+    "repository_open_issues": 396,
+    "latest_repository_update": "2026-08-24T16:27:13Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-isaac-lab",
+    "title": "NVIDIA Isaac Lab",
+    "slug": "isaac-lab",
+    "short_description": "GPU-accelerated unified robot learning framework built on Isaac Sim for parallel reinforcement learning, locomotion, and manipulation.",
+    "full_description": "Isaac Lab provides modular actuator models, vectorized GPU physics environments, domain randomization, and RL library integrations (rsl_rl, skrl, rl_games, Stable-Baselines3) to simulate thousands of quadruped, humanoid, and manipulator instances in parallel.",
+    "what_it_does": "Accelerates sim-to-real RL and imitation learning policy training using GPU tensorized physics and photorealistic camera sensors.",
+    "main_features": [
+      "Massively parallel GPU environment vectorization over NVIDIA Isaac Sim PhysX",
+      "Unified wrappers for rsl_rl, skrl, rl_games, Robomimic, and Stable-Baselines3",
+      "Ready-to-train locomotion and dexterous hand manipulation benchmarks",
+      "ROS 2 & USD asset pipeline integration"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "ai_perception",
+      "humanoids",
+      "manipulators"
+    ],
+    "categories": [
+      "simulators",
+      "ai-robotics",
+      "software"
+    ],
+    "tags": [
+      "isaac-lab",
+      "reinforcement-learning",
+      "sim-to-real",
+      "gpu-physics",
+      "humanoids",
+      "quadrupeds"
+    ],
+    "source_url": "https://isaac-sim.github.io/IsaacLab",
+    "documentation_url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+    "demo_url": null,
+    "frameworks": [
+      "PyTorch",
+      "NVIDIA Isaac Sim",
+      "rsl_rl",
+      "ROS 2"
+    ],
+    "dependencies": [
+      "NVIDIA Isaac Sim",
+      "Python 3.10/3.11",
+      "PyTorch",
+      "CUDA"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "NVIDIA Isaac Sim"
+    ],
+    "supported_platforms": [
+      "Quadrupeds",
+      "Humanoids",
+      "Multi-fingered hands",
+      "Mobile manipulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "NVIDIA RTX GPU (8+ GB VRAM minimum; RTX 4080/4090 or L40S recommended)"
+    ],
+    "installation_notes": "Install alongside Isaac Sim via pip (pip install isaacsim) or container workflow per official Isaac Lab docs.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/isaac-sim/IsaacLab",
+    "github_owner": "isaac-sim",
+    "github_repo": "IsaacLab",
+    "programming_languages": [
+      "Python",
+      "Jupyter Notebook",
+      "Jinja",
+      "Shell"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause (with Isaac Sim / Omniverse runtime dependencies)",
+    "license_url": "https://github.com/isaac-sim/IsaacLab/blob/main/LICENSE",
+    "license_verification_status": "verified_non_commercial_or_custom",
+    "license_notes": "Core Isaac Lab source is BSD-3-Clause with additional Apache-2.0 / proprietary notices covering bundled NVIDIA Isaac Sim extensions.",
+    "repository_stars": 8955,
+    "repository_forks": 4083,
+    "repository_open_issues": 256,
+    "latest_repository_update": "2026-12-24T05:07:48Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-genesis-world",
+    "title": "Genesis Physics & Robotics Platform",
+    "slug": "genesis-world",
+    "short_description": "Python-first generative and GPU-accelerated multi-physics simulation platform for robotics, soft bodies, and embodied AI learning.",
+    "full_description": "Genesis combines rigid-body, MPM elastoplastic, SPH fluid, and FEM solvers inside a pure-Python Taichi/GPU engine built for extreme simulation throughput, differentiable physics research, and automated scene creation.",
+    "what_it_does": "Simulates articulated rigid robots alongside deformable objects and liquids at high throughput purely through pip-installable Python APIs.",
+    "main_features": [
+      "Unified rigid-body, MPM deformable, SPH fluid, and cloth multi-physics engine",
+      "GPU-accelerated batched parallel environments directly accessible from Python",
+      "Built-in raytraced / rasterized headless camera rendering for visual policies",
+      "URDF, MJCF, and GLTF mesh import pipelines"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "simulation",
+    "secondary_domains": [
+      "ai_perception",
+      "manipulators"
+    ],
+    "categories": [
+      "simulators",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "genesis",
+      "physics-engine",
+      "embodied-ai",
+      "sim-to-real",
+      "python",
+      "urdf"
+    ],
+    "source_url": "https://genesis-world.readthedocs.io",
+    "documentation_url": "https://genesis-world.readthedocs.io/en/latest/",
+    "demo_url": null,
+    "frameworks": [
+      "Genesis",
+      "PyTorch",
+      "Taichi"
+    ],
+    "dependencies": [
+      "Python 3.10+",
+      "PyTorch",
+      "taichi"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "Genesis"
+    ],
+    "supported_platforms": [
+      "Manipulators",
+      "Legged robots",
+      "Mobile robots",
+      "Drones"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "CUDA GPU recommended for parallel multi-env training; CPU/Metal supported for prototyping"
+    ],
+    "installation_notes": "Install directly via pip install genesis-world once PyTorch is installed.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+    "github_owner": "Genesis-Embodied-AI",
+    "github_repo": "genesis-world",
+    "programming_languages": [
+      "Python",
+      "GLSL",
+      "HTML"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 30530,
+    "repository_forks": 2990,
+    "repository_open_issues": 166,
+    "latest_repository_update": "2026-12-24T10:22:47Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-pinocchio",
+    "title": "Pinocchio (Rigid-Body Dynamics Library)",
+    "slug": "pinocchio",
+    "short_description": "Ultra-fast C++ and Python implementation of rigid-body dynamics algorithms and analytical derivatives for legged, humanoid, and arm control.",
+    "full_description": "Developed by Willow / Inria / LAAS-CNRS teams, Pinocchio implements Featherstone articulated-body forward kinematics, inverse dynamics (RNEA), mass-matrix computation (CRBA), impulse dynamics, and exact analytical gradients for whole-body MPC and trajectory optimization.",
+    "what_it_does": "Computes sub-microsecond kinematics, Jacobians, center-of-mass dynamics, and analytical derivatives directly from URDF models.",
+    "main_features": [
+      "URDF, SDF, and MJCF parser building analytical kinematic/dynamic trees in C++ and Python",
+      "Analytical first and second derivatives for nonlinear optimal control / MPC",
+      "Zero dynamic memory allocation options for hard real-time 1 kHz control loops",
+      "Native CMake, conda-forge, and ROS 2 package distribution"
+    ],
+    "resource_type": "library",
+    "primary_domain": "manipulators",
+    "secondary_domains": [
+      "humanoids",
+      "industrial_robotics",
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "research"
+    ],
+    "tags": [
+      "dynamics",
+      "kinematics",
+      "mpc",
+      "urdf",
+      "humanoids",
+      "cpp",
+      "control"
+    ],
+    "source_url": "http://stack-of-tasks.github.io/pinocchio/",
+    "documentation_url": "https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/",
+    "demo_url": null,
+    "frameworks": [
+      "Pinocchio",
+      "ROS 2",
+      "CasADi",
+      "Crocoddyl"
+    ],
+    "dependencies": [
+      "Eigen3",
+      "Boost",
+      "urdfdom",
+      "CMake"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy",
+      "Rolling"
+    ],
+    "simulators": [
+      "MuJoCo",
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Humanoids",
+      "Quadrupeds",
+      "6-DOF/7-DOF manipulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard x86_64 or ARM64 CPU; runs on real-time Linux RT_PREEMPT control PCs"
+    ],
+    "installation_notes": "Install via apt (ros-$ROS_DISTRO-pinocchio), conda install -c conda-forge pinocchio, or pip install pin.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/stack-of-tasks/pinocchio",
+    "github_owner": "stack-of-tasks",
+    "github_repo": "pinocchio",
+    "programming_languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "C"
+    ],
+    "license_spdx": "BSD-2-Clause",
+    "license_name": "BSD 2-Clause \"Simplified\" License",
+    "license_url": "https://github.com/stack-of-tasks/pinocchio/blob/devel/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 3947,
+    "repository_forks": 611,
+    "repository_open_issues": 135,
+    "latest_repository_update": "2026-12-23T09:44:35Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-linorobot2",
+    "title": "Linorobot2 (ROS 2 Autonomous Mobile Robot)",
+    "slug": "linorobot2",
+    "short_description": "Modular open-source ROS 2 framework for building 2WD, 4WD, and Mecanum autonomous mobile robots with Gazebo, SLAM Toolbox, and Nav2.",
+    "full_description": "Linorobot2 provides complete URDF kinematics, micro-ROS ESP32/Teensy firmware bridges, Gazebo simulation worlds, laser odometry/IMU fusion, SLAM Toolbox mapping, and pre-tuned Nav2 navigation launch files.",
+    "what_it_does": "Gives builders and students a turnkey open-source AMR reference architecture bridging microcontrollers cleanly into ROS 2 Nav2.",
+    "main_features": [
+      "Supports 2WD differential drive, 4WD skid-steer, and Mecanum omnidirectional bases",
+      "Ready-to-run Gazebo simulation, SLAM Toolbox mapping, and Nav2 waypoint launch files",
+      "Companion micro-ROS hardware firmware configuration with robot_localization EKF",
+      "Dockerized and colcon-native setup across Ubuntu + Raspberry Pi / Jetson"
+    ],
+    "resource_type": "project",
+    "primary_domain": "mobile_robotics",
+    "secondary_domains": [
+      "simulation",
+      "learning_guides"
+    ],
+    "categories": [
+      "projects",
+      "tutorials"
+    ],
+    "tags": [
+      "linorobot2",
+      "ros2",
+      "amr",
+      "nav2",
+      "slam-toolbox",
+      "micro-ros",
+      "diy-robot"
+    ],
+    "source_url": "https://github.com/linorobot/linorobot2",
+    "documentation_url": "https://github.com/linorobot/linorobot2/blob/jazzy/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "SLAM Toolbox",
+      "micro-ROS"
+    ],
+    "dependencies": [
+      "ROS 2 Humble/Jazzy",
+      "Gazebo",
+      "robot_localization",
+      "slam_toolbox"
+    ],
+    "supported_ros_distributions": [
+      "Humble",
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "2WD, 4WD, and Mecanum DIY autonomous mobile robots"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Raspberry Pi 4/5 or Jetson Nano/Orin, Teensy/ESP32 MCU, 2D LiDAR + IMU"
+    ],
+    "installation_notes": "Follow the Jazzy/Humble installer scripts in linorobot/linorobot2 README to set ROBOT_TYPE and launch Gazebo or hardware bringup.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": true,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": "https://github.com/linorobot/linorobot2",
+    "github_owner": "linorobot",
+    "github_repo": "linorobot2",
+    "programming_languages": [
+      "Python",
+      "Shell",
+      "Dockerfile",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/linorobot/linorobot2/blob/jazzy/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_notes": null,
+    "repository_stars": 1122,
+    "repository_forks": 251,
+    "repository_open_issues": 55,
+    "latest_repository_update": "2026-12-12T10:47:11Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "id": "res-lerobot-pusht",
+    "title": "LeRobot PushT Benchmark Dataset",
+    "slug": "lerobot-pusht",
+    "short_description": "Canonical Hugging Face Parquet + video manipulation benchmark dataset (lerobot/pusht) for diffusion and ACT robot policy benchmarking.",
+    "full_description": "Hosted natively on the Hugging Face Hub in standardized LeRobot v2/Parquet + MP4 format, lerobot/pusht captures 2D planar pushing trajectories with RGB observation streams, proprioceptive states, and continuous action trajectories.",
+    "what_it_does": "Provides a compact, standardized benchmark dataset for validating visuomotor diffusion policies, ACT policies, and data-loader throughput in minutes.",
+    "main_features": [
+      "Standardized Hugging Face Hub dataset schema combining Parquet state tables and MP4 video frames",
+      "Direct streaming or one-line download via LeRobotDataset(\"lerobot/pusht\")",
+      "Reproducible Diffusion Policy & ACT training benchmark baseline",
+      "Permissive MIT license verified on dataset card"
+    ],
+    "resource_type": "dataset",
+    "primary_domain": "datasets_research",
+    "secondary_domains": [
+      "ai_perception",
+      "manipulators"
+    ],
+    "categories": [
+      "datasets",
+      "ai-robotics",
+      "research"
+    ],
+    "tags": [
+      "huggingface-dataset",
+      "lerobot",
+      "diffusion-policy",
+      "parquet",
+      "manipulation",
+      "benchmark"
+    ],
+    "source_url": "https://huggingface.co/datasets/lerobot/pusht",
+    "documentation_url": "https://huggingface.co/datasets/lerobot/pusht",
+    "demo_url": null,
+    "frameworks": [
+      "LeRobot",
+      "Hugging Face Datasets",
+      "PyTorch"
+    ],
+    "dependencies": [
+      "lerobot",
+      "datasets",
+      "torch"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "gym-pusht",
+      "MuJoCo"
+    ],
+    "supported_platforms": [
+      "Visuomotor planar manipulation benchmarks"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_requirements": [
+      "Standard PC; optional single GPU (8+ GB VRAM) for training diffusion policy baselines"
+    ],
+    "installation_notes": "Load directly in Python via LeRobotDataset(\"lerobot/pusht\") from huggingface/lerobot.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-24T17:00:00Z",
+    "updated_at": "2026-12-24T17:00:00Z",
+    "github_url": null,
+    "github_owner": null,
+    "github_repo": null,
+    "programming_languages": [
+      "Python"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://huggingface.co/datasets/lerobot/pusht",
+    "license_verification_status": "verified_osi",
+    "license_notes": "MIT license declared explicitly on Hugging Face Dataset Card metadata (license:mit).",
+    "repository_stars": null,
+    "repository_forks": null,
+    "repository_open_issues": null,
+    "latest_repository_update": null,
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-24T17:00:00Z",
+    "last_verified_at": "2026-12-24T17:00:00Z"
   }
 ]

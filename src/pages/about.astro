@@ -1,40 +1,139 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedResources } from '../services/catalog';
+import { getCollections, getEngineeringGuides, getLearningPaths, getPublishedResources } from '../services/catalog';
 
-const resources = await getPublishedResources();
+const [resources, collections, guides, paths] = await Promise.all([
+  getPublishedResources(),
+  getCollections(),
+  getEngineeringGuides(),
+  getLearningPaths()
+]);
+
 const osiCount = resources.filter((r) => r.license_verification_status === 'verified_osi').length;
 const customCount = resources.filter((r) => r.license_verification_status === 'verified_non_commercial_or_custom').length;
 const unverifiedCount = resources.filter((r) => r.license_verification_status === 'unverified_no_license').length;
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About SARISA Robotics',
+  url: 'https://sarisarobotics.pages.dev/about',
+  description:
+    'SARISA Robotics — The Open Robotics Engineering Hub founded by Sarisa Sai Dinesh, combining verified Hugging-Face-style Robotics Cards, Jellykit-grade tool organization, and GetIntoRobotics-style structured learning tracks.',
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'SARISA Robotics',
+    url: 'https://sarisarobotics.pages.dev',
+    sameAs: ['https://github.com/sarisarobotics'],
+    founder: {
+      '@type': 'Person',
+      name: 'Sarisa Sai Dinesh'
+    }
+  }
+};
 ---
 
 <BaseLayout
-  title="About SARISA Robotics"
-  description="Mission, engineering verification methodology, license rigor, and platform roadmap for SARISA Robotics."
+  title="About SARISA Robotics — Founded by Sarisa Sai Dinesh"
+  description="Founded by Sarisa Sai Dinesh: learn how SARISA Robotics organizes open robotics models, packages, simulators, datasets, and learning paths with verified licensing."
   canonicalPath="/about"
+  jsonLd={aboutJsonLd}
 >
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">Platform Mission</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+  <section class="border-b border-slate-800 bg-navy-950 text-white sr-grid-bg">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="sr-eyebrow inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-500/10 px-3 py-1 text-blue-300">
+        Platform Architecture &amp; Attribution
+      </p>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
         About SARISA Robotics
       </h1>
-      <p class="mt-3 text-lg text-slate-600">
-        Discover. Learn. Build. — Making robotics engineering knowledge and verified open-source technology accessible to students, engineers, researchers, and makers worldwide.
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-300">
+        <strong class="text-white">Discover. Learn. Build.</strong> Built and curated by <strong class="text-white">Sarisa Sai Dinesh</strong> to give robotics engineers, researchers, and students a unified open robotics hub with structured technical cards, browser-local tools, and verified learning tracks.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-      <h2 class="text-xl font-bold text-navy-900">Why Another Robotics Resource Platform?</h2>
-      <p class="text-sm leading-relaxed text-slate-700">
-        Robotics engineers spend excessive time hunting across scattered GitHub repositories, outdated ROS 1 wiki pages, undocumented academic papers, and conflicting hardware forums. SARISA Robotics replaces unverified link dumps with structured technical profiles that clearly document ROS distribution compatibility, simulator support, hardware requirements, dependencies, and actual software licenses.
-      </p>
+  <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+    <!-- Founder & Lead Architect Attribution -->
+    <div class="sr-card border-blue-200 bg-gradient-to-br from-white to-slate-50 p-6 sm:p-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-xs font-semibold text-blue-800">
+            Founder &amp; Platform Architect
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-navy-950">
+            Sarisa Sai Dinesh
+          </h2>
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-700">
+            SARISA Robotics was created by <strong>Sarisa Sai Dinesh</strong> to eliminate scattered GitHub bookmarks, stale ROS 1 tutorials, and ambiguous licensing across the robotics ecosystem. Every resource in this platform is indexed with real upstream repository provenance, compatibility matrices, and explicit open-source verification.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-3 text-xs font-semibold">
+            <a
+              href="https://github.com/sarisarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg bg-navy-950 px-3.5 py-2 font-mono text-white hover:bg-navy-800 transition-colors"
+            >
+              github.com/sarisarobotics &rarr;
+            </a>
+            <a
+              href="/submit"
+              class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-navy-950 hover:border-blue-500 transition-colors"
+            >
+              Contribute a Resource
+            </a>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-3 shrink-0 sm:w-64">
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+            <dt class="font-mono text-[10px] uppercase text-slate-500">Hub Entries</dt>
+            <dd class="mt-1 font-mono text-xl font-bold text-navy-950">{resources.length}</dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+            <dt class="font-mono text-[10px] uppercase text-slate-500">Stacks</dt>
+            <dd class="mt-1 font-mono text-xl font-bold text-navy-950">{collections.length}</dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+            <dt class="font-mono text-[10px] uppercase text-slate-500">Tracks</dt>
+            <dd class="mt-1 font-mono text-xl font-bold text-navy-950">{paths.length}</dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+            <dt class="font-mono text-[10px] uppercase text-slate-500">Guides</dt>
+            <dd class="mt-1 font-mono text-xl font-bold text-navy-950">{guides.length}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
 
-    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-      <h2 class="text-xl font-bold text-navy-900">Verification &amp; License Rigor</h2>
+    <!-- Three Design Pillars: Hugging Face Hub + Jellykit Organization + GetIntoRobotics Learning -->
+    <div class="grid gap-5 md:grid-cols-3">
+      <div class="sr-card p-6 space-y-2.5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600">01 · Robotics Hub</p>
+        <h3 class="text-base font-bold text-navy-950">Hugging-Face-Style Registries</h3>
+        <p class="text-sm leading-relaxed text-slate-600">
+          Every robot system, VLA policy, ROS 2 package, simulator, and dataset carries a canonical <code class="rounded bg-slate-100 px-1 font-mono text-xs">owner/repo</code> ID, copyable quick-use snippet, and machine-readable YAML card.
+        </p>
+      </div>
+      <div class="sr-card p-6 space-y-2.5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600">02 · Organized Utility</p>
+        <h3 class="text-base font-bold text-navy-950">Fast Directory &amp; Local Tools</h3>
+        <p class="text-sm leading-relaxed text-slate-600">
+          Inspired by clean engineering directories: instant <code class="rounded bg-slate-100 px-1 font-mono text-xs">⌘K</code> omni-search, structured category counts, and zero-upload client tools in the <a href="/workbench" class="text-blue-700 underline">Robotics Workbench</a>.
+        </p>
+      </div>
+      <div class="sr-card p-6 space-y-2.5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600">03 · Guided Learning</p>
+        <h3 class="text-base font-bold text-navy-950">Zero-Fluff Learning Tracks</h3>
+        <p class="text-sm leading-relaxed text-slate-600">
+          Clear topic roadmaps from math and simulation first (<a href="/learning-paths" class="text-blue-700 underline">Learning Paths</a>) to ROS 2 navigation, PX4 offboard autonomy, and vision-language-action policies.
+        </p>
+      </div>
+    </div>
+
+    <!-- Verification & License Rigor -->
+    <div class="sr-card p-6 space-y-4">
+      <h2 class="text-xl font-bold text-navy-950">Verification &amp; License Rigor</h2>
       <p class="text-sm leading-relaxed text-slate-700">
         A public GitHub repository is not automatically open source. Every resource tracked in SARISA Robotics has its upstream source and LICENSE file verified explicitly:
       </p>
@@ -55,6 +154,37 @@ const unverifiedCount = resources.filter((r) => r.license_verification_status ==
           <p class="mt-1 text-xs text-amber-900">Explicitly flagged when upstream repositories omit a top-level LICENSE file.</p>
         </li>
       </ul>
+    </div>
+
+    <!-- Common Engineering Questions FAQ -->
+    <div class="sr-card p-6 space-y-4">
+      <h2 class="text-xl font-bold text-navy-950">Common Platform &amp; Learning Questions</h2>
+      <div class="divide-y divide-slate-200 text-sm">
+        <details class="py-3 group" open>
+          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
+            How should a beginner start learning robotics cleanly without wasting months?
+          </summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Follow our 5-stage progression in <a href="/learning-paths" class="text-blue-700 underline">Learning Paths</a>: build linear algebra and Python/C++ Linux fundamentals first, test safely in a simulator (Gazebo or MuJoCo), reproduce one small open-source project (like TurtleBot 4 or Linorobot2), and only then buy sensors and flight hardware.
+          </p>
+        </details>
+        <details class="py-3 group">
+          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
+            Should I start with ROS 1 or ROS 2?
+          </summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Start with <strong>ROS 2 (Humble or Jazzy LTS)</strong>. ROS 1 Noetic has reached end-of-life and nearly every actively maintained simulator bridge, Nav2 planner, MoveIt 2 release, and PX4 XRCE-DDS pipeline now targets ROS 2.
+          </p>
+        </details>
+        <details class="py-3 group">
+          <summary class="cursor-pointer font-semibold text-navy-950 hover:text-blue-600">
+            Why does SARISA Robotics format entries as owner/repo Cards?
+          </summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            Like Hugging Face for ML/AI, preserving the exact upstream namespace alongside YAML metadata, ROS distro support, simulator compatibility, and SPDX audit status makes robotics packages, VLA models, datasets, and digital twins immediately comparable and reproducible.
+          </p>
+        </details>
+      </div>
     </div>
   </section>
 </BaseLayout>

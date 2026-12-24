@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ResourceCard from '../components/ui/ResourceCard.astro';
+import RoboticsHubExplorer from '../components/hub/RoboticsHubExplorer';
 import Robotics3DViewport from '../components/ui/Robotics3DViewport';
 import {
   computePlatformMetrics,
@@ -21,18 +21,6 @@ const [resources, categories, collections, guides, learningPaths] = await Promis
 ]);
 
 const metrics = computePlatformMetrics(resources, categories, collections, guides, learningPaths);
-
-const featuredProjects = resources
-  .filter((r) => r.resource_type === 'project' && r.featured)
-  .slice(0, 4);
-
-const popularFrameworks = resources
-  .filter((r) => (r.resource_type === 'framework' || r.resource_type === 'library') && r.featured)
-  .slice(0, 4);
-
-const simulationTools = resources
-  .filter((r) => r.resource_type === 'simulator' || r.slug === 'drake')
-  .slice(0, 4);
 
 const aerialResources = resources
   .filter(
@@ -61,13 +49,44 @@ const categoryVisuals: Record<string, { img: string; alt: string }> = {
   tutorials: { img: '/images/robotics/campus.jpg', alt: 'Robotics engineering learning campus render' }
 };
 
+const workbenchShortcuts = [
+  {
+    href: '/workbench?tool=quaternion',
+    badge: 'TF2 / REP-103',
+    title: 'Quaternion ↔ Euler RPY',
+    desc: 'Convert quaternions, angles & rotation matrices locally.'
+  },
+  {
+    href: '/workbench?tool=urdf',
+    badge: 'Gazebo / URDF',
+    title: 'URDF Inertia Tensor',
+    desc: 'Compute rigid-body inertia tensors & export XML.'
+  },
+  {
+    href: '/workbench?tool=bandwidth',
+    badge: 'rosbag2 / Link',
+    title: 'Sensor Bandwidth Sizing',
+    desc: 'Estimate camera & 3D LiDAR throughput + GB/min.'
+  },
+  {
+    href: '/workbench?tool=yaml',
+    badge: 'Hub Spec',
+    title: 'Robotics Card YAML',
+    desc: 'Author compliant Hugging-Face-style metadata cards.'
+  }
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'SARISA Robotics',
   url: 'https://sarisarobotics.pages.dev',
   description:
-    'The Open Robotics Engineering Ecosystem. Discover verified open-source robotics projects, software frameworks, simulators, perception libraries, UAV stacks, hardware, datasets, and technical guides.',
+    'The Open Robotics Engineering Hub founded by Sarisa Sai Dinesh. Discover verified open-source robotics projects, VLA & RL models, ROS 2 frameworks, simulators, perception libraries, UAV stacks, hardware, datasets, and technical guides.',
+  creator: {
+    '@type': 'Person',
+    name: 'Sarisa Sai Dinesh'
+  },
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://sarisarobotics.pages.dev/explore?q={search_term_string}',
@@ -77,12 +96,12 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="SARISA Robotics — Discover. Learn. Build."
-  description="The Open Robotics Engineering Ecosystem. Search verified open-source robotics projects, ROS 2 frameworks, simulators, UAV autonomy stacks, perception libraries, hardware, datasets, and engineering guides."
+  title="SARISA Robotics — The Open Robotics Engineering Hub"
+  description="Founded by Sarisa Sai Dinesh: the open-source robotics hub combining Hugging-Face-style Robotics Cards, organized engineering directories, browser tools, and structured learning paths."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <!-- 1. Hero & Interactive 3D Robotics Viewport -->
+  <!-- 1. Hero & Interactive 3D Robotics Kinematics Viewport -->
   <section class="relative overflow-hidden border-b border-slate-800 bg-navy-950 text-white sr-grid-bg">
     <div
       class="pointer-events-none absolute -top-32 right-0 h-[32rem] w-[32rem] rounded-full bg-blue-600/15 blur-3xl"
@@ -91,11 +110,11 @@ const jsonLd = {
 
     <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <!-- Left Column: Clear Positioning & Universal Search -->
+        <!-- Left Column: Hub Positioning & Universal Search -->
         <div class="lg:col-span-6">
           <p class="sr-eyebrow inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-500/10 px-3 py-1 text-blue-300">
             <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
-            The Open Robotics Engineering Ecosystem
+            The Open Robotics Hub · Founded by Sarisa Sai Dinesh
           </p>
 
           <h1 class="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
@@ -103,7 +122,7 @@ const jsonLd = {
           </h1>
 
           <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
-            A clear, verification-first directory of open-source robotics systems, ROS 2 software, physics simulators, UAV autonomy, hardware drivers, and hands-on engineering guides.
+            One organized hub for open-source robot models &amp; VLA policies, ROS 2 stacks, physics simulators, UAV autonomy, verified datasets, browser robotics utilities, and guided tracks.
           </p>
 
           <form action="/explore" method="get" role="search" class="mt-7">
@@ -135,12 +154,12 @@ const jsonLd = {
                 type="submit"
                 class="h-12 rounded-xl bg-blue-600 px-5 font-mono text-xs font-semibold uppercase tracking-wide text-white hover:bg-blue-500 transition-colors shrink-0 shadow-lg shadow-blue-950/40"
               >
-                Search Ecosystem
+                Search Hub
               </button>
             </div>
             <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span>Popular:</span>
-              {['ROS2 navigation', 'PX4 Gazebo', 'SLAM C++', 'robotic arm'].map((q) => (
+              {['ROS2 navigation', 'OpenVLA', 'PX4 Gazebo', 'Isaac Lab', 'robotic arm'].map((q) => (
                 <a
                   href={`/explore?q=${encodeURIComponent(q)}`}
                   class="rounded-md border border-slate-800 bg-navy-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-blue-500 hover:text-white transition-colors"
@@ -165,10 +184,10 @@ const jsonLd = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <dl class="grid grid-cols-2 divide-y divide-slate-200 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
         <div class="py-5 pr-4 sm:px-6 sm:pl-0">
-          <dt class="sr-eyebrow text-slate-500">Verified Catalogue</dt>
+          <dt class="sr-eyebrow text-slate-500">Verified Hub</dt>
           <dd class="mt-1.5 flex items-baseline gap-2">
             <span class="font-mono text-2xl font-bold text-navy-950">{metrics.totalResources}</span>
-            <span class="text-xs font-semibold text-slate-600">Curated Resources</span>
+            <span class="text-xs font-semibold text-slate-600">Curated Cards</span>
           </dd>
         </div>
         <div class="py-5 pl-4 sm:px-6">
@@ -198,56 +217,126 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 3. Visual Robotics Domains Showcase -->
-  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="sr-eyebrow text-blue-600">Directory Architecture</p>
-        <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
-          Explore Robotics Categories
-        </h2>
+  <!-- 3. Interactive Hugging Face-Style Robotics Hub Switcher (+ Client-Local Recently Inspected Bar) -->
+  <section class="border-b border-slate-200 bg-slate-50/70 py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <div id="sarisa-recent-bar" class="hidden rounded-xl border border-slate-200 bg-white px-4 py-3">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Recently Viewed:
+          </span>
+          <div id="sarisa-recent-links" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
-      <a href="/explore" class="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">
-        Browse full catalogue &rarr;
-      </a>
-    </div>
 
-    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {categories.map((cat) => {
-        const visual = categoryVisuals[cat.slug] || categoryVisuals.projects;
-        return (
-          <a href={`/${cat.slug}`} class="sr-card sr-3d-tilt group overflow-hidden flex flex-col justify-between">
-            <div class="relative h-36 w-full overflow-hidden bg-navy-900">
-              <img
-                src={visual.img}
-                alt={visual.alt}
-                loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2.5 right-3 rounded-md border border-white/15 bg-navy-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-xs">
-                {categoryCounts.get(cat.slug) ?? 0} verified
-              </span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
-                  {cat.name}
-                </h3>
-                <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">{cat.description}</p>
-              </div>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
-                Explore {cat.name}
-                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-              </span>
-            </div>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="sr-eyebrow text-blue-600">Open Robotics Hub</p>
+          <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+            Models, Robot Stacks, Packages &amp; Datasets
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/compare" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-navy-950 hover:border-blue-500">
+            Compare Stacks &rarr;
           </a>
-        );
-      })}
+          <a href="/discover" class="rounded-lg bg-navy-950 px-3.5 py-2 text-white hover:bg-navy-800">
+            Smart Discovery &rarr;
+          </a>
+        </div>
+      </div>
+
+      <RoboticsHubExplorer client:load resources={resources} />
     </div>
   </section>
 
-  <!-- 4. Aerial Robotics & UAS Signature Spotlight -->
+  <!-- 4. Visual Robotics Domains + Jellykit-Style Local Workbench Strip -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="sr-eyebrow text-blue-600">Directory Architecture</p>
+          <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+            Explore Robotics Categories
+          </h2>
+        </div>
+        <a href="/explore" class="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">
+          Browse full catalogue &rarr;
+        </a>
+      </div>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((cat) => {
+          const visual = categoryVisuals[cat.slug] || categoryVisuals.projects;
+          return (
+            <a href={`/${cat.slug}`} class="sr-card sr-3d-tilt group overflow-hidden flex flex-col justify-between">
+              <div class="relative h-36 w-full overflow-hidden bg-navy-900">
+                <img
+                  src={visual.img}
+                  alt={visual.alt}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2.5 right-3 rounded-md border border-white/15 bg-navy-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-xs">
+                  {categoryCounts.get(cat.slug) ?? 0} verified
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <h3 class="text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
+                    {cat.name}
+                  </h3>
+                  <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">{cat.description}</p>
+                </div>
+                <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+                  Explore {cat.name}
+                  <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Client-Side Robotics Engineering Workbench Strip -->
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="sr-eyebrow text-blue-600">Zero-Upload Browser Toolkit</p>
+          <h2 class="mt-1 text-xl font-bold tracking-tight text-navy-950 sm:text-2xl">
+            Robotics Engineering Workbench
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Fast local calculators running directly inside your browser — zero sign-ups, zero server uploads.
+          </p>
+        </div>
+        <a
+          href="/workbench"
+          class="rounded-xl bg-blue-600 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wide text-white hover:bg-blue-700 transition-colors"
+        >
+          Open All Tools &rarr;
+        </a>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {workbenchShortcuts.map((tool) => (
+          <a href={tool.href} class="sr-card p-4 group hover:border-blue-500">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-600">
+              {tool.badge}
+            </span>
+            <h3 class="mt-1 text-sm font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
+              {tool.title}
+            </h3>
+            <p class="mt-1 text-xs text-slate-600">{tool.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Aerial Robotics & UAS Signature Spotlight -->
   <section class="border-y border-slate-800 bg-navy-950 py-14 text-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -304,47 +393,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 5. Featured Projects & Core Software Stack -->
-  <section class="bg-white py-14">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
-      <div>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="sr-eyebrow text-blue-600">Complete Systems</p>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-950">Featured Open-Source Projects</h2>
-          </div>
-          <a href="/projects" class="text-sm font-semibold text-blue-600 hover:text-blue-800">
-            All projects &rarr;
-          </a>
-        </div>
-        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {featuredProjects.map((r) => (
-            <ResourceCard resource={r} />
-          ))}
-        </div>
-      </div>
-
-      <div class="border-t border-slate-200 pt-12">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="sr-eyebrow text-blue-600">Middleware &amp; Simulators</p>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-950">Core Frameworks &amp; Digital Twins</h2>
-          </div>
-          <div class="flex gap-4 text-sm font-semibold">
-            <a href="/software" class="text-blue-600 hover:text-blue-800">Software &rarr;</a>
-            <a href="/simulators" class="text-blue-600 hover:text-blue-800">Simulators &rarr;</a>
-          </div>
-        </div>
-        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {[...popularFrameworks.slice(0, 2), ...simulationTools.slice(0, 2)].map((r) => (
-            <ResourceCard resource={r} />
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Collections & Structured Learning Paths (Clean Visual Split) -->
+  <!-- 6. Collections, Structured Learning Tracks & Community Contribution -->
   <section class="border-t border-slate-200 bg-slate-50 py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -359,12 +408,12 @@ const jsonLd = {
           </div>
         </div>
         <div class="lg:col-span-7">
-          <p class="sr-eyebrow text-blue-600">Editorial Roadmaps</p>
+          <p class="sr-eyebrow text-blue-600">Structured Learning &amp; Stacks</p>
           <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
             Curated Collections &amp; Engineering Guides
           </h2>
           <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Jump straight into verified ROS 2 stacks, UAV autopilot toolchains, and practical engineering articles without sorting through unverified boilerplate.
+            Jump straight into verified ROS 2 stacks, VLA manipulation recipes, UAV autopilot toolchains, and clear progressive learning paths.
           </p>
 
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -424,7 +473,7 @@ const jsonLd = {
               Share a Verified Robotics Project
             </h2>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-              Submit repositories, datasets, hardware drivers, or guides to our moderated review queue. Every submission verifies source URLs and explicit licenses before publishing.
+              Submit repositories, VLA checkpoints, datasets, hardware drivers, or guides to our moderated review queue. Every submission verifies source URLs and explicit licenses before publishing.
             </p>
             <div class="mt-5 flex flex-wrap gap-3">
               <a
@@ -434,10 +483,10 @@ const jsonLd = {
                 Submit a Resource &rarr;
               </a>
               <a
-                href="/discover"
+                href="/about"
                 class="rounded-xl border border-slate-300 bg-slate-50 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wide text-navy-950 hover:bg-white transition-colors"
               >
-                Open Smart Discovery
+                About &amp; Verification
               </a>
             </div>
           </div>
@@ -446,3 +495,32 @@ const jsonLd = {
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    try {
+      const raw = localStorage.getItem('sarisa_recent_v1');
+      if (!raw) return;
+      const items = JSON.parse(raw);
+      if (!Array.isArray(items) || items.length === 0) return;
+
+      const bar = document.getElementById('sarisa-recent-bar');
+      const box = document.getElementById('sarisa-recent-links');
+      if (!bar || !box) return;
+
+      const esc = (s) =>
+        String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      box.innerHTML = items
+        .slice(0, 5)
+        .map(
+          (i) =>
+            `<a href="/resources/${esc(i.slug)}" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-navy-950 hover:border-blue-400 hover:text-blue-700 transition-colors">${esc(i.hubId || i.title)}</a>`
+        )
+        .join('');
+      bar.classList.remove('hidden');
+    } catch {
+      // Ignore storage errors
+    }
+  })();
+</script>

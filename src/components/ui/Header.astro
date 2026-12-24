@@ -20,6 +20,7 @@ const ecosystemMenuLinks = [
   { href: '/datasets', label: 'Datasets & Benchmarks', desc: 'EuRoC, KITTI, nuScenes & Open-X' },
   { href: '/research', label: 'Research & Papers', desc: 'Foundational kinematics & autonomy' },
   { href: '/collections', label: 'Curated Collections', desc: 'Hand-picked multi-layer stacks' },
+  { href: '/workbench', label: 'Robotics Workbench', desc: 'TF Quaternions, URDF & YAML tools' },
   { href: '/learning-paths', label: 'Learning Paths', desc: 'Structured ROS 2 & UAV tracks' },
   { href: '/discover', label: 'Smart Discovery', desc: 'Natural-language stack finder' },
   { href: '/compare', label: 'Compare Stacks', desc: 'Side-by-side matrix diff' },
@@ -226,7 +227,7 @@ function isActive(href: string): boolean {
     </div>
     <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
       <span class="text-slate-400 mr-1">Shortcuts:</span>
-      {['ROS2 navigation', 'PX4 Gazebo', 'ORB-SLAM3', 'MoveIt 2'].map((q) => (
+      {['ROS2 navigation', 'OpenVLA', 'PX4 Gazebo', 'MoveIt 2'].map((q) => (
         <a
           href={`/explore?q=${encodeURIComponent(q)}`}
           class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 hover:border-blue-400 hover:text-blue-700"
@@ -234,7 +235,14 @@ function isActive(href: string): boolean {
           {q}
         </a>
       ))}
+      <a
+        href="/workbench"
+        class="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-100"
+      >
+        Workbench Tools &rarr;
+      </a>
     </div>
+    <div id="header-search-results" class="mt-3 max-h-72 overflow-y-auto divide-y divide-slate-100 hidden" aria-live="polite"></div>
   </form>
 </dialog>
 
@@ -271,16 +279,81 @@ function isActive(href: string): boolean {
     const dialog = document.getElementById('header-search-dialog');
     const input = document.getElementById('header-search-input');
     const closeBtn = document.getElementById('header-search-close');
+    const resultsBox = document.getElementById('header-search-results');
+
+    let hubIndexPromise = null;
+    const loadHubIndex = () => {
+      if (!hubIndexPromise) {
+        hubIndexPromise = fetch('/hub-index.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null);
+      }
+      return hubIndexPromise;
+    };
+
+    const escapeHtml = (str) =>
+      String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+    const renderLiveHits = async (rawQuery) => {
+      if (!resultsBox) return;
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+      const data = await loadHubIndex();
+      if (!data) return;
+
+      const hits = [];
+      for (const tool of data.workbench || []) {
+        if ((tool.title + ' ' + tool.summary).toLowerCase().includes(q)) {
+          hits.push({ badge: 'TOOL', title: tool.title, sub: tool.summary, href: tool.href });
+        }
+      }
+      for (const res of data.resources || []) {
+        const hay = `${res.hubId} ${res.title} ${res.type} ${res.domain} ${(res.tags || []).join(' ')} ${(res.frameworks || []).join(' ')}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ badge: res.hubId, title: res.title, sub: `${res.type} · ${res.spdx || 'Check license'}`, href: res.href });
+        }
+      }
+      for (const guide of data.guides || []) {
+        if ((guide.title + ' ' + guide.summary).toLowerCase().includes(q)) {
+          hits.push({ badge: 'GUIDE', title: guide.title, sub: guide.summary, href: guide.href });
+        }
+      }
+
+      const top = hits.slice(0, 7);
+      resultsBox.classList.remove('hidden');
+      if (top.length === 0) {
+        resultsBox.innerHTML = `<p class="py-3 text-xs text-slate-500">No instant Hub matches — press <strong>Search</strong> for deep semantic &amp; filter discovery.</p>`;
+        return;
+      }
+      resultsBox.innerHTML = top
+        .map(
+          (item) =>
+            `<a href="${escapeHtml(item.href)}" class="flex items-center justify-between gap-3 py-2.5 px-2 rounded-lg hover:bg-slate-50 transition-colors">` +
+            `<div class="min-w-0"><p class="truncate text-xs font-bold text-navy-950">${escapeHtml(item.title)}</p>` +
+            `<p class="truncate text-[11px] text-slate-500">${escapeHtml(item.sub)}</p></div>` +
+            `<span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700">${escapeHtml(item.badge)}</span>` +
+            `</a>`
+        )
+        .join('');
+    };
 
     const openDialog = () => {
       if (dialog && typeof dialog.showModal === 'function') {
         if (!dialog.open) dialog.showModal();
+        loadHubIndex();
         setTimeout(() => input && input.focus(), 20);
       } else {
         window.location.href = '/explore';
       }
     };
 
+    if (input) {
+      input.addEventListener('input', (e) => renderLiveHits(e.target.value));
+    }
     if (trigger) trigger.addEventListener('click', openDialog);
     if (closeBtn && dialog) closeBtn.addEventListener('click', () => dialog.close());
     if (dialog) {

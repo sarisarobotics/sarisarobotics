@@ -13,7 +13,7 @@ import { requestGitHubImportDraft } from '../../src/services/github';
 import { getCurrentAdminSession } from '../../src/services/admin';
 
 describe('Catalog Service Layer', () => {
-  it('loads all 53 verified published resources and taxonomy cleanly', async () => {
+  it('loads all 60 verified published resources and taxonomy cleanly', async () => {
     const [resources, categories, collections, guides, paths] = await Promise.all([
       getPublishedResources(),
       getCategories(),
@@ -22,14 +22,14 @@ describe('Catalog Service Layer', () => {
       getLearningPaths()
     ]);
 
-    expect(resources.length).toBe(53);
+    expect(resources.length).toBe(60);
     expect(categories.length).toBe(9);
     expect(collections.length).toBe(7);
     expect(guides.length).toBe(8);
     expect(paths.length).toBe(6);
 
     const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);
-    expect(metrics.totalResources).toBe(53);
+    expect(metrics.totalResources).toBe(60);
     expect(metrics.verifiedOpenSourceCount).toBeGreaterThan(35);
 
     const px4 = await getResourceBySlug('px4-autopilot');
