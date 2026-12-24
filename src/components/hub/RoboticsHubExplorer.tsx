@@ -138,9 +138,9 @@ export default function RoboticsHubExplorer({ resources }: Props) {
         </a>
       </div>
 
-      {/* Hardware Datasheet Card Grid (6 dense cards on desktop, compact 4-card feel on mobile) */}
-      <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-        {visibleItems.map((r, idx) => {
+      {/* Mobile-First Horizontal Snap Deck (<640px) / 3x3 Hardware Datasheet Grid on Desktop */}
+      <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-3.5 md:overflow-visible md:pb-0">
+        {visibleItems.map((r) => {
           const hubId = getHubId(r);
           const chips = [
             ...r.frameworks.slice(0, 1),
@@ -155,9 +155,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
             <a
               key={r.slug}
               href={`/resources/${r.slug}`}
-              className={`sr-card min-w-0 overflow-hidden group flex flex-col justify-between p-4 sm:p-5 ${
-                idx >= 4 ? 'hidden sm:flex' : ''
-              }`}
+              className="sr-card w-[82vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink min-w-0 overflow-hidden group flex flex-col justify-between p-4 sm:p-5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

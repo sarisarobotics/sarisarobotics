@@ -258,11 +258,11 @@ const jsonLd = {
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div class="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
             {workbenchShortcuts.map((tool) => (
-              <a href={tool.href} class="sr-card px-3 py-2 group">
+              <a href={tool.href} class="sr-card w-44 shrink-0 sm:w-auto sm:shrink px-3 py-2 group">
                 <span class="font-mono text-[9.5px] font-bold uppercase text-[#c2410c]">{tool.badge}</span>
-                <p class="mt-0.5 text-xs font-bold text-navy-950 group-hover:text-[#c2410c]">
+                <p class="mt-0.5 text-xs font-bold text-navy-950 group-hover:text-[#c2410c] whitespace-nowrap sm:whitespace-normal">
                   {tool.title}
                 </p>
               </a>

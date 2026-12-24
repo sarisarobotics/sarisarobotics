@@ -509,7 +509,7 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Interactive 3D Canvas Area */}
-      <div className="relative h-56 sm:h-64 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(234,88,12,0.14),rgba(11,15,23,0.98)_74%)]">
+      <div className="relative h-44 sm:h-64 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(234,88,12,0.14),rgba(11,15,23,0.98)_74%)]">
         {webglReady ? (
           <div ref={mountRef} className="h-full w-full" aria-label={`${currentMeta.label} interactive 3D viewport`} />
         ) : (
