@@ -112,7 +112,8 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   });
 
   test('submit validation blocks invalid forms and admin protects unauthenticated access', async ({ page }) => {
-    await page.goto('/submit', { waitUntil: 'networkidle' });
+    await page.goto('/submit', { waitUntil: 'load' });
+    await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
     await page.getByRole('button', { name: 'Submit for Moderation' }).click();
     await expect(page.getByText('Please fix the highlighted validation errors.')).toBeVisible();
 

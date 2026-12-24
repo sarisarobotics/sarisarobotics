@@ -32,7 +32,7 @@ import {
   type AdminSession
 } from '../../services/admin';
 import { requestGitHubImportDraft } from '../../services/github';
-import { getEdgeFunctionsBaseUrl } from '../../lib/supabase';
+import { getEdgeFunctionsBaseUrl, getSupabaseClient } from '../../lib/supabase';
 import type {
   CuratedCollection,
   GitHubImportDraft,
@@ -53,6 +53,7 @@ export default function AdminDashboard() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginNotice, setLoginNotice] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('resources');
   const [data, setData] = useState<AdminDashboardPayload | null>(null);
@@ -93,11 +94,22 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     loadSessionAndData();
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT') {
+        loadSessionAndData();
+      }
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   const handleLogin = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoginError(null);
+    setLoginNotice(null);
     const res = await signInAdmin(email, password);
     if (!res.ok) {
       setLoginError(res.error || 'Authentication failed.');
@@ -249,6 +261,12 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        {loginNotice && (
+          <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+            {loginNotice}
+          </div>
+        )}
+
         <form onSubmit={handleLogin} className="mt-5 space-y-4">
           <div>
             <label htmlFor="admin-email" className="block text-sm font-medium text-slate-700">Email</label>
@@ -281,12 +299,15 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={async () => {
+              setLoginError(null);
+              setLoginNotice(null);
               if (!email.trim()) {
                 setLoginError('Enter your admin email address first.');
                 return;
               }
               const res = await sendAdminMagicLink(email);
-              setLoginError(res.message);
+              if (res.ok) setLoginNotice(res.message);
+              else setLoginError(res.message);
             }}
             className="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
           >

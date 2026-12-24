@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import {
   DOMAIN_LABELS,
@@ -8,6 +8,25 @@ import {
 } from '../../types/robotics';
 import { submitResourceSuggestion } from '../../services/submissions';
 import { getTurnstileSiteKey } from '../../lib/supabase';
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          callback?: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        }
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
 
 export default function SubmissionForm() {
   const [resourceName, setResourceName] = useState('');
@@ -24,14 +43,67 @@ export default function SubmissionForm() {
   const [submitterNotes, setSubmitterNotes] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
     text: string;
     requiresSetup?: boolean;
   } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
   const turnstileKey = getTurnstileSiteKey();
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!turnstileKey || !turnstileContainerRef.current) return;
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: turnstileKey,
+        theme: 'light',
+        callback: (token) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken('')
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(
+        'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]'
+      );
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', renderWidget);
+      return () => {
+        script?.removeEventListener('load', renderWidget);
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+          turnstileWidgetIdRef.current = null;
+        }
+      };
+    }
+
+    return () => {
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [turnstileKey]);
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -63,10 +135,14 @@ export default function SubmissionForm() {
         submitter_affiliation: submitterAffiliation || null,
         submitter_notes: submitterNotes || null
       },
-      turnstileTokenInput?.value
+      turnstileToken || turnstileTokenInput?.value
     );
 
     setSubmitting(false);
+    if (turnstileKey && turnstileWidgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetIdRef.current);
+      setTurnstileToken('');
+    }
 
     if (!result.ok) {
       if (result.errors) setFieldErrors(result.errors);
@@ -89,7 +165,12 @@ export default function SubmissionForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      data-hydrated={hydrated ? 'true' : 'false'}
+      className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+      noValidate
+    >
       {statusMessage && (
         <div
           role="alert"
@@ -308,7 +389,7 @@ export default function SubmissionForm() {
       </div>
 
       {turnstileKey && (
-        <div className="cf-turnstile" data-sitekey={turnstileKey}></div>
+        <div ref={turnstileContainerRef} className="min-h-[65px]" aria-label="Bot protection verification"></div>
       )}
 
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
