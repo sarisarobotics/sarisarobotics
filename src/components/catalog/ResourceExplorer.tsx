@@ -24,6 +24,7 @@ import {
 } from '../../types/robotics';
 import { extractFacetOptions, filterAndSortResources } from '../../lib/search';
 import { getHubId } from '../../lib/hub';
+import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../lib/verification';
 import { parseNaturalLanguageQuery } from '../../lib/nl-search';
 import { getSupabaseClient } from '../../lib/supabase';
 
@@ -683,21 +684,26 @@ export default function ResourceExplorer({
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs">
-                      {r.license_verification_status === 'verified_osi' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-800">
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                          {r.license_spdx ? `Verified ${r.license_spdx}` : 'Verified Open Source'}
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        {r.license_verification_status === 'verified_osi' ? (
+                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-900">
+                            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true)}</span>
+                          </span>
+                        ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-amber-900">
+                            <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true)}</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-[3px] border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-800">
+                            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true)}</span>
+                          </span>
+                        )}
+                        <span className="hidden sm:inline font-mono text-[10px] text-slate-500 shrink-0">
+                          · {getVerificationEvidence(r).checkedDate}
                         </span>
-                      ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-medium text-sky-800">
-                          {r.license_spdx || 'Custom License'}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 font-medium text-amber-900">
-                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                          No license verified
-                        </span>
-                      )}
+                      </div>
 
                       <div className="flex items-center gap-2.5">
                         <button

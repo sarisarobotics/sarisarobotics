@@ -75,7 +75,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_operating_systems": [
       "Ubuntu Linux",
       "Windows",
-      "macOS (partial)"
+      "macOS"
     ],
     "hardware_requirements": [
       "x86_64 or ARM64 host (Ubuntu 22.04/24.04 Tier 1)"
@@ -542,8 +542,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Teensy"
     ],
     "supported_operating_systems": [
-      "Ubuntu Linux (build host)",
-      "FreeRTOS / Zephyr / NuttX (target)"
+      "Ubuntu Linux",
+      "FreeRTOS / Zephyr"
     ],
     "hardware_requirements": [
       "32-bit MCU with >= 64 KB RAM (STM32F4/F7/H7, ESP32, RP2040)"
@@ -638,9 +638,9 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Pixhawk FMUv5/FMUv6X"
     ],
     "supported_operating_systems": [
-      "NuttX RTOS (flight hardware)",
-      "Ubuntu Linux (SITL / Linux boards)",
-      "macOS (SITL)"
+      "NuttX RTOS",
+      "Ubuntu Linux",
+      "macOS"
     ],
     "hardware_requirements": [
       "Pixhawk FMUv5/v6X flight controller",
@@ -738,8 +738,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "ROVs"
     ],
     "supported_operating_systems": [
-      "ChibiOS (flight controllers)",
-      "Ubuntu Linux (SITL / Linux boards)"
+      "ChibiOS RTOS",
+      "Ubuntu Linux"
     ],
     "hardware_requirements": [
       "CubePilot / Pixhawk / Matek / Holybro autopilot board"
@@ -817,7 +817,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "Gazebo (via PX4/ArduPilot SITL)",
+      "Gazebo",
       "jMAVSim"
     ],
     "supported_platforms": [
@@ -1016,7 +1016,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Ubuntu Linux",
       "Windows",
       "macOS",
-      "Android"
+      "Android / iOS"
     ],
     "hardware_requirements": [
       "Any CPU; optional GPU/CUDA for DNN and stereo modules"
@@ -1382,7 +1382,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "simulators": [
       "Gazebo",
-      "OpenVINS built-in VIO simulator"
+      "OpenVINS Simulator"
     ],
     "supported_platforms": [
       "Micro aerial vehicles",
@@ -1470,10 +1470,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "OpenSSL"
     ],
     "supported_ros_distributions": [],
-    "simulators": [
-      "EuRoC/TUM offline datasets",
-      "Community ROS 2 wrappers"
-    ],
+    "simulators": [],
     "supported_platforms": [
       "Workstations",
       "Embedded ARM64 SBCs"
@@ -1557,11 +1554,11 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Eigen3"
     ],
     "supported_ros_distributions": [
-      "Community ROS 2 ports (Humble/Jazzy)"
+      "Humble",
+      "Jazzy"
     ],
     "simulators": [
-      "Gazebo",
-      "EuRoC MAV playback"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Autonomous quadrotors",
@@ -1653,8 +1650,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Kilted"
     ],
     "simulators": [
-      "Gazebo Harmonic",
-      "Gazebo Ionic"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Wheeled UGVs",
@@ -1666,7 +1662,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "supported_operating_systems": [
       "Ubuntu Linux",
       "macOS",
-      "Windows (partial)"
+      "Windows"
     ],
     "hardware_requirements": [
       "OpenGL/Vulkan GPU recommended; headless CPU mode supported"
@@ -1743,7 +1739,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "C++17 / Python 3.9+"
     ],
     "supported_ros_distributions": [
-      "Community mujoco_ros2_control"
+      "Community ROS 2 Port"
     ],
     "simulators": [
       "MuJoCo",
@@ -2110,7 +2106,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "Drake MultibodyPlant"
+      "Drake"
     ],
     "supported_platforms": [
       "Manipulators",
@@ -2549,12 +2545,12 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "3D printer (PLA/PETG)"
     ],
     "supported_ros_distributions": [
-      "Community ROS 2 / MoveIt 2 configs"
+      "Community ROS 2 Port"
     ],
     "simulators": [
       "MuJoCo",
       "Gazebo",
-      "Isaac Sim"
+      "NVIDIA Isaac Sim"
     ],
     "supported_platforms": [
       "Desktop leader-follower manipulator"
@@ -2638,10 +2634,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "ArduPilot / Navigator flight controller"
     ],
     "supported_ros_distributions": [
-      "Humble (via BlueOS ROS2 extension)"
+      "Humble"
     ],
     "simulators": [
-      "Gazebo + ArduSub SITL"
+      "Gazebo"
     ],
     "supported_platforms": [
       "BlueROV2",
@@ -2649,7 +2645,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Unmanned Surface Vessels (USVs)"
     ],
     "supported_operating_systems": [
-      "Raspberry Pi Linux (ARM)"
+      "Raspberry Pi Linux"
     ],
     "hardware_requirements": [
       "Raspberry Pi 4 + Blue Robotics Navigator or Pixhawk"
@@ -2727,10 +2723,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Armadillo"
     ],
     "supported_ros_distributions": [
-      "Community ROS 2 ports"
+      "Community ROS 2 Port"
     ],
     "simulators": [
-      "Built-in Swarm Playground Simulator",
+      "Built-in Swarm Simulator",
       "Gazebo"
     ],
     "supported_platforms": [
@@ -2818,7 +2814,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Foxy"
     ],
     "simulators": [
-      "MuJoCo (unitree_mujoco)",
+      "MuJoCo",
       "Gazebo"
     ],
     "supported_platforms": [
@@ -2913,7 +2909,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Bolt biped"
     ],
     "supported_operating_systems": [
-      "Ubuntu Linux (real-time control PC)"
+      "Ubuntu Linux"
     ],
     "hardware_requirements": [
       "BLDC motors, optical encoders, custom driver PCBs"
@@ -2986,7 +2982,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "Built-in software simulator mode"
+      "Built-in SITL Simulator"
     ],
     "supported_platforms": [
       "Tractors",
@@ -2994,8 +2990,8 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Sprayers"
     ],
     "supported_operating_systems": [
-      "Windows (primary)",
-      "Linux (community ports)"
+      "Windows",
+      "Ubuntu Linux"
     ],
     "hardware_requirements": [
       "RTK GNSS receiver, IMU (BNO085), steering motor/valve controller"
@@ -3069,16 +3065,16 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "RoboClaw motor controller drivers"
     ],
     "supported_ros_distributions": [
-      "Community ROS 2 Humble ports"
+      "Humble"
     ],
     "simulators": [
-      "Community Gazebo URDF models"
+      "Gazebo"
     ],
     "supported_platforms": [
       "6-wheel planetary rover"
     ],
     "supported_operating_systems": [
-      "Raspberry Pi OS / Ubuntu Linux"
+      "Raspberry Pi Linux"
     ],
     "hardware_requirements": [
       "Aluminum extrusion chassis, 6 geared DC motors, RoboClaw controllers, Raspberry Pi"
@@ -3328,8 +3324,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "SimplerEnv",
-      "WidowX / ALOHA evaluation"
+      "SimplerEnv"
     ],
     "supported_platforms": [
       "WidowX",
@@ -3495,7 +3490,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Jazzy"
     ],
     "simulators": [
-      "Gazebo URDF/sensor plugins"
+      "Gazebo"
     ],
     "supported_platforms": [
       "RealSense D435 / D435i / D455 / D405"
@@ -3667,7 +3662,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Jazzy"
     ],
     "simulators": [
-      "Gazebo GPU/ray LiDAR models"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Raspberry Pi",
@@ -3755,7 +3750,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Jazzy"
     ],
     "simulators": [
-      "Community Gazebo Mid-360 non-repetitive scan plugins"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Mid-360",
@@ -3843,7 +3838,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "FMUv6X carrier boards"
     ],
     "supported_operating_systems": [
-      "NuttX / ChibiOS target hardware"
+      "NuttX RTOS"
     ],
     "hardware_requirements": [
       "Custom PCB fabrication or COTS Pixhawk 6X board"
@@ -3928,7 +3923,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Jetson AGX Orin"
     ],
     "supported_operating_systems": [
-      "Ubuntu Linux for Tegra (L4T)"
+      "NVIDIA Jetson"
     ],
     "hardware_requirements": [
       "NVIDIA Jetson Orin / Xavier developer kit or carrier board"
@@ -4168,9 +4163,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "dependencies": [
       "evo or rpg_trajectory_evaluation for ATE/RPE metrics"
     ],
-    "supported_ros_distributions": [
-      "ROS bag playback (converted via rosbags for ROS 2)"
-    ],
+    "supported_ros_distributions": [],
     "simulators": [],
     "supported_platforms": [
       "VIO/SLAM evaluation workstations"
@@ -4420,7 +4413,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Rolling"
     ],
     "simulators": [
-      "Gazebo (TurtleBot 3/4 Nav2 demo)"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Mobile robots"
@@ -4514,7 +4507,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_operating_systems": [
       "Ubuntu Linux",
-      "NuttX"
+      "NuttX RTOS"
     ],
     "hardware_requirements": [],
     "installation_notes": "Browse directly at docs.px4.io; documentation source lives inside PX4/PX4-Autopilot/docs.",
@@ -5309,7 +5302,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "gym-pusht",
+      "Gym-PushT",
       "MuJoCo"
     ],
     "supported_platforms": [
@@ -6028,7 +6021,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_ros_distributions": [],
     "simulators": [
-      "RotorS / Gazebo"
+      "Gazebo"
     ],
     "supported_platforms": [
       "Quadrotors",
@@ -7103,7 +7096,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "simulators": [
       "Gazebo",
-      "Isaac Sim"
+      "NVIDIA Isaac Sim"
     ],
     "supported_platforms": [
       "Mobile robots",
@@ -7641,7 +7634,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     ],
     "supported_operating_systems": [
       "Ubuntu Linux",
-      "AGNOS (ARM64)"
+      "AGNOS ARM64"
     ],
     "hardware_requirements": [
       "x86_64 GPU workstation for dev/sim or comma 3/3X hardware"
@@ -7718,7 +7711,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "OpenCV"
     ],
     "supported_ros_distributions": [
-      "Humble (via Docker / rosbag2 bridge)"
+      "Humble"
     ],
     "simulators": [],
     "supported_platforms": [
@@ -7727,7 +7720,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "Mobile robots"
     ],
     "supported_operating_systems": [
-      "Ubuntu Linux (Docker)"
+      "Docker"
     ],
     "hardware_requirements": [
       "Printed AprilGrid board + synchronized camera/IMU bag capture"

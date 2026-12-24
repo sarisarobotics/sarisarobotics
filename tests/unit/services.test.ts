@@ -25,7 +25,7 @@ describe('Catalog Service Layer', () => {
     expect(resources.length).toBe(90);
     expect(categories.length).toBe(9);
     expect(collections.length).toBe(7);
-    expect(guides.length).toBe(10);
+    expect(guides.length).toBe(13);
     expect(paths.length).toBe(7);
 
     const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { REFERENCE_ARCHITECTURES } from '../../content/architectures';
+import { DOMAIN_LABELS } from '../../types/robotics';
+---
+
+<BaseLayout
+  title="Robotics Reference Architectures"
+  description="End-to-end verified robotics system architectures spanning ROS 2 Nav2 AMRs, GPS-denied PX4 UAVs, 6-DOF Embodied VLA arms, LiDAR-inertial mapping rigs, and GPU RL quadrupeds."
+  canonicalPath="/architectures"
+>
+  <section class="sr-grid-light border-b border-stone-300">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 text-white">{REFERENCE_ARCHITECTURES.length} SYSTEM BLUEPRINTS</span>
+        <span class="text-slate-600">NODES · TF2 FRAMES · VERIFIED STACKS</span>
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
+        Complete Robotics Reference Architectures
+      </h1>
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
+        Production-oriented autonomy blueprints connecting sensors, middleware, state estimation, planning, and simulation across verified open-source stacks.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a href="/discover?tab=compatibility" class="rounded-[4px] bg-navy-950 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#c2410c]">
+          Launch Interactive Architecture Builder &rarr;
+        </a>
+        <a href="/case-studies" class="rounded-[4px] border border-stone-300 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-navy-950 hover:border-[#c2410c]">
+          View Engineering Case Studies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+    {REFERENCE_ARCHITECTURES.map((arch) => (
+      <article class="sr-card p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 font-bold text-white">{arch.code}</span>
+              <span class="font-semibold text-slate-600">{DOMAIN_LABELS[arch.domain]}</span>
+              <span class="rounded-[3px] border border-stone-300 bg-slate-50 px-2 py-0.5 text-slate-700">{arch.ros_distro}</span>
+            </div>
+            <h2 class="mt-2 text-xl sm:text-2xl font-bold text-navy-950">
+              <a href={`/architectures/${arch.slug}`} class="hover:text-[#c2410c]">{arch.title}</a>
+            </h2>
+            <p class="mt-1.5 max-w-3xl text-sm text-slate-600">{arch.summary}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a
+              href={`/compare?items=${encodeURIComponent(arch.compare_slugs.join(','))}`}
+              class="rounded-[4px] border border-stone-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-navy-950 hover:border-[#c2410c]"
+            >
+              Compare Stack
+            </a>
+            <a
+              href={`/architectures/${arch.slug}`}
+              class="rounded-[4px] bg-navy-950 px-3 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#c2410c]"
+            >
+              Inspect Blueprint &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          {arch.layers.map((layer) => (
+            <div class="rounded-[4px] border border-stone-300 bg-[#f4f3ef]/60 p-3.5">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#c2410c]">{layer.layer}</div>
+              <p class="mt-1 text-xs font-semibold text-navy-950">{layer.role}</p>
+              <p class="mt-1 font-mono text-[10.5px] text-slate-600 break-words">{layer.interfaces}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 pt-1">
+          <span>TF Chain: <strong class="text-navy-950">{arch.frame_chain}</strong></span>
+          <a href={arch.workbench_tool_href} class="font-semibold text-[#c2410c] hover:underline">
+            {arch.workbench_tool_label} &rarr;
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

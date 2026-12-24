@@ -138,6 +138,49 @@ export interface LearningPath {
   publication_status: PublicationStatus;
   guide_slugs: string[];
   recommended_resource_slugs: string[];
+  capstone?: {
+    title: string;
+    deliverable: string;
+    verification_criteria: string[];
+  };
+}
+
+export interface ArchitectureLayerSpec {
+  layer: string;
+  role: string;
+  interfaces: string;
+  resource_slugs: string[];
+}
+
+export interface ReferenceArchitecture {
+  slug: string;
+  code: string;
+  title: string;
+  domain: RoboticsDomain;
+  summary: string;
+  ros_distro: string;
+  frame_chain: string;
+  compute_profile: string;
+  layers: ArchitectureLayerSpec[];
+  reproducible_steps: string[];
+  workbench_tool_href: string;
+  workbench_tool_label: string;
+  compare_slugs: string[];
+}
+
+export interface EngineeringCaseStudy {
+  slug: string;
+  code: string;
+  title: string;
+  domain: RoboticsDomain;
+  symptom: string;
+  root_cause: string;
+  resolution_steps: string[];
+  metrics_verified: string;
+  related_resource_slugs: string[];
+  workbench_tool_href: string;
+  workbench_tool_label: string;
+  last_verified_at: string;
 }
 
 export interface EngineeringGuide {
@@ -374,8 +417,8 @@ export const DIFFICULTY_LABELS: Record<DifficultyLevel, string> = {
 };
 
 export const LICENSE_STATUS_LABELS: Record<LicenseVerificationStatus, string> = {
-  verified_osi: 'Verified Open Source',
-  verified_non_commercial_or_custom: 'Custom / Non-Commercial License',
-  unverified_no_license: 'No license specified — not verified as open source',
-  unverified_pending: 'Verification pending'
+  verified_osi: 'OSI-Approved License',
+  verified_non_commercial_or_custom: 'Custom / Restricted Terms',
+  unverified_no_license: 'Unverified License',
+  unverified_pending: 'Audit Pending'
 };

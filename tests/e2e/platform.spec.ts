@@ -61,7 +61,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   test('resource detail page shows verified metadata, AI brief disclaimer, bookmarks, and complementary stacks', async ({ page }) => {
     await page.goto('/resources/px4-autopilot', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { level: 1, name: 'PX4 Autopilot', exact: true })).toBeVisible();
-    await expect(page.getByText('Verified BSD-3-Clause').first()).toBeVisible();
+    await expect(page.getByText('OSI-Approved (BSD-3-Clause)').first()).toBeVisible();
     await expect(page.getByText('Generated Engineering Summary (derived from verified metadata)')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Complementary Stack Pairings' })).toBeVisible();
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
@@ -83,7 +83,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
     // Unverified license case clearly distinguished
     await page.goto('/resources/pixhawk-hardware');
-    await expect(page.getByText('No license specified — not verified as open source').first()).toBeVisible();
+    await expect(page.getByText('No explicit LICENSE file verified upstream').first()).toBeVisible();
   });
 
   test('Phase 5 intelligent discovery (/discover) and comparator (/compare) work end-to-end', async ({ page }) => {
@@ -91,10 +91,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: /Intelligent Discovery/i })).toBeVisible();
     await expect(page.getByText(/Interpreted Technical Constraints/i)).toBeVisible();
 
-    await page.getByRole('button', { name: 'Technology Compatibility Finder' }).click();
+    await page.getByRole('button', { name: 'Architecture Builder & Stack BOM' }).click();
     await expect(page.getByRole('heading', { name: /Autonomy, Navigation & Flight Control/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Copy ros2\.repos BOM/i })).toBeVisible();
 
-    await page.getByRole('button', { name: 'AI-Assisted Learning Roadmap' }).click();
+    await page.getByRole('button', { name: 'Project Learning Roadmap' }).click();
     await expect(page.getByText(/Generated Learning Roadmap/i)).toBeVisible();
 
     await page.goto('/compare', { waitUntil: 'networkidle' });
@@ -122,6 +123,10 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       '/guides/px4-offboard-ros2-architecture',
       '/community',
       '/verification',
+      '/architectures',
+      '/architectures/autonomous-mobile-robot-nav2',
+      '/case-studies',
+      '/case-studies/px4-offboard-ned-enu-attitude-hazard',
       '/account',
       '/discover',
       '/compare',
@@ -189,6 +194,15 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     const firstCheck = page.getByRole('button', { name: /Structure modular ROS 2 workspaces/i });
     await firstCheck.click();
     await expect(page.getByText(/1\/4 done \(25%\)/i)).toBeVisible();
+    await expect(page.getByText(/HANDS-ON CAPSTONE DELIVERABLE/i).first()).toBeVisible();
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const themeToggle = page.locator('#theme-toggle');
+    const initiallyDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    await themeToggle.click();
+    const afterToggleDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    expect(afterToggleDark).toBe(!initiallyDark);
+    await themeToggle.click();
 
     await page.goto('/resources/openvla', { waitUntil: 'networkidle' });
     await expect(page.getByText('openvla/openvla').first()).toBeVisible();

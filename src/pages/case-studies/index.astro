@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ENGINEERING_CASE_STUDIES } from '../../content/case-studies';
+import { DOMAIN_LABELS } from '../../types/robotics';
+---
+
+<BaseLayout
+  title="Robotics Engineering Case Studies"
+  description="Reproducible robotics failure-mode diagnostics, root-cause analyses, EKF/frame fixes, rosbag throughput sizing, and URDF contact stability analyses."
+  canonicalPath="/case-studies"
+>
+  <section class="sr-grid-light border-b border-stone-300">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 text-white">{ENGINEERING_CASE_STUDIES.length} DIAGNOSTIC STUDIES</span>
+        <span class="text-slate-600">SYMPTOM · ROOT CAUSE · VERIFIED FIX</span>
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
+        Robotics Engineering Case Studies
+      </h1>
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
+        Deep-dive postmortems of common real-world autonomy failure modes across Nav2, PX4, Foxglove/Ouster recording, and Gazebo/MuJoCo URDF simulation — each paired with exact Hub packages and Workbench verification tools.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
+    {ENGINEERING_CASE_STUDIES.map((cs) => (
+      <article class="sr-card flex flex-col justify-between p-6 space-y-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+            <span class="rounded-[3px] bg-navy-950 px-2 py-0.5 font-bold text-white">{cs.code}</span>
+            <span class="font-semibold text-[#c2410c]">{DOMAIN_LABELS[cs.domain]}</span>
+          </div>
+          <h2 class="text-xl font-bold text-navy-950">
+            <a href={`/case-studies/${cs.slug}`} class="hover:text-[#c2410c]">{cs.title}</a>
+          </h2>
+          <div class="rounded-[4px] border border-amber-300 bg-amber-50/70 p-3 text-xs text-slate-700">
+            <strong class="font-mono uppercase text-amber-900">Observed Failure: </strong>
+            {cs.symptom}
+          </div>
+          <p class="text-xs leading-relaxed text-slate-600">
+            <strong class="text-navy-950">Root Cause: </strong>
+            {cs.root_cause}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-3 text-xs">
+          <a href={cs.workbench_tool_href} class="font-mono text-[11px] font-semibold text-[#c2410c] hover:underline">
+            {cs.workbench_tool_label} &rarr;
+          </a>
+          <a href={`/case-studies/${cs.slug}`} class="font-mono font-semibold text-navy-950 hover:text-[#c2410c]">
+            Read full fix &rarr;
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

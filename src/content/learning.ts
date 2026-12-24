@@ -19,7 +19,15 @@ export const LEARNING_PATHS: LearningPath[] = [
     featured: true,
     publication_status: 'published',
     guide_slugs: ['ros2-architecture-and-tf2-frames', 'urdf-and-ros2-control-basics'],
-    recommended_resource_slugs: ['ros2', 'ros2-documentation', 'articulated-robotics', 'turtlebot-4']
+    recommended_resource_slugs: ['ros2', 'ros2-documentation', 'articulated-robotics', 'turtlebot-4'],
+    capstone: {
+      title: 'Project: Multi-Node Gazebo TurtleBot Telemetry & TF Inspector',
+      deliverable: 'A reproducible colcon workspace launching robot_state_publisher, teleop_twist_keyboard, and verified map -> odom -> base_link frames.',
+      verification_criteria: [
+        'ros2 run tf2_tools view_frames outputs zero broken parent-child links',
+        'All moving links use valid diagonal <inertial> tensors verified in INST-02'
+      ]
+    }
   },
   {
     id: 'lp-amr-nav2',
@@ -38,8 +46,16 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: true,
     publication_status: 'published',
-    guide_slugs: ['ros2-architecture-and-tf2-frames', 'differential-drive-kinematics-and-ekf', 'nav2-costmaps-and-behavior-trees'],
-    recommended_resource_slugs: ['nav2', 'robot-localization', 'slam-toolbox', 'ros2-control', 'behaviortree-cpp', 'sllidar-ros2']
+    guide_slugs: ['ros2-architecture-and-tf2-frames', 'differential-drive-kinematics-and-ekf', 'nav2-costmaps-and-behavior-trees', 'ros2-nav2-gazebo-reproducible-simulation'],
+    recommended_resource_slugs: ['nav2', 'robot-localization', 'slam-toolbox', 'ros2-control', 'behaviortree-cpp', 'sllidar-ros2'],
+    capstone: {
+      title: 'Project: Closed-Loop Gazebo Nav2 SLAM Warehouse Mission',
+      deliverable: 'Autonomous multi-waypoint navigation stack fusing EKF odometry and SLAM Toolbox without corner clipping.',
+      verification_criteria: [
+        'Wheel saturation remains <= 85% via INST-04 diff_drive_controller YAML',
+        'Goal tolerances (< 0.15 m) succeed across 3 consecutive seeded Gazebo obstacle runs'
+      ]
+    }
   },
   {
     id: 'lp-autonomous-drone',
@@ -58,8 +74,16 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: true,
     publication_status: 'published',
-    guide_slugs: ['px4-offboard-ros2-architecture', 'uav-gps-denied-vio-workflow'],
-    recommended_resource_slugs: ['px4-autopilot', 'mavsdk', 'mavros', 'ego-planner-v2', 'gazebo-sim']
+    guide_slugs: ['px4-offboard-ros2-architecture', 'px4-ros2-gazebo-sitl-reproducible-workflow', 'uav-gps-denied-vio-workflow'],
+    recommended_resource_slugs: ['px4-autopilot', 'px4-ros-com', 'mavsdk', 'mavros', 'ego-planner-v2', 'gazebo-sim'],
+    capstone: {
+      title: 'Project: PX4 uXRCE-DDS Gazebo Offboard Box Trajectory & Failsafe',
+      deliverable: 'Python/C++ ROS 2 offboard node commanding 5m square hover and clean auto-land via MicroXRCEAgent.',
+      verification_criteria: [
+        'Thrust-to-weight >= 2.0:1 and hover margin verified via INST-05',
+        'Zero altitude sign inversion on NED <-> ENU conversion checked in PlotJuggler .ulg logs'
+      ]
+    }
   },
   {
     id: 'lp-slam-navigation',
@@ -78,7 +102,15 @@ export const LEARNING_PATHS: LearningPath[] = [
     featured: true,
     publication_status: 'published',
     guide_slugs: ['vio-and-slam-calibration-checklist'],
-    recommended_resource_slugs: ['open-vins', 'orb-slam3', 'vins-fusion', 'euroc-mav-dataset', 'tum-rgbd-dataset']
+    recommended_resource_slugs: ['open-vins', 'orb-slam3', 'vins-fusion', 'kiss-icp', 'fast-lio', 'euroc-mav-dataset', 'tum-rgbd-dataset'],
+    capstone: {
+      title: 'Project: Quantitative ATE Evaluation on EuRoC MH_01–MH_05',
+      deliverable: 'MCAP/bag benchmark harness comparing OpenVINS or KISS-ICP trajectory RMSE against Vicon ground truth.',
+      verification_criteria: [
+        'Camera-IMU time offset td converged with reprojection error < 0.3 px',
+        'Uncompressed sensor MCAP bitrate <= 70% of storage I/O ceiling via INST-03'
+      ]
+    }
   },
   {
     id: 'lp-simulation',
@@ -96,8 +128,16 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: false,
     publication_status: 'published',
-    guide_slugs: ['choosing-a-robotics-simulator'],
-    recommended_resource_slugs: ['gazebo-sim', 'mujoco', 'webots', 'nvidia-isaac-sim']
+    guide_slugs: ['choosing-a-robotics-simulator', 'ros2-nav2-gazebo-reproducible-simulation', 'isaac-mujoco-sim-to-real-workflow'],
+    recommended_resource_slugs: ['gazebo-sim', 'ros-gz', 'mujoco', 'webots', 'nvidia-isaac-sim'],
+    capstone: {
+      title: 'Project: Deterministic URDF World & Headless CI Regression Runner',
+      deliverable: 'Reproducible Gazebo or MuJoCo scenario with zero contact NaNs and automated spawn/step sanity tests.',
+      verification_criteria: [
+        'All moving links respect diagonal inertia triangle inequality via INST-02',
+        'Sim step real-time factor (RTF) stays >= 0.85x under full sensor streaming'
+      ]
+    }
   },
   {
     id: 'lp-ai-vision',
@@ -116,7 +156,15 @@ export const LEARNING_PATHS: LearningPath[] = [
     featured: true,
     publication_status: 'published',
     guide_slugs: ['3d-point-cloud-perception-pipeline'],
-    recommended_resource_slugs: ['opencv', 'open3d', 'point-cloud-library', 'lerobot', 'realsense-ros']
+    recommended_resource_slugs: ['opencv', 'open3d', 'point-cloud-library', 'lerobot', 'realsense-ros'],
+    capstone: {
+      title: 'Project: Real-Time 3D Tabletop Object Segmentation & Pose Pipeline',
+      deliverable: 'ROS 2 C++/Python node clustering RGB-D clouds with Open3D and publishing 6-DOF object poses at >= 15 Hz.',
+      verification_criteria: [
+        'Voxel + RANSAC plane filtering keeps per-frame latency < 45 ms on CPU/Jetson',
+        'Verified camera link bandwidth within USB-3 budget via INST-03'
+      ]
+    }
   },
   {
     id: 'lp-embodied-vla',
@@ -134,8 +182,16 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: true,
     publication_status: 'published',
-    guide_slugs: ['embodied-ai-vla-training-workflow', 'choosing-a-robotics-simulator'],
-    recommended_resource_slugs: ['lerobot', 'openvla', 'openpi', 'octo-robot-policy', 'so-arm100', 'open-x-embodiment']
+    guide_slugs: ['embodied-ai-vla-training-workflow', 'isaac-mujoco-sim-to-real-workflow', 'choosing-a-robotics-simulator'],
+    recommended_resource_slugs: ['lerobot', 'openvla', 'openpi', 'octo-robot-policy', 'so-arm100', 'open-x-embodiment'],
+    capstone: {
+      title: 'Project: Fine-Tuned Action-Chunking Manipulation Policy in MuJoCo / SO-ARM100',
+      deliverable: '50-episode LeRobot dataset plus trained ACT/VLA checkpoint evaluated on randomized pick-and-place poses.',
+      verification_criteria: [
+        'Camera and joint timestamps synchronized within < 10 ms jitter',
+        'Published Hub Card YAML passes INST-06 compliance checks'
+      ]
+    }
   }
 ];
 
@@ -407,5 +463,95 @@ Modern visuomotor policies (ACT, Diffusion Policy, Octo, OpenVLA) fail most ofte
 1. **Camera + Proprioception Synchronization**: Align RGB timestamps with joint position reads within < 10 ms jitter.
 2. **Action Chunking**: Predict horizons of 8-50 actions per forward pass with temporal ensembling to smooth jittery VLM token decoding.
 3. **Simulation Verification**: Stress-test out-of-distribution object poses inside MuJoCo or Isaac Lab before physical hardware runs.`
+  },
+  {
+    id: 'guide-px4-sitl-repro',
+    slug: 'px4-ros2-gazebo-sitl-reproducible-workflow',
+    title: 'PX4 + Gazebo + ROS 2 uXRCE-DDS Reproducible SITL Workflow',
+    summary:
+      'Step-by-step reproducible container/host workflow launching PX4 v1.15 Gazebo SITL, MicroXRCEAgent, and offboard ROS 2 trajectory nodes with telemetry verification.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 25,
+    learning_path_slug: 'building-an-autonomous-uav-with-px4',
+    step_order: 2,
+    prerequisites: ['ROS 2 Humble or Jazzy', 'Docker / Ubuntu 22.04+'],
+    related_resource_slugs: ['px4-autopilot', 'px4-ros-com', 'gazebo-sim', 'plotjuggler'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-25T00:00:00Z',
+    updated_at: '2026-12-25T00:00:00Z',
+    content_markdown: `## Deterministic PX4 Offboard Bringup
+
+Reproducible flight autonomy starts with locking exact simulator physics, DDS agent ports, and frame transforms before touching real brushless motors.
+
+### 1. Start PX4 SITL + MicroXRCEAgent
+\`\`\`bash
+# Terminal 1: Launch PX4 Gazebo X500 Quadrotor SITL
+cd ~/PX4-Autopilot && make px4_sitl gz_x500
+
+# Terminal 2: Start uXRCE-DDS Agent bridging uORB <-> ROS 2 DDS
+MicroXRCEAgent udp4 -p 8888
+\`\`\`
+
+### 2. Verify Topics & Send ENU/NED Offboard Heartbeat
+- Check active PX4 topics: \`ros2 topic list | grep /fmu\`
+- Confirm thrust margin and endurance budget in **SARISA Workbench INST-05** and verify NED↔ENU frame signs with \`?preset=ned-enu\` in **INST-01**.
+- Record every test flight \`.ulg\` and inspect attitude tracking in **PlotJuggler**.`
+  },
+  {
+    id: 'guide-nav2-sim-repro',
+    slug: 'ros2-nav2-gazebo-reproducible-simulation',
+    title: 'Reproducible Nav2 + Gazebo (ros_gz) + SLAM Simulation Pipeline',
+    summary:
+      'Set up repeatable simulation-in-the-loop (SITL) mobile robotics testing with Gazebo Harmonic/Jazzy, ros_gz bridges, slam_toolbox, and Nav2 action verification.',
+    domain: 'mobile_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 22,
+    learning_path_slug: 'autonomous-mobile-robotics-with-nav2',
+    step_order: 4,
+    prerequisites: ['ROS 2 Jazzy or Humble', 'Nav2 costmap basics'],
+    related_resource_slugs: ['nav2', 'ros-gz', 'gazebo-sim', 'slam-toolbox', 'robot-localization'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-25T00:00:00Z',
+    updated_at: '2026-12-25T00:00:00Z',
+    content_markdown: `## Repeatable Navigation Regression Testing
+
+Every change to a local planner or costmap parameter should be tested against fixed simulated worlds before warehouse deployment.
+
+### Reproducible Bringup Sequence
+\`\`\`bash
+# Bridge /clock, /scan, /odom, and /cmd_vel via ros_gz
+ros2 launch nav2_bringup tb4_simulation_launch.py headless:=False
+\`\`\`
+
+### Engineering Verification Checklist
+1. Confirm \`use_sim_time: true\` across every ROS 2 node (\`ros2 param get /bt_navigator use_sim_time\`).
+2. Match URDF \`wheel_radius\` and \`wheel_separation\` exactly with generated **INST-04 Diff-Drive Kinematics** YAML.
+3. Verify \`odom -> base_link\` smoothness during fast in-place turns before grading full waypoint navigation.`
+  },
+  {
+    id: 'guide-sim-to-real-mujoco',
+    slug: 'isaac-mujoco-sim-to-real-workflow',
+    title: 'Reproducible MuJoCo & Isaac Lab Manipulation Policy Sim-to-Real Workflow',
+    summary:
+      'Bridge URDF/MJCF assets, contact friction randomization, control-frequency alignment, and policy evaluation checkpoints cleanly from GPU simulation to hardware.',
+    domain: 'simulation',
+    difficulty_level: 'advanced',
+    estimated_minutes: 26,
+    learning_path_slug: 'embodied-ai-and-vla-policies',
+    step_order: 2,
+    prerequisites: ['Python 3.10+', 'MuJoCo or Isaac Lab environment'],
+    related_resource_slugs: ['mujoco', 'isaac-lab', 'brax', 'lerobot', 'so-arm100'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-25T00:00:00Z',
+    updated_at: '2026-12-25T00:00:00Z',
+    content_markdown: `## Closing the Manipulation Sim-to-Real Gap
+
+Policies trained purely inside an uncalibrated simulator fail on physical hardware when joint damping, camera latency, or link inertias diverge.
+
+### Mandatory Reproducibility Checks
+1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **INST-02 URDF Inertia** rather than accepting CAD default \`1e-6\` diagonals.
+2. **Control Period Locking**: Match simulated rollout step intervals (\`dt = 0.02s\` / 50 Hz) to real actuator servo bus polling rates (\`DynamixelSDK\` SyncRead/Write).
+3. **Cross-Engine Verification**: Export MJCF assets from **MuJoCo Menagerie** to compare Isaac Lab training runs against MuJoCo CPU ground-truth physics before bench deployment.`
   }
 ];

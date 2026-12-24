@@ -9,6 +9,7 @@ import {
   eulerDegToQuaternion,
   quaternionToEuler
 } from '../../src/lib/robotics-math';
+import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../src/lib/verification';
 
 describe('Hugging Face-style Robotics Hub helpers', () => {
   it('computes canonical namespace/repo hub IDs without fabricating repos', () => {
@@ -33,37 +34,48 @@ describe('Hugging Face-style Robotics Hub helpers', () => {
     expect(getHubBucket(linorobot)).toBe('robots');
   });
 
-  it('generates valid Use snippets and YAML Card metadata', () => {
+  it('generates valid Use snippets, YAML Card metadata, and consistent verification evidence', () => {
     const openvla = VERIFIED_RESOURCES.find((r) => r.slug === 'openvla')!;
     const snippets = buildUseSnippets(openvla);
     const yaml = buildRoboticsCardYaml(openvla);
+    const evidence = getVerificationEvidence(openvla);
 
     expect(snippets.some((s) => s.id === 'hf')).toBe(true);
     expect(snippets.some((s) => s.code.includes('openvla/openvla-7b'))).toBe(true);
     expect(yaml).toContain('hub_id: "openvla/openvla"');
     expect(yaml).toContain('license_spdx: "MIT"');
+    expect(formatVerificationBadgeLabel('verified_osi', 'MIT', true)).toBe('OSI-Approved (MIT)');
+    expect(evidence.sourceMethod).toBe('GitHub REST API + SPDX File');
+    expect(evidence.checkedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
 
-describe('Robotics Workbench deterministic math utilities', () => {
-  it('round-trips Euler degrees <-> unit quaternion cleanly', () => {
+describe('Robotics Workbench all 6 deterministic instruments', () => {
+  it('INST-01: round-trips Euler degrees <-> unit quaternion cleanly & handles zero norm', () => {
     const q = eulerDegToQuaternion(15, -20, 90);
     const e = quaternionToEuler(q);
     expect(e.rollDeg).toBeCloseTo(15, 4);
     expect(e.pitchDeg).toBeCloseTo(-20, 4);
     expect(e.yawDeg).toBeCloseTo(90, 4);
+
+    const zero = quaternionToEuler({ x: 0, y: 0, z: 0, w: 0 });
+    expect(zero.norm).toBe(0);
+    expect(zero.normalized.w).toBe(1);
   });
 
-  it('computes exact solid box inertia tensor and valid URDF XML', () => {
-    const res = computeUrdfInertia({ shape: 'box', massKg: 12, x: 1, y: 2, z: 3 });
-    expect(res.ixx).toBeCloseTo(13, 6);
-    expect(res.iyy).toBeCloseTo(10, 6);
-    expect(res.izz).toBeCloseTo(5, 6);
-    expect(res.urdfXml).toContain('<mass value="12.0000" />');
-    expect(res.urdfXml).toContain('<inertia');
+  it('INST-02: computes exact solid box and cylinder inertia tensors and valid URDF XML', () => {
+    const box = computeUrdfInertia({ shape: 'box', massKg: 12, x: 1, y: 2, z: 3 });
+    expect(box.ixx).toBeCloseTo(13, 6);
+    expect(box.iyy).toBeCloseTo(10, 6);
+    expect(box.izz).toBeCloseTo(5, 6);
+    expect(box.urdfXml).toContain('<mass value="12.0000" />');
+
+    const cyl = computeUrdfInertia({ shape: 'cylinder', massKg: 4, radius: 0.1, length: 0.5 });
+    expect(cyl.izz).toBeCloseTo(0.02, 5);
+    expect(cyl.urdfXml).toContain('<inertia');
   });
 
-  it('estimates camera and LiDAR throughput accurately', () => {
+  it('INST-03: estimates camera and LiDAR throughput accurately', () => {
     const cam = estimateSensorBandwidth({
       mode: 'camera',
       width: 1000,
@@ -82,7 +94,7 @@ describe('Robotics Workbench deterministic math utilities', () => {
     expect(lidar.megabitsPerSec).toBeCloseTo(128, 6);
   });
 
-  it('computes differential-drive AMR velocity bounds and wheel RPMs', () => {
+  it('INST-04: computes differential-drive velocity limits and flags motor saturation', () => {
     const res = computeDiffDriveKinematics({
       wheelRadiusM: 0.1,
       trackWidthM: 0.4,
@@ -93,9 +105,18 @@ describe('Robotics Workbench deterministic math utilities', () => {
     expect(res.maxLinearMs).toBeCloseTo(0.1 * Math.PI * 4, 4);
     expect(res.rightWheelRpm).toBeGreaterThan(res.leftWheelRpm);
     expect(res.ros2ControllerYaml).toContain('wheel_separation: 0.4000');
+
+    const saturated = computeDiffDriveKinematics({
+      wheelRadiusM: 0.08,
+      trackWidthM: 0.4,
+      maxWheelRpm: 100,
+      targetLinearMs: 2.0,
+      targetAngularRadS: 2.0
+    });
+    expect(saturated.wheelSaturationPct).toBeGreaterThan(100);
   });
 
-  it('evaluates UAV thrust-to-weight margin and usable endurance', () => {
+  it('INST-05: evaluates UAV thrust-to-weight margin, endurance, and underpowered regimes', () => {
     const res = estimateUavFlight({
       auwKg: 2.0,
       rotorCount: 4,
@@ -109,5 +130,16 @@ describe('Robotics Workbench deterministic math utilities', () => {
     expect(res.maxAgilePayloadKg).toBeCloseTo(1.0, 5);
     expect(res.estimatedHoverMinutes).toBeCloseTo(20.0, 4);
     expect(res.regime).toBe('agile_autonomous');
+
+    const weak = estimateUavFlight({
+      auwKg: 3.0,
+      rotorCount: 4,
+      maxThrustPerRotorKg: 1.0,
+      batteryWh: 80,
+      hoverPowerW: 300,
+      avionicsW: 20
+    });
+    expect(weak.regime).toBe('underpowered');
+    expect(weak.maxAgilePayloadKg).toBe(0);
   });
 });

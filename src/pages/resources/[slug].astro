@@ -6,6 +6,7 @@ import BookmarkButton from '../../components/community/BookmarkButton';
 import ResourceAssistantPanel from '../../components/discovery/ResourceAssistantPanel';
 import ResourceHubCardPanel from '../../components/resources/ResourceHubCardPanel';
 import { getHubId } from '../../lib/hub';
+import { getVerificationEvidence } from '../../lib/verification';
 import { getPublishedResources } from '../../services/catalog';
 import { findComplementaryResources } from '../../lib/compatibility';
 import { findSimilarResources } from '../../lib/search';
@@ -31,6 +32,7 @@ interface Props {
 
 const { resource, allResources } = Astro.props;
 const hubId = getHubId(resource);
+const evidence = getVerificationEvidence(resource);
 const similarResources = findSimilarResources(resource, allResources, 4);
 const complementaryResources = findComplementaryResources(resource, allResources, 4);
 
@@ -313,12 +315,22 @@ const jsonLd = {
               </dd>
             </div>
             <div class="py-3 flex items-center justify-between gap-3">
+              <dt class="text-xs font-medium text-slate-500">Verification Source</dt>
+              <dd class="font-mono text-xs font-semibold text-[#c2410c]">
+                <a href={evidence.proofUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                  {evidence.sourceMethod} &#8599;
+                </a>
+              </dd>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
               <dt class="text-xs font-medium text-slate-500">Last Human Verification</dt>
               <dd class="font-mono text-xs font-medium text-navy-950">{fmtDate(resource.last_verified_at)}</dd>
             </div>
             <div class="pt-3 flex items-center justify-between gap-3">
               <dt class="text-xs font-medium text-slate-500">Metadata Checked</dt>
-              <dd class="font-mono text-xs font-medium text-navy-950">{fmtDate(resource.metadata_checked_at)}</dd>
+              <dd class="font-mono text-xs font-medium text-navy-950">
+                {fmtDate(resource.metadata_checked_at)} · <span class="text-emerald-700">{evidence.freshnessLabel}</span>
+              </dd>
             </div>
           </dl>
           {resource.license_notes && (

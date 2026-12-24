@@ -11,7 +11,7 @@ function isActive(href: string): boolean {
 }
 
 const discoverLinks = [
-  { href: '/explore', label: 'Universal Hub Catalogue', desc: 'All 90 verified cards with deep filters' },
+  { href: '/explore', label: 'Universal Hub Catalogue', desc: 'All 90 audited stacks & deep filters' },
   { href: '/projects', label: 'Robot Systems', desc: 'Mobile AMRs, arms, quadrupeds & rovers' },
   { href: '/software', label: 'ROS 2 & Software', desc: 'Nav2, MoveIt 2, control & middleware' },
   { href: '/ai-robotics', label: 'VLA & AI Perception', desc: 'OpenVLA, openpi, LeRobot, SLAM & VIO' },
@@ -22,22 +22,25 @@ const discoverLinks = [
 ];
 
 const toolLinks = [
+  { href: '/architectures', label: 'Reference Architectures', desc: '5 end-to-end ROS 2, PX4 & VLA blueprints' },
+  { href: '/discover', label: 'Architecture Builder & AI', desc: 'Synthesize stacks, BOMs & roadmaps' },
   { href: '/workbench', label: 'Robotics Workbench', desc: '6 tools: TF, URDF, Diff-Drive & UAV' },
   { href: '/compare', label: 'Compare Stacks', desc: 'Side-by-side matrix with diff highlights' },
-  { href: '/discover', label: 'Smart Discovery', desc: 'Natural-language architecture matcher' }
+  { href: '/case-studies', label: 'Engineering Case Studies', desc: 'Failure-mode diagnostics & tuning analyses' }
 ];
 
 const learnLinks = [
-  { href: '/learning-paths', label: 'Structured Learning Paths', desc: '5-stage progression from math to flight' },
-  { href: '/tutorials', label: 'Engineering Guides', desc: 'ROS 2, Nav2, PX4 & perception docs' },
-  { href: '/collections', label: 'Curated Collections', desc: 'Editorial multi-layer stacks' },
-  { href: '/verification', label: 'Verification & Audit Spec', desc: 'SPDX license & freshness gates' },
+  { href: '/learning-paths', label: 'Project Learning Paths', desc: '7 project tracks from math to deployment' },
+  { href: '/tutorials', label: 'Guides & Sim Workflows', desc: '13 ROS 2, PX4 SITL & MuJoCo guides' },
+  { href: '/collections', label: 'Curated Collections', desc: 'Editorial multi-layer bundles' },
+  { href: '/verification', label: 'Verification & Audit Spec', desc: 'SPDX proof gates & weekly freshness CI' },
+  { href: '/community', label: 'Maintainers & Community', desc: 'Upstream labs, contributors & steward' },
   { href: '/about', label: 'About SARISA Robotics', desc: 'Founded by Sarisa Sai Dinesh' }
 ];
 ---
 
 <header class="sticky top-0 z-40 border-b border-stone-300 bg-[#f4f3ef]/95 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 lg:px-8">
     <!-- Brand Identity -->
     <a href="/" class="flex items-center gap-2.5 text-navy-950 group shrink-0">
       <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -56,7 +59,7 @@ const learnLinks = [
       </div>
     </a>
 
-    <!-- Focused 4-Pillar Information Architecture -->
+    <!-- Focused 4-Pillar Navigation -->
     <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1.5">
       <!-- 1. Discover -->
       <div class="relative" data-nav-group>
@@ -66,10 +69,10 @@ const learnLinks = [
           aria-expanded="false"
           aria-controls="discover-popover"
           class:list={[
-            'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
+            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
             isActive('/explore') || isActive('/projects') || isActive('/software') || isActive('/simulators') || isActive('/ai-robotics') || isActive('/hardware') || isActive('/datasets') || isActive('/research')
               ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-100 hover:text-navy-950'
+              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
           ]}
         >
           <span>Discover</span>
@@ -81,9 +84,9 @@ const learnLinks = [
         <div
           id="discover-popover"
           data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-[32rem] rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl"
+          class="hidden absolute left-0 top-full mt-2 w-[32rem] rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
         >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Browse Verified Hub Registries
           </p>
           <div class="grid grid-cols-2 gap-1.5">
@@ -91,8 +94,8 @@ const learnLinks = [
               <a
                 href={item.href}
                 class:list={[
-                  'flex flex-col gap-0.5 rounded-xl px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-blue-50 text-blue-700' : 'hover:bg-slate-50 text-navy-950'
+                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
+                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
                 ]}
               >
                 <span class="text-xs font-bold leading-snug">{item.label}</span>
@@ -103,7 +106,7 @@ const learnLinks = [
         </div>
       </div>
 
-      <!-- 2. Tools -->
+      <!-- 2. Engineering / Tools -->
       <div class="relative" data-nav-group>
         <button
           type="button"
@@ -111,10 +114,10 @@ const learnLinks = [
           aria-expanded="false"
           aria-controls="tools-popover"
           class:list={[
-            'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-            isActive('/workbench') || isActive('/compare') || isActive('/discover')
+            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
+            isActive('/workbench') || isActive('/compare') || isActive('/discover') || isActive('/architectures') || isActive('/case-studies')
               ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-100 hover:text-navy-950'
+              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
           ]}
         >
           <span>Tools</span>
@@ -126,18 +129,18 @@ const learnLinks = [
         <div
           id="tools-popover"
           data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl"
+          class="hidden absolute left-0 top-full mt-2 w-80 rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
         >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Browser Engineering Suite
+          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Engineering Suite &amp; Architectures
           </p>
           <div class="flex flex-col gap-1">
             {toolLinks.map((item) => (
               <a
                 href={item.href}
                 class:list={[
-                  'flex flex-col gap-0.5 rounded-xl px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-blue-50 text-blue-700' : 'hover:bg-slate-50 text-navy-950'
+                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
+                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
                 ]}
               >
                 <span class="text-xs font-bold leading-snug">{item.label}</span>
@@ -152,10 +155,10 @@ const learnLinks = [
       <a
         href="/aerial-robotics"
         class:list={[
-          'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
+          'inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
           isActive('/aerial-robotics')
             ? 'bg-navy-950 text-white'
-            : 'text-slate-700 hover:bg-slate-100 hover:text-navy-950'
+            : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
         ]}
       >
         <span>Aerial UAS</span>
@@ -169,10 +172,10 @@ const learnLinks = [
           aria-expanded="false"
           aria-controls="learn-popover"
           class:list={[
-            'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
-            isActive('/learning-paths') || isActive('/tutorials') || isActive('/collections') || isActive('/about')
+            'inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap',
+            isActive('/learning-paths') || isActive('/tutorials') || isActive('/collections') || isActive('/verification') || isActive('/community') || isActive('/about')
               ? 'bg-navy-950 text-white'
-              : 'text-slate-700 hover:bg-slate-100 hover:text-navy-950'
+              : 'text-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-navy-950'
           ]}
         >
           <span>Learn</span>
@@ -184,18 +187,18 @@ const learnLinks = [
         <div
           id="learn-popover"
           data-menu-panel
-          class="hidden absolute left-0 top-full mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl"
+          class="hidden absolute left-0 top-full mt-2 w-80 rounded-[6px] border border-stone-300 bg-white p-3.5 shadow-xl"
         >
-          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Learning Roadmaps &amp; Verification
+          <p class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Learning Roadmaps &amp; Audit Policy
           </p>
           <div class="flex flex-col gap-1">
             {learnLinks.map((item) => (
               <a
                 href={item.href}
                 class:list={[
-                  'flex flex-col gap-0.5 rounded-xl px-3 py-2 transition-colors',
-                  isActive(item.href) ? 'bg-blue-50 text-blue-700' : 'hover:bg-slate-50 text-navy-950'
+                  'flex flex-col gap-0.5 rounded-[4px] px-3 py-2 transition-colors',
+                  isActive(item.href) ? 'bg-orange-50 text-[#c2410c]' : 'hover:bg-slate-100 text-navy-950'
                 ]}
               >
                 <span class="text-xs font-bold leading-snug">{item.label}</span>
@@ -207,24 +210,41 @@ const learnLinks = [
       </div>
     </nav>
 
-    <!-- Right Actions: Omni Search + Bookmarks + Submit -->
-    <div class="flex items-center gap-2 shrink-0">
+    <!-- Right Actions: Unified Search + Theme Toggle + Bookmarks + Submit -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button
         id="header-search-trigger"
         type="button"
         title="Quick search (⌘K / Ctrl+K)"
         aria-label="Open quick search"
         aria-controls="header-search-dialog"
-        class="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 sm:px-3 text-xs font-medium text-slate-600 hover:border-slate-300 hover:bg-white hover:text-navy-950 transition-colors shrink-0"
+        class="inline-flex h-9 items-center gap-2 rounded-[4px] border border-stone-300 bg-white px-2.5 sm:px-3 text-xs font-medium text-slate-700 hover:border-navy-950 transition-colors shrink-0"
       >
         <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <span class="hidden sm:inline text-slate-500">Search</span>
-        <kbd class="hidden md:inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+        <span class="hidden sm:inline text-slate-600">Search</span>
+        <kbd class="hidden md:inline-block rounded-[3px] border border-stone-300 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
           ⌘K
         </kbd>
+      </button>
+
+      <!-- Light / Dark Mode Switcher -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle Light and Dark Mode"
+        title="Switch Light / Dark theme"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-stone-300 bg-white text-slate-700 hover:border-[#c2410c] hover:text-[#c2410c] transition-colors shrink-0"
+      >
+        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg class="hidden h-4 w-4 dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
       </button>
 
       <a
@@ -232,10 +252,10 @@ const learnLinks = [
         title="Bookmarks & Account"
         aria-label="Saved bookmarks and account"
         class:list={[
-          'hidden md:inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors shrink-0',
+          'hidden md:inline-flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors shrink-0',
           isActive('/account')
             ? 'border-navy-950 bg-navy-950 text-white'
-            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-navy-950'
+            : 'border-stone-300 bg-white text-slate-700 hover:border-navy-950'
         ]}
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -260,7 +280,7 @@ const learnLinks = [
         type="button"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 lg:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-stone-300 bg-white text-slate-700 hover:bg-slate-100 lg:hidden"
       >
         <span class="sr-only">Open navigation menu</span>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -271,7 +291,7 @@ const learnLinks = [
   </div>
 
   <!-- Structured Mobile Navigation Drawer -->
-  <div id="mobile-nav-drawer" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden max-h-[80vh] overflow-y-auto">
+  <div id="mobile-nav-drawer" class="hidden border-t border-stone-300 bg-white px-4 py-4 lg:hidden max-h-[80vh] overflow-y-auto">
     <form action="/explore" method="get" role="search" class="mb-4">
       <label for="mobile-search-input" class="sr-only">Search robotics resources</label>
       <div class="flex gap-2">
@@ -280,9 +300,9 @@ const learnLinks = [
           name="q"
           type="search"
           placeholder="Search ROS 2, PX4, OpenVLA, Gazebo..."
-          class="flex-1 min-w-0 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
+          class="flex-1 min-w-0 rounded-[4px] border border-stone-300 bg-slate-50 px-3 py-2 text-sm text-navy-950 focus:border-[#c2410c] focus:outline-none"
         />
-        <button type="submit" class="rounded-lg bg-navy-950 px-3.5 py-2 text-sm font-semibold text-white shrink-0">
+        <button type="submit" class="rounded-[4px] bg-navy-950 px-3.5 py-2 text-sm font-semibold text-white shrink-0">
           Go
         </button>
       </div>
@@ -290,7 +310,7 @@ const learnLinks = [
 
     <nav aria-label="Mobile navigation" class="space-y-4">
       <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
           Discover &amp; Domains
         </p>
         <div class="grid grid-cols-2 gap-1.5">
@@ -298,8 +318,8 @@ const learnLinks = [
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-slate-800 hover:bg-slate-100'
+                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
+                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
               ]}
             >
               {item.label}
@@ -309,15 +329,15 @@ const learnLinks = [
       </div>
 
       <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          Tools &amp; Specialties
+        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          Tools, Architectures &amp; Specialties
         </p>
         <div class="grid grid-cols-2 gap-1.5">
           <a
             href="/aerial-robotics"
             class:list={[
-              'rounded-lg px-2.5 py-2 text-xs font-semibold',
-              isActive('/aerial-robotics') ? 'bg-navy-950 text-white' : 'bg-slate-50 text-slate-800'
+              'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
+              isActive('/aerial-robotics') ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
             ]}
           >
             Aerial UAS
@@ -326,8 +346,8 @@ const learnLinks = [
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-slate-800'
+                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
+                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
               ]}
             >
               {item.label}
@@ -337,25 +357,25 @@ const learnLinks = [
       </div>
 
       <div>
-        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          Learn &amp; Utility
+        <p class="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          Learn, Verification &amp; Account
         </p>
         <div class="grid grid-cols-2 gap-1.5">
           {learnLinks.map((item) => (
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-2.5 py-2 text-xs font-semibold',
-                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-slate-800'
+                'rounded-[4px] px-2.5 py-2 text-xs font-semibold',
+                isActive(item.href) ? 'bg-navy-950 text-white' : 'bg-slate-50 text-navy-950'
               ]}
             >
               {item.label}
             </a>
           ))}
-          <a href="/account" class="rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-800">
+          <a href="/account" class="rounded-[4px] bg-slate-50 px-2.5 py-2 text-xs font-semibold text-navy-950">
             Bookmarks
           </a>
-          <a href="/submit" class="rounded-lg bg-blue-600 px-2.5 py-2 text-xs font-semibold text-white">
+          <a href="/submit" class="rounded-[4px] bg-[#c2410c] px-2.5 py-2 text-xs font-semibold text-white">
             Submit Resource
           </a>
         </div>
@@ -364,21 +384,21 @@ const learnLinks = [
   </div>
 </header>
 
-<!-- Accessible Quick Search Command Dialog (⌘K / Ctrl+K) -->
+<!-- Unified Quick Search Command Dialog (⌘K / Ctrl+K) -->
 <dialog
   id="header-search-dialog"
   aria-label="Quick robotics ecosystem search"
-  class="m-auto w-[calc(100%-1.5rem)] max-w-xl rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs"
+  class="m-auto w-[calc(100%-1.5rem)] max-w-xl rounded-[6px] border border-stone-300 bg-white p-0 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs"
 >
   <form action="/explore" method="get" role="search" class="p-4 sm:p-5">
-    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200">
       <label for="header-search-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-        Search SARISA Robotics Hub
+        Search SARISA Robotics Hub (Stacks, Architectures, Case Studies, Guides)
       </label>
       <button
         id="header-search-close"
         type="button"
-        class="rounded-md border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500 hover:bg-slate-100"
+        class="rounded-[3px] border border-stone-300 px-2 py-0.5 font-mono text-[11px] text-slate-500 hover:bg-slate-100"
       >
         ESC
       </button>
@@ -388,36 +408,54 @@ const learnLinks = [
         id="header-search-input"
         name="q"
         type="search"
-        placeholder="Search ROS 2, PX4, Gazebo, OpenVLA, URDF..."
-        class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-navy-950 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+        placeholder="Search ROS 2, PX4, Gazebo, OpenVLA, Architectures..."
+        class="flex-1 min-w-0 rounded-[4px] border border-stone-300 bg-slate-50 px-3.5 py-2.5 text-sm text-navy-950 placeholder:text-slate-400 focus:border-[#c2410c] focus:outline-none"
       />
-      <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 shrink-0">
+      <button type="submit" class="rounded-[4px] bg-[#c2410c] px-4 py-2.5 font-mono text-xs font-semibold uppercase text-white hover:bg-[#9a3412] shrink-0">
         Search
       </button>
     </div>
     <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-      <span class="text-slate-400 mr-1">Shortcuts:</span>
+      <span class="text-slate-500 mr-1">Quick:</span>
       {['ROS2 navigation', 'OpenVLA', 'PX4 Gazebo', 'MoveIt 2'].map((q) => (
         <a
           href={`/explore?q=${encodeURIComponent(q)}`}
-          class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 hover:border-blue-400 hover:text-blue-700"
+          class="rounded-[3px] border border-stone-300 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 hover:border-[#c2410c] hover:text-[#c2410c]"
         >
           {q}
         </a>
       ))}
-      <a
-        href="/workbench"
-        class="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-100"
-      >
+      <a href="/architectures" class="rounded-[3px] border border-orange-300 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c2410c]">
+        Architectures &rarr;
+      </a>
+      <a href="/workbench" class="rounded-[3px] border border-stone-300 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-navy-950">
         Workbench &rarr;
       </a>
     </div>
-    <div id="header-search-results" class="mt-3 max-h-72 overflow-y-auto divide-y divide-slate-100 hidden" aria-live="polite"></div>
+    <div id="header-search-results" class="mt-3 max-h-72 overflow-y-auto divide-y divide-stone-200 hidden" aria-live="polite"></div>
   </form>
 </dialog>
 
 <script is:inline>
   (() => {
+    // Theme toggle persistence & state sync
+    const themeBtn = document.getElementById('theme-toggle');
+    const syncThemeButton = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+    };
+    syncThemeButton();
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('sarisa_theme', nextDark ? 'dark' : 'light');
+        } catch {}
+        syncThemeButton();
+      });
+    }
+
     const btn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     if (btn && drawer) {
@@ -492,6 +530,16 @@ const learnLinks = [
       if (!data) return;
 
       const hits = [];
+      for (const arch of data.architectures || []) {
+        if ((arch.title + ' ' + arch.summary).toLowerCase().includes(q)) {
+          hits.push({ badge: 'ARCH', title: arch.title, sub: arch.summary, href: arch.href });
+        }
+      }
+      for (const cs of data.caseStudies || []) {
+        if ((cs.title + ' ' + cs.summary).toLowerCase().includes(q)) {
+          hits.push({ badge: 'CASE', title: cs.title, sub: cs.summary, href: cs.href });
+        }
+      }
       for (const tool of data.workbench || []) {
         if ((tool.title + ' ' + tool.summary).toLowerCase().includes(q)) {
           hits.push({ badge: 'TOOL', title: tool.title, sub: tool.summary, href: tool.href });
@@ -509,7 +557,7 @@ const learnLinks = [
         }
       }
 
-      const top = hits.slice(0, 7);
+      const top = hits.slice(0, 8);
       resultsBox.classList.remove('hidden');
       if (top.length === 0) {
         resultsBox.innerHTML = `<p class="py-3 text-xs text-slate-500">No instant Hub matches — press <strong>Search</strong> for deep semantic &amp; filter discovery.</p>`;
@@ -518,10 +566,10 @@ const learnLinks = [
       resultsBox.innerHTML = top
         .map(
           (item) =>
-            `<a href="${escapeHtml(item.href)}" class="flex items-center justify-between gap-3 py-2.5 px-2 rounded-lg hover:bg-slate-50 transition-colors">` +
+            `<a href="${escapeHtml(item.href)}" class="flex items-center justify-between gap-3 py-2.5 px-2 rounded-[4px] hover:bg-slate-100 transition-colors">` +
             `<div class="min-w-0"><p class="truncate text-xs font-bold text-navy-950">${escapeHtml(item.title)}</p>` +
             `<p class="truncate text-[11px] text-slate-500">${escapeHtml(item.sub)}</p></div>` +
-            `<span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700">${escapeHtml(item.badge)}</span>` +
+            `<span class="shrink-0 rounded-[3px] bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#c2410c]">${escapeHtml(item.badge)}</span>` +
             `</a>`
         )
         .join('');

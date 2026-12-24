@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Cpu,
@@ -6,11 +6,15 @@ import {
   Search,
   Sparkles,
   AlertTriangle,
-  ShieldCheck
+  ShieldCheck,
+  Check,
+  Copy
 } from 'lucide-react';
 import { runNaturalLanguageSearch } from '../../lib/nl-search';
 import { buildCompatibleStack, type StackTargetInput } from '../../lib/compatibility';
 import { generateLearningRoadmap, type RoadmapBuilderInput } from '../../lib/assistant';
+import { REFERENCE_ARCHITECTURES } from '../../content/architectures';
+import { ENGINEERING_CASE_STUDIES } from '../../content/case-studies';
 import {
   DOMAIN_LABELS,
   RESOURCE_TYPE_LABELS,
@@ -37,6 +41,15 @@ export default function IntelligentDiscoveryHub({
   allGuides
 }: IntelligentDiscoveryHubProps) {
   const [tab, setTab] = useState<DiscoveryTab>('nl_search');
+  const [copiedBom, setCopiedBom] = useState(false);
+
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const t = sp.get('tab');
+    if (t === 'compatibility' || t === 'roadmap' || t === 'nl_search') {
+      setTab(t);
+    }
+  }, []);
 
   // 1. Natural Language Search State
   const [nlQuery, setNlQuery] = useState(NL_EXAMPLES[0]);
@@ -75,8 +88,8 @@ export default function IntelligentDiscoveryHub({
       <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
         {[
           { id: 'nl_search', label: 'Natural-Language Search', icon: Search },
-          { id: 'compatibility', label: 'Technology Compatibility Finder', icon: Layers },
-          { id: 'roadmap', label: 'AI-Assisted Learning Roadmap', icon: Compass }
+          { id: 'compatibility', label: 'Architecture Builder & Stack BOM', icon: Layers },
+          { id: 'roadmap', label: 'Project Learning Roadmap', icon: Compass }
         ].map((item) => (
           <button
             key={item.id}
@@ -270,21 +283,77 @@ export default function IntelligentDiscoveryHub({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-navy-800 bg-navy-950 px-5 py-3.5 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-slate-800 bg-[#0b0f17] px-5 py-4 text-white">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-cyan-300">
-                NEXT STEP · SIDE-BY-SIDE TRADEOFFS
+              <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400">
+                ARCHITECTURE BUILDER · EXPORTABLE STACK &amp; COMPARE
               </span>
               <p className="text-xs text-slate-300">
-                Inspect license differences, simulator support, and ROS 2 distros across top candidates.
+                Export your synthesized stack to a reproducible VCS manifest or inspect side-by-side tradeoffs.
               </p>
             </div>
-            <a
-              href="/compare"
-              className="rounded-[6px] bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500"
-            >
-              Open Compare Matrix &rarr;
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const topItems = stackPlan.layers
+                    .flatMap((l) => l.recommendations.slice(0, 1))
+                    .map((rec) => rec.resource)
+                    .filter((r) => r.github_url);
+                  const yaml = [
+                    `# SARISA Stack Builder BOM (${stackInput.targetSystem} | ${stackInput.rosDistro} | ${stackInput.simulator})`,
+                    'repositories:',
+                    ...topItems.map(
+                      (r) =>
+                        `  ${r.slug}:\n    type: git\n    url: ${r.github_url}.git\n    version: HEAD # Verified ${r.license_spdx || 'Check license'}`
+                    )
+                  ].join('\n');
+                  navigator.clipboard.writeText(yaml);
+                  setCopiedBom(true);
+                  setTimeout(() => setCopiedBom(false), 1800);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-700 bg-[#111827] px-3 py-2 font-mono text-xs font-semibold text-teal-300 hover:border-orange-500"
+              >
+                {copiedBom ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedBom ? 'Copied VCS BOM' : 'Copy ros2.repos BOM'}
+              </button>
+              <a
+                href={`/compare?items=${encodeURIComponent(
+                  stackPlan.layers
+                    .flatMap((l) => l.recommendations.slice(0, 1))
+                    .map((rec) => rec.resource.slug)
+                    .slice(0, 4)
+                    .join(',')
+                )}`}
+                className="rounded-[4px] bg-[#c2410c] px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-[#ea580c]"
+              >
+                Compare Layer Stacks &rarr;
+              </a>
+            </div>
+          </div>
+
+          {/* Linked End-to-End Reference Architectures & Diagnostic Case Studies */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="sr-card p-4 space-y-2">
+              <div className="font-mono text-[10.5px] font-bold uppercase text-[#c2410c]">Matching Reference Blueprints</div>
+              <div className="space-y-1.5">
+                {REFERENCE_ARCHITECTURES.slice(0, 3).map((a) => (
+                  <a key={a.slug} href={`/architectures/${a.slug}`} className="block rounded-[3px] border border-stone-200 px-3 py-2 text-xs font-semibold text-navy-950 hover:border-[#c2410c]">
+                    <span className="font-mono text-[#c2410c] mr-1.5">{a.code}</span> {a.title} &rarr;
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="sr-card p-4 space-y-2">
+              <div className="font-mono text-[10.5px] font-bold uppercase text-amber-800">Related Failure-Mode Case Studies</div>
+              <div className="space-y-1.5">
+                {ENGINEERING_CASE_STUDIES.slice(0, 3).map((cs) => (
+                  <a key={cs.slug} href={`/case-studies/${cs.slug}`} className="block rounded-[3px] border border-stone-200 px-3 py-2 text-xs font-semibold text-navy-950 hover:border-[#c2410c]">
+                    <span className="font-mono text-amber-800 mr-1.5">{cs.code}</span> {cs.title} &rarr;
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">

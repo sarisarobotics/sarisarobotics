@@ -404,9 +404,11 @@ export default function RoboticsWorkbench() {
               </div>
 
               <div>
-                <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
                   <span>3×3 SO(3) Rotation Matrix</span>
-                  <span>‖q‖ = {eulerResult.norm.toFixed(5)}</span>
+                  <span className={Math.abs(eulerResult.norm - 1) > 0.02 ? 'text-amber-400 font-bold' : ''}>
+                    ‖q‖ = {eulerResult.norm.toFixed(5)} {Math.abs(eulerResult.norm - 1) > 0.02 ? '(Auto-Normalized)' : ''}
+                  </span>
                 </div>
                 <pre className="rounded-[6px] border border-navy-800 bg-slate-950 p-3 font-mono text-xs tabular-nums text-emerald-300">
                   {eulerResult.rotationMatrix
@@ -700,6 +702,11 @@ export default function RoboticsWorkbench() {
               <pre className="overflow-x-auto rounded-[6px] border border-navy-800 bg-slate-950 p-3.5 font-mono text-xs text-emerald-300">
                 {diffDriveResult.ros2ControllerYaml}
               </pre>
+              {diffDriveResult.wheelSaturationPct > 100 && (
+                <p className="rounded-[4px] border border-amber-500/40 bg-amber-950/50 px-3 py-2 font-mono text-[11px] text-amber-300">
+                  ! Motor saturation ({diffDriveResult.wheelSaturationPct.toFixed(0)}%) exceeds max wheel RPM — lower Vx/Wz targets to preserve turning authority.
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -773,6 +780,11 @@ export default function RoboticsWorkbench() {
                 </div>
                 <div className="mt-0.5 font-mono text-[10px] text-slate-400">At 2.0:1 T:W margin</div>
               </div>
+              {uavResult.thrustToWeight < 2 && (
+                <div className="col-span-2 rounded-[4px] border border-amber-500/40 bg-amber-950/50 px-3 py-2 font-mono text-[11px] text-amber-300">
+                  ! Low T:W ({uavResult.thrustToWeight.toFixed(2)}:1) — autonomous multirotors require ≥ 2.0:1 margin for gusts and offboard tracking.
+                </div>
+              )}
             </div>
           </div>
         )}

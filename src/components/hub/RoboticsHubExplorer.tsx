@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { getHubBucket, getHubId, HUB_BUCKETS, type HubBucket } from '../../lib/hub';
+import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../lib/verification';
 import { RESOURCE_TYPE_LABELS, type RoboticsResource } from '../../types/robotics';
 
 interface Props {
@@ -150,6 +151,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
 
           const isOsi = r.license_verification_status === 'verified_osi';
           const isCustom = r.license_verification_status === 'verified_non_commercial_or_custom';
+          const evidence = getVerificationEvidence(r);
 
           return (
             <a
@@ -193,18 +195,23 @@ export default function RoboticsHubExplorer({ resources }: Props) {
               </div>
 
               <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px]">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 font-mono text-[10px] font-semibold ${
-                    isOsi
-                      ? 'border border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : isCustom
-                        ? 'border border-amber-300 bg-amber-50 text-amber-900'
-                        : 'border border-slate-300 bg-slate-100 text-slate-700'
-                  }`}
-                >
-                  {isOsi ? `✓ ${r.license_spdx || 'OSI'}` : isCustom ? r.license_spdx || 'Custom' : '⚠ Unverified'}
-                </span>
-                <span className="font-mono text-[10.5px] font-semibold text-navy-950 group-hover:text-[#c2410c] group-hover:translate-x-0.5 transition-all whitespace-nowrap">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 font-mono text-[10px] font-semibold truncate ${
+                      isOsi
+                        ? 'border border-emerald-300 bg-emerald-50 text-emerald-900'
+                        : isCustom
+                          ? 'border border-amber-300 bg-amber-50 text-amber-900'
+                          : 'border border-slate-300 bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true)}
+                  </span>
+                  <span className="hidden sm:inline font-mono text-[9.5px] text-slate-500 shrink-0">
+                    {evidence.checkedDate}
+                  </span>
+                </div>
+                <span className="font-mono text-[10.5px] font-semibold text-navy-950 group-hover:text-[#c2410c] group-hover:translate-x-0.5 transition-all whitespace-nowrap shrink-0">
                   Open spec &rarr;
                 </span>
               </div>

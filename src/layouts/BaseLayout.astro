@@ -41,6 +41,16 @@ const fullTitle = title.includes('SARISA Robotics') ? title : `${title} | SARISA
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('sarisa_theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = saved === 'dark' || (!saved && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch {}
+      })();
+    </script>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph -->
@@ -59,7 +69,7 @@ const fullTitle = title.includes('SARISA Robotics') ? title : `${title} | SARISA
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body class="bg-[#f4f3ef] text-slate-900 antialiased selection:bg-[#c2410c] selection:text-white">
+  <body class="bg-[#f4f3ef] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased selection:bg-[#c2410c] selection:text-white">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"

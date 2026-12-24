@@ -1,0 +1,32 @@
+name: Verify Curated Robotics Catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:catalog
+      - run: npm run typecheck
+      - run: npm test
+      - name: Flag records > 90 days since last verification
+        run: |
+          node -e '
+          const fs = require("fs");
+          const cat = JSON.parse(fs.readFileSync("supabase/seed/verified_catalog.json", "utf8"));
+          const cutoff = Date.now() - 90 * 86400000;
+          const stale = cat.filter(r => !r.metadata_checked_at || new Date(r.metadata_checked_at).getTime() < cutoff);
+          console.log("Checked records:", cat.length, "| Stale (>90d):", stale.length);
+          if (stale.length > 0) console.log("Stale slugs:", stale.map(s => s.slug).join(", "));
+          '

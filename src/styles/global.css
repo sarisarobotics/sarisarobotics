@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
@@ -22,6 +23,11 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -30,6 +36,12 @@
     color: #111827;
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  html.dark body {
+    background-color: #0b0f17;
+    color: #e2e8f0;
   }
 
   code, pre, kbd, samp {
@@ -44,6 +56,13 @@
     linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+html.dark .sr-grid-light {
+  background-color: #0e1420;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
 }
 
 /* Oscilloscope Obsidian Canvas Backdrop (3D Inspector / Telemetry Instruments) */
@@ -68,6 +87,167 @@
   border-color: #94a3b8;
   border-top-color: #c2410c;
   box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.2);
+}
+
+html.dark .sr-card {
+  background-color: #111827;
+  border-color: #243043;
+  border-top-color: #475569;
+  color: #e2e8f0;
+}
+
+html.dark .sr-card:hover {
+  border-color: #3b4b63;
+  border-top-color: #ea580c;
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Consistent Semantic Dark-Mode Calibration Across Existing Surface Classes */
+html.dark .bg-white {
+  background-color: #111827;
+}
+html.dark .bg-white\/95 {
+  background-color: rgba(17, 24, 39, 0.95);
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-stone-50 {
+  background-color: #161f30;
+}
+html.dark .bg-slate-100 {
+  background-color: #1e293b;
+}
+html.dark .bg-\[\#f4f3ef\],
+html.dark .bg-\[\#f4f3ef\]\/95,
+html.dark .bg-\[\#f4f3ef\]\/60 {
+  background-color: #151e2e;
+}
+html.dark header.bg-\[\#f4f3ef\]\/95 {
+  background-color: rgba(11, 15, 23, 0.94);
+}
+html.dark .border-stone-300,
+html.dark .border-stone-200,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-slate-100,
+html.dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #243043;
+}
+html.dark .text-navy-950,
+html.dark .text-navy-900,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9;
+}
+html.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+html.dark .text-slate-600 {
+  color: #94a3b8;
+}
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+html.dark .text-\[\#c2410c\] {
+  color: #fb923c;
+}
+html.dark a.bg-navy-950,
+html.dark button.bg-navy-950,
+html.dark a.bg-navy-900,
+html.dark button.bg-navy-900 {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+}
+html.dark a.bg-navy-950:hover,
+html.dark button.bg-navy-950:hover,
+html.dark a.bg-navy-900:hover,
+html.dark button.bg-navy-900:hover {
+  background-color: #c2410c;
+}
+html.dark span.bg-navy-950,
+html.dark span.bg-navy-900 {
+  background-color: #c2410c;
+  color: #ffffff;
+}
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70 {
+  background-color: rgba(6, 78, 59, 0.32);
+}
+html.dark .text-emerald-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+html.dark .border-emerald-300,
+html.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(120, 53, 15, 0.3);
+}
+html.dark .text-amber-900,
+html.dark .text-amber-800 {
+  color: #fcd34d;
+}
+html.dark .border-amber-300,
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.38);
+}
+html.dark .bg-cyan-50,
+html.dark .bg-cyan-50\/70,
+html.dark .bg-cyan-50\/60,
+html.dark .bg-cyan-50\/50,
+html.dark .bg-sky-50,
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/40,
+html.dark .bg-orange-50 {
+  background-color: rgba(30, 41, 59, 0.72);
+}
+html.dark .text-cyan-900,
+html.dark .text-cyan-800 {
+  color: #67e8f9;
+}
+html.dark .text-blue-800,
+html.dark .text-blue-700,
+html.dark .text-sky-700 {
+  color: #7dd3fc;
+}
+html.dark .text-orange-950,
+html.dark .text-orange-900 {
+  color: #fdba74;
+}
+html.dark .border-cyan-200,
+html.dark .border-cyan-300 {
+  border-color: rgba(34, 211, 238, 0.35);
+}
+html.dark .border-orange-200,
+html.dark .border-orange-300 {
+  border-color: rgba(251, 146, 60, 0.38);
+}
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0b0f17;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Preserve persistent Obsidian instruments regardless of theme toggle */
+html.dark .bg-\[\#0b0f17\],
+html.dark .bg-\[\#070a10\] {
+  background-color: #070a10;
+  color: #f8fafc;
+}
+html.dark .bg-\[\#111827\] {
+  background-color: #0f172a;
 }
 
 .sr-eyebrow {
@@ -156,4 +336,21 @@
   border-radius: 3px;
   border: 1px solid #e2e8f0;
   color: #0f172a;
+}
+
+html.dark .prose-technical h2,
+html.dark .prose-technical h3 {
+  color: #f1f5f9;
+}
+
+html.dark .prose-technical p,
+html.dark .prose-technical ul,
+html.dark .prose-technical ol {
+  color: #cbd5e1;
+}
+
+html.dark .prose-technical code {
+  background-color: #0b0f17;
+  border-color: #334155;
+  color: #fdba74;
 }

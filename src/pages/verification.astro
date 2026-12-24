@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPublishedResources } from '../services/catalog';
 import { getHubId } from '../lib/hub';
+import { formatVerificationBadgeLabel, getVerificationEvidence } from '../lib/verification';
 import { DOMAIN_LABELS } from '../types/robotics';
 
 const resources = await getPublishedResources();
@@ -45,15 +46,15 @@ const latestAuditDate = dates[0] || '2026-06-01';
           <div class="mt-1 font-mono text-2xl font-bold text-navy-950">{resources.length}</div>
         </div>
         <div class="sr-card border-t-emerald-700 p-4">
-          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">OSI Verified License</div>
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">OSI-Approved License</div>
           <div class="mt-1 font-mono text-2xl font-bold text-emerald-800">{osiVerified.length}</div>
         </div>
         <div class="sr-card border-t-amber-600 p-4">
-          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-800">Custom / Research License</div>
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-800">Custom / Restricted Terms</div>
           <div class="mt-1 font-mono text-2xl font-bold text-amber-800">{customLicensed.length}</div>
         </div>
         <div class="sr-card p-4">
-          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">No License Specified</div>
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">Unverified License</div>
           <div class="mt-1 font-mono text-2xl font-bold text-slate-700">{unverified.length}</div>
         </div>
       </div>
@@ -91,6 +92,23 @@ const latestAuditDate = dates[0] || '2026-06-01';
       </article>
     </div>
 
+    <div class="sr-card p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#c2410c]">
+            AUTOMATED CI &amp; WEEKLY VERIFICATION CADENCE
+          </span>
+          <h2 class="mt-0.5 text-lg font-bold text-navy-950">Reproducible Provenance &amp; Freshness Checks</h2>
+        </div>
+        <span class="rounded-[3px] border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900">
+          CI Workflow: .github/workflows/verify-catalog.yml
+        </span>
+      </div>
+      <p class="text-sm text-slate-600">
+        Every pull request and weekly Monday 06:00 UTC schedule runs <code class="rounded border border-stone-300 bg-slate-50 px-1.5 py-0.5 font-mono text-xs">npm run verify:catalog</code> to enforce canonical ROS 2 distributions, canonical simulator tags, proof timestamps, and zero unverified claims. Records older than 90 days are automatically surfaced for moderator re-audit.
+      </p>
+    </div>
+
     {(customLicensed.length > 0 || unverified.length > 0) && (
       <div class="rounded-[6px] border border-slate-200 bg-white p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -117,31 +135,30 @@ const latestAuditDate = dates[0] || '2026-06-01';
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              {[...customLicensed, ...unverified].map((item) => (
+              {[...customLicensed, ...unverified].map((item) => {
+                const ev = getVerificationEvidence(item);
+                return (
                 <tr class="hover:bg-slate-50">
                   <td class="py-2.5 pr-4 font-mono font-semibold text-navy-900">
-                    <a href={`/resources/${item.slug}`} class="hover:text-blue-700 hover:underline">
+                    <a href={`/resources/${item.slug}`} class="hover:text-[#c2410c] hover:underline">
                       {getHubId(item)}
                     </a>
                   </td>
                   <td class="py-2.5 pr-4 text-slate-600">{DOMAIN_LABELS[item.primary_domain]}</td>
                   <td class="py-2.5 pr-4 font-mono text-slate-800">{item.license_name || 'Unspecified'}</td>
                   <td class="py-2.5 pr-4">
-                    {item.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                      <span class="inline-flex rounded-[4px] border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800">
-                        Custom / Non-OSI
-                      </span>
-                    ) : (
-                      <span class="inline-flex rounded-[4px] border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
-                        Unverified
-                      </span>
-                    )}
+                    <span class="inline-flex rounded-[3px] border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-900">
+                      {formatVerificationBadgeLabel(item.license_verification_status, item.license_spdx, true)}
+                    </span>
                   </td>
                   <td class="py-2.5 text-right font-mono text-slate-500">
-                    {item.last_verified_at || item.metadata_checked_at || '—'}
+                    <a href={ev.proofUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                      {ev.checkedDate} &#8599;
+                    </a>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

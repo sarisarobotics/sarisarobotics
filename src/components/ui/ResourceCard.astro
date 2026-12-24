@@ -1,5 +1,6 @@
 ---
 import { getHubId } from '../../lib/hub';
+import { getVerificationEvidence } from '../../lib/verification';
 import {
   DOMAIN_LABELS,
   RESOURCE_TYPE_LABELS,
@@ -14,9 +15,7 @@ interface Props {
 
 const { resource, curatorNote } = Astro.props;
 const hubId = getHubId(resource);
-const verifiedDay = resource.last_verified_at
-  ? new Date(resource.last_verified_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-  : null;
+const evidence = getVerificationEvidence(resource);
 const topPills = [
   ...resource.programming_languages.slice(0, 1),
   ...resource.frameworks.slice(0, 1),
@@ -80,7 +79,9 @@ const topPills = [
   <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
     <div class="flex items-center gap-1.5 min-w-0">
       <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} compact={true} />
-      {verifiedDay && <span class="hidden sm:inline font-mono text-[10px] text-slate-400">· {verifiedDay}</span>}
+      <span class="hidden sm:inline font-mono text-[10px] text-slate-500" title={`Evidence: ${evidence.sourceMethod}`}>
+        · {evidence.checkedDate}
+      </span>
     </div>
     <a
       href={`/resources/${resource.slug}`}

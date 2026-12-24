@@ -324,7 +324,7 @@ INSERT INTO public.resources (
   'framework'::public.resource_type_enum, 'middleware'::public.robotics_domain_enum, '{"mobile_robotics","manipulators","aerial_robotics"}'::public.robotics_domain_enum[],
   'https://docs.ros.org', 'https://github.com/ros2/ros2', 'ros2', 'ros2',
   'https://docs.ros.org/en/jazzy/', NULL, '{"C++","Python"}'::TEXT[], '{"ROS 2","DDS"}'::TEXT[], '{"Fast DDS / CycloneDDS","CMake","Python 3","colcon"}'::TEXT[],
-  '{"Humble","Jazzy","Kilted","Rolling"}'::TEXT[], '{"Gazebo","Webots","NVIDIA Isaac Sim","CoppeliaSim"}'::TEXT[], '{"Mobile robots","Manipulators","UAVs","Quadrupeds","Autonomous vehicles"}'::TEXT[], '{"Ubuntu Linux","Windows","macOS (partial)"}'::TEXT[],
+  '{"Humble","Jazzy","Kilted","Rolling"}'::TEXT[], '{"Gazebo","Webots","NVIDIA Isaac Sim","CoppeliaSim"}'::TEXT[], '{"Mobile robots","Manipulators","UAVs","Quadrupeds","Autonomous vehicles"}'::TEXT[], '{"Ubuntu Linux","Windows","macOS"}'::TEXT[],
   '{"x86_64 or ARM64 host (Ubuntu 22.04/24.04 Tier 1)"}'::TEXT[], 'Install Tier-1 binary packages via apt on Ubuntu 24.04 (Jazzy) or Ubuntu 22.04 (Humble) following docs.ros.org.', 'beginner'::public.difficulty_level_enum,
   NULL, NULL, NULL,
   'unverified_no_license'::public.license_verification_enum, 'The ros2/ros2 meta-repository manifest has no top-level LICENSE file; core ROS 2 packages such as rclcpp and rclpy are licensed under Apache-2.0.',
@@ -514,7 +514,7 @@ INSERT INTO public.resources (
   'framework'::public.resource_type_enum, 'middleware'::public.robotics_domain_enum, '{"hardware_sensors","mobile_robotics"}'::public.robotics_domain_enum[],
   'https://micro.ros.org/', 'https://github.com/micro-ROS/micro_ros_setup', 'micro-ROS', 'micro_ros_setup',
   'https://micro.ros.org/docs/overview/hardware/', NULL, '{"Shell","Python","CMake"}'::TEXT[], '{"ROS 2","micro-ROS","Zephyr","FreeRTOS"}'::TEXT[], '{"Micro-XRCE-DDS-Agent","ROS 2 colcon workspace","ARM/Xtensa toolchain"}'::TEXT[],
-  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Renode","Gazebo"}'::TEXT[], '{"STM32","ESP32","Raspberry Pi Pico","Teensy"}'::TEXT[], '{"Ubuntu Linux (build host)","FreeRTOS / Zephyr / NuttX (target)"}'::TEXT[],
+  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Renode","Gazebo"}'::TEXT[], '{"STM32","ESP32","Raspberry Pi Pico","Teensy"}'::TEXT[], '{"Ubuntu Linux","FreeRTOS / Zephyr"}'::TEXT[],
   '{"32-bit MCU with >= 64 KB RAM (STM32F4/F7/H7, ESP32, RP2040)"}'::TEXT[], 'Clone micro_ros_setup into a ROS 2 workspace to generate target firmware and build micro_ros_agent.', 'intermediate'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/micro-ROS/micro_ros_setup',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -553,7 +553,7 @@ INSERT INTO public.resources (
   'software'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"swarm_robotics","middleware"}'::public.robotics_domain_enum[],
   'https://px4.io', 'https://github.com/PX4/PX4-Autopilot', 'PX4', 'PX4-Autopilot',
   'https://docs.px4.io/main/en/', NULL, '{"C++","C","Python","CMake"}'::TEXT[], '{"PX4","NuttX","MAVLink","ROS 2 (uXRCE-DDS)"}'::TEXT[], '{"ARM GCC toolchain","CMake","Python 3","Gazebo (for SITL)"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","jMAVSim","FlightGear"}'::TEXT[], '{"Multirotors","Fixed-wing UAVs","VTOLs","Pixhawk FMUv5/FMUv6X"}'::TEXT[], '{"NuttX RTOS (flight hardware)","Ubuntu Linux (SITL / Linux boards)","macOS (SITL)"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","jMAVSim","FlightGear"}'::TEXT[], '{"Multirotors","Fixed-wing UAVs","VTOLs","Pixhawk FMUv5/FMUv6X"}'::TEXT[], '{"NuttX RTOS","Ubuntu Linux","macOS"}'::TEXT[],
   '{"Pixhawk FMUv5/v6X flight controller","IMU/barometer/magnetometer","Optional companion computer"}'::TEXT[], 'Build SITL locally with `make px4_sitl gz_x500` on Ubuntu Linux after running `Tools/setup/ubuntu.sh`.', 'intermediate'::public.difficulty_level_enum,
   'BSD 3-Clause "New" or "Revised" License', 'BSD-3-Clause', 'https://github.com/PX4/PX4-Autopilot',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -593,7 +593,7 @@ INSERT INTO public.resources (
   'software'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"underwater_robotics","autonomous_ground_vehicles"}'::public.robotics_domain_enum[],
   'https://ardupilot.org/', 'https://github.com/ArduPilot/ardupilot', 'ArduPilot', 'ardupilot',
   'https://ardupilot.org/dev/', NULL, '{"C++","Python","C","Objective-C"}'::TEXT[], '{"ArduPilot","ChibiOS","MAVLink","ROS 2 (AP_DDS)"}'::TEXT[], '{"Waf build system","ARM GCC","Python 3","MAVProxy"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","Webots","Cosys-AirSim"}'::TEXT[], '{"Multirotors","Fixed-wing","VTOL","UGVs","ROVs"}'::TEXT[], '{"ChibiOS (flight controllers)","Ubuntu Linux (SITL / Linux boards)"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","Webots","Cosys-AirSim"}'::TEXT[], '{"Multirotors","Fixed-wing","VTOL","UGVs","ROVs"}'::TEXT[], '{"ChibiOS RTOS","Ubuntu Linux"}'::TEXT[],
   '{"CubePilot / Pixhawk / Matek / Holybro autopilot board"}'::TEXT[], 'Follow the ArduPilot Dev Wiki to install build prerequisites and run `sim_vehicle.py` for SITL.', 'intermediate'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/ArduPilot/ardupilot',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -632,7 +632,7 @@ INSERT INTO public.resources (
   'library'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
   'https://mavsdk.mavlink.io', 'https://github.com/mavlink/MAVSDK', 'mavlink', 'MAVSDK',
   'https://mavsdk.mavlink.io/main/en/', NULL, '{"C++","Python","C","Kotlin"}'::TEXT[], '{"MAVLink","PX4","ArduPilot"}'::TEXT[], '{"C++17 / Python 3.9+","gRPC (for non-C++ bindings)"}'::TEXT[],
-  '{}'::TEXT[], '{"Gazebo (via PX4/ArduPilot SITL)","jMAVSim"}'::TEXT[], '{"Jetson","Raspberry Pi","Ground control stations"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows","Android / iOS"}'::TEXT[],
+  '{}'::TEXT[], '{"Gazebo","jMAVSim"}'::TEXT[], '{"Jetson","Raspberry Pi","Ground control stations"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows","Android / iOS"}'::TEXT[],
   '{"Companion computer or ground workstation connected via UART/UDP"}'::TEXT[], 'Install Python bindings with `pip install mavsdk` or build C++ core via CMake.', 'beginner'::public.difficulty_level_enum,
   'BSD 3-Clause "New" or "Revised" License', 'BSD-3-Clause', 'https://github.com/mavlink/MAVSDK',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -711,7 +711,7 @@ INSERT INTO public.resources (
   'library'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"mobile_robotics","aerial_robotics"}'::public.robotics_domain_enum[],
   'https://opencv.org', 'https://github.com/opencv/opencv', 'opencv', 'opencv',
   'https://docs.opencv.org/', NULL, '{"C++","Python","C","CMake"}'::TEXT[], '{"Standalone C++/Python","ROS 2 (cv_bridge)"}'::TEXT[], '{"C++11+","CMake","NumPy (for Python)"}'::TEXT[],
-  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Gazebo","Webots","NVIDIA Isaac Sim"}'::TEXT[], '{"Embedded SBCs","Desktop workstations","Mobile & aerial robots"}'::TEXT[], '{"Ubuntu Linux","Windows","macOS","Android"}'::TEXT[],
+  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Gazebo","Webots","NVIDIA Isaac Sim"}'::TEXT[], '{"Embedded SBCs","Desktop workstations","Mobile & aerial robots"}'::TEXT[], '{"Ubuntu Linux","Windows","macOS","Android / iOS"}'::TEXT[],
   '{"Any CPU; optional GPU/CUDA for DNN and stereo modules"}'::TEXT[], 'Install `libopencv-dev` on Ubuntu or `pip install opencv-python` for Python.', 'beginner'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/opencv/opencv',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -867,7 +867,7 @@ INSERT INTO public.resources (
   'software'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"aerial_robotics","datasets_research"}'::public.robotics_domain_enum[],
   'https://docs.openvins.com', 'https://github.com/rpng/open_vins', 'rpng', 'open_vins',
   'https://docs.openvins.com/', NULL, '{"C++","CMake","Shell","Python"}'::TEXT[], '{"ROS 2","OpenCV","Eigen"}'::TEXT[], '{"Eigen3","OpenCV","Ceres Solver","Boost"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","OpenVINS built-in VIO simulator"}'::TEXT[], '{"Micro aerial vehicles","Handheld sensor rigs","UGVs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","OpenVINS Simulator"}'::TEXT[], '{"Micro aerial vehicles","Handheld sensor rigs","UGVs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Synchronized global-shutter camera + IMU"}'::TEXT[], 'Build inside a ROS 2 colcon workspace following docs.openvins.com installation instructions.', 'advanced'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/rpng/open_vins',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -907,7 +907,7 @@ INSERT INTO public.resources (
   'software'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"datasets_research","aerial_robotics"}'::public.robotics_domain_enum[],
   'https://github.com/UZ-SLAMLab/ORB_SLAM3', 'https://github.com/UZ-SLAMLab/ORB_SLAM3', 'UZ-SLAMLab', 'ORB_SLAM3',
   'https://github.com/UZ-SLAMLab/ORB_SLAM3#readme', NULL, '{"C++","Python","CMake","Shell"}'::TEXT[], '{"Standalone C++","Pangolin","g2o","DBoW2"}'::TEXT[], '{"OpenCV","Eigen3","Pangolin","OpenSSL"}'::TEXT[],
-  '{}'::TEXT[], '{"EuRoC/TUM offline datasets","Community ROS 2 wrappers"}'::TEXT[], '{"Workstations","Embedded ARM64 SBCs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{}'::TEXT[], '{}'::TEXT[], '{"Workstations","Embedded ARM64 SBCs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Calibrated stereo/RGB-D or camera+IMU sensor"}'::TEXT[], 'Build Thirdparty (DBoW2, g2o, Sophus) and main CMake targets using `./build.sh` (community forks exist for C++17/OpenCV 4.x).', 'advanced'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/UZ-SLAMLab/ORB_SLAM3',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -946,7 +946,7 @@ INSERT INTO public.resources (
   'software'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"ai_perception","datasets_research"}'::public.robotics_domain_enum[],
   'https://github.com/HKUST-Aerial-Robotics/VINS-Fusion', 'https://github.com/HKUST-Aerial-Robotics/VINS-Fusion', 'HKUST-Aerial-Robotics', 'VINS-Fusion',
   'https://github.com/HKUST-Aerial-Robotics/VINS-Fusion#readme', NULL, '{"C++","CMake","Shell","C"}'::TEXT[], '{"ROS (community ROS 2 ports available)","Ceres Solver"}'::TEXT[], '{"Ceres Solver","OpenCV","Eigen3"}'::TEXT[],
-  '{"Community ROS 2 ports (Humble/Jazzy)"}'::TEXT[], '{"Gazebo","EuRoC MAV playback"}'::TEXT[], '{"Autonomous quadrotors","Handheld VIO rigs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Autonomous quadrotors","Handheld VIO rigs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Stereo global-shutter cameras + high-rate IMU (200+ Hz)"}'::TEXT[], 'Upstream targets ROS 1; use maintained community ROS 2 forks when deploying on ROS 2 Humble/Jazzy.', 'advanced'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/HKUST-Aerial-Robotics/VINS-Fusion',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -986,7 +986,7 @@ INSERT INTO public.resources (
   'simulator'::public.resource_type_enum, 'simulation'::public.robotics_domain_enum, '{"mobile_robotics","aerial_robotics"}'::public.robotics_domain_enum[],
   'https://gazebosim.org', 'https://github.com/gazebosim/gz-sim', 'gazebosim', 'gz-sim',
   'https://gazebosim.org/docs', NULL, '{"C++","QML","CMake","Starlark"}'::TEXT[], '{"Gazebo Transport","ROS 2 (ros_gz)","PX4","ArduPilot"}'::TEXT[], '{"SDFormat","gz-physics","gz-rendering","Ogre 2"}'::TEXT[],
-  '{"Humble","Jazzy","Kilted"}'::TEXT[], '{"Gazebo Harmonic","Gazebo Ionic"}'::TEXT[], '{"Wheeled UGVs","Multirotors","VTOLs","Manipulators","USVs"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows (partial)"}'::TEXT[],
+  '{"Humble","Jazzy","Kilted"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Wheeled UGVs","Multirotors","VTOLs","Manipulators","USVs"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"OpenGL/Vulkan GPU recommended; headless CPU mode supported"}'::TEXT[], 'Install Gazebo Harmonic paired with ROS 2 Jazzy (`ros-jazzy-ros-gz`) on Ubuntu 24.04.', 'beginner'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/gazebosim/gz-sim',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1025,7 +1025,7 @@ INSERT INTO public.resources (
   'simulator'::public.resource_type_enum, 'simulation'::public.robotics_domain_enum, '{"humanoids","manipulators"}'::public.robotics_domain_enum[],
   'https://mujoco.org', 'https://github.com/google-deepmind/mujoco', 'google-deepmind', 'mujoco',
   'https://mujoco.readthedocs.io/', NULL, '{"C++","Python","C","Jupyter Notebook"}'::TEXT[], '{"Standalone C/Python","JAX (MJX)","Gymnasium","ros2_control"}'::TEXT[], '{"C++17 / Python 3.9+"}'::TEXT[],
-  '{"Community mujoco_ros2_control"}'::TEXT[], '{"MuJoCo","MuJoCo MJX"}'::TEXT[], '{"Humanoids","Quadrupeds","Dexterous hands","Manipulators"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"Community ROS 2 Port"}'::TEXT[], '{"MuJoCo","MuJoCo MJX"}'::TEXT[], '{"Humanoids","Quadrupeds","Dexterous hands","Manipulators"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"CPU (standard); NVIDIA/TPU GPU for MJX parallel RL"}'::TEXT[], 'Install Python runtime immediately via `pip install mujoco`.', 'intermediate'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/google-deepmind/mujoco',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1180,7 +1180,7 @@ INSERT INTO public.resources (
   'engineering_tool'::public.resource_type_enum, 'simulation'::public.robotics_domain_enum, '{"manipulators","humanoids"}'::public.robotics_domain_enum[],
   'https://drake.mit.edu/', 'https://github.com/RobotLocomotion/drake', 'RobotLocomotion', 'drake',
   'https://drake.mit.edu/doxygen_cxx/index.html', NULL, '{"C++","Python","Starlark","Jupyter Notebook"}'::TEXT[], '{"Drake / pydrake","Meshcat"}'::TEXT[], '{"Python 3.10+ or Bazel/CMake"}'::TEXT[],
-  '{}'::TEXT[], '{"Drake MultibodyPlant"}'::TEXT[], '{"Manipulators","Bipeds","Aerial vehicles"}'::TEXT[], '{"Ubuntu Linux","macOS"}'::TEXT[],
+  '{}'::TEXT[], '{"Drake"}'::TEXT[], '{"Manipulators","Bipeds","Aerial vehicles"}'::TEXT[], '{"Ubuntu Linux","macOS"}'::TEXT[],
   '{"x86_64 or Apple Silicon workstation"}'::TEXT[], 'Install Python bindings cleanly with `pip install drake` on Linux or macOS.', 'advanced'::public.difficulty_level_enum,
   'BSD 3-Clause License', 'BSD-3-Clause', 'https://github.com/RobotLocomotion/drake',
   'verified_osi'::public.license_verification_enum, 'Verified BSD-3-Clause License in LICENSE.TXT.',
@@ -1374,7 +1374,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'manipulators'::public.robotics_domain_enum, '{"hardware_sensors"}'::public.robotics_domain_enum[],
   'https://github.com/TheRobotStudio/SO-ARM100', 'https://github.com/TheRobotStudio/SO-ARM100', 'TheRobotStudio', 'SO-ARM100',
   'https://github.com/TheRobotStudio/SO-ARM100#readme', NULL, '{"CAD / STEP","URDF","Python"}'::TEXT[], '{"LeRobot","ROS 2 (URDF)","MoveIt 2 (community)"}'::TEXT[], '{"Feetech STS3215 bus servos","3D printer (PLA/PETG)"}'::TEXT[],
-  '{"Community ROS 2 / MoveIt 2 configs"}'::TEXT[], '{"MuJoCo","Gazebo","Isaac Sim"}'::TEXT[], '{"Desktop leader-follower manipulator"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"Community ROS 2 Port"}'::TEXT[], '{"MuJoCo","Gazebo","NVIDIA Isaac Sim"}'::TEXT[], '{"Desktop leader-follower manipulator"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"Feetech STS3215 servos, USB-TTL controller boards, 5V/12V PSU, 3D-printed parts"}'::TEXT[], 'Print STL files from repo, wire Feetech servo bus, and calibrate via LeRobot CLI.', 'beginner'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/TheRobotStudio/SO-ARM100',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1412,7 +1412,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'underwater_robotics'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
   'https://blueos.cloud/docs/', 'https://github.com/bluerobotics/BlueOS', 'bluerobotics', 'BlueOS',
   'https://blueos.cloud/docs/', NULL, '{"Python","Vue","TypeScript","Shell"}'::TEXT[], '{"ArduSub","MAVLink","Docker","ROS 2 (via extension)"}'::TEXT[], '{"Raspberry Pi OS / Docker","ArduPilot / Navigator flight controller"}'::TEXT[],
-  '{"Humble (via BlueOS ROS2 extension)"}'::TEXT[], '{"Gazebo + ArduSub SITL"}'::TEXT[], '{"BlueROV2","Custom ROVs","Unmanned Surface Vessels (USVs)"}'::TEXT[], '{"Raspberry Pi Linux (ARM)"}'::TEXT[],
+  '{"Humble"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"BlueROV2","Custom ROVs","Unmanned Surface Vessels (USVs)"}'::TEXT[], '{"Raspberry Pi Linux"}'::TEXT[],
   '{"Raspberry Pi 4 + Blue Robotics Navigator or Pixhawk"}'::TEXT[], 'Flash official BlueOS Raspberry Pi SD card image or run installer script on Debian/Pi OS.', 'beginner'::public.difficulty_level_enum,
   'Dual: GPL-3.0 or BlueOS Custom License', 'GPL-3.0 / Custom', 'https://github.com/bluerobotics/BlueOS',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'Dual-licensed under GPLv3 and BlueOS Custom License per LICENSE.md.',
@@ -1451,7 +1451,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'swarm_robotics'::public.robotics_domain_enum, '{"aerial_robotics","datasets_research"}'::public.robotics_domain_enum[],
   'https://github.com/ZJU-FAST-Lab/EGO-Planner-v2', 'https://github.com/ZJU-FAST-Lab/EGO-Planner-v2', 'ZJU-FAST-Lab', 'EGO-Planner-v2',
   'https://github.com/ZJU-FAST-Lab/EGO-Planner-v2#readme', NULL, '{"C++","CMake","Python","Cuda"}'::TEXT[], '{"ROS (community ROS 2 ports exist)","MINCO"}'::TEXT[], '{"Eigen3","PCL","Armadillo"}'::TEXT[],
-  '{"Community ROS 2 ports"}'::TEXT[], '{"Built-in Swarm Playground Simulator","Gazebo"}'::TEXT[], '{"Micro quadrotors","Swarm UAV teams"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Community ROS 2 Port"}'::TEXT[], '{"Built-in Swarm Simulator","Gazebo"}'::TEXT[], '{"Micro quadrotors","Swarm UAV teams"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Depth camera + VIO state estimation + companion compute"}'::TEXT[], 'Build `swarm-playground` catkin workspace in Ubuntu Linux or check community ROS 2 Humble ports.', 'advanced'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/ZJU-FAST-Lab/EGO-Planner-v2',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1491,7 +1491,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'humanoids'::public.robotics_domain_enum, '{"mobile_robotics","middleware"}'::public.robotics_domain_enum[],
   'https://github.com/unitreerobotics/unitree_ros2', 'https://github.com/unitreerobotics/unitree_ros2', 'unitreerobotics', 'unitree_ros2',
   'https://support.unitree.com/home/en/developer', NULL, '{"C++","CMake","Shell"}'::TEXT[], '{"ROS 2","CycloneDDS"}'::TEXT[], '{"ROS 2","rmw_cyclonedds_cpp"}'::TEXT[],
-  '{"Humble","Foxy"}'::TEXT[], '{"MuJoCo (unitree_mujoco)","Gazebo"}'::TEXT[], '{"Unitree Go2","Unitree B2","Unitree H1","Unitree G1"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Foxy"}'::TEXT[], '{"MuJoCo","Gazebo"}'::TEXT[], '{"Unitree Go2","Unitree B2","Unitree H1","Unitree G1"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Ethernet/Wi-Fi connection to Unitree robot or simulation"}'::TEXT[], 'Configure `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` and build `unitree_ros2` with colcon.', 'intermediate'::public.difficulty_level_enum,
   'BSD 3-Clause "New" or "Revised" License', 'BSD-3-Clause', 'https://github.com/unitreerobotics/unitree_ros2',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1530,7 +1530,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'industrial_robotics'::public.robotics_domain_enum, '{"humanoids","hardware_sensors"}'::public.robotics_domain_enum[],
   'https://open-dynamic-robot-initiative.github.io', 'https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware', 'open-dynamic-robot-initiative', 'open_robot_actuator_hardware',
   'https://open-dynamic-robot-initiative.github.io/', NULL, '{"CAD / STEP","Electronics Schematics","Markdown"}'::TEXT[], '{"Solo12","PyBullet / MuJoCo URDF"}'::TEXT[], '{"TI LaunchPad / MasterBoard","3D-printed & CNC parts"}'::TEXT[],
-  '{}'::TEXT[], '{"MuJoCo","PyBullet","Gazebo"}'::TEXT[], '{"Solo-8","Solo-12","Bolt biped"}'::TEXT[], '{"Ubuntu Linux (real-time control PC)"}'::TEXT[],
+  '{}'::TEXT[], '{"MuJoCo","PyBullet","Gazebo"}'::TEXT[], '{"Solo-8","Solo-12","Bolt biped"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"BLDC motors, optical encoders, custom driver PCBs"}'::TEXT[], 'Download mechanical CAD and electronics BOM from repository directories.', 'advanced'::public.difficulty_level_enum,
   'BSD 3-Clause "New" or "Revised" License', 'BSD-3-Clause', 'https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1568,7 +1568,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'agricultural_robotics'::public.robotics_domain_enum, '{"autonomous_ground_vehicles"}'::public.robotics_domain_enum[],
   'https://github.com/AgOpenGPS-Official/AgOpenGPS', 'https://github.com/AgOpenGPS-Official/AgOpenGPS', 'AgOpenGPS-Official', 'AgOpenGPS',
   'https://github.com/AgOpenGPS-Official/AgOpenGPS#readme', NULL, '{"C#"}'::TEXT[], '{"Standalone (.NET / AgIO)","NTRIP / RTK GNSS"}'::TEXT[], '{".NET Runtime","RTK GNSS receiver (e.g., u-blox ZED-F9P)"}'::TEXT[],
-  '{}'::TEXT[], '{"Built-in software simulator mode"}'::TEXT[], '{"Tractors","Field rovers","Sprayers"}'::TEXT[], '{"Windows (primary)","Linux (community ports)"}'::TEXT[],
+  '{}'::TEXT[], '{"Built-in SITL Simulator"}'::TEXT[], '{"Tractors","Field rovers","Sprayers"}'::TEXT[], '{"Windows","Ubuntu Linux"}'::TEXT[],
   '{"RTK GNSS receiver, IMU (BNO085), steering motor/valve controller"}'::TEXT[], 'Build or install official release and pair with AgIO hardware bridge.', 'intermediate'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/AgOpenGPS-Official/AgOpenGPS',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1605,7 +1605,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'space_robotics'::public.robotics_domain_enum, '{"mobile_robotics","learning_guides"}'::public.robotics_domain_enum[],
   'https://open-source-rover.readthedocs.io', 'https://github.com/nasa-jpl/open-source-rover', 'nasa-jpl', 'open-source-rover',
   'https://open-source-rover.readthedocs.io/en/latest/', NULL, '{"Python","HTML","JavaScript"}'::TEXT[], '{"Raspberry Pi Python","Community ROS 2"}'::TEXT[], '{"Python 3","RoboClaw motor controller drivers"}'::TEXT[],
-  '{"Community ROS 2 Humble ports"}'::TEXT[], '{"Community Gazebo URDF models"}'::TEXT[], '{"6-wheel planetary rover"}'::TEXT[], '{"Raspberry Pi OS / Ubuntu Linux"}'::TEXT[],
+  '{"Humble"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"6-wheel planetary rover"}'::TEXT[], '{"Raspberry Pi Linux"}'::TEXT[],
   '{"Aluminum extrusion chassis, 6 geared DC motors, RoboClaw controllers, Raspberry Pi"}'::TEXT[], 'Follow ReadTheDocs mechanical assembly, electrical harness, and software bringup phases.', 'intermediate'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/nasa-jpl/open-source-rover',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1723,7 +1723,7 @@ INSERT INTO public.resources (
   'research_paper'::public.resource_type_enum, 'datasets_research'::public.robotics_domain_enum, '{"manipulators","ai_perception"}'::public.robotics_domain_enum[],
   'https://octo-models.github.io/', 'https://github.com/octo-models/octo', 'octo-models', 'octo',
   'https://octo-models.github.io/', NULL, '{"Python"}'::TEXT[], '{"JAX","Flax","RLDS"}'::TEXT[], '{"Python 3.10","JAX / CUDA"}'::TEXT[],
-  '{}'::TEXT[], '{"SimplerEnv","WidowX / ALOHA evaluation"}'::TEXT[], '{"WidowX","Franka Panda","UR5","Custom arms"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{}'::TEXT[], '{"SimplerEnv"}'::TEXT[], '{"WidowX","Franka Panda","UR5","Custom arms"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"NVIDIA GPU (>= 24 GB VRAM for fine-tuning)"}'::TEXT[], 'Follow conda environment instructions and pull `octo-base` / `octo-small` weights from Hugging Face.', 'research'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://github.com/octo-models/octo',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1800,7 +1800,7 @@ INSERT INTO public.resources (
   'sensor'::public.resource_type_enum, 'hardware_sensors'::public.robotics_domain_enum, '{"ai_perception","mobile_robotics"}'::public.robotics_domain_enum[],
   'https://github.com/realsenseai/realsense-ros', 'https://github.com/realsenseai/realsense-ros', 'realsenseai', 'realsense-ros',
   'https://github.com/realsenseai/realsense-ros#readme', NULL, '{"Python","C++","CMake","Shell"}'::TEXT[], '{"ROS 2","librealsense2"}'::TEXT[], '{"librealsense2","cv_bridge","image_transport"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo URDF/sensor plugins"}'::TEXT[], '{"RealSense D435 / D435i / D455 / D405"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"RealSense D435 / D435i / D455 / D405"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"USB 3.0+ port (mandatory for full depth FPS/resolution)"}'::TEXT[], 'Install `ros-$ROS_DISTRO-realsense2-camera` and librealsense2 udev rules.', 'beginner'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/realsenseai/realsense-ros',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1878,7 +1878,7 @@ INSERT INTO public.resources (
   'sensor'::public.resource_type_enum, 'hardware_sensors'::public.robotics_domain_enum, '{"mobile_robotics"}'::public.robotics_domain_enum[],
   'https://github.com/Slamtec/sllidar_ros2', 'https://github.com/Slamtec/sllidar_ros2', 'Slamtec', 'sllidar_ros2',
   'https://github.com/Slamtec/sllidar_ros2#readme', NULL, '{"C++","Python","C","Makefile"}'::TEXT[], '{"ROS 2"}'::TEXT[], '{"ROS 2","sensor_msgs"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo GPU/ray LiDAR models"}'::TEXT[], '{"Raspberry Pi","Jetson","x86_64"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Raspberry Pi","Jetson","x86_64"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Slamtec RPLIDAR unit + USB-UART or Ethernet adapter"}'::TEXT[], 'Clone into colcon src, build, and set dialout udev permissions on `/dev/ttyUSB*`.', 'beginner'::public.difficulty_level_enum,
   'BSD 2-Clause "Simplified" License', 'BSD-2-Clause', 'https://github.com/Slamtec/sllidar_ros2',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -1916,7 +1916,7 @@ INSERT INTO public.resources (
   'sensor'::public.resource_type_enum, 'hardware_sensors'::public.robotics_domain_enum, '{"aerial_robotics","mobile_robotics"}'::public.robotics_domain_enum[],
   'https://github.com/Livox-SDK/livox_ros_driver2', 'https://github.com/Livox-SDK/livox_ros_driver2', 'Livox-SDK', 'livox_ros_driver2',
   'https://github.com/Livox-SDK/livox_ros_driver2#readme', NULL, '{"C++","Python","CMake","C"}'::TEXT[], '{"ROS 2","Livox-SDK2"}'::TEXT[], '{"Livox-SDK2","ROS 2"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Community Gazebo Mid-360 non-repetitive scan plugins"}'::TEXT[], '{"Mid-360","HAP","UAVs & UGVs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Mid-360","HAP","UAVs & UGVs"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Livox Mid-360 / HAP + 12V power + Gigabit Ethernet"}'::TEXT[], 'Build Livox-SDK2 via CMake first, then run `./build.sh humble` in `livox_ros_driver2`.', 'intermediate'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://github.com/Livox-SDK/livox_ros_driver2',
   'verified_osi'::public.license_verification_enum, 'Verified MIT License terms in LICENSE.txt.',
@@ -1955,7 +1955,7 @@ INSERT INTO public.resources (
   'hardware'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"hardware_sensors"}'::public.robotics_domain_enum[],
   'https://pixhawk.org/', 'https://github.com/pixhawk/Hardware', 'pixhawk', 'Hardware',
   'https://docs.px4.io/main/en/flight_controller/', NULL, '{"Shell"}'::TEXT[], '{"PX4","ArduPilot","Dronecode Pixhawk Standard"}'::TEXT[], '{"KiCad / Altium Designer"}'::TEXT[],
-  '{}'::TEXT[], '{}'::TEXT[], '{"FMUv5","FMUv5X","FMUv6X carrier boards"}'::TEXT[], '{"NuttX / ChibiOS target hardware"}'::TEXT[],
+  '{}'::TEXT[], '{}'::TEXT[], '{"FMUv5","FMUv5X","FMUv6X carrier boards"}'::TEXT[], '{"NuttX RTOS"}'::TEXT[],
   '{"Custom PCB fabrication or COTS Pixhawk 6X board"}'::TEXT[], 'Review Pixhawk connector standard docs at pixhawk.org before fabricating carrier boards.', 'advanced'::public.difficulty_level_enum,
   NULL, NULL, NULL,
   'unverified_no_license'::public.license_verification_enum, 'No license specified — not verified as open source. No top-level LICENSE file exists in pixhawk/Hardware; check Dronecode Pixhawk standard licensing before commercial reproduction.',
@@ -1993,7 +1993,7 @@ INSERT INTO public.resources (
   'engineering_tool'::public.resource_type_enum, 'hardware_sensors'::public.robotics_domain_enum, '{"ai_perception","middleware"}'::public.robotics_domain_enum[],
   'https://www.jetson-ai-lab.com/', 'https://github.com/dusty-nv/jetson-containers', 'dusty-nv', 'jetson-containers',
   'https://github.com/dusty-nv/jetson-containers#readme', NULL, '{"Python","Shell","Dockerfile"}'::TEXT[], '{"Docker","ROS 2","PyTorch","TensorRT"}'::TEXT[], '{"NVIDIA JetPack 5/6","Docker"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{}'::TEXT[], '{"Jetson Orin Nano","Jetson Orin NX","Jetson AGX Orin"}'::TEXT[], '{"Ubuntu Linux for Tegra (L4T)"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{}'::TEXT[], '{"Jetson Orin Nano","Jetson Orin NX","Jetson AGX Orin"}'::TEXT[], '{"NVIDIA Jetson"}'::TEXT[],
   '{"NVIDIA Jetson Orin / Xavier developer kit or carrier board"}'::TEXT[], 'Clone repository on Jetson and launch packages via `jetson-containers run $(autotag ros:humble-desktop)`.', 'intermediate'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://github.com/dusty-nv/jetson-containers',
   'verified_osi'::public.license_verification_enum, 'Verified MIT License header in LICENSE.md.',
@@ -2110,7 +2110,7 @@ INSERT INTO public.resources (
   'dataset'::public.resource_type_enum, 'datasets_research'::public.robotics_domain_enum, '{"aerial_robotics","ai_perception"}'::public.robotics_domain_enum[],
   'https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets', NULL, NULL, NULL,
   'https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets', NULL, '{"Python","C++"}'::TEXT[], '{"OpenVINS","ORB-SLAM3","VINS-Fusion"}'::TEXT[], '{"evo or rpg_trajectory_evaluation for ATE/RPE metrics"}'::TEXT[],
-  '{"ROS bag playback (converted via rosbags for ROS 2)"}'::TEXT[], '{}'::TEXT[], '{"VIO/SLAM evaluation workstations"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{}'::TEXT[], '{}'::TEXT[], '{"VIO/SLAM evaluation workstations"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"~20 GB storage for all 11 sequences"}'::TEXT[], 'Download from ETH Zurich Research Collection (DOI: 10.3929/ethz-b-000690084) and convert ROS1 bags with `rosbags` if needed.', 'intermediate'::public.difficulty_level_enum,
   'ETH Zurich ASL Non-Commercial Research Terms', 'Academic Non-Commercial', NULL,
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'Free for academic research and education with citation to Burri et al. (IJRR 2016).',
@@ -2227,7 +2227,7 @@ INSERT INTO public.resources (
   'documentation'::public.resource_type_enum, 'learning_guides'::public.robotics_domain_enum, '{"mobile_robotics"}'::public.robotics_domain_enum[],
   'https://docs.nav2.org/', 'https://github.com/ros-navigation/docs.nav2.org', 'ros-navigation', 'docs.nav2.org',
   'https://docs.nav2.org/setup_guides/index.html', NULL, '{"Markdown","Python"}'::TEXT[], '{"ROS 2","Nav2"}'::TEXT[], '{"ROS 2 Humble or Jazzy"}'::TEXT[],
-  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Gazebo (TurtleBot 3/4 Nav2 demo)"}'::TEXT[], '{"Mobile robots"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Humble","Jazzy","Rolling"}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Mobile robots"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"PC for simulation; LiDAR/odometry robot for physical setup"}'::TEXT[], 'Follow the Getting Started sandbox simulation before porting parameters to your robot.', 'intermediate'::public.difficulty_level_enum,
   'Apache License 2.0', 'Apache-2.0', 'https://github.com/ros-navigation/docs.nav2.org',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -2265,7 +2265,7 @@ INSERT INTO public.resources (
   'documentation'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"learning_guides"}'::public.robotics_domain_enum[],
   'https://docs.px4.io/', NULL, NULL, NULL,
   'https://docs.px4.io/main/en/', NULL, '{"Markdown","C++"}'::TEXT[], '{"PX4","ROS 2","MAVLink"}'::TEXT[], '{"VitePress","Node.js","PX4 Firmware Submodule"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","jMAVSim"}'::TEXT[], '{"PX4 UAVs","Pixhawk boards"}'::TEXT[], '{"Ubuntu Linux","NuttX"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","jMAVSim"}'::TEXT[], '{"PX4 UAVs","Pixhawk boards"}'::TEXT[], '{"Ubuntu Linux","NuttX RTOS"}'::TEXT[],
   '{}'::TEXT[], 'Browse directly at docs.px4.io; documentation source lives inside PX4/PX4-Autopilot/docs.', 'beginner'::public.difficulty_level_enum,
   'Creative Commons Attribution 4.0 International', 'CC-BY-4.0', NULL,
   'verified_osi'::public.license_verification_enum, 'Verified CC-BY-4.0 documentation license in PX4 documentation sources.',
@@ -2621,7 +2621,7 @@ INSERT INTO public.resources (
   'dataset'::public.resource_type_enum, 'datasets_research'::public.robotics_domain_enum, '{"ai_perception","manipulators"}'::public.robotics_domain_enum[],
   'https://huggingface.co/datasets/lerobot/pusht', NULL, NULL, NULL,
   'https://huggingface.co/datasets/lerobot/pusht', NULL, '{"Python"}'::TEXT[], '{"LeRobot","Hugging Face Datasets","PyTorch"}'::TEXT[], '{"lerobot","datasets","torch"}'::TEXT[],
-  '{}'::TEXT[], '{"gym-pusht","MuJoCo"}'::TEXT[], '{"Visuomotor planar manipulation benchmarks"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{}'::TEXT[], '{"Gym-PushT","MuJoCo"}'::TEXT[], '{"Visuomotor planar manipulation benchmarks"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"Standard PC; optional single GPU (8+ GB VRAM) for training diffusion policy baselines"}'::TEXT[], 'Load directly in Python via LeRobotDataset("lerobot/pusht") from huggingface/lerobot.', 'beginner'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://huggingface.co/datasets/lerobot/pusht',
   'verified_osi'::public.license_verification_enum, 'MIT license declared explicitly on Hugging Face Dataset Card metadata (license:mit).',
@@ -2935,7 +2935,7 @@ INSERT INTO public.resources (
   'research_paper'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"ai_perception"}'::public.robotics_domain_enum[],
   'https://github.com/HKUST-Aerial-Robotics/Fast-Planner', 'https://github.com/HKUST-Aerial-Robotics/Fast-Planner', 'HKUST-Aerial-Robotics', 'Fast-Planner',
   'https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/README.md', NULL, '{"C++","Makefile","Python","CMake"}'::TEXT[], '{"ROS","NLopt","Eigen"}'::TEXT[], '{"NLopt","Armadillo","PCL","Eigen3"}'::TEXT[],
-  '{}'::TEXT[], '{"RotorS / Gazebo"}'::TEXT[], '{"Quadrotors","MAV companion setups"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{}'::TEXT[], '{"Gazebo"}'::TEXT[], '{"Quadrotors","MAV companion setups"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
   '{"Companion onboard CPU (x86 NUC / Jetson) + stereo depth camera"}'::TEXT[], 'Upstream targets ROS Noetic/Melodic catkin workspaces; use community ports or Docker for ROS 2.', 'research'::public.difficulty_level_enum,
   'GNU General Public License v3.0', 'GPL-3.0', 'https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/LICENSE',
   'verified_osi'::public.license_verification_enum, NULL,
@@ -3401,7 +3401,7 @@ INSERT INTO public.resources (
   'library'::public.resource_type_enum, 'middleware'::public.robotics_domain_enum, '{"ai_perception","mobile_robotics"}'::public.robotics_domain_enum[],
   'https://docs.foxglove.dev/docs/sdk', 'https://github.com/foxglove/foxglove-sdk', 'foxglove', 'foxglove-sdk',
   'https://docs.foxglove.dev/docs/sdk', NULL, '{"Rust","C++","Python"}'::TEXT[], '{"ROS 2","Foxglove MCAP"}'::TEXT[], '{"Cargo / Rust or CMake","Python 3.9+"}'::TEXT[],
-  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","Isaac Sim"}'::TEXT[], '{"Mobile robots","Humanoids","Autonomous vehicles"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], '{"Gazebo","NVIDIA Isaac Sim"}'::TEXT[], '{"Mobile robots","Humanoids","Autonomous vehicles"}'::TEXT[], '{"Ubuntu Linux","macOS","Windows"}'::TEXT[],
   '{"x86_64 or ARM64 Linux/macOS/Windows"}'::TEXT[], 'Run pip install foxglove-sdk or add foxglove crate via Cargo.toml.', 'beginner'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://github.com/foxglove/foxglove-sdk/blob/HEAD/LICENSE',
   'verified_osi'::public.license_verification_enum, 'Verified MIT license from foxglove/foxglove-sdk repository metadata.',
@@ -3635,7 +3635,7 @@ INSERT INTO public.resources (
   'project'::public.resource_type_enum, 'autonomous_ground_vehicles'::public.robotics_domain_enum, '{"ai_perception","middleware"}'::public.robotics_domain_enum[],
   'https://comma.ai/openpilot', 'https://github.com/commaai/openpilot', 'commaai', 'openpilot',
   'https://docs.comma.ai/', NULL, '{"Python","C++"}'::TEXT[], '{"Openpilot Cereal","opendbc","PyTorch / ONNX"}'::TEXT[], '{"Python 3.11+","CapnProto","FFmpeg","Tinygrad / ONNX Runtime"}'::TEXT[],
-  '{}'::TEXT[], '{"CARLA","MetaDrive"}'::TEXT[], '{"Passenger vehicles","AGV testbeds"}'::TEXT[], '{"Ubuntu Linux","AGNOS (ARM64)"}'::TEXT[],
+  '{}'::TEXT[], '{"CARLA","MetaDrive"}'::TEXT[], '{"Passenger vehicles","AGV testbeds"}'::TEXT[], '{"Ubuntu Linux","AGNOS ARM64"}'::TEXT[],
   '{"x86_64 GPU workstation for dev/sim or comma 3/3X hardware"}'::TEXT[], 'Clone official repository and run tools/ubuntu_setup.sh or simulated replay via MetaDrive bridge.', 'advanced'::public.difficulty_level_enum,
   'MIT License', 'MIT', 'https://github.com/commaai/openpilot/blob/HEAD/LICENSE',
   'verified_osi'::public.license_verification_enum, 'Verified MIT license from commaai/openpilot repository metadata.',
@@ -3673,7 +3673,7 @@ INSERT INTO public.resources (
   'engineering_tool'::public.resource_type_enum, 'ai_perception'::public.robotics_domain_enum, '{"hardware_sensors","aerial_robotics"}'::public.robotics_domain_enum[],
   'https://github.com/ethz-asl/kalibr', 'https://github.com/ethz-asl/kalibr', 'ethz-asl', 'kalibr',
   'https://github.com/ethz-asl/kalibr/wiki', NULL, '{"C++","Python"}'::TEXT[], '{"ETH ASL","ROS"}'::TEXT[], '{"Ceres / Schweizer Messer","Boost","Eigen3","OpenCV"}'::TEXT[],
-  '{"Humble (via Docker / rosbag2 bridge)"}'::TEXT[], '{}'::TEXT[], '{"Stereo camera rigs","UAV sensor pods","Mobile robots"}'::TEXT[], '{"Ubuntu Linux (Docker)"}'::TEXT[],
+  '{"Humble"}'::TEXT[], '{}'::TEXT[], '{"Stereo camera rigs","UAV sensor pods","Mobile robots"}'::TEXT[], '{"Docker"}'::TEXT[],
   '{"Printed AprilGrid board + synchronized camera/IMU bag capture"}'::TEXT[], 'Run inside official Docker image and convert rosbag2 recordings via rosbags CLI if needed.', 'advanced'::public.difficulty_level_enum,
   'Unspecified root license', NULL, NULL,
   'unverified_no_license'::public.license_verification_enum, 'No root LICENSE file detected in ethz-asl/kalibr GitHub metadata; inspect component package.xml files (BSD) before commercial use.',
@@ -4004,5 +4004,44 @@ Modern visuomotor policies (ACT, Diffusion Policy, Octo, OpenVLA) fail most ofte
 1. **Camera + Proprioception Synchronization**: Align RGB timestamps with joint position reads within < 10 ms jitter.
 2. **Action Chunking**: Predict horizons of 8-50 actions per forward pass with temporal ensembling to smooth jittery VLM token decoding.
 3. **Simulation Verification**: Stress-test out-of-distribution object poses inside MuJoCo or Isaac Lab before physical hardware runs.', 'ai_perception'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 28, (SELECT id FROM public.learning_paths WHERE slug = 'embodied-ai-and-vla-policies'), 1, '{"PyTorch fundamentals","Robot joint state control or LeRobot basics"}'::TEXT[], '{"lerobot","openvla","openpi","so-arm100","dynamixel-sdk"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-24T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('px4-ros2-gazebo-sitl-reproducible-workflow', 'PX4 + Gazebo + ROS 2 uXRCE-DDS Reproducible SITL Workflow', 'Step-by-step reproducible container/host workflow launching PX4 v1.15 Gazebo SITL, MicroXRCEAgent, and offboard ROS 2 trajectory nodes with telemetry verification.', '## Deterministic PX4 Offboard Bringup
+
+Reproducible flight autonomy starts with locking exact simulator physics, DDS agent ports, and frame transforms before touching real brushless motors.
+
+### 1. Start PX4 SITL + MicroXRCEAgent
+```bash
+# Terminal 1: Launch PX4 Gazebo X500 Quadrotor SITL
+cd ~/PX4-Autopilot && make px4_sitl gz_x500
+
+# Terminal 2: Start uXRCE-DDS Agent bridging uORB <-> ROS 2 DDS
+MicroXRCEAgent udp4 -p 8888
+```
+
+### 2. Verify Topics & Send ENU/NED Offboard Heartbeat
+- Check active PX4 topics: `ros2 topic list | grep /fmu`
+- Confirm thrust margin and endurance budget in **SARISA Workbench INST-05** and verify NED↔ENU frame signs with `?preset=ned-enu` in **INST-01**.
+- Record every test flight `.ulg` and inspect attitude tracking in **PlotJuggler**.', 'aerial_robotics'::public.robotics_domain_enum, 'intermediate'::public.difficulty_level_enum, 25, (SELECT id FROM public.learning_paths WHERE slug = 'building-an-autonomous-uav-with-px4'), 2, '{"ROS 2 Humble or Jazzy","Docker / Ubuntu 22.04+"}'::TEXT[], '{"px4-autopilot","px4-ros-com","gazebo-sim","plotjuggler"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-25T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('ros2-nav2-gazebo-reproducible-simulation', 'Reproducible Nav2 + Gazebo (ros_gz) + SLAM Simulation Pipeline', 'Set up repeatable simulation-in-the-loop (SITL) mobile robotics testing with Gazebo Harmonic/Jazzy, ros_gz bridges, slam_toolbox, and Nav2 action verification.', '## Repeatable Navigation Regression Testing
+
+Every change to a local planner or costmap parameter should be tested against fixed simulated worlds before warehouse deployment.
+
+### Reproducible Bringup Sequence
+```bash
+# Bridge /clock, /scan, /odom, and /cmd_vel via ros_gz
+ros2 launch nav2_bringup tb4_simulation_launch.py headless:=False
+```
+
+### Engineering Verification Checklist
+1. Confirm `use_sim_time: true` across every ROS 2 node (`ros2 param get /bt_navigator use_sim_time`).
+2. Match URDF `wheel_radius` and `wheel_separation` exactly with generated **INST-04 Diff-Drive Kinematics** YAML.
+3. Verify `odom -> base_link` smoothness during fast in-place turns before grading full waypoint navigation.', 'mobile_robotics'::public.robotics_domain_enum, 'intermediate'::public.difficulty_level_enum, 22, (SELECT id FROM public.learning_paths WHERE slug = 'autonomous-mobile-robotics-with-nav2'), 4, '{"ROS 2 Jazzy or Humble","Nav2 costmap basics"}'::TEXT[], '{"nav2","ros-gz","gazebo-sim","slam-toolbox","robot-localization"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-25T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('isaac-mujoco-sim-to-real-workflow', 'Reproducible MuJoCo & Isaac Lab Manipulation Policy Sim-to-Real Workflow', 'Bridge URDF/MJCF assets, contact friction randomization, control-frequency alignment, and policy evaluation checkpoints cleanly from GPU simulation to hardware.', '## Closing the Manipulation Sim-to-Real Gap
+
+Policies trained purely inside an uncalibrated simulator fail on physical hardware when joint damping, camera latency, or link inertias diverge.
+
+### Mandatory Reproducibility Checks
+1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **INST-02 URDF Inertia** rather than accepting CAD default `1e-6` diagonals.
+2. **Control Period Locking**: Match simulated rollout step intervals (`dt = 0.02s` / 50 Hz) to real actuator servo bus polling rates (`DynamixelSDK` SyncRead/Write).
+3. **Cross-Engine Verification**: Export MJCF assets from **MuJoCo Menagerie** to compare Isaac Lab training runs against MuJoCo CPU ground-truth physics before bench deployment.', 'simulation'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 26, (SELECT id FROM public.learning_paths WHERE slug = 'embodied-ai-and-vla-policies'), 2, '{"Python 3.10+","MuJoCo or Isaac Lab environment"}'::TEXT[], '{"mujoco","isaac-lab","brax","lerobot","so-arm100"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-25T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
 
 COMMIT;
