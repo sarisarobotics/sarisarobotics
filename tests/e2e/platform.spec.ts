@@ -14,6 +14,12 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: 'Explore Robotics Categories' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Aerial Robotics & UAS Ecosystem' })).toBeVisible();
 
+    // Interactive 3D Robotics Viewport tabs
+    await page.getByRole('tab', { name: '6-DOF Arm' }).click();
+    await expect(page.getByText(/MoveIt 2 · ros2_control/)).toBeVisible();
+    await page.getByRole('tab', { name: 'AMR Rover' }).click();
+    await expect(page.getByText(/Nav2 · SLAM Toolbox/)).toBeVisible();
+
     await page.getByPlaceholder('Search robotics projects, tools, frameworks, simulators...').fill('Nav2');
     await page.getByRole('button', { name: 'Search Ecosystem' }).click();
     await expect(page).toHaveURL(/\/explore\/?\?q=Nav2/);

@@ -5,8 +5,6 @@ import {
   Search,
   SlidersHorizontal,
   Star,
-  ExternalLink,
-  BookOpen,
   ShieldCheck,
   AlertTriangle
 } from 'lucide-react';
@@ -300,73 +298,82 @@ export default function ResourceExplorer({
         facets.rosDistributions.map((r) => ({ value: r, label: r }))
       )}
 
-      {renderFilterSelect(
-        'filter-simulator',
-        'Simulator',
-        filters.simulator,
-        (v) => updateFilter('simulator', v),
-        facets.simulators.map((s) => ({ value: s, label: s }))
-      )}
+      <details className="border-t border-slate-200 pt-3 group">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-600 hover:text-navy-950">
+          <span>Advanced Specs &amp; Compliance</span>
+          <span className="font-mono text-[11px] text-blue-600 group-open:hidden">+ More</span>
+          <span className="font-mono text-[11px] text-slate-400 hidden group-open:inline">− Less</span>
+        </summary>
+        <div className="mt-3 space-y-3.5">
+          {renderFilterSelect(
+            'filter-simulator',
+            'Simulator',
+            filters.simulator,
+            (v) => updateFilter('simulator', v),
+            facets.simulators.map((s) => ({ value: s, label: s }))
+          )}
 
-      {renderFilterSelect(
-        'filter-hardware',
-        'Hardware Requirement',
-        filters.hardware,
-        (v) => updateFilter('hardware', v),
-        facets.hardware.map((h) => ({ value: h, label: h }))
-      )}
+          {renderFilterSelect(
+            'filter-hardware',
+            'Hardware Requirement',
+            filters.hardware,
+            (v) => updateFilter('hardware', v),
+            facets.hardware.map((h) => ({ value: h, label: h }))
+          )}
 
-      {renderFilterSelect(
-        'filter-os',
-        'Operating System',
-        filters.operatingSystem,
-        (v) => updateFilter('operatingSystem', v),
-        facets.operatingSystems.map((o) => ({ value: o, label: o }))
-      )}
+          {renderFilterSelect(
+            'filter-os',
+            'Operating System',
+            filters.operatingSystem,
+            (v) => updateFilter('operatingSystem', v),
+            facets.operatingSystems.map((o) => ({ value: o, label: o }))
+          )}
 
-      {renderFilterSelect(
-        'filter-difficulty',
-        'Difficulty Level',
-        filters.difficulty,
-        (v) => updateFilter('difficulty', v as DifficultyLevel | ''),
-        Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ value, label }))
-      )}
+          {renderFilterSelect(
+            'filter-difficulty',
+            'Difficulty Level',
+            filters.difficulty,
+            (v) => updateFilter('difficulty', v as DifficultyLevel | ''),
+            Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ value, label }))
+          )}
 
-      {renderFilterSelect(
-        'filter-license',
-        'License Verification',
-        filters.licenseStatus,
-        (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
-        Object.entries(LICENSE_STATUS_LABELS).map(([value, label]) => ({ value, label }))
-      )}
+          {renderFilterSelect(
+            'filter-license',
+            'License Verification',
+            filters.licenseStatus,
+            (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
+            Object.entries(LICENSE_STATUS_LABELS).map(([value, label]) => ({ value, label }))
+          )}
 
-      {renderFilterSelect(
-        'filter-maintenance',
-        'Maintenance Status',
-        filters.maintenanceStatus,
-        (v) => updateFilter('maintenanceStatus', v as MaintenanceStatus | ''),
-        [
-          { value: 'active', label: 'Active (updated <= 6 mo)' },
-          { value: 'maintained', label: 'Maintained (updated <= 18 mo)' },
-          { value: 'archived', label: 'Archived' },
-          { value: 'unknown', label: 'External / Unknown' }
-        ]
-      )}
+          {renderFilterSelect(
+            'filter-maintenance',
+            'Maintenance Status',
+            filters.maintenanceStatus,
+            (v) => updateFilter('maintenanceStatus', v as MaintenanceStatus | ''),
+            [
+              { value: 'active', label: 'Active (updated <= 6 mo)' },
+              { value: 'maintained', label: 'Maintained (updated <= 18 mo)' },
+              { value: 'archived', label: 'Archived' },
+              { value: 'unknown', label: 'External / Unknown' }
+            ]
+          )}
 
-      {renderFilterSelect(
-        'filter-updated',
-        'Last Updated Window',
-        updatedWindow,
-        (v) => {
-          setUpdatedWindow(v);
-          updateFilter('updatedAfter', computeUpdatedAfterIso(v));
-        },
-        [
-          { value: '30d', label: 'Past 30 days' },
-          { value: '90d', label: 'Past 90 days' },
-          { value: '1y', label: 'Past 12 months' }
-        ]
-      )}
+          {renderFilterSelect(
+            'filter-updated',
+            'Last Updated Window',
+            updatedWindow,
+            (v) => {
+              setUpdatedWindow(v);
+              updateFilter('updatedAfter', computeUpdatedAfterIso(v));
+            },
+            [
+              { value: '30d', label: 'Past 30 days' },
+              { value: '90d', label: 'Past 90 days' },
+              { value: '1y', label: 'Past 12 months' }
+            ]
+          )}
+        </div>
+      </details>
     </div>
   );
 
@@ -548,93 +555,61 @@ export default function ResourceExplorer({
                         </a>
                       </h3>
 
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
                         {r.short_description}
                       </p>
 
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {r.programming_languages.slice(0, 2).map((lang) => (
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {r.programming_languages.slice(0, 1).map((lang) => (
                           <span
                             key={lang}
-                            className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700"
+                            className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700"
                           >
                             {lang}
                           </span>
                         ))}
-                        {r.frameworks.slice(0, 2).map((fw) => (
+                        {r.frameworks.slice(0, 1).map((fw) => (
                           <span
                             key={fw}
-                            className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] text-blue-800"
+                            className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-blue-800"
                           >
                             {fw}
                           </span>
                         ))}
-                        {r.tags.slice(0, 2).map((tag) => (
-                          <button
-                            key={tag}
-                            type="button"
-                            onClick={() => updateFilter('tag', tag)}
-                            className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 hover:bg-blue-100 hover:text-blue-800"
+                        {r.supported_ros_distributions.slice(0, 1).map((distro) => (
+                          <span
+                            key={distro}
+                            className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] text-slate-700"
                           >
-                            #{tag}
-                          </button>
+                            ROS {distro}
+                          </span>
                         ))}
                       </div>
                     </div>
 
-                    <div className="mt-4 border-t border-slate-100 pt-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        {r.license_verification_status === 'verified_osi' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-800">
-                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                            {r.license_spdx ? `Verified ${r.license_spdx}` : 'Verified Open Source'}
-                          </span>
-                        ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-medium text-sky-800">
-                            {r.license_spdx || 'Custom License'}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 font-medium text-amber-900">
-                            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                            No license verified
-                          </span>
-                        )}
-
-                        <span className="font-mono text-[11px] text-slate-500">
-                          {r.difficulty_level}
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs">
+                      {r.license_verification_status === 'verified_osi' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-800">
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          {r.license_spdx ? `Verified ${r.license_spdx}` : 'Verified Open Source'}
                         </span>
-                      </div>
+                      ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-medium text-sky-800">
+                          {r.license_spdx || 'Custom License'}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 font-medium text-amber-900">
+                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                          No license verified
+                        </span>
+                      )}
 
-                      <div className="mt-3 flex items-center justify-between text-xs font-medium">
-                        <a
-                          href={`/resources/${r.slug}`}
-                          className="text-blue-700 hover:text-blue-900"
-                        >
-                          View technical profile &rarr;
-                        </a>
-                        <div className="flex items-center gap-3 text-slate-600">
-                          {r.github_url && (
-                            <a
-                              href={r.github_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 hover:text-navy-900"
-                            >
-                              Code <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                            </a>
-                          )}
-                          {r.documentation_url && (
-                            <a
-                              href={r.documentation_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 hover:text-navy-900"
-                            >
-                              Docs <BookOpen className="h-3 w-3" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                      <a
+                        href={`/resources/${r.slug}`}
+                        className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800"
+                      >
+                        Inspect <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                      </a>
                     </div>
                   </article>
                 ))}
