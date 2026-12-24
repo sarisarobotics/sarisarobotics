@@ -21,6 +21,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByText(/J1 45°/)).toBeVisible();
     await page.getByRole('tab', { name: 'AMR Rover' }).click();
     await expect(page.getByText(/Nav2 · SLAM Toolbox/)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Copy ROS2 TF CLI/i })).toBeVisible();
     await page.getByRole('button', { name: /Pause 3D simulation motion/i }).click();
     await expect(page.getByRole('button', { name: /Resume 3D simulation motion/i })).toBeVisible();
 
@@ -50,6 +51,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('button', { name: /Remove Query/i })).toBeVisible();
     await page.getByRole('button', { name: 'Clear all filters' }).click();
     await expect(page.getByText('No matching robotics resources found')).toBeHidden();
+
+    const compareBtns = page.getByRole('button', { name: '+ Compare' });
+    await compareBtns.nth(0).click();
+    await compareBtns.nth(0).click();
+    await expect(page.getByText(/COMPARE TRAY \(2\/4\)/i)).toBeVisible();
   });
 
   test('resource detail page shows verified metadata, AI brief disclaimer, bookmarks, and complementary stacks', async ({ page }) => {

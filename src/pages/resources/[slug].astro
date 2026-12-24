@@ -67,8 +67,8 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <!-- Breadcrumb & Header -->
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <section class="sr-grid-light border-b border-stone-300">
+    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
         <a href="/" class="hover:text-navy-900">Home</a>
         <span>/</span>
@@ -84,16 +84,16 @@ const jsonLd = {
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-3xl">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="rounded bg-blue-600 px-2.5 py-1 font-mono font-semibold text-white">
+            <span class="rounded-[3px] bg-[#c2410c] px-2.5 py-1 font-mono font-semibold text-white">
               {hubId}
             </span>
-            <span class="rounded bg-navy-900 px-2.5 py-1 font-mono font-semibold text-white">
+            <span class="rounded-[3px] bg-navy-950 px-2.5 py-1 font-mono font-semibold text-white">
               {RESOURCE_TYPE_LABELS[resource.resource_type]}
             </span>
-            <span class="rounded bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+            <span class="rounded-[3px] border border-stone-300 bg-white px-2.5 py-1 font-medium text-slate-700">
               {DOMAIN_LABELS[resource.primary_domain]}
             </span>
-            <span class="rounded border border-slate-200 px-2.5 py-1 font-mono text-slate-600 capitalize">
+            <span class="rounded-[3px] border border-stone-300 bg-white px-2.5 py-1 font-mono text-slate-700 capitalize">
               {DIFFICULTY_LABELS[resource.difficulty_level]}
             </span>
             <LicenseBadge status={resource.license_verification_status} spdx={resource.license_spdx} />
@@ -124,7 +124,7 @@ const jsonLd = {
             href={resource.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 shadow-xs transition-colors"
+            class="inline-flex items-center justify-center gap-2 rounded-[4px] bg-navy-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c2410c] transition-colors"
           >
             Official Source &rarr;
           </a>
@@ -133,7 +133,7 @@ const jsonLd = {
               href={resource.github_url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 hover:border-slate-400 hover:bg-slate-50 transition-colors"
+              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 hover:border-navy-950 transition-colors"
             >
               View GitHub Repository
             </a>
@@ -143,7 +143,7 @@ const jsonLd = {
               href={resource.documentation_url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100 transition-colors"
+              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-orange-300 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-950 hover:bg-orange-100 transition-colors"
             >
               Read Documentation
             </a>
@@ -153,7 +153,7 @@ const jsonLd = {
               href={resource.demo_url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
             >
               Interactive Demo
             </a>
@@ -161,7 +161,7 @@ const jsonLd = {
           <BookmarkButton client:load resourceSlug={resource.slug} resourceTitle={resource.title} />
           <a
             href={`/compare?items=${encodeURIComponent(resource.slug)}`}
-            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-white transition-colors"
+            class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-[#c2410c] transition-colors"
           >
             Compare Side-by-Side &rarr;
           </a>

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { eulerDegToQuaternion } from '../../lib/robotics-math';
 
 type RobotModelMode = 'uav' | 'arm' | 'rover';
 
@@ -30,7 +31,7 @@ const MODE_META: Record<
     label: '6-DOF Arm',
     stack: 'MoveIt 2 · ros2_control',
     href: '/resources/moveit-2',
-    toolHref: '/workbench?tool=urdf',
+    toolHref: '/workbench?tool=inertia',
     toolLabel: 'URDF Inertia',
     frameLabel: 'TF: world → tool0 (6-DOF IK)',
     fallbackImg: '/images/robotics/arm.jpg',
@@ -40,8 +41,8 @@ const MODE_META: Record<
     label: 'AMR Rover',
     stack: 'Nav2 · SLAM Toolbox',
     href: '/resources/nav2',
-    toolHref: '/workbench?tool=bandwidth',
-    toolLabel: 'Link Sizing',
+    toolHref: '/workbench?tool=diffdrive',
+    toolLabel: 'Diff-Drive',
     frameLabel: 'TF: odom → lidar_link (360° Scan)',
     fallbackImg: '/images/robotics/rover.jpg',
     fallbackAlt: 'Autonomous mobile rover with LiDAR perception dome 3D render'
@@ -56,7 +57,8 @@ export default function Robotics3DViewport() {
   const [manualControl, setManualControl] = useState(false);
   const [paramA, setParamA] = useState(0); // UAV: pitch deg | Arm: J1 deg | Rover: speed x
   const [paramB, setParamB] = useState(55); // UAV: alt cm | Arm: J2 offset | Rover: scanHz
-  const [simReadout, setSimReadout] = useState('SIM ACTIVE · DRAG TO ORBIT');
+  const [simReadout, setSimReadout] = useState('SIM · ALT 0.55m · PITCH 0°');
+  const [copiedTf, setCopiedTf] = useState(false);
 
   const modeRef = useRef<RobotModelMode>(mode);
   const pausedRef = useRef<boolean>(paused);
@@ -445,19 +447,45 @@ export default function Robotics3DViewport() {
 
   const currentMeta = MODE_META[mode];
 
+  const liveQuat = useMemo(() => {
+    if (mode === 'uav') return eulerDegToQuaternion(0, paramA, 0);
+    if (mode === 'arm') return eulerDegToQuaternion(0, paramB, paramA);
+    return eulerDegToQuaternion(0, 0, (paramA / 10) * 15);
+  }, [mode, paramA, paramB]);
+
+  const ros2TfCli = useMemo(() => {
+    if (mode === 'uav') {
+      const z = (paramB / 100).toFixed(2);
+      const pRad = ((paramA * Math.PI) / 180).toFixed(3);
+      return `ros2 run tf2_ros static_transform_publisher --z ${z} --pitch ${pRad} --frame-id map --child-frame-id base_link`;
+    }
+    if (mode === 'arm') {
+      return `ros2 topic pub --once /joint_states sensor_msgs/msg/JointState "{name: ['joint_1','joint_2'], position: [${((paramA * Math.PI) / 180).toFixed(3)}, ${((-0.35 + (paramB * Math.PI) / 180)).toFixed(3)}]}"`;
+    }
+    return `ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: ${(paramA / 10).toFixed(2)}}}"`;
+  }, [mode, paramA, paramB]);
+
+  const handleCopyTf = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(ros2TfCli);
+      setCopiedTf(true);
+      setTimeout(() => setCopiedTf(false), 1800);
+    }
+  };
+
   return (
-    <div className="sr-reticle relative overflow-hidden rounded-xl border border-slate-700/90 bg-navy-900 shadow-2xl">
-      {/* Top Viewport Toolbar with Prominent Segmented Twin Selector */}
-      <div className="flex flex-col gap-2 border-b border-slate-800/90 bg-navy-950 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="sr-reticle relative overflow-hidden rounded-[4px] border border-slate-800 bg-[#0b0f17] shadow-xl">
+      {/* Top Viewport Toolbar with Tactile Switch Selector */}
+      <div className="flex flex-col gap-2 border-b border-slate-800 bg-[#070a10] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20" aria-hidden="true"></span>
+          <span className="h-2 w-2 rounded-full bg-orange-500 ring-4 ring-orange-500/20" aria-hidden="true"></span>
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
-            3D Kinematics Inspector
+            3D TF Telemetry Inspector
           </span>
         </div>
 
         <div
-          className="inline-flex rounded-lg border border-slate-800 bg-navy-900 p-0.5"
+          className="inline-flex rounded-[4px] border border-slate-800 bg-[#111827] p-0.5"
           role="tablist"
           aria-label="Select 3D robotics model"
         >
@@ -468,9 +496,9 @@ export default function Robotics3DViewport() {
               role="tab"
               aria-selected={mode === key}
               onClick={() => handleModeChange(key)}
-              className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                 mode === key
-                  ? 'bg-sky-600 text-white shadow-xs'
+                  ? 'bg-[#c2410c] text-white'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -481,7 +509,7 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Interactive 3D Canvas Area */}
-      <div className="relative h-56 sm:h-72 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(2,132,199,0.2),rgba(10,22,40,0.97)_74%)]">
+      <div className="relative h-56 sm:h-64 w-full bg-[radial-gradient(circle_at_50%_40%,rgba(234,88,12,0.14),rgba(11,15,23,0.98)_74%)]">
         {webglReady ? (
           <div ref={mountRef} className="h-full w-full" aria-label={`${currentMeta.label} interactive 3D viewport`} />
         ) : (
@@ -544,8 +572,22 @@ export default function Robotics3DViewport() {
         </div>
       </div>
 
+      {/* Live Quaternion / Joint State Readout & ROS2 CLI Copy Bar */}
+      <div className="border-t border-slate-800 bg-[#070a10] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
+        <div className="text-slate-300 truncate">
+          <span className="text-orange-400 font-semibold">q:</span> [{liveQuat.x.toFixed(3)}, {liveQuat.y.toFixed(3)}, {liveQuat.z.toFixed(3)}, {liveQuat.w.toFixed(3)}]
+        </div>
+        <button
+          type="button"
+          onClick={handleCopyTf}
+          className="rounded-[3px] border border-slate-700 bg-[#111827] px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300 hover:border-orange-500 hover:text-white"
+        >
+          {copiedTf ? 'Copied ROS2 CLI ✓' : 'Copy ROS2 TF CLI'}
+        </button>
+      </div>
+
       {/* Interactive Parameter Control Bar (Real Joint / Attitude / Velocity Scrubbing) */}
-      <div className="border-t border-slate-800 bg-navy-950/95 px-3.5 py-2.5 text-[11px]">
+      <div className="border-t border-slate-800 bg-[#0b0f17] px-3.5 py-2.5 text-[11px]">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center">
           <div className="sm:col-span-3 flex items-center gap-2">
             <button

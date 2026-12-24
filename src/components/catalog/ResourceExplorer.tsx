@@ -65,6 +65,17 @@ export default function ResourceExplorer({
   const [updatedWindow, setUpdatedWindow] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
+  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+
+  function toggleCompareSlug(slug: string) {
+    setCompareSlugs((prev) =>
+      prev.includes(slug)
+        ? prev.filter((s) => s !== slug)
+        : prev.length >= 4
+          ? [...prev.slice(1), slug]
+          : [...prev, slug]
+    );
+  }
 
   // Sync URL query params on mount (only when query params exist) & refresh live Supabase rows
   useEffect(() => {
@@ -629,11 +640,11 @@ export default function ResourceExplorer({
                         )}
                       </div>
 
-                      <p className="mt-3 truncate font-mono text-[11px] font-semibold text-blue-700">
+                      <p className="mt-3 truncate font-mono text-[11px] font-semibold text-[#c2410c]">
                         {getHubId(r)}
                       </p>
 
-                      <h3 className="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-blue-600 transition-colors">
+                      <h3 className="mt-1 text-base font-bold tracking-tight text-navy-950 group-hover:text-[#c2410c] transition-colors">
                         <a href={`/resources/${r.slug}`}>
                           {r.title}
                         </a>
@@ -688,16 +699,22 @@ export default function ResourceExplorer({
                         </span>
                       )}
 
-                      <div className="flex items-center gap-3">
-                        <a
-                          href={`/compare?items=${encodeURIComponent(r.slug)}`}
-                          className="font-mono text-[11px] font-medium text-slate-500 hover:text-navy-950"
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleCompareSlug(r.slug)}
+                          aria-pressed={compareSlugs.includes(r.slug)}
+                          className={`rounded-[3px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold transition-colors ${
+                            compareSlugs.includes(r.slug)
+                              ? 'border-[#c2410c] bg-[#c2410c] text-white'
+                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-navy-950 hover:text-navy-950'
+                          }`}
                         >
-                          + Compare
-                        </a>
+                          {compareSlugs.includes(r.slug) ? '✓ Selected' : '+ Compare'}
+                        </button>
                         <a
                           href={`/resources/${r.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 hover:text-blue-800"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#c2410c] hover:text-navy-950"
                         >
                           View card <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
                         </a>
@@ -706,6 +723,39 @@ export default function ResourceExplorer({
                   </article>
                 ))}
               </div>
+
+              {compareSlugs.length > 0 && (
+                <div className="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-slate-800 bg-[#0b0f17] px-4 py-3 text-white shadow-xl">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <span className="text-orange-400 font-bold">COMPARE TRAY ({compareSlugs.length}/4):</span>
+                    {compareSlugs.map((slug) => (
+                      <button
+                        key={slug}
+                        type="button"
+                        onClick={() => toggleCompareSlug(slug)}
+                        className="rounded-[3px] border border-slate-700 bg-[#111827] px-2 py-0.5 text-slate-200 hover:border-orange-500"
+                      >
+                        {slug} &times;
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCompareSlugs([])}
+                      className="font-mono text-[11px] text-slate-400 hover:text-white"
+                    >
+                      Clear
+                    </button>
+                    <a
+                      href={`/compare?items=${encodeURIComponent(compareSlugs.join(','))}`}
+                      className="rounded-[3px] bg-[#c2410c] px-3.5 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#ea580c]"
+                    >
+                      Compare Now &rarr;
+                    </a>
+                  </div>
+                </div>
+              )}
 
               {hasMore && (
                 <div className="mt-8 text-center">

@@ -8,23 +8,23 @@ import RoboticsWorkbench from '../components/tools/RoboticsWorkbench';
   description="Six browser-local engineering instruments for robotics engineers: ROS REP-103 quaternion to Euler converter, URDF inertia tensor generator, differential-drive kinematics, UAV thrust & flight endurance estimator, sensor bandwidth sizing, and Hub YAML builder."
   canonicalPath="/workbench"
 >
-  <section class="sr-grid-bg border-b border-navy-800 bg-navy-950 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
-        <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5">6 INSTRUMENTS · LOCAL CLIENT</span>
-        <span class="text-slate-400">ROS REP-103 · URDF · NAV2 · PX4</span>
+  <section class="sr-grid-light border-b border-stone-300">
+    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 text-white">6 INSTRUMENTS · LOCAL CLIENT</span>
+        <span class="text-slate-600">ROS REP-103 · URDF · NAV2 · PX4</span>
       </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
         SARISA Robotics Workbench
       </h1>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
         Browser-local calculation utilities built for autonomy, controls, and field engineers. Compute transforms,
         inertia tensors, wheel-drive kinematics, multirotor endurance, and rosbag bandwidth without server uploads.
       </p>
     </div>
   </section>
 
-  <section class="sr-grid-light mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <RoboticsWorkbench client:load />
   </section>
 </BaseLayout>

@@ -229,19 +229,19 @@ export default function RoboticsWorkbench() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTool(tool.id)}
-              className={`flex items-center justify-between gap-3 rounded-[6px] border px-4 py-3 text-left transition ${
+              className={`flex items-center justify-between gap-3 rounded-[4px] border px-4 py-3 text-left transition ${
                 active
-                  ? 'border-cyan-500 bg-navy-950 text-white shadow-sm'
-                  : 'border-slate-300 bg-white text-slate-700 hover:border-navy-900 hover:bg-slate-50'
+                  ? 'border-[#c2410c] bg-[#0b0f17] text-white shadow-sm'
+                  : 'border-stone-300 bg-white text-slate-700 hover:border-navy-950 hover:bg-stone-50'
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Icon className={`h-4 w-4 ${active ? 'text-cyan-400' : 'text-slate-500'}`} />
+                <Icon className={`h-4 w-4 ${active ? 'text-orange-400' : 'text-slate-500'}`} />
                 <span className="text-xs font-bold sm:text-sm">{tool.label}</span>
               </span>
               <span
                 className={`rounded-[3px] px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                  active ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slate-100 text-slate-500'
+                  active ? 'bg-[#c2410c] text-white' : 'bg-[#f4f3ef] text-slate-600'
                 }`}
               >
                 {tool.code}

@@ -28,21 +28,21 @@ const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
   description="Follow hands-on engineering tracks in ROS 2 fundamentals, autonomous mobile robotics, UAV autonomy with PX4, SLAM calibration, robotics simulation, and Embodied AI / VLA policies."
   canonicalPath="/learning-paths"
 >
-  <section class="sr-grid-bg border-b border-navy-800 bg-navy-950 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
-        <span class="rounded-[4px] border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5">{paths.length} CURRICULUM TRACKS</span>
-        <span class="text-slate-400">LOCAL PROGRESS SAVED IN BROWSER</span>
+  <section class="sr-grid-light border-b border-stone-300">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="rounded-[3px] bg-[#c2410c] px-2 py-0.5 text-white">{paths.length} CURRICULUM TRACKS</span>
+        <span class="text-slate-600">LOCAL PROGRESS SAVED IN BROWSER</span>
       </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Structured Robotics Learning Paths</h1>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Structured Robotics Learning Paths</h1>
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
         Guided tracks connecting foundational concepts, verified open-source stacks, engineering guides, and interactive browser-local Workbench instruments.
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/tutorials" class="rounded-[6px] bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a href="/tutorials" class="rounded-[4px] bg-navy-950 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#c2410c]">
           Browse All {guides.length} Technical Guides
         </a>
-        <a href="/workbench" class="rounded-[6px] border border-navy-700 bg-navy-900 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-cyan-400">
+        <a href="/workbench" class="rounded-[4px] border border-stone-300 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-navy-950 hover:border-[#c2410c]">
           Open 6-Tool Workbench &rarr;
         </a>
       </div>
