@@ -53,10 +53,10 @@ const DOMAIN_ACCENTS: Record<DomainGroup, DomainAccentStyle> = {
   'core-stack': {
     slug: 'core-stack',
     label: 'Core Stack',
-    dotColor: '#3B82F6',
-    leftBorderClass: 'border-l-[3px] border-l-[#2563EB] dark:border-l-[#60A5FA]',
-    subtleBgClass: 'bg-[#3B82F6]/[0.04]',
-    badgeTextClass: 'text-[#1D4ED8] dark:text-[#93C5FD]'
+    dotColor: '#EF233C',
+    leftBorderClass: 'border-l-[3px] border-l-[#B91C1C] dark:border-l-[#EF233C]',
+    subtleBgClass: 'bg-[#EF233C]/[0.04]',
+    badgeTextClass: 'text-[#B91C1C] dark:text-[#FF5A6E]'
   }
 };
 

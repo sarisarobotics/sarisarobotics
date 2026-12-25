@@ -529,20 +529,20 @@ export default function RoboticsWorkbench() {
               role="tab"
               aria-selected={active}
               onClick={() => selectTool(tool.id)}
-              className={`flex min-h-[92px] flex-col justify-between rounded-[10px] border p-4 text-left transition-all duration-150 ${
+              className={`flex min-h-[92px] flex-col justify-between rounded-[12px] border p-4 text-left transition-all duration-150 ${
                 active
-                  ? 'border-[#2563EB] border-l-[3px] bg-[#EFF6FF]/80 text-[#09090B] shadow-sm dark:border-[#3B82F6] dark:bg-[#18181B] dark:text-[#FAFAFA]'
-                  : 'border-[#E4E4E7] bg-[#F8F8FA] text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3F3F46] dark:hover:bg-[#18181B]'
+                  ? 'border-[#B91C1C] border-l-[3px] bg-red-50/70 text-zinc-950 shadow-sm dark:border-[#ef233c] dark:bg-zinc-900 dark:text-white'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-900 hover:border-[#B91C1C]/50 dark:border-white/10 dark:bg-zinc-950 dark:text-white dark:hover:border-[#ef233c]/40 dark:hover:bg-zinc-900'
               }`}
             >
               <div className="flex w-full items-center justify-between gap-2">
-                <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${active ? 'text-[#2563EB] dark:text-[#60A5FA]' : ''}`}>
+                <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${active ? 'text-[#B91C1C] dark:text-[#FF5A6E]' : ''}`}>
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{tool.label}</span>
                 </span>
-                <span className="font-mono text-[12px] font-medium text-[#52525B] dark:text-[#A1A1AA]">{tool.tag}</span>
+                <span className="font-mono text-[12px] font-medium text-zinc-600 dark:text-zinc-400">{tool.tag}</span>
               </div>
-              <p className="mt-2 text-[13px] leading-[1.45] text-[#52525B] dark:text-[#A1A1AA]">
+              <p className="mt-2 text-[13px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
                 {tool.benefit}
               </p>
             </button>
@@ -551,13 +551,13 @@ export default function RoboticsWorkbench() {
       </div>
 
       {/* Main Active Instrument Readout Panel */}
-      <div className="sr-card min-w-0 max-w-full overflow-hidden border-l-[3px] border-l-[#2563EB] p-5 sm:p-8 space-y-6 dark:border-l-[#3B82F6]" role="tabpanel" aria-label={activeToolMeta.label}>
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-3 text-[13px] text-[#52525B] dark:border-[#27272A] dark:bg-[#0A0A0B] dark:text-[#A1A1AA]">
+      <div className="sr-card min-w-0 max-w-full overflow-hidden border-l-[3px] border-l-[#B91C1C] p-5 sm:p-8 space-y-6 dark:border-l-[#ef233c]" role="tabpanel" aria-label={activeToolMeta.label}>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-zinc-200 bg-zinc-50 px-4 py-3 text-[13px] text-zinc-600 dark:border-white/10 dark:bg-black dark:text-zinc-400">
           <span>
-            <strong className="font-semibold text-[#09090B] dark:text-[#FAFAFA]">Instrument scope: </strong>
+            <strong className="font-semibold text-zinc-950 dark:text-white">Instrument scope: </strong>
             {activeToolMeta.whenToUse}
           </span>
-          <span className="font-mono text-[12px] text-[#2563EB] dark:text-[#60A5FA]">LOCAL // 0 UPLOADS</span>
+          <span className="font-mono text-[12px] text-[#B91C1C] dark:text-[#FF5A6E]">LOCAL // 0 UPLOADS</span>
         </div>
         {/* TOOL 10: 2026 ROS 2 / Ubuntu / Gazebo / Jetson Compat Matrix + Dockerfile Generator */}
         {activeTool === 'compat' && (
@@ -574,7 +574,7 @@ export default function RoboticsWorkbench() {
               <button
                 type="button"
                 onClick={() => copy('compat-df', compatResult.dockerfile)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] bg-[#06B6D4] px-4 text-[13px] font-semibold text-[#042F2E] hover:bg-[#0891B2] hover:text-white"
+                className="sr-btn-primary !min-h-[40px] !px-4 text-[13px]"
               >
                 {copiedKey === 'compat-df' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                 {copiedKey === 'compat-df' ? 'Copied Dockerfile' : 'Copy Dockerfile'}
@@ -598,13 +598,13 @@ export default function RoboticsWorkbench() {
                     return (
                       <tr
                         key={r.id}
-                        className={selected ? 'bg-[#EFF6FF] dark:bg-[#171D2A]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#171D2A]/50'}
+                        className={selected ? 'bg-red-50/70 dark:bg-zinc-900' : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/50'}
                       >
                         <td className="px-3.5 py-2.5">
                           <button
                             type="button"
                             onClick={() => setCompatTarget(r.id)}
-                            className="font-semibold text-left text-[#0F172A] hover:text-[#0284C7] dark:text-[#F3F5F8] dark:hover:text-[#22D3EE]"
+                            className="font-semibold text-left text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]"
                           >
                             {selected ? '● ' : '○ '}
                             {r.rosDistro}
@@ -644,10 +644,10 @@ export default function RoboticsWorkbench() {
                   key={g.id}
                   type="button"
                   onClick={() => setCompatGoal(g.id)}
-                  className={`min-h-[44px] rounded-[8px] border px-3.5 text-[13px] font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${
                     compatGoal === g.id
-                      ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                      ? 'border-[#B91C1C] bg-[#B91C1C] text-white dark:border-[#ef233c] dark:bg-[#ef233c] dark:text-black'
+                      : 'border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-white/10 dark:bg-black dark:text-white'
                   }`}
                 >
                   Goal: {g.label}
@@ -663,31 +663,31 @@ export default function RoboticsWorkbench() {
             )}
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+              <div className="rounded-[10px] border border-zinc-800 bg-zinc-950 p-4 text-zinc-100">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Dockerfile ({compatResult.row.baseImage})</span>
+                  <span className="font-mono text-[12px] font-semibold text-zinc-400">Dockerfile ({compatResult.row.baseImage})</span>
                   <button
                     type="button"
                     onClick={() => copy('compat-df', compatResult.dockerfile)}
-                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                    className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
                   >
                     {copiedKey === 'compat-df' ? 'Copied' : 'Copy'}
                   </button>
                 </div>
                 <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#6EE7B7]">{compatResult.dockerfile}</pre>
               </div>
-              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+              <div className="rounded-[10px] border border-zinc-800 bg-zinc-950 p-4 text-zinc-100">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Native Host apt Snippet</span>
+                  <span className="font-mono text-[12px] font-semibold text-zinc-400">Native Host apt Snippet</span>
                   <button
                     type="button"
                     onClick={() => copy('compat-apt', compatResult.aptSetup)}
-                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                    className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
                   >
                     {copiedKey === 'compat-apt' ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#93C5FD]">{compatResult.aptSetup}</pre>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-zinc-200">{compatResult.aptSetup}</pre>
               </div>
             </div>
           </div>
@@ -770,8 +770,8 @@ export default function RoboticsWorkbench() {
                         </span>
                       </div>
                       <p className="mt-1 text-[13px] text-[#F3F5F8]">{issue.message}</p>
-                      <p className="mt-1.5 text-[12px] text-[#94A3B8]">
-                        <strong className="text-[#22D3EE]">Fix:</strong> {issue.fixHint}
+                      <p className="mt-1.5 text-[12px] text-zinc-400">
+                        <strong className="text-[#FF5A6E]">Fix:</strong> {issue.fixHint}
                       </p>
                     </li>
                   ))}
@@ -799,10 +799,10 @@ export default function RoboticsWorkbench() {
                       key={r.id}
                       type="button"
                       onClick={() => setDdsRmw(r.id)}
-                      className={`min-h-[44px] rounded-[8px] border px-2 font-mono text-[12px] font-semibold ${
+                      className={`min-h-[44px] rounded-full border px-2 font-mono text-[12px] font-semibold ${
                         ddsRmw === r.id
-                          ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                          ? 'border-[#B91C1C] bg-[#B91C1C] text-white dark:border-[#ef233c] dark:bg-[#ef233c] dark:text-black'
+                          : 'border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-white/10 dark:bg-black dark:text-white'
                       }`}
                     >
                       {r.label}
@@ -825,10 +825,10 @@ export default function RoboticsWorkbench() {
                       key={s.id}
                       type="button"
                       onClick={() => setDdsScenario(s.id)}
-                      className={`min-h-[44px] rounded-[8px] border px-2 font-mono text-[12px] font-semibold ${
+                      className={`min-h-[44px] rounded-full border px-2 font-mono text-[12px] font-semibold ${
                         ddsScenario === s.id
-                          ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                          ? 'border-[#B91C1C] bg-[#B91C1C] text-white dark:border-[#ef233c] dark:bg-[#ef233c] dark:text-black'
+                          : 'border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-white/10 dark:bg-black dark:text-white'
                       }`}
                     >
                       {s.label}
@@ -844,31 +844,31 @@ export default function RoboticsWorkbench() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+              <div className="rounded-[10px] border border-zinc-800 bg-zinc-950 p-4 text-zinc-100">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">{ddsConfigResult.filename}</span>
+                  <span className="font-mono text-[12px] font-semibold text-zinc-400">{ddsConfigResult.filename}</span>
                   <button
                     type="button"
                     onClick={() => copy('dds-cfg', ddsConfigResult.configText)}
-                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                    className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
                   >
                     {copiedKey === 'dds-cfg' ? 'Copied' : 'Copy Config'}
                   </button>
                 </div>
                 <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#6EE7B7]">{ddsConfigResult.configText}</pre>
               </div>
-              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+              <div className="rounded-[10px] border border-zinc-800 bg-zinc-950 p-4 text-zinc-100">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Launch Environment Exports</span>
+                  <span className="font-mono text-[12px] font-semibold text-zinc-400">Launch Environment Exports</span>
                   <button
                     type="button"
                     onClick={() => copy('dds-env', ddsConfigResult.launchEnvSnippet)}
-                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                    className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
                   >
                     {copiedKey === 'dds-env' ? 'Copied' : 'Copy Exports'}
                   </button>
                 </div>
-                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#93C5FD]">{ddsConfigResult.launchEnvSnippet}</pre>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-zinc-200">{ddsConfigResult.launchEnvSnippet}</pre>
               </div>
             </div>
           </div>
@@ -882,14 +882,14 @@ export default function RoboticsWorkbench() {
                 <h2 className="text-[21px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
                   Drive Motor &amp; Battery Sizer
                 </h2>
-                <div className="inline-flex rounded-[8px] border border-[#E2E8F0] p-0.5 dark:border-[#1D2433]">
+                <div className="inline-flex rounded-full border border-zinc-200 p-0.5 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => toggleDriveUnits('metric')}
-                    className={`rounded-[6px] px-3 py-1 font-mono text-[12px] font-semibold ${
+                    className={`rounded-full px-3 py-1 font-mono text-[12px] font-semibold ${
                       driveUnits === 'metric'
-                        ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                        : 'text-[#475569] dark:text-[#94A3B8]'
+                        ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                        : 'text-zinc-600 dark:text-zinc-400'
                     }`}
                   >
                     SI (kg, m, N·m)
@@ -897,10 +897,10 @@ export default function RoboticsWorkbench() {
                   <button
                     type="button"
                     onClick={() => toggleDriveUnits('imperial')}
-                    className={`rounded-[6px] px-3 py-1 font-mono text-[12px] font-semibold ${
+                    className={`rounded-full px-3 py-1 font-mono text-[12px] font-semibold ${
                       driveUnits === 'imperial'
-                        ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                        : 'text-[#475569] dark:text-[#94A3B8]'
+                        ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                        : 'text-zinc-600 dark:text-zinc-400'
                     }`}
                   >
                     Imperial (lb, in, lb-in)
@@ -968,22 +968,22 @@ export default function RoboticsWorkbench() {
               </div>
             </div>
 
-            <div className="space-y-4 rounded-[10px] border border-[#1D2433] bg-[#090B10] p-5 text-[#F3F5F8] lg:col-span-6">
-              <div className="flex items-center justify-between border-b border-[#1D2433] pb-3">
-                <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Torque, Slip &amp; 85% DoD Runtime</span>
+            <div className="space-y-4 rounded-[10px] border border-zinc-800 bg-zinc-950 p-5 text-zinc-100 lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <span className="font-mono text-[12px] font-semibold text-zinc-400">Torque, Slip &amp; 85% DoD Runtime</span>
                 <button
                   type="button"
                   onClick={() => copy('drive-eq', driveSizingResult.equationsSummary)}
-                  className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                  className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
                 >
                   {copiedKey === 'drive-eq' ? 'Copied' : 'Copy Equations'}
                 </button>
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <div className="rounded-[8px] bg-[#11151E] p-3">
-                  <div className="text-[11px] text-[#94A3B8]">Per-Wheel Torque</div>
-                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#22D3EE] tabular-nums">
+                <div className="rounded-[8px] bg-zinc-900 p-3">
+                  <div className="text-[11px] text-zinc-400">Per-Wheel Torque</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#FF5A6E] tabular-nums">
                     {driveUnits === 'metric'
                       ? `${driveSizingResult.wheelTorqueNm.toFixed(2)} N·m`
                       : `${(driveSizingResult.wheelTorqueNm * 8.85075).toFixed(1)} lb-in`}

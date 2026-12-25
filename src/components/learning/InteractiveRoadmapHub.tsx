@@ -343,8 +343,8 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
               onClick={() => setPracticeMode('sim_only')}
               className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-[6px] px-3 font-mono text-[12px] font-semibold transition-colors ${
                 practiceMode === 'sim_only'
-                  ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                  : 'text-[#475569] dark:text-[#94A3B8]'
+                  ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                  : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
@@ -356,8 +356,8 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
               onClick={() => setPracticeMode('with_hardware')}
               className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-[6px] px-3 font-mono text-[12px] font-semibold transition-colors ${
                 practiceMode === 'with_hardware'
-                  ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                  : 'text-[#475569] dark:text-[#94A3B8]'
+                  ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                  : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
@@ -369,7 +369,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
         {/* Live Track Progress Header */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#E2E8F0] pt-3.5 dark:border-[#1D2433]">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[12px] font-semibold text-[#0369A1] dark:text-[#22D3EE]">
+            <span className="font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
               {activeTrack.tag}
             </span>
             <span className="font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">
@@ -400,8 +400,8 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
                 <div
                   className={`flex items-center justify-between gap-3 rounded-[10px] border p-4 transition-colors ${
                     selected
-                      ? 'border-[#0284C7] border-l-[4px] bg-[#EFF6FF]/60 dark:border-[#06B6D4] dark:bg-[#171D2A]'
-                      : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#11151E]'
+                      ? 'border-[#B91C1C] border-l-[4px] bg-red-50/70 dark:border-[#ef233c] dark:bg-zinc-900'
+                      : 'border-zinc-200 bg-white hover:border-[#B91C1C]/50 dark:border-white/10 dark:bg-zinc-950'
                   }`}
                 >
                   <button
@@ -410,7 +410,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
                     className="min-w-0 flex-1 text-left"
                   >
                     <div className="flex items-center gap-2 font-mono text-[12px]">
-                      <span className="text-[#0369A1] dark:text-[#22D3EE]">{node.step}</span>
+                      <span className="text-[#B91C1C] dark:text-[#FF5A6E]">{node.step}</span>
                       <span
                         className={`rounded-[5px] px-2 py-0.5 font-semibold ${
                           st === 'done'
@@ -454,7 +454,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
           <div className="rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-6 dark:border-[#1D2433] dark:bg-[#11151E] lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4 dark:border-[#1D2433]">
               <div>
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#B91C1C] dark:text-[#FF5A6E]">
                   Node {activeNode.step} &middot; {practiceMode === 'sim_only' ? 'Sim-Only Workflow' : 'Hardware Bench Workflow'}
                 </p>
                 <h2 className="mt-1 text-[24px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
@@ -477,8 +477,8 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
                       aria-pressed={isCurrent}
                       className={`min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-semibold transition-colors ${
                         isCurrent
-                          ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                          : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#94A3B8]'
+                          ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                          : 'border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-white/10 dark:bg-black dark:text-zinc-400'
                       }`}
                     >
                       {opt.label}
@@ -498,7 +498,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
             </div>
 
             <div className="rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#1D2433] dark:bg-[#090B10]">
-              <h3 className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#0369A1] dark:text-[#22D3EE]">
+              <h3 className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#B91C1C] dark:text-[#FF5A6E]">
                 {practiceMode === 'sim_only' ? 'Sim-Only Hands-On Task' : 'Hardware Bench Hands-On Task'}
               </h3>
               <p className="mt-1.5 text-[14px] leading-[1.55] text-[#0F172A] dark:text-[#F3F5F8]">
@@ -530,7 +530,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
               {activeNode.workbenchHref && (
                 <a
                   href={activeNode.workbenchHref}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] bg-[#06B6D4] px-4 font-mono text-[12px] font-semibold text-[#042F2E] hover:bg-[#0891B2] hover:text-white"
+                  className="sr-btn-primary !min-h-[40px] !px-4 font-mono text-[12px]"
                 >
                   <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
                   {activeNode.workbenchLabel ?? 'Open in Workbench'}
@@ -539,13 +539,13 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
             </div>
 
             {activeMetaPath && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-[13px] dark:border-[#1D2433] dark:bg-[#090B10]">
-                <span className="text-[#475569] dark:text-[#94A3B8]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-zinc-200 bg-zinc-50 px-4 py-3 text-[13px] dark:border-white/10 dark:bg-black">
+                <span className="text-zinc-600 dark:text-zinc-400">
                   Full syllabus &amp; capstone rubric available in track detail view (~{activeMetaPath.estimated_hours} hrs).
                 </span>
                 <a
                   href={`/learning-paths/${activeMetaPath.slug}/`}
-                  className="font-mono text-[12px] font-semibold text-[#0369A1] hover:underline dark:text-[#22D3EE]"
+                  className="font-mono text-[12px] font-semibold text-[#B91C1C] hover:underline dark:text-[#FF5A6E]"
                 >
                   Open full track page &rarr;
                 </a>

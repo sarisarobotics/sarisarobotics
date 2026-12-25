@@ -127,7 +127,7 @@ const domainJsonLd = [
                 href="https://github.com/sarisarobotics/sarisarobotics"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[12px] font-medium text-[#0369A1] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#11151E] dark:text-[#22D3EE] dark:hover:border-[#06B6D4]"
+                class="rounded-[5px] border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[12px] font-medium text-[#B91C1C] hover:border-[#B91C1C] dark:border-white/10 dark:bg-zinc-900 dark:text-[#FF5A6E] dark:hover:border-[#ef233c]"
               >
                 Verify / Contribute via GitHub PR &nearr;
               </a>
@@ -143,7 +143,7 @@ const domainJsonLd = [
               <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[52px]">
                 {domain.name}
               </h1>
-              <p class="mt-1 font-mono text-[13px] font-medium text-[#0369A1] dark:text-[#22D3EE]">
+              <p class="mt-1 font-mono text-[13px] font-medium text-[#B91C1C] dark:text-[#FF5A6E]">
                 {domain.flagshipMiddleware} &middot; Prod: {domain.productionExample}
               </p>
             </div>
@@ -218,7 +218,7 @@ const domainJsonLd = [
               Scoped Filters
             </p>
             <div class="mt-1 flex flex-wrap gap-3 text-[13px]">
-              <a href={domain.exploreFilterHref} class="font-medium text-[#0369A1] hover:underline dark:text-[#22D3EE]">
+              <a href={domain.exploreFilterHref} class="font-medium text-[#B91C1C] hover:underline dark:text-[#FF5A6E]">
                 Explore filtered cards &rarr;
               </a>
               {domain.legacyHubHref && (
@@ -252,7 +252,7 @@ const domainJsonLd = [
           </div>
         </dl>
         <div class="border-t border-[#E2E8F0] pt-4 dark:border-[#1D2433] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
-          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#0369A1] dark:text-[#22D3EE]">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#B91C1C] dark:text-[#FF5A6E]">
             Typical BOM Cost Tiers
           </p>
           <ul class="mt-2 space-y-1.5 font-mono text-[12px] text-[#0F172A] dark:text-[#F3F5F8]">
@@ -442,10 +442,10 @@ const domainJsonLd = [
             data-tier-filter={tier}
             aria-pressed={tier === 'all' ? 'true' : 'false'}
             class:list={[
-              'domain-stack-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors',
+              'domain-stack-filter-btn min-h-[34px] rounded-full px-3.5 font-mono text-[12px] font-medium transition-colors',
               tier === 'all'
-                ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black font-semibold'
+                : 'border border-zinc-200 bg-zinc-50 text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white'
             ]}
           >
             {tier === 'all' ? 'All Tiers' : tier}
@@ -460,7 +460,7 @@ const domainJsonLd = [
               type="button"
               data-sim-filter="all"
               aria-pressed="true"
-              class="domain-sim-filter-btn min-h-[34px] rounded-[6px] bg-[#0F172A] px-3 font-mono text-[12px] font-medium text-white dark:bg-[#06B6D4] dark:text-[#042F2E]"
+              class="domain-sim-filter-btn min-h-[34px] rounded-full bg-[#B91C1C] px-3.5 font-mono text-[12px] font-semibold text-white dark:bg-[#ef233c] dark:text-black"
             >
               All Sims
             </button>
@@ -469,7 +469,7 @@ const domainJsonLd = [
                 type="button"
                 data-sim-filter={sim.toLowerCase()}
                 aria-pressed="false"
-                class="domain-sim-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]"
+                class="domain-sim-filter-btn min-h-[34px] rounded-full border border-zinc-200 bg-zinc-50 px-3.5 font-mono text-[12px] font-medium text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white"
               >
                 {sim}
               </button>
@@ -527,7 +527,7 @@ const domainJsonLd = [
                 return (
                   <tr class="text-[#0F172A] dark:text-[#F3F5F8]">
                     <td class="py-3 pr-4 font-medium">
-                      <a href={`/resources/${row.slug}/`} class="hover:text-[#0284C7] dark:hover:text-[#22D3EE]">
+                      <a href={`/resources/${row.slug}/`} class="hover:text-[#B91C1C] dark:hover:text-[#FF5A6E]">
                         {row.title}
                       </a>
                     </td>
@@ -675,53 +675,53 @@ const domainJsonLd = [
   <!-- PLATE 5: REAL-WORLD DEPLOYMENTS ("WHERE EXACTLY IT IS USED") -->
   <section id="plate-5-deployments" class="sr-section sr-surface">
     <div class="sr-container">
-      <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+      <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#B91C1C] dark:text-[#FF5A6E]">
         Plate 5 &middot; Production Architecture &amp; Proof
       </p>
-      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[36px]">
+      <h2 class="mt-1 font-manrope text-[28px] font-bold tracking-[-0.02em] text-zinc-950 dark:text-white sm:text-[36px]">
         Where Exactly It Is Used
       </h2>
-      <p class="mt-2 max-w-2xl text-[16px] text-[#475569] dark:text-[#94A3B8]">
+      <p class="mt-2 max-w-2xl text-[16px] text-zinc-600 dark:text-zinc-400">
         Reference system dataflow paired with real operating environments and explicit verification labels separating audited disclosures from vendor claims.
       </p>
 
       <!-- Production System Pipeline Diagram & Operational Constraints -->
-      <div class="mt-8 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-6">
+      <div class="sr-card mt-8 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-[18px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
+          <h3 class="text-[18px] font-semibold text-zinc-950 dark:text-white">
             {domain.productionPipeline.title}
           </h3>
-          <span class="font-mono text-[12px] text-[#0369A1] dark:text-[#22D3EE]">
+          <span class="font-mono text-[12px] text-[#B91C1C] dark:text-[#FF5A6E]">
             End-to-End Runtime Signal Flow
           </span>
         </div>
 
         <ol class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {domain.productionPipeline.nodes.map((node, idx) => (
-            <li class="relative flex flex-col justify-between rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-[#1D2433] dark:bg-[#090B10]">
+            <li class="relative flex flex-col justify-between rounded-[10px] border border-zinc-200 bg-zinc-50 p-3.5 dark:border-white/10 dark:bg-black">
               <div>
-                <span class="font-mono text-[12px] font-semibold text-[#0369A1] dark:text-[#22D3EE]">
+                <span class="font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
                   0{idx + 1} &middot; {node.step}
                 </span>
-                <p class="mt-1.5 text-[14px] font-semibold leading-[1.35] text-[#0F172A] dark:text-[#F3F5F8]">
+                <p class="mt-1.5 text-[14px] font-semibold leading-[1.35] text-zinc-950 dark:text-white">
                   {node.stack}
                 </p>
               </div>
-              <p class="mt-2 border-t border-[#E2E8F0] pt-2 font-mono text-[12px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
+              <p class="mt-2 border-t border-zinc-200 pt-2 font-mono text-[12px] text-zinc-600 dark:border-white/10 dark:text-zinc-400">
                 {node.protocol}
               </p>
             </li>
           ))}
         </ol>
 
-        <div class="mt-5 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#1D2433] dark:bg-[#090B10]">
-          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+        <div class="mt-5 rounded-[10px] border border-zinc-200 bg-zinc-50 p-4 dark:border-white/10 dark:bg-black">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-zinc-600 dark:text-zinc-400">
             Field Operational Constraints
           </p>
-          <ul class="mt-2 grid grid-cols-1 gap-2 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8] md:grid-cols-2">
+          <ul class="mt-2 grid grid-cols-1 gap-2 text-[13px] leading-[1.48] text-zinc-900 dark:text-zinc-100 md:grid-cols-2">
             {domain.productionPipeline.constraints.map((c) => (
               <li class="flex gap-2">
-                <span aria-hidden="true" class="font-mono text-[#0369A1] dark:text-[#22D3EE]">-&gt;</span>
+                <span aria-hidden="true" class="font-mono text-[#B91C1C] dark:text-[#FF5A6E]">-&gt;</span>
                 <span>{c}</span>
               </li>
             ))}
@@ -879,10 +879,10 @@ const domainJsonLd = [
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
           if (active) {
             btn.className =
-              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-[8px] px-4 text-[13px] font-semibold transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]';
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-semibold transition-colors bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black';
           } else {
             btn.className =
-              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-[8px] border border-[#E2E8F0] bg-white px-4 text-[13px] font-medium text-[#0F172A] transition-colors hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#11151E] dark:text-[#F3F5F8]';
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full border border-zinc-200 bg-white px-4 text-[13px] font-medium text-zinc-900 transition-colors hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white';
           }
         });
 
@@ -900,8 +900,8 @@ const domainJsonLd = [
             const on = b === btn;
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.className = on
-              ? 'domain-stack-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-              : 'domain-stack-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]';
+              ? 'domain-stack-filter-btn min-h-[34px] rounded-full px-3.5 font-mono text-[12px] font-semibold transition-colors bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+              : 'domain-stack-filter-btn min-h-[34px] rounded-full border border-zinc-200 bg-zinc-50 px-3.5 font-mono text-[12px] font-medium text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white';
           });
           applyVisibility();
         });
@@ -914,8 +914,8 @@ const domainJsonLd = [
             const on = b === btn;
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.className = on
-              ? 'domain-sim-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-              : 'domain-sim-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]';
+              ? 'domain-sim-filter-btn min-h-[34px] rounded-full px-3.5 font-mono text-[12px] font-semibold transition-colors bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+              : 'domain-sim-filter-btn min-h-[34px] rounded-full border border-zinc-200 bg-zinc-50 px-3.5 font-mono text-[12px] font-medium text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white';
           });
           applyVisibility();
         });

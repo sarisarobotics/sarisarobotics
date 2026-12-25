@@ -14,8 +14,9 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /Pick verified robotics stacks, size hardware/i })
+      page.getByRole('heading', { name: /Robotics Stacks Engineered/i })
     ).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Operating System for Robotics Teams/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /How robotics evolved from fixed cells to Physical AI/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Choose your physical domain/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Browser-Local Engineering Workbench/i })).toBeVisible();

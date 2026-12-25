@@ -668,7 +668,7 @@ export default function ResourceExplorer({
               }
               className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 filters.licenseStatus === 'verified_osi'
-                  ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                  ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black dark:font-semibold'
                   : 'bg-[#E8F5E9] text-[#14532D] hover:opacity-90 dark:bg-[#062E1B] dark:text-[#6EE7B7]'
               }`}
             >
@@ -708,8 +708,8 @@ export default function ResourceExplorer({
                 onClick={() => updateFilter('resourceType', filters.resourceType === rt ? '' : rt)}
                 className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                   filters.resourceType === rt
-                    ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
-                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
+                    ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black dark:font-semibold'
+                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#B91C1C] dark:bg-black dark:text-[#F5F5F7]'
                 }`}
               >
                 {RESOURCE_TYPE_LABELS[rt]}
@@ -722,8 +722,8 @@ export default function ResourceExplorer({
               onClick={() => updateFilter('query', filters.query === preset ? '' : preset)}
               className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                 filters.query === preset
-                  ? 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]'
-                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]'
+                  ? 'bg-red-100 text-[#991B1B] dark:bg-red-950/70 dark:text-[#FDA4AF]'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#B91C1C] dark:bg-black dark:text-[#F5F5F7]'
               }`}
             >
               {preset}
@@ -1062,7 +1062,7 @@ export default function ResourceExplorer({
                             </span>
                           ))}
                           {r.simulators[0] && (
-                            <span className="rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#0E7490] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#22D3EE]">
+                            <span className="rounded-[5px] border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[#B91C1C] dark:border-white/10 dark:bg-zinc-900 dark:text-[#FF5A6E]">
                               Sim:{r.simulators[0]}
                             </span>
                           )}
@@ -1096,7 +1096,7 @@ export default function ResourceExplorer({
                             href={evidence.proofUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#0E7490] dark:hover:text-[#22D3EE]"
+                            className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#B91C1C] dark:hover:text-[#FF5A6E]"
                           >
                             Source &nearr;
                           </a>
@@ -1105,7 +1105,7 @@ export default function ResourceExplorer({
                         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">
                           <a
                             href={`/resources/${r.slug}/`}
-                            className="inline-flex min-h-[36px] items-center gap-1 font-medium text-[#2563EB] hover:underline dark:text-[#60A5FA]"
+                            className="inline-flex min-h-[36px] items-center gap-1 font-medium text-[#B91C1C] hover:underline dark:text-[#FF5A6E]"
                           >
                             Inspect spec <span aria-hidden="true">&rarr;</span>
                           </a>
@@ -1113,10 +1113,10 @@ export default function ResourceExplorer({
                             type="button"
                             onClick={() => toggleCompareSlug(r.slug)}
                             aria-pressed={compareSlugs.includes(r.slug)}
-                            className={`inline-flex min-h-[36px] items-center rounded-[6px] px-3 text-[12px] font-medium transition-colors ${
+                            className={`inline-flex min-h-[36px] items-center rounded-full px-3 text-[12px] font-medium transition-colors ${
                               compareSlugs.includes(r.slug)
-                                ? 'bg-[#2563EB] text-white dark:bg-[#3B82F6] dark:text-[#09090B] dark:font-semibold'
-                                : 'border border-[#E4E4E7] bg-[#F8F8FA] text-[#09090B] hover:border-[#3F3F46] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
+                                ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black dark:font-semibold'
+                                : 'border border-zinc-200 bg-zinc-50 text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-zinc-900 dark:text-white'
                             }`}
                           >
                             {compareSlugs.includes(r.slug) ? 'Selected' : 'Compare'}

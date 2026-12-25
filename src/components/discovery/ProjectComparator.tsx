@@ -430,7 +430,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
       <section id="hardware-matrix" className="mt-12 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#B91C1C] dark:text-[#FF5A6E]">
               Hardware &amp; Sensor Spec Matrix
             </p>
             <h2 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[28px]">
@@ -447,10 +447,10 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
                 type="button"
                 onClick={() => setHwCategory(cat)}
                 aria-pressed={hwCategory === cat}
-                className={`min-h-[38px] rounded-[8px] px-3.5 font-mono text-[12px] font-semibold transition-colors ${
+                className={`min-h-[38px] rounded-full px-4 font-mono text-[12px] font-semibold transition-colors ${
                   hwCategory === cat
-                    ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
-                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                    ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black'
+                    : 'border border-zinc-200 bg-zinc-50 text-zinc-900 hover:border-[#B91C1C] dark:border-white/10 dark:bg-black dark:text-white'
                 }`}
               >
                 {cat === 'all' ? `All (${HARDWARE_SPEC_MATRIX.length})` : cat}
@@ -479,7 +479,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
                     <div className="font-semibold">{item.name}</div>
                     <div className="text-[12px] text-[#475569] dark:text-[#94A3B8]">{item.vendor} · {item.bestFor}</div>
                   </td>
-                  <td className="py-3.5 pr-4 font-mono text-[12px] text-[#0369A1] dark:text-[#22D3EE]">{item.category}</td>
+                  <td className="py-3.5 pr-4 font-mono text-[12px] text-[#B91C1C] dark:text-[#FF5A6E]">{item.category}</td>
                   <td className="py-3.5 pr-4 font-mono text-[12px]">{item.interfaceBus}</td>
                   <td className="py-3.5 pr-4">{item.keyMetric}</td>
                   <td className="py-3.5 pr-4 text-[#475569] dark:text-[#94A3B8]">{item.shockOrEnv}</td>
