@@ -100,3 +100,41 @@ export function getVerificationEvidence(
     freshnessLabel
   };
 }
+
+/**
+ * Formats upstream repository last commit/push timestamp into a concise age badge.
+ */
+export function formatUpstreamPushAge(
+  iso: string | null | undefined,
+  nowMs = Date.now()
+): string | null {
+  if (!iso) return null;
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return null;
+  const days = Math.max(0, Math.floor((nowMs - ts) / 86_400_000));
+  if (days < 1) return 'Today';
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  const years = Math.floor(days / 365);
+  return `${years}y ago`;
+}
+
+/**
+ * Formats supported ROS distributions paired with upstream support tier.
+ */
+export function formatRosSupportSummary(
+  distros: string[],
+  tier?: RoboticsResource['ros_support_tier']
+): string | null {
+  if (!distros || distros.length === 0) return null;
+  const tierMap: Record<NonNullable<RoboticsResource['ros_support_tier']>, string> = {
+    official: 'Official',
+    community_port: 'Community Port',
+    ros1_only: 'ROS 1 Only',
+    bridge: 'ROS Bridge',
+    not_applicable: ''
+  };
+  const suffix = tier && tierMap[tier] ? ` · ${tierMap[tier]}` : '';
+  return `ROS ${distros.join(', ')}${suffix}`;
+}

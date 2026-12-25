@@ -24,12 +24,35 @@ const dates = resources
   .sort()
   .reverse();
 const latestAuditDate = (dates[0] || '2026-12-25').slice(0, 10);
+
+const verificationJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does SARISA Robotics verify open-source licenses?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Each resource is audited against its upstream LICENSE file and categorized into Open source (OSI), Open content (CC), Restricted, or Not verified. Currently ${osiVerified.length} of ${resources.length} entries carry verified OSI licenses.`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How often are GitHub stars, commit dates, and archive flags refreshed?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Automated weekly health verification queries upstream GitHub APIs and rosdistro manifests to flag archived repositories, stale timestamps, and license mismatches.'
+      }
+    }
+  ]
+};
 ---
 
 <BaseLayout
   title="Verification Protocol & Open-Source License Audit"
   description="How SARISA Robotics checks upstream repositories, SPDX license files, and ROS 2 distribution compatibility."
   canonicalPath="/verification/"
+  jsonLd={verificationJsonLd}
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
     <div class="sr-container">
@@ -89,6 +112,41 @@ const latestAuditDate = (dates[0] || '2026-12-25').slice(0, 10);
             Packages distinguish Official releases, Community ports, and ROS 1 only sources backed by direct manifest or upstream README links.
           </p>
         </article>
+      </div>
+
+      <!-- Automated Build & Quality Verification Pipeline -->
+      <div class="sr-card p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Automated Build &amp; Integrity Gates
+            </h2>
+            <p class="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Public reproducibility checks enforced before every Cloudflare Pages release.
+            </p>
+          </div>
+          <a href="/hub-index.json" class="sr-btn-secondary min-h-[36px] text-[13px]">
+            Inspect hub-index.json &rarr;
+          </a>
+        </div>
+        <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-[13px]">
+          <div class="rounded-xl bg-[#F4F6F9] p-4 dark:bg-[#101520]">
+            <dt class="font-mono text-[12px] text-[#526075] dark:text-[#9AA7BD]">GitHub Sync</dt>
+            <dd class="mt-1 font-semibold text-[#0B1220] dark:text-[#F1F5F9]">Weekly API Health Action</dd>
+          </div>
+          <div class="rounded-xl bg-[#F4F6F9] p-4 dark:bg-[#101520]">
+            <dt class="font-mono text-[12px] text-[#526075] dark:text-[#9AA7BD]">Catalog Integrity</dt>
+            <dd class="mt-1 font-semibold text-[#0B1220] dark:text-[#F1F5F9]">Zero Fake Owners / SPDX Gate</dd>
+          </div>
+          <div class="rounded-xl bg-[#F4F6F9] p-4 dark:bg-[#101520]">
+            <dt class="font-mono text-[12px] text-[#526075] dark:text-[#9AA7BD]">Link &amp; Sitemap</dt>
+            <dd class="mt-1 font-semibold text-[#0B1220] dark:text-[#F1F5F9]">sitemap.xml + Link Parity</dd>
+          </div>
+          <div class="rounded-xl bg-[#F4F6F9] p-4 dark:bg-[#101520]">
+            <dt class="font-mono text-[12px] text-[#526075] dark:text-[#9AA7BD]">Accessibility &amp; Speed</dt>
+            <dd class="mt-1 font-semibold text-[#0B1220] dark:text-[#F1F5F9]">WCAG 2.2 AA &amp; CLS 0 Budget</dd>
+          </div>
+        </dl>
       </div>
 
       <div class="sr-card p-6 sm:p-8 space-y-4">

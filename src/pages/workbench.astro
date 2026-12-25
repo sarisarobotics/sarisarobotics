@@ -1,12 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RoboticsWorkbench from '../components/tools/RoboticsWorkbench';
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const workbenchJsonLd = {
+  '@type': 'WebApplication',
+  name: 'SARISA Robotics Engineering Workbench',
+  url: `${siteBase}/workbench/`,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any (Browser-Local)',
+  featureList: [
+    'ROS REP-103 Quaternion to Euler Converter',
+    'URDF Inertia Tensor Calculator',
+    'Differential-Drive Kinematics Sizer',
+    'UAV Thrust-to-Weight & Endurance Estimator',
+    'TF2 Frame Tree Inspector',
+    'Nav2 Costmap Parameter Helper',
+    'Sensor & MCAP Rosbag Bandwidth Sizer',
+    'Robotics Card YAML Generator',
+    'Interactive 3D Kinematics Viewport'
+  ]
+};
 ---
 
 <BaseLayout
   title="Robotics Engineering Workbench — Pose, URDF, Kinematics, UAV & Sensor Tools"
   description="Browser-local engineering calculators for robotics engineers: ROS REP-103 quaternion to Euler converter, URDF inertia tensor generator, differential-drive kinematics, UAV thrust & flight endurance estimator, sensor bandwidth sizing, Hub YAML builder, and 3D TF inspector."
   canonicalPath="/workbench/"
+  jsonLd={workbenchJsonLd}
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
     <div class="sr-container">

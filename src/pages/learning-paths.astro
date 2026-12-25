@@ -18,12 +18,30 @@ const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
   'embodied-ai-and-vla-policies': { url: '/workbench/?tool=yaml', label: 'Scaffold Hub Card YAML' },
   'underwater-and-space-autonomy': { url: '/workbench/?tool=tftree', label: 'Inspect AUV / Flight TF Tree' }
 };
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const learningJsonLd = {
+  '@type': 'ItemList',
+  name: 'Structured Robotics Engineering Learning Paths',
+  url: `${siteBase}/learning-paths/`,
+  itemListElement: paths.map((p, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Course',
+      name: p.title,
+      description: p.description,
+      url: `${siteBase}/learning-paths/${p.slug}/`,
+      provider: { '@type': 'Organization', name: 'SARISA Robotics' }
+    }
+  }))
+};
 ---
 
 <BaseLayout
   title="Robotics Learning Paths"
   description="Goal-oriented robotics learning tracks connecting math foundations, Gazebo/MuJoCo simulation, ROS 2 stacks, and local tools."
   canonicalPath="/learning-paths/"
+  jsonLd={learningJsonLd}
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
     <div class="sr-container">

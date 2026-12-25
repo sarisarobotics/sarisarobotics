@@ -29,6 +29,40 @@ const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath :
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 const fullTitle = title.includes('SARISA Robotics') ? title : `${title} — SARISA Robotics`;
+
+const baseNodes: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteBase}/#organization`,
+    name: 'SARISA Robotics',
+    url: `${siteBase}/`,
+    logo: `${siteBase}/favicon.svg`,
+    sameAs: ['https://github.com/sarisarobotics'],
+    founder: {
+      '@type': 'Person',
+      name: 'Sarisa Sai Dinesh'
+    }
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteBase}/#website`,
+    name: 'SARISA Robotics',
+    url: `${siteBase}/`,
+    publisher: { '@id': `${siteBase}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteBase}/explore/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string'
+    }
+  }
+];
+
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const sanitizedExtra = extraJsonLd.map(({ ['@context']: _ctx, ...rest }) => rest);
+const mergedJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [...baseNodes, ...sanitizedExtra]
+};
 ---
 
 <!doctype html>
@@ -39,6 +73,7 @@ const fullTitle = title.includes('SARISA Robotics') ? title : `${title} — SARI
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       (() => {
@@ -66,11 +101,9 @@ const fullTitle = title.includes('SARISA Robotics') ? title : `${title} — SARI
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
 
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="bg-[#FFFFFF] text-[#1D1D1F] dark:bg-[#000000] dark:text-[#F5F5F7] antialiased selection:bg-[#0066CC] selection:text-white dark:selection:bg-[#2997FF] dark:selection:text-black">
+  <body class="bg-[#FFFFFF] text-[#0B1220] dark:bg-[#07090E] dark:text-[#F1F5F9] antialiased selection:bg-[#0057D8] selection:text-white dark:selection:bg-[#2997FF] dark:selection:text-black">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0066CC] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-white dark:focus:bg-[#2997FF] dark:focus:text-black"

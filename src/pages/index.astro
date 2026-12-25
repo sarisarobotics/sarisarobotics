@@ -1,11 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DomainSchematic from '../components/ui/DomainSchematic.astro';
 import { getPublishedResources } from '../services/catalog';
 import { PHYSICAL_DOMAINS } from '../content/domains';
 import type { RoboticsResource } from '../types/robotics';
 
 const allResources = await getPublishedResources();
 const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
+const osiCount = allResources.filter((r) => r.license_verification_status === 'verified_osi').length;
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+
+const homeJsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: 'SARISA Robotics — Physical Domain Encyclopedia',
+    url: `${siteBase}/`,
+    description: `Structured robotics encyclopedia covering Ground, Air, Water, Space, and Humanoids across ${allResources.length} verified stacks.`
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Physical Domains of Robotics',
+    itemListElement: PHYSICAL_DOMAINS.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${d.name} (${d.code})`,
+      url: `${siteBase}/domains/${d.slug}/`
+    }))
+  }
+];
 
 const domainCards = PHYSICAL_DOMAINS.map((domain) => {
   const nativeCount = domain.nativeResourceSlugs.filter((slug) => bySlug.has(slug)).length;
@@ -73,9 +95,10 @@ const roboticsEras = [
   title="SARISA Robotics — Open Robotics Engineering Encyclopedia"
   description={`The structured engineering encyclopedia for Ground, Air, Water, Space, and Humanoid robotics — backed by ${allResources.length} license-audited and version-checked stacks.`}
   canonicalPath="/"
+  jsonLd={homeJsonLd}
 >
   <!-- SECTION 1: ABOVE-THE-FOLD MISSION + SEARCH + 3-AUDIENCE STRIP -->
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+  <section class="sr-section sr-tech-grid bg-[#FFFFFF] dark:bg-[#07090E]">
     <div class="sr-container">
       <div class="mx-auto max-w-3xl text-center">
         <p class="inline-flex items-center rounded-full bg-[#F5F5F7] px-3.5 py-1 text-[12px] font-medium text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">
@@ -135,6 +158,19 @@ const roboticsEras = [
             </a>
           </div>
         </form>
+
+        <!-- Compact Engineering Trust Bar -->
+        <div class="mx-auto mt-7 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-black/[0.08] bg-[#FFFFFF]/90 px-5 py-2.5 text-[12px] font-mono text-[#526075] dark:border-white/[0.12] dark:bg-[#101520]/90 dark:text-[#9AA7BD]">
+          <span><strong class="text-[#0B1220] dark:text-[#F1F5F9]">{osiCount}/{allResources.length}</strong> OSI Audited</span>
+          <span aria-hidden="true">&middot;</span>
+          <span><strong class="text-[#0B1220] dark:text-[#F1F5F9]">5 + 1</strong> Physical Domains</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Weekly GitHub Health Sync</span>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/verification/" class="text-[#0057D8] hover:underline dark:text-[#2997FF]">
+            Audit Protocol &rarr;
+          </a>
+        </div>
       </div>
 
       <!-- 3-Audience Value Strip -->
@@ -321,10 +357,13 @@ const roboticsEras = [
         {domainCards.map((domain) => (
           <a href={`/domains/${domain.slug}/`} class="sr-card flex flex-col justify-between p-5">
             <div>
-              <span class="font-mono text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">
-                {domain.code}
-              </span>
-              <h3 class="mt-2 text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[12px] font-medium text-[#0057D8] dark:text-[#2997FF]">
+                  {domain.code}
+                </span>
+                <DomainSchematic slug={domain.slug} size="sm" />
+              </div>
+              <h3 class="mt-2.5 text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {domain.shortLabel}
               </h3>
               <p class="mt-2 text-[14px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">

@@ -12,6 +12,8 @@ import {
 import { submitResourceSuggestion } from '../../src/services/submissions';
 import { requestGitHubImportDraft } from '../../src/services/github';
 import { getCurrentAdminSession } from '../../src/services/admin';
+import { computeFacetCounts } from '../../src/lib/search';
+import { formatRosSupportSummary, formatUpstreamPushAge } from '../../src/lib/verification';
 
 describe('Catalog Service Layer', () => {
   it('loads all 98 verified published resources and taxonomy cleanly', async () => {
@@ -135,5 +137,17 @@ describe('Submission, GitHub Importer & Admin Guard Behavior', () => {
   it('denies unauthenticated admin access cleanly', async () => {
     const auth = await getCurrentAdminSession();
     expect(auth.session).toBeNull();
+  });
+
+  it('computes real-time facet counts, push age labels, and ROS compatibility strings', async () => {
+    const all = await getPublishedResources();
+    const counts = computeFacetCounts(all);
+    expect(counts.licenseStatuses.verified_osi).toBeGreaterThanOrEqual(80);
+    expect(counts.rosDistributions.Jazzy).toBeGreaterThan(0);
+
+    const nowMs = Date.parse('2026-12-25T12:00:00Z');
+    expect(formatUpstreamPushAge('2026-12-25T08:00:00Z', nowMs)).toBe('Today');
+    expect(formatUpstreamPushAge('2026-12-20T08:00:00Z', nowMs)).toBe('5d ago');
+    expect(formatRosSupportSummary(['Humble', 'Jazzy'], 'official')).toBe('ROS Humble, Jazzy · Official');
   });
 });

@@ -5,8 +5,9 @@ import ResourceCard from '../../components/ui/ResourceCard.astro';
 import BookmarkButton from '../../components/community/BookmarkButton';
 import ResourceHubCardPanel from '../../components/resources/ResourceHubCardPanel';
 import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
+import { getPhysicalDomainBySlug } from '../../content/domains';
 import { getHubId, getPublisherInfo } from '../../lib/hub';
-import { getVerificationEvidence } from '../../lib/verification';
+import { formatUpstreamPushAge, getVerificationEvidence } from '../../lib/verification';
 import { getPublishedResources } from '../../services/catalog';
 import { findComplementaryResources } from '../../lib/compatibility';
 import { findSimilarResources } from '../../lib/search';
@@ -69,30 +70,58 @@ const starsSummary =
 const checkedSummary = evidence.isHumanReviewed
   ? fmtDate(resource.human_verified_at || resource.metadata_checked_at)
   : fmtDate(resource.metadata_checked_at);
+const pushAge = formatUpstreamPushAge(resource.latest_repository_update);
+
+const domainSlug =
+  resource.domain_group && resource.domain_group !== 'core-stack'
+    ? resource.domain_group
+    : null;
+const domainSpec = domainSlug ? getPhysicalDomainBySlug(domainSlug) : undefined;
+const domainFailureModes = domainSpec ? domainSpec.failureModes.slice(0, 2) : [];
 
 const whyMattersText =
   resource.what_it_does ||
   `${resource.title} serves as a verified ${RESOURCE_TYPE_LABELS[resource.resource_type].toLowerCase()} building block within ${DOMAIN_LABELS[resource.primary_domain]}, helping teams integrate tested components with explicit upstream licensing.`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': resource.resource_type === 'dataset' ? 'Dataset' : 'SoftwareApplication',
-  name: resource.title,
-  description: resource.short_description,
-  url: `https://sarisarobotics.pages.dev/resources/${resource.slug}/`,
-  applicationCategory: DOMAIN_LABELS[resource.primary_domain],
-  operatingSystem:
-    resource.supported_operating_systems.length > 0
-      ? resource.supported_operating_systems.join(', ')
-      : undefined,
-  codeRepository: resource.github_url || undefined,
-  license: resource.license_url || undefined,
-  creator: {
-    '@type': 'Organization',
-    name: publisher.name,
-    url: publisher.url
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const jsonLd = [
+  {
+    '@type': resource.resource_type === 'dataset' ? 'Dataset' : 'SoftwareApplication',
+    name: resource.title,
+    description: resource.short_description,
+    url: `${siteBase}/resources/${resource.slug}/`,
+    applicationCategory: DOMAIN_LABELS[resource.primary_domain],
+    programmingLanguage:
+      resource.programming_languages.length > 0 ? resource.programming_languages : undefined,
+    operatingSystem:
+      resource.supported_operating_systems.length > 0
+        ? resource.supported_operating_systems.join(', ')
+        : undefined,
+    softwareRequirements:
+      resource.dependencies.length > 0 ? resource.dependencies.join(', ') : undefined,
+    dateModified: resource.latest_repository_update || resource.metadata_checked_at || undefined,
+    codeRepository: resource.github_url || undefined,
+    license: resource.license_url || undefined,
+    creator: {
+      '@type': 'Organization',
+      name: publisher.name,
+      url: publisher.url
+    }
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+      { '@type': 'ListItem', position: 2, name: 'Explore', item: `${siteBase}/explore/` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: resource.title,
+        item: `${siteBase}/resources/${resource.slug}/`
+      }
+    ]
   }
-};
+];
 ---
 
 <BaseLayout
@@ -279,8 +308,42 @@ const jsonLd = {
                 {resource.hardware_requirements.length > 0 ? resource.hardware_requirements.join('; ') : 'Standard workstation'}
               </dd>
             </div>
+            <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black sm:col-span-2">
+              <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Dependencies &amp; Runtime Build Links</dt>
+              <dd class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {resource.dependencies.length > 0 ? resource.dependencies.join(' · ') : 'Self-contained / See upstream build docs'}
+              </dd>
+            </div>
           </dl>
         </div>
+
+        {domainSpec && domainFailureModes.length > 0 && (
+          <div class="sr-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  Known {domainSpec.shortLabel} Failure Modes
+                </h2>
+                <p class="mt-1 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  Common integration pitfalls observed in this domain before physical deployment.
+                </p>
+              </div>
+              <a href={`/domains/${domainSpec.slug}/#plate-1-primer`} class="text-[13px] font-medium text-[#0057D8] hover:underline dark:text-[#2997FF]">
+                All {domainSpec.shortLabel} gotchas &rarr;
+              </a>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {domainFailureModes.map((fm) => (
+                <div class="rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#101520]">
+                  <h3 class="text-[15px] font-semibold text-[#0B1220] dark:text-[#F1F5F9]">{fm.title}</h3>
+                  <p class="mt-1.5 text-[13px] leading-[1.45] text-[#526075] dark:text-[#9AA7BD]">
+                    <strong class="text-[#0B1220] dark:text-[#F1F5F9]">Mitigation:</strong> {fm.mitigation}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <!-- 3. Evidence & License Clarity -->
         <div class="sr-card p-6 sm:p-7 space-y-4">
@@ -418,6 +481,12 @@ const jsonLd = {
                   <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Maintenance</dt>
                   <dd class="capitalize font-medium">{resource.maintenance_status}</dd>
                 </div>
+                {pushAge && (
+                  <div class="py-2 flex items-center justify-between gap-2">
+                    <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Last Repo Push</dt>
+                    <dd class="font-mono">{fmtDate(resource.latest_repository_update)} ({pushAge})</dd>
+                  </div>
+                )}
               </dl>
             ) : (
               <p class="mt-2 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">

@@ -48,6 +48,8 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   test('Explore supports URL-synced filters, clear all, mobile bottom sheet filters, and Compare tray', async ({ page }) => {
     await page.goto('/explore/', { waitUntil: 'networkidle' });
     await page.locator('#explorer-search-query').fill('slam');
+    await expect(page.getByRole('button', { name: /Save view/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Export JSON/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Clear all \(/i })).toBeVisible();
     await expect(page).toHaveURL(/q=slam/);
 
@@ -161,7 +163,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       '/architectures/autonomous-mobile-robot-nav2/', '/architectures/underwater-auv-and-space-robotics-stack/', '/case-studies/',
       '/case-studies/px4-offboard-ned-enu-attitude-hazard/', '/account/', '/discover/',
       '/compare/', '/about/', '/submit/', '/docs/', '/contact/',
-      '/hub-index.json', '/llms.txt', '/robots.txt', '/sitemap-index.xml'
+      '/hub-index.json', '/llms.txt', '/robots.txt', '/sitemap.xml', '/sitemap-index.xml'
     ];
     for (const r of routes) {
       const resp = await page.goto(r, { waitUntil: 'domcontentloaded' });

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DomainSchematic from '../../components/ui/DomainSchematic.astro';
 import ResourceCard from '../../components/ui/ResourceCard.astro';
 import { getPublishedResources } from '../../services/catalog';
 import { CORE_STACK_SLUGS, PHYSICAL_DOMAINS } from '../../content/domains';
@@ -27,12 +28,21 @@ const domainSummaries = PHYSICAL_DOMAINS.map((domain) => {
     deploymentsCount: domain.deployments.length
   };
 });
+
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const domainsIndexJsonLd = {
+  '@type': 'CollectionPage',
+  name: 'Physical Robotics Domains (5 + 1)',
+  url: `${siteBase}/domains/`,
+  description: 'Five physical domains of robotics (Ground, Air, Water, Space, Humanoids) backed by shared cross-cutting core libraries.'
+};
 ---
 
 <BaseLayout
   title="Physical Robotics Domains — Ground, Air, Water, Space & Humanoids"
   description="The SARISA 5 + 1 Robotics Encyclopedia: five equal physical mobility domains (Ground, Air, Water, Space, Humanoids) anchored by one shared Cross-Cutting Core Stack."
   canonicalPath="/domains/"
+  jsonLd={domainsIndexJsonLd}
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
     <div class="sr-container">
@@ -137,9 +147,12 @@ const domainSummaries = PHYSICAL_DOMAINS.map((domain) => {
                 </span>
               </div>
 
-              <h2 class="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {domain.name}
-              </h2>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <h2 class="text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  {domain.name}
+                </h2>
+                <DomainSchematic slug={domain.slug} size="sm" />
+              </div>
               <p class="mt-2 text-[15px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {domain.tagline}
               </p>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, CheckSquare, ChevronDown, Square, Wrench } from 'lucide-react';
+import { Check, CheckCircle2, CheckSquare, ChevronDown, Copy, Square, Wrench } from 'lucide-react';
 
 interface LearningPathProgressProps {
   pathSlug: string;
@@ -20,6 +20,9 @@ export default function LearningPathProgress({
 }: LearningPathProgressProps) {
   const [checked, setChecked] = useState<boolean[]>(() => outcomes.map(() => false));
   const [hydrated, setHydrated] = useState(false);
+  const [copiedBackup, setCopiedBackup] = useState(false);
+  const [restoreInput, setRestoreInput] = useState('');
+  const [restoreNotice, setRestoreNotice] = useState('');
 
   useEffect(() => {
     setHydrated(true);
@@ -53,6 +56,34 @@ export default function LearningPathProgress({
 
   const completedCount = checked.filter(Boolean).length;
   const pct = outcomes.length > 0 ? Math.round((completedCount / outcomes.length) * 100) : 0;
+
+  async function copyProgressCode() {
+    try {
+      const token = btoa(JSON.stringify({ p: pathSlug, c: checked.map((v) => (v ? 1 : 0)) }));
+      await navigator.clipboard.writeText(token);
+      setCopiedBackup(true);
+      setTimeout(() => setCopiedBackup(false), 1800);
+    } catch {
+      setRestoreNotice('Clipboard unavailable.');
+    }
+  }
+
+  function applyProgressCode() {
+    try {
+      const parsed = JSON.parse(atob(restoreInput.trim())) as { p?: string; c?: number[] };
+      if (!Array.isArray(parsed.c)) throw new Error('Invalid code');
+      const next = outcomes.map((_, idx) => Boolean(parsed.c?.[idx]));
+      setChecked(next);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const all = raw ? (JSON.parse(raw) as Record<string, boolean[]>) : {};
+      all[pathSlug] = next;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      setRestoreInput('');
+      setRestoreNotice('Progress restored.');
+    } catch {
+      setRestoreNotice('Invalid backup code.');
+    }
+  }
 
   return (
     <div className="space-y-3">
@@ -105,6 +136,40 @@ export default function LearningPathProgress({
           })}
         </ul>
       </details>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+        <button
+          type="button"
+          onClick={copyProgressCode}
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7]"
+        >
+          {copiedBackup ? <Check className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span>{copiedBackup ? 'Copied sync code' : 'Copy backup code'}</span>
+        </button>
+
+        <div className="flex items-center gap-1.5">
+          <input
+            type="text"
+            aria-label="Paste progress backup code"
+            value={restoreInput}
+            onChange={(e) => setRestoreInput(e.target.value)}
+            placeholder="Paste sync code..."
+            className="min-h-[36px] w-32 rounded-full border border-black/[0.1] bg-white px-3 text-[12px] text-[#1D1D1F] dark:border-white/[0.14] dark:bg-black dark:text-[#F5F5F7]"
+          />
+          <button
+            type="button"
+            onClick={applyProgressCode}
+            disabled={!restoreInput.trim()}
+            className="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3 font-medium text-[#1D1D1F] disabled:opacity-40 dark:bg-black dark:text-[#F5F5F7]"
+          >
+            Restore
+          </button>
+        </div>
+      </div>
+
+      {restoreNotice && (
+        <p className="text-[12px] text-[#0066CC] dark:text-[#2997FF]">{restoreNotice}</p>
+      )}
 
       {workbenchUrl && (
         <a

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GitCompare, Plus, X } from 'lucide-react';
+import { Download, GitCompare, Plus, X } from 'lucide-react';
+import { formatRosSupportSummary, formatUpstreamPushAge, getVerificationEvidence } from '../../lib/verification';
 import {
   DIFFICULTY_LABELS,
   DOMAIN_LABELS,
@@ -107,7 +108,8 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
     { label: 'License Verification', render: (r) => LICENSE_STATUS_LABELS[r.license_verification_status] },
     { label: 'Programming Languages', render: (r) => fmtList(r.programming_languages) },
     { label: 'Frameworks & Stacks', render: (r) => fmtList(r.frameworks) },
-    { label: 'ROS Distributions', render: (r) => fmtList(r.supported_ros_distributions) },
+    { label: 'Dependencies', render: (r) => fmtList(r.dependencies) },
+    { label: 'ROS Distributions', render: (r) => formatRosSupportSummary(r.supported_ros_distributions, r.ros_support_tier) || 'Engine / Standalone' },
     { label: 'Simulators', render: (r) => fmtList(r.simulators) },
     { label: 'Operating Systems', render: (r) => fmtList(r.supported_operating_systems) },
     { label: 'Hardware Requirements', render: (r) => fmtList(r.hardware_requirements) },
@@ -118,10 +120,39 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
     },
     { label: 'Maintenance Status', render: (r) => r.maintenance_status },
     {
-      label: 'Latest Repo Update',
-      render: (r) => (r.latest_repository_update ? r.latest_repository_update.slice(0, 10) : 'N/A')
+      label: 'Last Upstream Push',
+      render: (r) => {
+        const age = formatUpstreamPushAge(r.latest_repository_update);
+        return r.latest_repository_update
+          ? `${r.latest_repository_update.slice(0, 10)}${age ? ` (${age})` : ''}`
+          : 'N/A';
+      }
+    },
+    {
+      label: 'Audit Evidence',
+      render: (r) => {
+        const ev = getVerificationEvidence(r);
+        return `${ev.checkedLabel} · ${ev.checkedDate}`;
+      }
     }
   ];
+
+  const exportMarkdown = () => {
+    if (selectedResources.length === 0) return;
+    const header = `| Dimension | ${selectedResources.map((r) => r.title).join(' | ')} |`;
+    const sep = `| --- | ${selectedResources.map(() => '---').join(' | ')} |`;
+    const body = visibleRows
+      .map((row) => `| ${row.label} | ${selectedResources.map((r) => row.render(r).replace(/\|/g, '\\|')).join(' | ')} |`)
+      .join('\n');
+    const md = `# SARISA Robotics Stack Comparison\n\n${header}\n${sep}\n${body}\n`;
+    const blob = new Blob([md], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sarisa-compare-${selectedResources.map((r) => r.slug).join('-vs-')}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const visibleRows = onlyDiffs && selectedResources.length > 1
     ? rows.filter((row) => new Set(selectedResources.map((r) => row.render(r))).size > 1)
@@ -197,6 +228,15 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
               }`}
             >
               {highlightDiffs ? 'Diffs highlighted' : 'Highlight diffs'}
+            </button>
+            <button
+              type="button"
+              onClick={exportMarkdown}
+              disabled={selectedResources.length === 0}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-black/[0.1] px-3.5 text-[12px] font-medium text-[#1D1D1F] hover:border-[#0066CC] disabled:opacity-40 dark:border-white/[0.14] dark:text-[#F5F5F7]"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Export .md
             </button>
           </div>
         </div>

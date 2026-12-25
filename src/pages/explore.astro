@@ -4,12 +4,20 @@ import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astr
 import { getPublishedResources } from '../services/catalog';
 
 const resources = await getPublishedResources();
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const exploreJsonLd = {
+  '@type': 'CollectionPage',
+  name: 'Explore Robotics Resources',
+  url: `${siteBase}/explore/`,
+  description: `Search and filter ${resources.length} license-audited robotics projects, ROS 2 frameworks, simulators, sensors, datasets, and research stacks.`
+};
 ---
 
 <BaseLayout
   title="Explore Robotics Resources"
   description="Search and filter open-source robotics projects, ROS 2 frameworks, simulators, perception libraries, UAV stacks, sensors, datasets, and learning resources."
   canonicalPath="/explore"
+  jsonLd={exploreJsonLd}
 >
   <CategoryDirectoryShell
     eyebrow="Universal Ecosystem Search"
