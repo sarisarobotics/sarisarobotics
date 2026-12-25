@@ -14,30 +14,24 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /Find robotics stacks you can trust without version hell/i })
+      page.getByRole('heading', { name: /Aerial robotics & UAVs, explained\./i })
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: /How robotics evolved from fixed cells to Physical AI/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Built for precision across simulation and hardware/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Verified stacks from simulation to field metal/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Choose your physical domain/i })).toBeVisible();
+    await expect(page.getByText('LATEST ARTICLE', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /PX4 Offboard Control with ROS 2/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Featured aerial tutorials/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /More ways to learn & build/i })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Field Hardware' }).click();
-    await expect(page.getByText('$180 Kit')).toBeVisible();
-
-    // Interactive 4-era selector switches inline panel state
-    await page.getByRole('tab', { name: /Era 1.*Industrial/i }).click();
-    await expect(page.locator('#era-panel-title')).toContainText(/Industrial/i);
-
-    await expect(page.getByRole('link', { name: /Ground/i }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /Humanoids/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Getting Started', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Blog', exact: true }).first()).toBeVisible();
 
     // Ensure WebGL / Three.js 3D hero is NOT mounted on homepage
     await expect(page.locator('canvas')).toHaveCount(0);
 
-    // Search via Hero search form navigates cleanly to /explore/
-    const heroSearch = page.locator('#home-hero-search');
-    await heroSearch.fill('PX4');
-    await page.locator('#home-hero-form button[type="submit"]').click();
+    // Search via Header Search Trigger opens dialog and navigates cleanly to /explore/?q=PX4
+    await page.locator('#header-search-trigger').click();
+    await expect(page.locator('#header-search-dialog')).toBeVisible();
+    await page.locator('#header-search-input').fill('PX4');
+    await page.locator('#header-search-dialog button[type="submit"]').click();
     await page.waitForURL(/\/explore\/?\?q=PX4/);
     await expect(page.getByRole('heading', { name: 'PX4 Autopilot', exact: true })).toBeVisible();
     expect(errors).toEqual([]);
@@ -172,7 +166,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
   test('All key public, community, guide, architecture, case-study, and SEO routes return 200', async ({ page }) => {
     const routes = [
-      '/', '/domains/', '/domains/ground/', '/domains/air/', '/domains/water/', '/domains/space/', '/domains/humanoids/',
+      '/', '/blog/', '/getting-started/', '/domains/', '/domains/ground/', '/domains/air/', '/domains/water/', '/domains/space/', '/domains/humanoids/',
       '/paths/', '/changelog/',
       '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',

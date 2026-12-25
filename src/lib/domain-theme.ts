@@ -9,55 +9,54 @@ export interface DomainAccentStyle {
   badgeTextClass: string;
 }
 
-/* Native macOS Semantic Accents (#007AFF Blue, #34C759 Green, #FF9500 Amber, #5856D6 Indigo, 1px hairline rule) */
 const DOMAIN_ACCENTS: Record<DomainGroup, DomainAccentStyle> = {
   ground: {
     slug: 'ground',
     label: 'Ground',
-    dotColor: '#34C759',
+    dotColor: '#20659E',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#34C759]/[0.05]',
-    badgeTextClass: 'text-[#157830] dark:text-[#4ADE80]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
   },
   air: {
     slug: 'air',
-    label: 'Air',
-    dotColor: '#007AFF',
+    label: 'Aerial & UAVs',
+    dotColor: '#20659E',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#007AFF]/[0.05]',
-    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
   },
   water: {
     slug: 'water',
     label: 'Water',
-    dotColor: '#0EA5E9',
+    dotColor: '#123E65',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#0EA5E9]/[0.05]',
-    badgeTextClass: 'text-[#0369A1] dark:text-[#38BDF8]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
   },
   space: {
     slug: 'space',
     label: 'Space',
-    dotColor: '#5856D6',
+    dotColor: '#C46C5A',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#5856D6]/[0.05]',
-    badgeTextClass: 'text-[#4340B3] dark:text-[#8E8DF0]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#A84F3D] dark:text-[#D7998D]'
   },
   humanoids: {
     slug: 'humanoids',
     label: 'Humanoids',
-    dotColor: '#FF9500',
+    dotColor: '#C46C5A',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#FF9500]/[0.05]',
-    badgeTextClass: 'text-[#9A5B00] dark:text-[#FFB340]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#A84F3D] dark:text-[#D7998D]'
   },
   'core-stack': {
     slug: 'core-stack',
-    label: 'Core Stack',
-    dotColor: '#007AFF',
+    label: 'Aerial Core Stack',
+    dotColor: '#20659E',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#007AFF]/[0.05]',
-    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
+    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
+    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
   }
 };
 

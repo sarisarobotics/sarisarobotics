@@ -2,89 +2,104 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-white/60 bg-white/55 backdrop-blur-[24px] saturate-[180%] text-[#1D1D1F] dark:border-white/15 dark:bg-[rgba(28,28,32,0.58)] dark:text-[#F5F5F7]">
-  <div class="mx-auto max-w-6xl px-4 py-14 md:px-8">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
-      <!-- Brand Summary -->
-      <div class="lg:col-span-4">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <span
-            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-b from-[#2B95FF] to-[#0066D6] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
-            aria-hidden="true"
-          >
-            <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
-          </span>
-          <span class="text-[16px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-            SARISA <span class="text-[#005BBF] dark:text-[#5CB0FF]">Robotics</span>
-          </span>
-        </a>
-
-        <p class="mt-4 max-w-xs text-[14px] leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-          License-audited robotics software, native physical domain blueprints, and zero-upload browser engineering tools.
-        </p>
-
-        <form action="/explore/" method="get" class="mt-5 flex max-w-xs items-center gap-2">
-          <label for="footer-search-query" class="sr-only">Search catalog packages</label>
-          <input
-            id="footer-search-query"
-            name="q"
-            type="text"
-            placeholder="Quick lookup: Nav2, PX4, Lyrical..."
-            class="h-10 min-w-0 flex-1 rounded-[12px] border border-black/[0.08] bg-black/[0.04] px-3.5 text-[13px] text-[#1D1D1F] placeholder-[#1D1D1F]/45 focus:border-[#007AFF] focus:bg-white/90 focus:outline-none focus:ring-4 focus:ring-[#007AFF]/20 dark:border-white/15 dark:bg-white/[0.07] dark:text-[#F5F5F7] dark:placeholder-[#F5F5F7]/45 dark:focus:border-[#0A84FF] dark:focus:bg-white/[0.12]"
-          />
-          <button type="submit" class="sr-btn-primary !min-h-[40px] !px-4 !text-[13px]">
-            Go
-          </button>
-        </form>
-      </div>
-
-      <!-- Navigation Columns -->
-      <div class="lg:col-span-3">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          Domains
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-          <li><a href="/domains/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">All 5 Domains</a></li>
-          <li><a href="/domains/ground/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Ground Autonomy</a></li>
-          <li><a href="/domains/air/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Air / Aerial UAS</a></li>
-          <li><a href="/domains/water/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Water / Marine</a></li>
-          <li><a href="/domains/space/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Space Robotics</a></li>
-          <li><a href="/domains/humanoids/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Humanoids &amp; AI</a></li>
+<!-- Docusaurus Dark Footer (.footer--dark, #303846) -->
+<footer class="bg-[#303846] text-[#ebedf0] py-10">
+  <div class="sr-container">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div>
+        <h2 class="text-[16px] font-bold text-[#ffffff]">Docs &amp; Guides</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li>
+            <a href="/getting-started/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              Getting Started with UAVs
+            </a>
+          </li>
+          <li>
+            <a href="/guides/px4-offboard-ros2-architecture/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              PX4 Offboard + ROS 2 Guide
+            </a>
+          </li>
+          <li>
+            <a href="/guides/uav-gps-denied-vio-workflow/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              GPS-Denied VIO Workflow
+            </a>
+          </li>
+          <li>
+            <a href="/verification/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              SPDX Verification Protocol
+            </a>
+          </li>
         </ul>
       </div>
 
-      <div class="lg:col-span-3">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          Workbench
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-          <li><a href="/workbench/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Browser Workbench (13)</a></li>
-          <li><a href="/workbench/?tool=compat" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">ROS 2 Matrix &amp; Docker</a></li>
-          <li><a href="/workbench/?tool=urdfcheck" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">URDF Validator</a></li>
-          <li><a href="/compare/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Stack Comparator</a></li>
-          <li><a href="/compare/#hardware-matrix" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Hardware Matrix</a></li>
-          <li><a href="/paths/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Interactive Paths</a></li>
+      <div>
+        <h2 class="text-[16px] font-bold text-[#ffffff]">Aerial Community &amp; Tools</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li>
+            <a href="/aerial-robotics/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              UAV &amp; Flight Stacks Catalog
+            </a>
+          </li>
+          <li>
+            <a href="/workbench/?tool=uav" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              UAV Thrust &amp; Endurance Tool
+            </a>
+          </li>
+          <li>
+            <a href="/compare/?items=px4-autopilot,ardupilot" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              PX4 vs ArduPilot Matrix
+            </a>
+          </li>
+          <li>
+            <a href="/domains/air/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              Aerial Failure Modes &amp; Deployments
+            </a>
+          </li>
         </ul>
       </div>
 
-      <div class="lg:col-span-2">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          Trust &amp; Index
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-          <li><a href="/explore/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Explore Catalog</a></li>
-          <li><a href="/verification/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Verification</a></li>
-          <li><a href="/changelog/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Changelog</a></li>
-          <li><a href="/submit/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">Submit Stack</a></li>
-          <li><a href="/about/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">About</a></li>
-          <li><a href="/hub-index.json" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF] transition-colors">hub-index.json</a></li>
+      <div>
+        <h2 class="text-[16px] font-bold text-[#ffffff]">More</h2>
+        <ul class="mt-3 space-y-2 text-[14px]">
+          <li>
+            <a href="/blog/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              Engineering Blog
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/sarisarobotics/sarisarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[#ebedf0] hover:text-[#8bc8f5] transition-colors"
+            >
+              <span>GitHub</span>
+              <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="/explore/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              Full Robotics Index (98)
+            </a>
+          </li>
+          <li>
+            <a href="/submit/" class="text-[#ebedf0] hover:text-[#8bc8f5] transition-colors">
+              Submit UAV Resource
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-6 text-[12px] text-[#1D1D1F]/70 dark:border-white/10 dark:text-[#F5F5F7]/70 sm:flex-row sm:items-center">
-      <p>&copy; {year} SARISA Robotics &middot; Founded by Sarisa Sai Dinesh</p>
-      <p>MIT / Apache-2.0 Curated Registry &middot; Local-First Browser Tools</p>
+    <div class="mt-10 text-center text-[14px]">
+      <p class="italic text-[#d5dce0]">
+        Where we share field-tested knowledge to accelerate open aerial robotics.
+      </p>
+      <p class="mt-2 text-[#ebedf0]">
+        Copyright &copy; {year} SARISA Robotics &middot; Founded by Sarisa Sai Dinesh. Built with Astro.
+      </p>
     </div>
   </div>
 </footer>

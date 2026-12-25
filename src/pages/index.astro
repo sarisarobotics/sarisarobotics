@@ -1,834 +1,312 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DomainSchematic from '../components/ui/DomainSchematic.astro';
-import { getPublishedResources } from '../services/catalog';
-import { PHYSICAL_DOMAINS } from '../content/domains';
-import type { RoboticsResource } from '../types/robotics';
+import { filterResourcesByCategorySlug, getPublishedResources } from '../services/catalog';
 
 const allResources = await getPublishedResources();
-const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
-const osiCount = allResources.filter((r) => r.license_verification_status === 'verified_osi').length;
+const aerialResources = filterResourcesByCategorySlug(allResources, 'aerial-robotics');
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 
 const homeJsonLd = [
   {
     '@type': 'CollectionPage',
-    name: 'SARISA Robotics — Open Robotics Engineering Decision Hub & Workbench',
+    name: 'SARISA Robotics — Aerial Robotics & UAVs, Explained',
     url: `${siteBase}/`,
-    description: `Pick verified robotics stacks, size drive hardware, and run 13 browser-local ROS 2 tools across ${allResources.length} curated packages and 5 physical domains.`
-  },
-  {
-    '@type': 'ItemList',
-    name: 'Physical Domains of Robotics',
-    itemListElement: PHYSICAL_DOMAINS.map((d, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${d.name} (${d.code})`,
-      url: `${siteBase}/domains/${d.slug}/`
-    }))
+    description:
+      'Practical tutorials, ROS 2 uXRCE-DDS guides, SPDX-verified PX4/ArduPilot flight stacks, and browser UAV calculators.'
   }
 ];
 
-const domainCards = PHYSICAL_DOMAINS.map((domain) => {
-  const nativeCount = domain.nativeResourceSlugs.filter((slug) => bySlug.has(slug)).length;
-  return {
-    slug: domain.slug,
-    name: domain.name,
-    shortLabel: domain.shortLabel,
-    code: domain.code,
-    depthTier: domain.depthTier,
-    flagshipMiddleware: domain.flagshipMiddleware,
-    productionExample: domain.productionExample,
-    tagline: domain.tagline,
-    nativeCount
-  };
-});
+const topicPills = [
+  { label: 'PX4 & ArduPilot', href: '/explore/?domain=aerial_robotics' },
+  { label: 'ROS 2 Offboard', href: '/guides/px4-offboard-ros2-architecture/' },
+  { label: 'GPS-Denied VIO', href: '/guides/uav-gps-denied-vio-workflow/' },
+  { label: 'UAV Thrust Tool', href: '/workbench/?tool=uav' }
+];
 
-const lifecycleEras = [
+const featuredTutorials = [
   {
-    id: 'era-1',
-    shortLabel: 'Era 1',
-    years: '1960s–1990s',
-    title: 'Industrial & Kinematics',
-    hardware: 'Unimate hydraulic arms, FANUC 6-DOF cells, DC servo encoders',
-    stack: 'Proprietary teach pendants, Denavit-Hartenberg IK, RTOS/PLC ladder logic',
-    breakthrough: 'Sub-millimeter caged repeatability for automotive welding & assembly',
-    bottleneck: 'Zero external perception; blind to unstructured obstacles or part shift',
-    href: '/explore/?category=projects'
+    kicker: 'PX4 · GAZEBO SITL',
+    title: 'Reproducible PX4 + Gazebo X500 ROS 2 Workflow',
+    desc: 'Pin MicroXRCEAgent, Gazebo Harmonic X500 worlds, and ROS 2 launch setups cleanly without host apt dependency conflicts.',
+    image: '/images/robotics/avionics.jpg',
+    href: '/guides/px4-ros2-gazebo-sitl-reproducible-workflow/'
   },
   {
-    id: 'era-2',
-    shortLabel: 'Era 2',
-    years: '2007–2020',
-    title: 'Modular Autonomy & ROS',
-    hardware: 'Hokuyo/Velodyne LiDARs, TurtleBot, Pixhawk FMUs, Jetson TX2',
-    stack: 'ROS 1 (Melodic/Noetic), Gazebo Classic 11, move_base, EKF2, PX4 v1.11',
-    breakthrough: 'Shared pub-sub graph let academia reuse SLAM, AMCL & motion planning',
-    bottleneck: 'ROS 1 roscore SPOF, UDP discovery fragility, Gazebo Classic 11 & Noetic EOL',
-    href: '/domains/air/'
+    kicker: 'GPS-DENIED AUTONOMY',
+    title: 'Visual-Inertial Odometry & Trajectory Planning',
+    desc: 'Pair global-shutter stereo OpenVINS or VINS-Fusion with EGO-Planner-v2 B-splines for obstacle-rich corridor flight.',
+    image: '/images/robotics/lidar-compute.jpg',
+    href: '/guides/uav-gps-denied-vio-workflow/'
   },
   {
-    id: 'era-3',
-    shortLabel: 'Era 3',
-    years: '2021–2026',
-    title: 'Sim-to-Real, ROS 2 & Physical AI',
-    hardware: 'Livox Mid-360, Orin NX/AGX (JetPack 6/7), low-cost SO-ARM, Unitree G1/H1',
-    stack: 'ROS 2 Humble/Jazzy/Lyrical, Nav2, rmw_zenoh_cpp, MuJoCo, Isaac Lab, LeRobot',
-    breakthrough: 'GPU-parallel RL + SPDX/distro matrix curation bridge lab sims onto field metal',
-    bottleneck: 'DDS Wi-Fi discovery storms, CUDA/JetPack lock-in & mm/m URDF inertia traps',
-    href: '/domains/ground/'
-  },
-  {
-    id: 'era-4',
-    shortLabel: 'Era 4',
-    years: 'Next',
-    title: 'General-Purpose Fleet & Embodied Autonomy',
-    hardware: 'Multi-modal tactile hands, high-torque actuator humanoids, orbital & AUV swarms',
-    stack: 'Vision-Language-Action (π0/OpenVLA), MCAP cloud replay, radiation-hardened Space ROS',
-    breakthrough: 'Cross-embodiment policies transferred zero-shot across fleet topologies',
-    bottleneck: 'Sim-to-real contact physics gap, safety certification & edge watt budgets',
-    href: '/domains/humanoids/'
+    kicker: 'SYSTEM ARCHITECTURE',
+    title: 'GPS-Denied PX4 Autonomy Stack & Fail-Safes',
+    desc: 'Review Flight Controller firmware, companion Jetson Orin links, NED-to-ENU attitude safety, and telemetry log verification.',
+    image: '/images/robotics/drone.jpg',
+    href: '/architectures/gps-denied-px4-uav-autonomy/'
   }
 ];
 
-const capabilitiesBento = [
+const moreWays = [
   {
-    title: 'Upstream SPDX Verification',
-    metric: `${osiCount} OSI Verified`,
-    desc: `${osiCount} of ${allResources.length} curated robotics stacks cross-checked directly against upstream LICENSE files with separated dataset/weight terms.`,
-    href: '/verification/',
-    icon: 'shield'
+    title: 'Aerial Blog & Guides',
+    desc: 'Read deep-dive engineering walkthroughs on PX4 offboard setpoints, SITL containers, and sensor calibration.',
+    href: '/blog/',
+    icon: 'blog'
   },
   {
-    title: 'ROS 2 LTS EOL Matrix',
-    metric: 'Lyrical · Jazzy · Humble',
-    desc: 'Pin Ubuntu 24.04/26.04, JetPack 6/7, Gazebo Harmonic & Lyrical LTS bindings before polluting host toolchains.',
-    href: '/workbench/?tool=compat',
-    icon: 'layers'
+    title: 'Verified UAV Stacks',
+    desc: `Explore ${aerialResources.length} license-audited aerial packages spanning PX4, ArduPilot, MAVSDK, MAVROS, and planners.`,
+    href: '/aerial-robotics/',
+    icon: 'stacks'
   },
   {
-    title: 'Zero-Upload Workbench',
-    metric: '13 Client-Side Tools',
-    desc: 'Run URDF sanity checks, CycloneDDS/Zenoh XML generation, wheel torque & LiFePO4 sizing locally in your browser.',
-    href: '/workbench/',
-    icon: 'cpu'
+    title: 'UAV Workbench & Diff',
+    desc: 'Compute multirotor hover throttle, endurance minutes, NED-ENU quaternions, and compare flight stacks locally.',
+    href: '/workbench/?tool=uav',
+    icon: 'code'
   },
   {
-    title: 'Stack & Hardware Comparator',
-    metric: 'Side-by-Side Diff',
-    desc: 'Compare up to four libraries across licenses, distros, and languages alongside calibrated LiDAR, IMU & compute specs.',
-    href: '/compare/',
-    icon: 'sliders'
+    title: 'Getting Started Guide',
+    desc: 'Follow our numbered roadmap from PX4 Gazebo simulation through onboard companion autonomy on physical frames.',
+    href: '/getting-started/',
+    icon: 'rocket'
   }
-];
-
-const deploymentEnvelopes = [
-  {
-    id: 'sim',
-    name: 'Sim & Learning Bench',
-    simMetric: '$0',
-    hwMetric: '$180 Kit',
-    simNote: 'Headless Ubuntu 24.04 Docker + Gazebo Harmonic',
-    hwNote: 'RP2040 / ESP32 + 2D LiDAR + Dev Workstation',
-    points: [
-      'ROS 2 Jazzy & Lyrical starter containers',
-      'REP-103 TF2 & differential-drive tutorials',
-      'MuJoCo & local URDF inertia verification'
-    ],
-    ctaLabel: 'Open Interactive Paths',
-    ctaHref: '/paths/',
-    featured: false
-  },
-  {
-    id: 'lab',
-    name: 'Verified Research Stack',
-    simMetric: 'L2 CI',
-    hwMetric: 'L3 Field',
-    simNote: 'Sim & Continuous Integration Verified',
-    hwNote: 'Physical Orin / PX4 Tested Reference',
-    badge: 'Recommended',
-    points: [
-      `${osiCount} Open Source (OSI) commercial-safe packages`,
-      'Nav2, MoveIt 2, PX4 & OpenVLA compatibility matrix',
-      '13 client-side macOS glass engineering calculators'
-    ],
-    ctaLabel: 'Explore Verified Stacks',
-    ctaHref: '/explore/?licenseStatus=verified_osi',
-    featured: true
-  },
-  {
-    id: 'fleet',
-    name: 'Production Fleet Reference',
-    simMetric: 'Zenoh',
-    hwMetric: 'Multi-Robot',
-    simNote: 'Multicast discovery mitigation over Wi-Fi',
-    hwNote: 'Orin AGX + 3D LiDAR + Watchdog Ring Buffer',
-    points: [
-      'Deterministic lifecycle & Foxglove MCAP replay',
-      'Side-by-side compute & IMU bias comparator',
-      'Field failure modes documented per stack'
-    ],
-    ctaLabel: 'Inspect Ground & Fleet Hub',
-    ctaHref: '/domains/ground/',
-    featured: false
-  }
-];
-
-const dockItems = [
-  { label: 'Explore', href: '/explore/', tag: 'Catalog' },
-  { label: 'Workbench', href: '/workbench/', tag: '13 Tools' },
-  { label: 'Domains', href: '/domains/', tag: '5 + 1' },
-  { label: 'Compare', href: '/compare/', tag: 'Matrix' },
-  { label: 'Paths', href: '/paths/', tag: 'Guides' },
-  { label: 'Changelog', href: '/changelog/', tag: 'Updates' }
 ];
 ---
 
 <BaseLayout
-  title="SARISA Robotics — Open Robotics Engineering Decision Hub & Workbench"
-  description={`Pick verified robotics stacks, size drive hardware, validate URDFs & generate ROS 2 Dockerfiles across ${allResources.length} SPDX-audited packages in an Apple macOS Glass workspace.`}
+  title="SARISA Robotics — Aerial Robotics & UAVs, Explained"
+  description="Practical tutorials, verified stacks, and zero-upload tools for PX4, ArduPilot, ROS 2 uXRCE-DDS, GPS-denied VIO, and autonomous UAV flight."
   canonicalPath="/"
   jsonLd={homeJsonLd}
 >
-  <!-- 1. HERO + SPOTLIGHT SEARCH + NATIVE MACOS SPLIT-PANE APP WINDOW -->
-  <section class="relative py-16 md:py-24">
+  <!-- 1. HERO BAND (Clean Mascot + Headline + Terracotta Bar + Primary & Text CTAs) -->
+  <section class="bg-[#ffffff] py-12 dark:bg-[#22282c] md:py-16">
     <div class="sr-container">
-      <div class="mx-auto max-w-3xl text-center">
-        <!-- Frosted Status Pill -->
-        <a
-          href="/changelog/"
-          class="mac-glass inline-flex items-center gap-2.5 !rounded-full px-4 py-1.5 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]"
-        >
-          <span class="h-2.5 w-2.5 rounded-full bg-[#34C759]" aria-hidden="true"></span>
-          <span class="tabular-nums">
-            {allResources.length} Verified Stacks &middot; {osiCount} OSI Audited &middot; 13 Browser Tools
-          </span>
-        </a>
-
-        <!-- Apple SF Pro Tight Display Headline -->
-        <h1 class="mt-7 text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] md:text-6xl">
-          Find robotics stacks you can{' '}
-          <span class="text-[#005BBF] dark:text-[#5CB0FF]">trust</span>{' '}
-          without version hell.
-        </h1>
-
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72 md:text-lg">
-          Pinned ROS 2 &amp; Ubuntu compatibility matrices, upstream SPDX license audits, and 13 zero-upload macOS Glass instruments designed with desktop clarity.
-        </p>
-
-        <!-- Frosted Spotlight Search Input Form -->
-        <form
-          id="home-hero-form"
-          action="/explore/"
-          method="get"
-          role="search"
-          class="mx-auto mt-8 max-w-xl"
-        >
-          <div class="mac-glass flex items-center gap-2 !rounded-full p-1.5 focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/20 dark:focus-within:border-[#0A84FF]">
-            <label for="home-hero-search" class="sr-only">
-              Search robotics software, domains, ROS 2 versions, and tools
-            </label>
-            <svg
-              class="ml-3.5 h-4 w-4 shrink-0 text-[#1D1D1F]/55 dark:text-[#F5F5F7]/55"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-            </svg>
-            <input
-              id="home-hero-search"
-              name="q"
-              type="search"
-              placeholder="Search Nav2, Lyrical, PX4, MuJoCo, NASA cFS..."
-              class="h-10 w-full bg-transparent px-2 text-[15px] text-[#1D1D1F] placeholder-[#1D1D1F]/45 focus:outline-none dark:text-[#F5F5F7] dark:placeholder-[#F5F5F7]/45"
-            />
-            <button type="submit" class="sr-btn-primary !min-h-[40px] shrink-0 !px-5">
-              Search
-            </button>
-          </div>
-        </form>
-
-        <!-- Primary & Secondary Pill CTAs -->
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a href="/workbench/" class="sr-btn-primary">
-            Open Workbench (13) &rarr;
-          </a>
-          <a href="/workbench/?tool=compat" class="sr-btn-secondary">
-            Check Stack Compatibility
-          </a>
-        </div>
-      </div>
-
-      <!-- Authentic macOS Translucent Window Preview (Sidebar + Detail Split-Pane) -->
-      <div class="mac-window mt-14 overflow-hidden">
-        <!-- macOS Title Bar with Traffic Lights (#FF5F56, #FFBD2E, #27C93F) -->
-        <div class="flex h-11 items-center justify-between border-b border-black/[0.06] px-4 dark:border-white/[0.1] sm:px-5">
-          <div class="flex items-center gap-2" aria-hidden="true">
-            <span class="h-3 w-3 rounded-full bg-[#FF5F56] shadow-[inset_0_1px_1px_rgba(0,0,0,0.12)]"></span>
-            <span class="h-3 w-3 rounded-full bg-[#FFBD2E] shadow-[inset_0_1px_1px_rgba(0,0,0,0.12)]"></span>
-            <span class="h-3 w-3 rounded-full bg-[#27C93F] shadow-[inset_0_1px_1px_rgba(0,0,0,0.12)]"></span>
-          </div>
-
-          <div class="rounded-full border border-black/[0.06] bg-black/[0.04] px-3 py-1 font-mono text-[11px] font-medium text-[#1D1D1F]/75 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#F5F5F7]/75">
-            SARISA Robotics — Architecture Explorer
-          </div>
-
-          <a
-            href="/explore/"
-            class="hidden sm:inline-flex items-center text-[12px] font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]"
-          >
-            All {allResources.length} stacks &rsaquo;
-          </a>
+      <div class="flex flex-col items-center gap-7 text-center md:flex-row md:items-center md:gap-10 md:text-left">
+        <!-- Custom Crisp Vector Aerial Drone Mascot (128x128px matching reference mascot proportion) -->
+        <div class="shrink-0" aria-hidden="true">
+          <svg class="h-32 w-32" viewBox="0 0 128 128" fill="none">
+            <!-- Rotor Arms -->
+            <path d="M26 32L102 96M102 32L26 96" stroke="#525860" stroke-width="5" stroke-linecap="round" class="dark:stroke-[#b0b8c0]" />
+            <!-- Spinning Rotor Guards & Discs -->
+            <circle cx="24" cy="32" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
+            <circle cx="104" cy="32" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
+            <circle cx="24" cy="96" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
+            <circle cx="104" cy="96" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
+            <ellipse cx="24" cy="32" rx="12" ry="3.5" fill="#c46c5a" />
+            <ellipse cx="104" cy="32" rx="12" ry="3.5" fill="#c46c5a" />
+            <ellipse cx="24" cy="96" rx="12" ry="3.5" fill="#20659e" class="dark:fill-[#6cb6ed]" />
+            <ellipse cx="104" cy="96" rx="12" ry="3.5" fill="#20659e" class="dark:fill-[#6cb6ed]" />
+            <!-- Central Flight Airframe & Visor Face -->
+            <rect x="42" y="42" width="44" height="44" rx="14" fill="#20659e" stroke="#1c1e21" stroke-width="2.5" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
+            <rect x="48" y="51" width="32" height="20" rx="8" fill="#1c1e21" />
+            <!-- Friendly Stereo Sensor Eyes & Status LED -->
+            <circle cx="57" cy="61" r="3.5" fill="#8bc8f5" />
+            <circle cx="71" cy="61" r="3.5" fill="#8bc8f5" />
+            <rect x="59" y="76" width="10" height="4" rx="2" fill="#c46c5a" />
+          </svg>
         </div>
 
-        <!-- Native Split-Pane Body -->
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Frosted Navigation Sidebar -->
-          <aside
-            aria-label="Workspace Sections"
-            class="border-b border-black/[0.06] bg-[#F2F4F8]/56 p-4 dark:border-white/[0.08] dark:bg-[rgba(20,20,26,0.68)] lg:col-span-4 lg:border-b-0 lg:border-r lg:p-5"
-          >
-            <p class="px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              Physical Domains
-            </p>
-            <ul class="mt-2 space-y-1">
-              {domainCards.map((d) => (
-                <li>
-                  <a
-                    href={`/domains/${d.slug}/`}
-                    class="flex h-11 items-center justify-between rounded-[12px] px-2.5 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:bg-white/75 dark:text-[#F5F5F7] dark:hover:bg-white/10"
-                  >
-                    <span class="flex items-center gap-2.5">
-                      <span class="inline-flex h-6 w-6 items-center justify-center rounded-[7px] bg-[#007AFF]/12 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
-                        {d.shortLabel.slice(0, 1)}
-                      </span>
-                      <span>{d.shortLabel}</span>
-                    </span>
-                    <span class="font-mono text-[11px] tabular-nums text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
-                      {d.nativeCount}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <!-- Hero Headline, Bar, Subtitle & CTAs -->
+        <div class="max-w-[46rem]">
+          <h1 class="text-[2.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#1c1e21] dark:text-[#ffffff] sm:text-[2.85rem]">
+            Aerial robotics &amp; UAVs, explained.
+          </h1>
+          <div class="mx-auto mt-4 h-[4px] w-14 rounded-[2px] bg-[#c46c5a] dark:bg-[#d7998d] md:mx-0" aria-hidden="true"></div>
 
-            <p class="mt-5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              Desktop Instruments
-            </p>
-            <ul class="mt-2 space-y-1">
-              <li>
-                <a
-                  href="/workbench/"
-                  class="flex h-11 items-center justify-between rounded-[12px] px-2.5 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:bg-white/75 dark:text-[#F5F5F7] dark:hover:bg-white/10"
-                >
-                  <span>Local Workbench</span>
-                  <span class="font-mono text-[11px] tabular-nums text-[#005BBF] dark:text-[#5CB0FF]">13</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/compare/"
-                  class="flex h-11 items-center justify-between rounded-[12px] px-2.5 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:bg-white/75 dark:text-[#F5F5F7] dark:hover:bg-white/10"
-                >
-                  <span>Stack &amp; HW Comparator</span>
-                  <span class="font-mono text-[11px] text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">Diff</span>
-                </a>
-              </li>
-            </ul>
-          </aside>
+          <p class="mt-4 text-[1.1rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
+            Practical tutorials, verified flight stacks, and browser tools for PX4, ArduPilot, ROS 2 uXRCE-DDS, and GPS-denied drones.
+          </p>
 
-          <!-- Main Frosted Window Detail Pane (Interactive 4-Era Lifecycle + Metrics) -->
-          <div class="p-5 sm:p-7 lg:col-span-8">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p class="text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-                  Robotics Stack Lineage
-                </p>
-                <h2 class="mt-0.5 text-xl font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-2xl">
-                  How robotics evolved from fixed cells to Physical AI
-                </h2>
-              </div>
-              <span class="rounded-full bg-[#34C759]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#157830] dark:text-[#4ADE80]">
-                100% Client-Side
-              </span>
-            </div>
-
-            <!-- Interactive macOS Segmented Era Tabs -->
-            <div
-              role="tablist"
-              aria-label="Robotics Architecture Eras"
-              class="mt-5 grid grid-cols-2 gap-1 rounded-[14px] bg-black/[0.06] p-1 dark:bg-white/[0.08] sm:grid-cols-4"
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-5 md:justify-start">
+            <a href="/getting-started/" class="sr-btn-primary">
+              Start learning
+            </a>
+            <a
+              href="/workbench/?tool=uav"
+              class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
             >
-              {lifecycleEras.map((era, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`tab-${era.id}`}
-                  aria-selected={idx === 2 ? 'true' : 'false'}
-                  aria-controls="era-inspector-panel"
-                  data-era-tab={era.id}
-                  data-era-title={`${era.shortLabel}: ${era.title} (${era.years})`}
-                  data-era-hardware={era.hardware}
-                  data-era-stack={era.stack}
-                  data-era-breakthrough={era.breakthrough}
-                  data-era-bottleneck={era.bottleneck}
-                  data-era-href={era.href}
-                  class:list={[
-                    'era-tab-btn flex flex-col items-start justify-center rounded-[10px] px-3 py-2 text-left transition-all',
-                    idx === 2
-                      ? 'bg-white/95 shadow-sm text-[#1D1D1F] dark:bg-white/20 dark:text-white'
-                      : 'text-[#1D1D1F]/72 hover:text-[#1D1D1F] dark:text-[#F5F5F7]/72 dark:hover:text-white'
-                  ]}
-                >
-                  <span class="font-mono text-[10px] font-semibold uppercase text-[#005BBF] dark:text-[#5CB0FF]">
-                    {era.shortLabel} &middot; {era.years}
-                  </span>
-                  <span class="mt-0.5 text-[12px] font-semibold leading-snug">
-                    {era.title}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <!-- Elevated Spec Panel -->
-            <div
-              id="era-inspector-panel"
-              role="tabpanel"
-              aria-live="polite"
-              class="mt-4 rounded-[18px] border border-white/65 bg-white/75 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_24px_-8px_rgba(15,23,42,0.08)] dark:border-white/15 dark:bg-white/[0.06]"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-3 dark:border-white/10">
-                <h3 id="era-panel-title" class="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  {lifecycleEras[2].shortLabel}: {lifecycleEras[2].title} ({lifecycleEras[2].years})
-                </h3>
-                <a
-                  id="era-panel-link"
-                  href={lifecycleEras[2].href}
-                  class="text-[13px] font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]"
-                >
-                  Inspect era stacks &rsaquo;
-                </a>
-              </div>
-
-              <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <dt class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
-                    Defining Hardware
-                  </dt>
-                  <dd id="era-panel-hardware" class="mt-1 text-[13px] leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {lifecycleEras[2].hardware}
-                  </dd>
-                </div>
-                <div>
-                  <dt class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
-                    Software Stack
-                  </dt>
-                  <dd id="era-panel-stack" class="mt-1 text-[13px] leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {lifecycleEras[2].stack}
-                  </dd>
-                </div>
-                <div>
-                  <dt class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#157830] dark:text-[#4ADE80]">
-                    Breakthrough
-                  </dt>
-                  <dd id="era-panel-breakthrough" class="mt-1 text-[13px] leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {lifecycleEras[2].breakthrough}
-                  </dd>
-                </div>
-                <div>
-                  <dt class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#005BBF] dark:text-[#5CB0FF]">
-                    Bottleneck Addressed
-                  </dt>
-                  <dd id="era-panel-bottleneck" class="mt-1 text-[13px] leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {lifecycleEras[2].bottleneck}
-                  </dd>
-                </div>
-              </dl>
-            </div>
+              Explore UAV tools &rarr;
+            </a>
           </div>
+
+          <p class="mt-8 text-[1rem] italic text-[#525860] dark:text-[#b0b8c0]">
+            Where we share field-tested knowledge to accelerate open aerial robotics.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. ALIGNED BENTO CAPABILITIES GRID -->
-  <section class="sr-section sr-surface">
+  <!-- 2. LATEST ARTICLE BAND (White section holding #edf0f1 1px-bordered horizontal split card) -->
+  <section class="border-t border-[#c3cacc] bg-[#ffffff] py-12 dark:border-[#596a72] dark:bg-[#22282c]">
     <div class="sr-container">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-2xl">
-          <p class="text-[13px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-            Engineered Clarity
-          </p>
-          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] md:text-4xl">
-            Built for precision across simulation and hardware
-          </h2>
-        </div>
-        <a href="/explore/" class="sr-btn-secondary">
-          Explore {allResources.length} Cards &rarr;
+      <p class="text-[0.85rem] font-bold uppercase tracking-[0.08em] text-[#a84f3d] dark:text-[#d7998d]">
+        LATEST ARTICLE
+      </p>
+
+      <article class="mt-4 grid grid-cols-1 items-center gap-6 rounded-[12px] border border-[#c3cacc] bg-[#edf0f1] p-5 dark:border-[#596a72] dark:bg-[#2b3236] md:grid-cols-[0.8fr_1.2fr] md:p-6">
+        <a href="/guides/px4-offboard-ros2-architecture/" class="block overflow-hidden rounded-[8px]">
+          <img
+            src="/images/robotics/drone.jpg"
+            alt="Autonomous PX4 quadrotor UAV flying offboard ROS 2 trajectory"
+            width="442"
+            height="249"
+            decoding="async"
+            class="aspect-[16/9] w-full rounded-[8px] object-cover transition-transform duration-200 hover:scale-[1.02]"
+          />
         </a>
-      </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {capabilitiesBento.map((feat) => (
-          <a href={feat.href} class="mac-glass sr-card group flex flex-col justify-between p-6 md:p-7">
-            <div>
-              <div class="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#007AFF]/12 text-[#005BBF] dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
-                {feat.icon === 'shield' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                )}
-                {feat.icon === 'layers' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                )}
-                {feat.icon === 'cpu' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <rect x="4" y="4" width="16" height="16" rx="2" />
-                    <rect x="9" y="9" width="6" height="6" />
-                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke-linecap="round" />
-                  </svg>
-                )}
-                {feat.icon === 'sliders' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                )}
-              </div>
+        <div>
+          <h2 class="text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold leading-[1.2] text-[#20659e] dark:text-[#8bc8f5]">
+            <a href="/guides/px4-offboard-ros2-architecture/" class="underline underline-offset-4 hover:text-[#1a5586] dark:hover:text-white">
+              PX4 Offboard Control with ROS 2, uXRCE-DDS &amp; Gazebo X500
+            </a>
+          </h2>
+          <p class="mt-3 text-[1.05rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
+            Learn how companion ROS 2 nodes communicate over uXRCE-DDS with PX4, convert ENU-to-NED frames safely, and run closed-loop Gazebo X500 trajectory flight.
+          </p>
+          <p class="mt-4">
+            <a
+              href="/guides/px4-offboard-ros2-architecture/"
+              class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
+            >
+              Read the latest article &rarr;
+            </a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-              <p class="mt-4 font-mono text-[12px] font-medium tabular-nums text-[#005BBF] dark:text-[#5CB0FF]">
-                {feat.metric}
-              </p>
-              <h3 class="mt-1 text-[18px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {feat.title}
-              </h3>
-              <p class="mt-2 text-[14px] leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-                {feat.desc}
-              </p>
-            </div>
-            <span class="mt-5 inline-flex items-center text-[13px] font-medium text-[#005BBF] group-hover:underline dark:text-[#5CB0FF]">
-              Open instrument &rsaquo;
-            </span>
+  <!-- 3. FEATURED TUTORIALS BAND (#edf0f1 Section, Topic Pills, 3-Column Card Grid, Browse All CTA) -->
+  <section class="border-t border-[#c3cacc] bg-[#edf0f1] py-14 dark:border-[#596a72] dark:bg-[#2b3236]">
+    <div class="sr-container">
+      <h2 class="text-[1.85rem] font-bold tracking-tight text-[#1c1e21] dark:text-[#ffffff]">
+        Featured aerial tutorials
+      </h2>
+      <p class="mt-1.5 text-[1rem] text-[#1c1e21] dark:text-[#e3e3e3]">
+        Explore practical guides covering PX4 flight stacks, GPS-denied VIO, and autonomous drone simulation.
+      </p>
+
+      <!-- Rounded Pill Filter Tags -->
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        {topicPills.map((pill) => (
+          <a
+            href={pill.href}
+            class="inline-flex h-11 items-center rounded-full border border-[#c3cacc] bg-[#ffffff] px-5 text-[14px] font-medium text-[#20659e] transition-colors hover:border-[#20659e] dark:border-[#596a72] dark:bg-[#22282c] dark:text-[#8bc8f5] dark:hover:border-[#8bc8f5]"
+          >
+            {pill.label}
           </a>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- 3. MACOS SEGMENTED DEPLOYMENT ENVELOPES -->
-  <section class="sr-section">
-    <div class="sr-container">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="text-[13px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-          Workflow Tiers
-        </p>
-        <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] md:text-4xl">
-          Verified stacks from simulation to field metal
-        </h2>
-
-        <!-- Authentic macOS Segmented Control -->
-        <div
-          class="mt-6 inline-flex items-center rounded-full bg-black/[0.06] p-1 backdrop-blur-md dark:bg-white/[0.1]"
-          role="group"
-          aria-label="Select workflow environment"
-        >
-          <button
-            type="button"
-            id="tier-mode-sim"
-            aria-pressed="true"
-            class="h-10 rounded-full px-5 text-[13px] font-medium transition-all"
-          >
-            Sim-Only ($0 SW)
-          </button>
-          <button
-            type="button"
-            id="tier-mode-hw"
-            aria-pressed="false"
-            class="h-10 rounded-full px-5 text-[13px] font-medium transition-all"
-          >
-            Field Hardware
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
-        {deploymentEnvelopes.map((tier) => (
-          <div
-            class:list={[
-              'mac-glass relative flex flex-col justify-between p-6 md:p-8',
-              tier.featured ? 'bg-gradient-to-b from-white/85 to-white/65 dark:from-white/[0.12] dark:to-white/[0.04]' : ''
-            ]}
-          >
+      <!-- 3-Column Card Grid -->
+      <div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {featuredTutorials.map((card) => (
+          <article class="flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c3cacc] bg-[#ffffff] dark:border-[#596a72] dark:bg-[#22282c]">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-[13px] font-semibold text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-                  {tier.name}
+              <a href={card.href} class="block overflow-hidden">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  width="411"
+                  height="198"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/9] w-full object-cover transition-transform duration-200 hover:scale-[1.02]"
+                />
+              </a>
+              <div class="p-5 pb-2">
+                <p class="text-[0.8rem] font-bold uppercase tracking-[0.04em] text-[#525860] dark:text-[#b0b8c0]">
+                  {card.kicker}
                 </p>
-                {tier.badge && (
-                  <span class="rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
-                    {tier.badge}
-                  </span>
-                )}
+                <h3 class="mt-2 text-[1.28rem] font-bold leading-[1.3] text-[#20659e] dark:text-[#8bc8f5]">
+                  <a href={card.href} class="underline underline-offset-4 hover:text-[#1a5586] dark:hover:text-white">
+                    {card.title}
+                  </a>
+                </h3>
+                <p class="mt-2.5 text-[0.98rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
+                  {card.desc}
+                </p>
               </div>
-
-              <div class="mt-4">
-                <span
-                  data-tier-metric
-                  data-sim={tier.simMetric}
-                  data-hw={tier.hwMetric}
-                  class="text-4xl font-semibold tabular-nums tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]"
-                >
-                  {tier.simMetric}
-                </span>
-              </div>
-              <p
-                data-tier-note
-                data-sim={tier.simNote}
-                data-hw={tier.hwNote}
-                class="mt-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70"
-              >
-                {tier.simNote}
-              </p>
-
-              <ul class="mt-6 space-y-3 border-t border-black/[0.06] pt-6 text-[14px] text-[#1D1D1F] dark:border-white/10 dark:text-[#F5F5F7]">
-                {tier.points.map((pt) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF] dark:bg-[#0A84FF]" aria-hidden="true"></span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <div class="mt-8">
+            <div class="px-5 pt-3 pb-5">
               <a
-                href={tier.ctaHref}
-                class:list={[
-                  tier.featured ? 'sr-btn-primary w-full' : 'sr-btn-secondary w-full'
-                ]}
+                href={card.href}
+                class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
               >
-                {tier.ctaLabel} &rsaquo;
+                Read article &rarr;
               </a>
             </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-9 text-center">
+        <a href="/blog/" class="sr-btn-primary">
+          Browse all articles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MORE WAYS TO LEARN BAND (White background, 4-Column Circular Blue Badges) -->
+  <section class="border-t border-[#c3cacc] bg-[#ffffff] py-14 dark:border-[#596a72] dark:bg-[#22282c]">
+    <div class="sr-container">
+      <h2 class="text-center text-[1.85rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
+        More ways to learn &amp; build
+      </h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {moreWays.map((way) => (
+          <div class="flex flex-col items-center text-center">
+            <a
+              href={way.href}
+              aria-label={way.title}
+              class="flex h-20 w-20 items-center justify-center rounded-full bg-[#20659e] text-[#ffffff] transition-colors hover:bg-[#1a5586] dark:bg-[#6cb6ed] dark:text-[#101418] dark:hover:bg-[#8bc8f5]"
+            >
+              {way.icon === 'blog' && (
+                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 8h8M8 12h6" stroke-linecap="round" />
+                </svg>
+              )}
+              {way.icon === 'stacks' && (
+                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {way.icon === 'code' && (
+                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="14" y1="4" x2="10" y2="20" stroke-linecap="round" />
+                </svg>
+              )}
+              {way.icon === 'rocket' && (
+                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+            </a>
+
+            <h3 class="mt-4 text-[1.15rem] font-bold text-[#20659e] dark:text-[#8bc8f5]">
+              <a href={way.href} class="hover:underline">
+                {way.title}
+              </a>
+            </h3>
+
+            <p class="mt-2 max-w-[260px] text-[0.95rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
+              {way.desc}
+            </p>
           </div>
         ))}
       </div>
     </div>
   </section>
-
-  <!-- 4. FIVE PHYSICAL DOMAINS BENTO GRID -->
-  <section class="sr-section sr-surface">
-    <div class="sr-container">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-[13px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-            5 + 1 Encyclopedia Architecture
-          </p>
-          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] md:text-4xl">
-            Choose your physical domain
-          </h2>
-        </div>
-        <a href="/domains/" class="sr-btn-secondary">
-          Open 5-Domain Map &rarr;
-        </a>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {domainCards.map((domain) => {
-          const isFlagship = domain.depthTier === 'flagship_deep';
-          return (
-            <a
-              href={`/domains/${domain.slug}/`}
-              class="mac-glass sr-card group flex flex-col justify-between p-5"
-            >
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <span class="font-mono text-[11px] font-semibold text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
-                    {domain.code}
-                  </span>
-                  <DomainSchematic slug={domain.slug} size="sm" />
-                </div>
-
-                <div class="mt-3 flex flex-wrap items-center justify-between gap-1.5">
-                  <h3 class="text-[17px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {domain.shortLabel}
-                  </h3>
-                  <span
-                    class:list={[
-                      'rounded-full px-2.5 py-0.5 text-[11px] font-medium',
-                      isFlagship
-                        ? 'bg-[#34C759]/15 text-[#157830] dark:text-[#4ADE80]'
-                        : 'bg-black/[0.05] text-[#1D1D1F]/72 dark:bg-white/10 dark:text-[#F5F5F7]/75'
-                    ]}
-                  >
-                    {isFlagship ? 'Flagship Deep' : 'Blueprint'}
-                  </span>
-                </div>
-
-                <p class="mt-2 font-mono text-[12px] font-medium text-[#005BBF] dark:text-[#5CB0FF]">
-                  {domain.flagshipMiddleware}
-                </p>
-                <p class="mt-2 text-[13px] leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-                  {domain.tagline}
-                </p>
-              </div>
-
-              <div class="mt-5 border-t border-black/[0.06] pt-3 text-[12px] dark:border-white/10">
-                <span class="block font-mono tabular-nums text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
-                  {domain.nativeCount} verified stacks
-                </span>
-                <span class="mt-1 inline-flex items-center font-medium text-[#005BBF] dark:text-[#5CB0FF]">
-                  Open domain hub &rsaquo;
-                </span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. FEATURED DOMAINS VISUAL PREVIEW + FLOATING MACOS QUICK-LAUNCH DOCK -->
-  <section class="sr-section">
-    <div class="sr-container">
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <a href="/domains/ground/" class="mac-glass sr-card group overflow-hidden p-5">
-          <div class="aspect-[16/10] w-full overflow-hidden rounded-[12px]">
-            <img
-              src="/images/robotics/rover.jpg"
-              alt="Autonomous ground mobile robot testing perception"
-              width="520"
-              height="325"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-            />
-          </div>
-          <div class="pt-4">
-            <span class="text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-              Flagship Deep · UGV / AMR
-            </span>
-            <h3 class="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Ground Autonomy &amp; Nav2 Production Stacks
-            </h3>
-            <p class="mt-1.5 text-[14px] leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-              Curated ROS 2 Lyrical &amp; Jazzy builds, Zenoh transport profiles, and wheel odometry failure diagnostics.
-            </p>
-          </div>
-        </a>
-
-        <a href="/about/" class="mac-glass sr-card group overflow-hidden p-5">
-          <div class="aspect-[16/10] w-full overflow-hidden rounded-[12px]">
-            <img
-              src="/images/robotics/sim-arena.jpg"
-              alt="Robotics simulation arena and physics benchmarking"
-              width="520"
-              height="325"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-            />
-          </div>
-          <div class="pt-4">
-            <span class="text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-              Founded by Sarisa Sai Dinesh
-            </span>
-            <h3 class="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Open Curation &amp; L1–L3 Audit Protocol
-            </h3>
-            <p class="mt-1.5 text-[14px] leading-relaxed text-[#1D1D1F]/72 dark:text-[#F5F5F7]/72">
-              Upstream license checks separated from creative datasets, paired with client-side hardware tools.
-            </p>
-          </div>
-        </a>
-      </div>
-
-      <!-- Desktop Floating macOS Glass Quick-Launch Dock -->
-      <div class="mt-14 hidden md:flex justify-center">
-        <nav
-          aria-label="macOS Quick Launch Dock"
-          class="inline-flex items-center gap-2 rounded-full border border-white/65 bg-white/65 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_20px_48px_-12px_rgba(15,23,42,0.22)] backdrop-blur-[36px] saturate-[200%] dark:border-white/15 dark:bg-[rgba(28,28,32,0.68)]"
-        >
-          {dockItems.map((item) => (
-            <a
-              href={item.href}
-              class="macos-dock-item flex flex-col items-center rounded-full px-4 py-1.5 text-center hover:bg-white/75 dark:hover:bg-white/10"
-            >
-              <span class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {item.label}
-              </span>
-              <span class="font-mono text-[10px] text-[#005BBF] dark:text-[#5CB0FF]">
-                {item.tag}
-              </span>
-            </a>
-          ))}
-        </nav>
-      </div>
-    </div>
-  </section>
-
-  <script is:inline>
-    (() => {
-      // Interactive 4-Era Timeline Switcher inside macOS Window Detail Pane
-      const tabs = Array.from(document.querySelectorAll('[data-era-tab]'));
-      const titleEl = document.getElementById('era-panel-title');
-      const hwEl = document.getElementById('era-panel-hardware');
-      const stackEl = document.getElementById('era-panel-stack');
-      const breakEl = document.getElementById('era-panel-breakthrough');
-      const bottleEl = document.getElementById('era-panel-bottleneck');
-      const linkEl = document.getElementById('era-panel-link');
-
-      if (tabs.length && titleEl && hwEl && stackEl && breakEl && bottleEl && linkEl) {
-        tabs.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            tabs.forEach((other) => {
-              const active = other === btn;
-              other.setAttribute('aria-selected', active ? 'true' : 'false');
-              other.className = active
-                ? 'era-tab-btn flex flex-col items-start justify-center rounded-[10px] px-3 py-2 text-left transition-all bg-white/95 shadow-sm text-[#1D1D1F] dark:bg-white/20 dark:text-white'
-                : 'era-tab-btn flex flex-col items-start justify-center rounded-[10px] px-3 py-2 text-left transition-all text-[#1D1D1F]/72 hover:text-[#1D1D1F] dark:text-[#F5F5F7]/72 dark:hover:text-white';
-            });
-            titleEl.textContent = btn.getAttribute('data-era-title') || '';
-            hwEl.textContent = btn.getAttribute('data-era-hardware') || '';
-            stackEl.textContent = btn.getAttribute('data-era-stack') || '';
-            breakEl.textContent = btn.getAttribute('data-era-breakthrough') || '';
-            bottleEl.textContent = btn.getAttribute('data-era-bottleneck') || '';
-            const href = btn.getAttribute('data-era-href');
-            if (href) linkEl.setAttribute('href', href);
-          });
-        });
-      }
-
-      // macOS Segmented Control Toggle (Sim-Only vs Field Hardware)
-      const simBtn = document.getElementById('tier-mode-sim');
-      const hwBtn = document.getElementById('tier-mode-hw');
-      const metrics = Array.from(document.querySelectorAll('[data-tier-metric]'));
-      const notes = Array.from(document.querySelectorAll('[data-tier-note]'));
-
-      const setTierMode = (mode) => {
-        const isSim = mode === 'sim';
-        if (simBtn && hwBtn) {
-          simBtn.setAttribute('aria-pressed', String(isSim));
-          hwBtn.setAttribute('aria-pressed', String(!isSim));
-        }
-        metrics.forEach((el) => {
-          el.textContent = el.getAttribute(isSim ? 'data-sim' : 'data-hw') || '';
-        });
-        notes.forEach((el) => {
-          el.textContent = el.getAttribute(isSim ? 'data-sim' : 'data-hw') || '';
-        });
-      };
-
-      if (simBtn && hwBtn) {
-        simBtn.addEventListener('click', () => setTierMode('sim'));
-        hwBtn.addEventListener('click', () => setTierMode('hw'));
-      }
-    })();
-  </script>
 </BaseLayout>
