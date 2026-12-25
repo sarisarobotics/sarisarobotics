@@ -31,7 +31,10 @@ import {
   formatRosSupportSummary,
   formatUpstreamPushAge,
   formatVerificationBadgeLabel,
-  getVerificationEvidence
+  getLastVerifiedMonth,
+  getRosEolWarning,
+  getVerificationEvidence,
+  getVerificationLevelBadge
 } from '../../lib/verification';
 import { parseNaturalLanguageQuery } from '../../lib/nl-search';
 
@@ -951,6 +954,9 @@ export default function ResourceExplorer({
                 {visibleResources.map((r) => {
                   const accent = getDomainAccent(r);
                   const evidence = getVerificationEvidence(r);
+                  const tier = getVerificationLevelBadge(r);
+                  const eol = getRosEolWarning(r);
+                  const verifiedMonth = getLastVerifiedMonth(r);
                   const pushAge = formatUpstreamPushAge(r.latest_repository_update);
                   const rosSummary = formatRosSupportSummary(
                     r.supported_ros_distributions,
@@ -967,75 +973,101 @@ export default function ResourceExplorer({
                       className={`sr-card group flex h-full flex-col justify-between p-5 ${accent.leftBorderClass}`}
                     >
                       <div>
-                        {/* 1. Top Row: Verified / License Status most prominent + Type & Domain dot */}
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          {r.license_verification_status === 'verified_osi' ? (
-                            <span className="inline-flex items-center gap-1 rounded-[5px] bg-[#22C55E] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#052E16] transition-shadow duration-150 group-hover:shadow-[0_0_12px_rgba(34,197,94,0.35)]">
-                              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
+                        {/* 1. Top Row: Verification Level + License Badge + Domain Type */}
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`inline-flex items-center rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-semibold ${
+                                tier.level === 'L3' || tier.level === 'L2'
+                                  ? 'border border-[#10B981]/40 bg-[#10B981]/15 text-[#065F46] dark:text-[#6EE7B7]'
+                                  : 'border border-[#CBD5E1] text-[#475569] dark:border-[#2C364D] dark:text-[#94A3B8]'
+                              }`}
+                              title={tier.detail}
+                            >
+                              {tier.shortLabel}
                             </span>
-                          ) : r.license_verification_status === 'verified_open_content' ? (
-                            <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 font-mono text-[12px] font-medium text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-[#18181B] dark:text-[#93C5FD]">
-                              <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
-                            </span>
-                          ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                            <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#D97706] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]">
-                              <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#DC2626] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]">
-                              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
-                            </span>
-                          )}
+
+                            {r.license_verification_status === 'verified_osi' ? (
+                              <span className="inline-flex items-center gap-1 rounded-[5px] bg-[#10B981] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#022C22] transition-shadow duration-150 group-hover:shadow-[0_0_12px_rgba(16,185,129,0.35)]">
+                                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
+                              </span>
+                            ) : r.license_verification_status === 'verified_open_content' ? (
+                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#0891B2] bg-[#ECFEFF] px-2 py-0.5 font-mono text-[12px] font-medium text-[#155E75] dark:border-[#06B6D4] dark:bg-[#11151E] dark:text-[#67E8F9]">
+                                <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
+                              </span>
+                            ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#D97706] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]">
+                                <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#DC2626] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]">
+                                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
+                              </span>
+                            )}
+                          </div>
 
                           <span className={`inline-flex items-center gap-1.5 font-mono text-[12px] font-medium ${accent.badgeTextClass}`}>
                             <span className="h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: accent.dotColor }} aria-hidden="true" />
-                            <span className="truncate max-w-[145px]">{RESOURCE_TYPE_LABELS[r.resource_type]}</span>
+                            <span className="truncate max-w-[130px]">{RESOURCE_TYPE_LABELS[r.resource_type]}</span>
                           </span>
                         </div>
 
-                        {/* 2. Title (17px semi-bold) + Repo Handle */}
-                        <h3 className="mt-3 text-[17px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#09090B] dark:text-[#FAFAFA]">
+                        {eol.badgeText && (
+                          <div
+                            className={`mt-2.5 inline-flex items-center gap-1.5 rounded-[5px] border px-2 py-0.5 font-mono text-[12px] font-medium ${
+                              eol.severity === 'eol'
+                                ? 'border-[#DC2626] bg-[#FEE2E2]/40 text-[#991B1B] dark:border-[#EF4444] dark:bg-[#EF4444]/10 dark:text-[#FCA5A5]'
+                                : 'border-[#D97706] bg-[#FEF3C7]/40 text-[#92400E] dark:border-[#F59E0B] dark:bg-[#F59E0B]/10 dark:text-[#FDE68A]'
+                            }`}
+                            title={eol.detail || undefined}
+                          >
+                            ! {eol.badgeText}
+                          </div>
+                        )}
+
+                        {/* 2. Title + Repo Handle */}
+                        <h3 className="mt-3 text-[17px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0F172A] dark:text-[#F3F5F8]">
                           <a
                             href={`/resources/${r.slug}/`}
-                            className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+                            className="hover:text-[#0E7490] dark:hover:text-[#22D3EE] transition-colors"
                           >
                             {r.title}
                           </a>
                         </h3>
 
-                        <p className="mt-1 truncate font-mono text-[12px] text-[#52525B] dark:text-[#A1A1AA]">
+                        <p className="mt-1 truncate font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">
                           {repoId} &middot; {DOMAIN_LABELS[r.primary_domain]}
                         </p>
 
                         {/* 3. Description */}
-                        <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.5] text-[#52525B] dark:text-[#A1A1AA]">
+                        <p className="mt-2 line-clamp-2 text-[14px] leading-[1.5] text-[#475569] dark:text-[#94A3B8]">
                           {r.short_description}
                         </p>
 
                         {/* 4. Dense Monospace Spec Row */}
                         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-[12px]">
                           {rosSummary && (
-                            <span className="max-w-full truncate rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2 py-0.5 text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                            <span className="max-w-full truncate rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#0F172A] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#F3F5F8]">
                               {rosSummary}
                             </span>
                           )}
                           {r.programming_languages.slice(0, 1).map((lang) => (
                             <span
                               key={lang}
-                              className="max-w-36 truncate rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2 py-0.5 text-[#52525B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]"
+                              className="max-w-36 truncate rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#475569] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#94A3B8]"
                             >
                               {lang}
                             </span>
                           ))}
                           {r.simulators[0] && (
-                            <span className="rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2 py-0.5 text-[#1D4ED8] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#93C5FD]">
+                            <span className="rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#0E7490] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#22D3EE]">
                               Sim:{r.simulators[0]}
                             </span>
                           )}
                           {r.repository_stars !== null && (
-                            <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2 py-0.5 text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                            <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#0F172A] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#F3F5F8]">
                               <Star className="h-3 w-3 text-[#F59E0B] fill-[#F59E0B]" aria-hidden="true" />
                               {r.repository_stars.toLocaleString('en-US')}
                             </span>
@@ -1045,7 +1077,7 @@ export default function ResourceExplorer({
                               className={`rounded-[5px] border px-2 py-0.5 ${
                                 r.maintenance_status === 'archived'
                                   ? 'border-[#DC2626] text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]'
-                                  : 'border-[#E4E4E7] bg-[#F8F8FA] text-[#52525B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]'
+                                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1D2433] dark:bg-[#171D2A] dark:text-[#94A3B8]'
                               }`}
                               title={`Latest repository update: ${r.latest_repository_update}`}
                             >
@@ -1055,16 +1087,16 @@ export default function ResourceExplorer({
                         </div>
                       </div>
 
-                      <div className="mt-4 border-t border-[#E4E4E7] pt-3 dark:border-[#27272A]">
-                        <div className="flex items-center justify-between gap-2 text-[12px] text-[#52525B] dark:text-[#A1A1AA]">
+                      <div className="mt-4 border-t border-[#E2E8F0] pt-3 dark:border-[#1D2433]">
+                        <div className="flex items-center justify-between gap-2 text-[12px] text-[#475569] dark:text-[#94A3B8]">
                           <span className="truncate font-mono">
-                            {evidence.checkedDate}
+                            Last Verified: {verifiedMonth}
                           </span>
                           <a
                             href={evidence.proofUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#2563EB] dark:hover:text-[#60A5FA]"
+                            className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#0E7490] dark:hover:text-[#22D3EE]"
                           >
                             Source &nearr;
                           </a>

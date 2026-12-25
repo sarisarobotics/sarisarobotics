@@ -540,3 +540,630 @@ export function calculateNav2CostmapParams(input: Nav2CostmapInput): Nav2Costmap
     nav2Yaml
   };
 }
+
+export type CompatGoal = 'nav2_amr' | 'px4_sitl' | 'isaac_perception' | 'base_dev';
+
+export interface CompatMatrixRow {
+  id: string;
+  rosDistro: string;
+  ubuntu: string;
+  gazebo: string;
+  eolLabel: string;
+  status: 'recommended' | 'maintenance' | 'eol';
+  notes: string;
+  baseImage: string;
+  rosCodename: string;
+  gzPkg: string;
+}
+
+export const ROS_COMPAT_MATRIX: CompatMatrixRow[] = [
+  {
+    id: 'lyrical-2604',
+    rosDistro: 'ROS 2 Lyrical Luth',
+    ubuntu: 'Ubuntu 26.04 LTS',
+    gazebo: 'Gazebo Jetty',
+    eolLabel: 'May 2031 (LTS)',
+    status: 'recommended',
+    notes: 'Latest 5-year LTS; default rmw_zenoh_cpp binary packages available in ros-lyrical.',
+    baseImage: 'ros:lyrical-ros-base',
+    rosCodename: 'lyrical',
+    gzPkg: 'ros-lyrical-ros-gz'
+  },
+  {
+    id: 'jazzy-2404',
+    rosDistro: 'ROS 2 Jazzy Jalisco',
+    ubuntu: 'Ubuntu 24.04 Noble',
+    gazebo: 'Gazebo Harmonic',
+    eolLabel: 'May 2029 (LTS)',
+    status: 'recommended',
+    notes: 'Widest Nav2, MoveIt 2, PX4 uXRCE-DDS, and Isaac Lab binary wheel coverage in 2026.',
+    baseImage: 'ros:jazzy-ros-base',
+    rosCodename: 'jazzy',
+    gzPkg: 'ros-jazzy-ros-gz'
+  },
+  {
+    id: 'humble-2204',
+    rosDistro: 'ROS 2 Humble Hawksbill',
+    ubuntu: 'Ubuntu 22.04 Jammy',
+    gazebo: 'Gazebo Fortress',
+    eolLabel: 'May 2027 (LTS)',
+    status: 'maintenance',
+    notes: 'Approaching May 2027 EOL. Lock dependencies and plan Jazzy / Lyrical migration.',
+    baseImage: 'ros:humble-ros-base',
+    rosCodename: 'humble',
+    gzPkg: 'ros-humble-ros-gz'
+  },
+  {
+    id: 'jetpack7-jazzy',
+    rosDistro: 'Jetson Orin · JetPack 7',
+    ubuntu: 'Ubuntu 24.04 (L4T R38+)',
+    gazebo: 'Gazebo Harmonic / Isaac',
+    eolLabel: 'May 2029 (LTS)',
+    status: 'recommended',
+    notes: 'Current Orin NX/AGX production container target pairing CUDA 13 + ROS 2 Jazzy.',
+    baseImage: 'nvcr.io/nvidia/isaac/ros:aarch64-ros2_jazzy_4.0',
+    rosCodename: 'jazzy',
+    gzPkg: 'ros-jazzy-ros-gz'
+  },
+  {
+    id: 'jetpack6-humble',
+    rosDistro: 'Jetson Orin · JetPack 6',
+    ubuntu: 'Ubuntu 22.04 (L4T R36)',
+    gazebo: 'Gazebo Fortress',
+    eolLabel: 'May 2027 (Maintenance)',
+    status: 'maintenance',
+    notes: 'CUDA & TensorRT locked to L4T R36.x kernel ABI; never run blind apt upgrade on host.',
+    baseImage: 'nvcr.io/nvidia/isaac/ros:aarch64-ros2_humble',
+    rosCodename: 'humble',
+    gzPkg: 'ros-humble-ros-gz'
+  },
+  {
+    id: 'kilted-ionic',
+    rosDistro: 'ROS 2 Kilted Kaiju',
+    ubuntu: 'Ubuntu 24.04 Noble',
+    gazebo: 'Gazebo Ionic',
+    eolLabel: 'EOL Nov–Dec 2026',
+    status: 'eol',
+    notes: 'STS distro reached end-of-life late 2026; migrate workspaces to Jazzy or Lyrical.',
+    baseImage: 'ros:kilted-ros-base',
+    rosCodename: 'kilted',
+    gzPkg: 'ros-kilted-ros-gz'
+  },
+  {
+    id: 'noetic-classic',
+    rosDistro: 'ROS 1 Noetic + Gazebo 11',
+    ubuntu: 'Ubuntu 20.04 Focal',
+    gazebo: 'Gazebo Classic 11',
+    eolLabel: 'EOL May 2025 (Dead)',
+    status: 'eol',
+    notes: 'Security & apt support ended May 2025. Isolate strictly inside legacy containers.',
+    baseImage: 'ros:noetic-ros-base',
+    rosCodename: 'noetic',
+    gzPkg: 'ros-noetic-gazebo-ros-pkgs'
+  }
+];
+
+export interface CompatRecipeResult {
+  row: CompatMatrixRow;
+  warnings: string[];
+  aptSetup: string;
+  dockerfile: string;
+}
+
+/**
+ * Generates pinned ROS 2 / Jetson Ubuntu compatibility setup commands and Dockerfile.
+ */
+export function generateCompatDockerfile(targetId: string, goal: CompatGoal): CompatRecipeResult {
+  const row = ROS_COMPAT_MATRIX.find((r) => r.id === targetId) ?? ROS_COMPAT_MATRIX[1];
+  const warnings: string[] = [];
+
+  if (row.status === 'eol') {
+    warnings.push(`${row.rosDistro} is ${row.eolLabel}. Avoid new production deployments on this target.`);
+  } else if (row.id.includes('humble')) {
+    warnings.push('ROS 2 Humble reaches EOL in May 2027. Pin CI images and schedule Ubuntu 24.04/26.04 upgrade.');
+  }
+  if (row.id.includes('jetpack')) {
+    warnings.push('Jetson kernel modules require --runtime=nvidia and matching L4T host driver ABI.');
+  }
+
+  let extraPkgs = ['ros-' + row.rosCodename + '-rmw-zenoh-cpp', 'ros-' + row.rosCodename + '-foxglove-bridge'];
+  if (row.rosCodename === 'noetic') {
+    extraPkgs = ['ros-noetic-navigation', 'ros-noetic-gazebo-ros-pkgs'];
+  } else if (goal === 'nav2_amr') {
+    extraPkgs = [
+      `ros-${row.rosCodename}-navigation2`,
+      `ros-${row.rosCodename}-nav2-bringup`,
+      `ros-${row.rosCodename}-slam-toolbox`,
+      `ros-${row.rosCodename}-robot-localization`,
+      row.gzPkg
+    ];
+  } else if (goal === 'px4_sitl') {
+    extraPkgs = [
+      `ros-${row.rosCodename}-mavros`,
+      `ros-${row.rosCodename}-mavros-extras`,
+      row.gzPkg,
+      `ros-${row.rosCodename}-tf2-tools`
+    ];
+  } else if (goal === 'isaac_perception') {
+    extraPkgs = [
+      `ros-${row.rosCodename}-vision-opencv`,
+      `ros-${row.rosCodename}-image-transport`,
+      `ros-${row.rosCodename}-rmw-cyclonedds-cpp`,
+      'python3-colcon-common-extensions'
+    ];
+  }
+
+  const pkgString = extraPkgs.join(' \\\n    ');
+  const aptSetup = [
+    `# Target: ${row.rosDistro} on ${row.ubuntu} (${row.eolLabel})`,
+    'sudo apt-get update && sudo apt-get install -y \\',
+    `    ${pkgString}`,
+    `echo "source /opt/ros/${row.rosCodename}/setup.bash" >> ~/.bashrc`
+  ].join('\n');
+
+  const dockerfile = [
+    `FROM ${row.baseImage}`,
+    'ENV DEBIAN_FRONTEND=noninteractive',
+    `ENV ROS_DISTRO=${row.rosCodename}`,
+    '',
+    'RUN apt-get update && apt-get install -y --no-install-recommends \\',
+    '    python3-colcon-common-extensions \\',
+    '    python3-rosdep \\',
+    `    ${pkgString} \\`,
+    '    && rm -rf /var/lib/apt/lists/*',
+    '',
+    'WORKDIR /ws',
+    `ENTRYPOINT ["/bin/bash", "-lc", "source /opt/ros/${row.rosCodename}/setup.bash && exec bash"]`
+  ].join('\n');
+
+  return { row, warnings, aptSetup, dockerfile };
+}
+
+export interface UrdfValidationIssue {
+  severity: 'error' | 'warning' | 'info';
+  element: string;
+  message: string;
+  fixHint: string;
+}
+
+export interface UrdfValidationResult {
+  isValid: boolean;
+  linkCount: number;
+  jointCount: number;
+  issues: UrdfValidationIssue[];
+}
+
+/**
+ * Pure client-side URDF/Xacro XML static validator checking inertia, mass, mm-vs-m mesh scales, and joint links.
+ */
+export function validateUrdfXmlClientSide(xmlText: string): UrdfValidationResult {
+  const xml = (xmlText || '').trim();
+  const issues: UrdfValidationIssue[] = [];
+
+  if (!xml) {
+    return {
+      isValid: false,
+      linkCount: 0,
+      jointCount: 0,
+      issues: [
+        {
+          severity: 'error',
+          element: '<robot>',
+          message: 'Empty XML input.',
+          fixHint: 'Paste a compiled URDF or raw Xacro XML snippet.'
+        }
+      ]
+    };
+  }
+
+  if (/<xacro:|xmlns:xacro|\$\{[^}]+\}/.test(xml)) {
+    issues.push({
+      severity: 'warning',
+      element: 'xacro',
+      message: 'Uncompiled Xacro macros or ${...} substitutions detected.',
+      fixHint: 'Run `xacro robot.urdf.xacro > robot.urdf` before launching Gazebo or MuJoCo directly.'
+    });
+  }
+
+  const linkRegex = /<link\b([^>]*)>([\s\S]*?)<\/link>|<link\b([^>]*)\/>/gi;
+  const definedLinks = new Set<string>();
+  const duplicateLinks = new Set<string>();
+  let linkCount = 0;
+
+  let m: RegExpExecArray | null;
+  while ((m = linkRegex.exec(xml)) !== null) {
+    linkCount++;
+    const attrs = m[1] || m[3] || '';
+    const body = m[2] || '';
+    const nameMatch = attrs.match(/name\s*=\s*["']([^"']+)["']/i);
+    const linkName = nameMatch ? nameMatch[1] : `link_${linkCount}`;
+
+    if (definedLinks.has(linkName)) {
+      duplicateLinks.add(linkName);
+    }
+    definedLinks.add(linkName);
+
+    const isVirtualRoot = /base_footprint|world/i.test(linkName) && body.trim() === '';
+    const inertialMatch = body.match(/<inertial\b[\s\S]*?<\/inertial>/i);
+    if (!inertialMatch && !isVirtualRoot) {
+      issues.push({
+        severity: 'error',
+        element: `<link name="${linkName}">`,
+        message: 'Missing <inertial> block — Gazebo/Bullet skips link or MuJoCo fails load.',
+        fixHint: 'Add <inertial><mass value="..."/><inertia ixx="..." .../></inertial> or use the Inertia Tensor tab.'
+      });
+    } else if (inertialMatch) {
+      const inertialBody = inertialMatch[0];
+      const massMatch = inertialBody.match(/<mass\b[^>]*value\s*=\s*["']([^"']+)["']/i);
+      const massVal = massMatch ? Number(massMatch[1]) : NaN;
+      if (!massMatch || !Number.isFinite(massVal) || massVal <= 0) {
+        issues.push({
+          severity: 'error',
+          element: `<link name="${linkName}">`,
+          message: `Invalid or non-positive <mass value="${massMatch?.[1] ?? 'missing'}"> (causes NaN solver blowups).`,
+          fixHint: 'Set positive <mass value="..."> in kilograms (e.g. > 0.01).'
+        });
+      }
+
+      const inertiaTag = inertialBody.match(/<inertia\b([^>]*)/i)?.[1] ?? '';
+      const ixx = Number(inertiaTag.match(/ixx\s*=\s*["']([^"']+)["']/i)?.[1] ?? NaN);
+      const iyy = Number(inertiaTag.match(/iyy\s*=\s*["']([^"']+)["']/i)?.[1] ?? NaN);
+      const izz = Number(inertiaTag.match(/izz\s*=\s*["']([^"']+)["']/i)?.[1] ?? NaN);
+      if ([ixx, iyy, izz].some((v) => !Number.isFinite(v) || v <= 0)) {
+        issues.push({
+          severity: 'error',
+          element: `<link name="${linkName}">`,
+          message: 'Principal inertia diagonal terms (ixx, iyy, izz) must all be strictly > 0.',
+          fixHint: 'Compute analytic box/cylinder diagonal tensors rather than zeroing small links.'
+        });
+      }
+    }
+
+    const meshMatches = body.matchAll(/<mesh\b([^>]*)/gi);
+    for (const mesh of meshMatches) {
+      const mattrs = mesh[1] || '';
+      const fileAttr = mattrs.match(/filename\s*=\s*["']([^"']+)["']/i)?.[1] ?? '';
+      const scaleAttr = mattrs.match(/scale\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (!scaleAttr && /\.stl$/i.test(fileAttr)) {
+        issues.push({
+          severity: 'warning',
+          element: `<link name="${linkName}">`,
+          message: `STL mesh "${fileAttr.split('/').pop()}" omits explicit scale="" (mm-vs-m trap).`,
+          fixHint: 'SolidWorks/Fusion STL exports are often in millimeters (1000x oversize). Add scale="0.001 0.001 0.001" if exported in mm, or "1 1 1" if exported in meters.'
+        });
+      } else if (scaleAttr) {
+        const nums = scaleAttr.trim().split(/\s+/).map(Number);
+        if (nums.some((n) => Number.isFinite(n) && n > 10)) {
+          issues.push({
+            severity: 'warning',
+            element: `<link name="${linkName}">`,
+            message: `Unusually large mesh scale="${scaleAttr}". Verify SI meter units.`,
+            fixHint: 'ROS 2 REP-103 expects all URDF visual & collision dimensions in meters.'
+          });
+        }
+      }
+    }
+  }
+
+  for (const dup of duplicateLinks) {
+    issues.push({
+      severity: 'error',
+      element: `<link name="${dup}">`,
+      message: 'Duplicate <link> name found in URDF.',
+      fixHint: 'Ensure every URDF link name is globally unique.'
+    });
+  }
+
+  const jointRegex = /<joint\b([^>]*)>([\s\S]*?)<\/joint>/gi;
+  let jointCount = 0;
+  let jm: RegExpExecArray | null;
+  while ((jm = jointRegex.exec(xml)) !== null) {
+    jointCount++;
+    const jattrs = jm[1] || '';
+    const jbody = jm[2] || '';
+    const jname = jattrs.match(/name\s*=\s*["']([^"']+)["']/i)?.[1] ?? `joint_${jointCount}`;
+    const parent = jbody.match(/<parent\b[^>]*link\s*=\s*["']([^"']+)["']/i)?.[1];
+    const child = jbody.match(/<child\b[^>]*link\s*=\s*["']([^"']+)["']/i)?.[1];
+
+    if (!parent || !child) {
+      issues.push({
+        severity: 'error',
+        element: `<joint name="${jname}">`,
+        message: 'Joint is missing <parent link="..."/> or <child link="..."/>.',
+        fixHint: 'Every non-root joint must connect a valid parent link and child link.'
+      });
+    } else {
+      if (parent === child) {
+        issues.push({
+          severity: 'error',
+          element: `<joint name="${jname}">`,
+          message: `Self-referential joint linking "${parent}" to itself.`,
+          fixHint: 'Fix <child link="..."/> to point to a distinct downstream link.'
+        });
+      }
+      if (!definedLinks.has(parent) && parent !== 'world') {
+        issues.push({
+          severity: 'error',
+          element: `<joint name="${jname}">`,
+          message: `Broken chain: parent link "${parent}" is not defined in this file.`,
+          fixHint: `Add <link name="${parent}"> or fix typo.`
+        });
+      }
+      if (!definedLinks.has(child)) {
+        issues.push({
+          severity: 'error',
+          element: `<joint name="${jname}">`,
+          message: `Broken chain: child link "${child}" is not defined in this file.`,
+          fixHint: `Add <link name="${child}"> or fix typo.`
+        });
+      }
+    }
+  }
+
+  if (linkCount === 0) {
+    issues.push({
+      severity: 'error',
+      element: '<robot>',
+      message: 'No <link> elements parsed in XML.',
+      fixHint: 'Check closing tags and valid URDF <robot name="..."> wrapper.'
+    });
+  }
+
+  const errorCount = issues.filter((i) => i.severity === 'error').length;
+  return {
+    isValid: errorCount === 0,
+    linkCount,
+    jointCount,
+    issues
+  };
+}
+
+export type DdsRmwType = 'cyclonedds' | 'fastdds' | 'zenoh';
+export type DdsScenario = 'wifi_fleet' | 'high_rate_lidar' | 'single_host_shm';
+
+export interface DdsConfigResult {
+  filename: string;
+  transportSummary: string;
+  whyItBreaksWarning: string;
+  launchEnvSnippet: string;
+  configText: string;
+}
+
+/**
+ * Generates CycloneDDS XML, FastDDS XML, or rmw_zenoh_cpp JSON5 QoS configs preventing Wi-Fi/sensor drops.
+ */
+export function generateDdsQosConfig(rmw: DdsRmwType, scenario: DdsScenario): DdsConfigResult {
+  const whyItBreaksWarning =
+    scenario === 'wifi_fleet'
+      ? 'RELIABLE + KEEP_LAST(10) over UDP multicast triggers ACK retransmit storms over lossy Wi-Fi; SPDP discovery consumes airtime as robot counts scale. Use Zenoh router or unicast CycloneDDS peers, and set sensor subscriptions to BEST_EFFORT + KEEP_LAST(1).'
+      : scenario === 'high_rate_lidar'
+        ? 'Multi-megabyte PointCloud2 messages saturate default 212KB Linux rmem_max buffers and stall FastDDS/CycloneDDS fragment assembly. Expand kernel socket buffers + switch LiDAR consumers to SensorDataQoS (BEST_EFFORT).'
+        : 'Default UDP loopback serialization wastes CPU on 1080p images and point clouds inside one Orin/IPC host. Enable shared-memory / iceoryx zero-copy transport for intra-host nodes.';
+
+  if (rmw === 'zenoh') {
+    const modeNote =
+      scenario === 'wifi_fleet'
+        ? 'TCP/QUIC routed Zenoh eliminates Wi-Fi UDP multicast SPDP storms across multi-robot fleets.'
+        : 'Lightweight binary session routing with deterministic topic scoping.';
+    const configText = JSON.stringify(
+      {
+        mode: scenario === 'wifi_fleet' ? 'client' : 'peer',
+        connect: {
+          endpoints: scenario === 'wifi_fleet' ? ['tcp/192.168.10.1:7447'] : []
+        },
+        scouting: {
+          multicast: {
+            enabled: scenario !== 'wifi_fleet'
+          }
+        },
+        transport: {
+          shared_memory: {
+            enabled: scenario === 'single_host_shm'
+          }
+        }
+      },
+      null,
+      2
+    );
+    return {
+      filename: 'zenoh_session_config.json5',
+      transportSummary: modeNote,
+      whyItBreaksWarning,
+      launchEnvSnippet: 'export RMW_IMPLEMENTATION=rmw_zenoh_cpp\nexport ZENOH_SESSION_CONFIG_URI=$PWD/zenoh_session_config.json5\n# On fleet server or robot router:\nros2 run rmw_zenoh_cpp rmw_zenohd',
+      configText
+    };
+  }
+
+  if (rmw === 'fastdds') {
+    const useShmOnly = scenario === 'single_host_shm';
+    const configText = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">',
+      '  <transport_descriptors>',
+      ...(useShmOnly
+        ? [
+            '    <transport_descriptor>',
+            '      <transport_id>shm_transport</transport_id>',
+            '      <type>SHM</type>',
+            '      <segment_size>33554432</segment_size>',
+            '    </transport_descriptor>'
+          ]
+        : [
+            '    <transport_descriptor>',
+            '      <transport_id>udp_unicast</transport_id>',
+            '      <type>UDPv4</type>',
+            '      <sendBufferSize>8388608</sendBufferSize>',
+            '      <receiveBufferSize>8388608</receiveBufferSize>',
+            '    </transport_descriptor>'
+          ]),
+      '  </transport_descriptors>',
+      '  <participant profile_name="sarisa_fastdds" is_default_profile="true">',
+      '    <rtps>',
+      '      <useBuiltinTransports>false</useBuiltinTransports>',
+      '      <userTransports>',
+      `        <transport_id>${useShmOnly ? 'shm_transport' : 'udp_unicast'}</transport_id>`,
+      '      </userTransports>',
+      ...(scenario === 'wifi_fleet'
+        ? [
+            '      <builtin>',
+            '        <metatrafficUnicastLocatorList><locator><udpv4><address>127.0.0.1</address></udpv4></locator></metatrafficUnicastLocatorList>',
+            '        <initialPeersList><locator><udpv4><address>192.168.10.20</address><port>7400</port></udpv4></locator></initialPeersList>',
+            '      </builtin>'
+          ]
+        : []),
+      '    </rtps>',
+      '  </participant>',
+      '</profiles>'
+    ].join('\n');
+
+    return {
+      filename: 'fastdds_profile.xml',
+      transportSummary: useShmOnly
+        ? 'FastDDS 32MB SHM transport bypassing loopback UDP copy'
+        : 'FastDDS 8MB socket buffers + explicit unicast discovery options',
+      whyItBreaksWarning,
+      launchEnvSnippet:
+        'export RMW_IMPLEMENTATION=rmw_fastrtps_cpp\nexport FASTRTPS_DEFAULT_PROFILES_FILE=$PWD/fastdds_profile.xml\n# Ensure Linux kernel buffers:\nsudo sysctl -w net.core.rmem_max=2147483647 net.core.rmem_default=8388608',
+      configText
+    };
+  }
+
+  const peersBlock =
+    scenario === 'wifi_fleet'
+      ? [
+          '    <Discovery>',
+          '      <ParticipantIndex>auto</ParticipantIndex>',
+          '      <Peers>',
+          '        <Peer Address="127.0.0.1"/>',
+          '        <Peer Address="192.168.10.20"/>',
+          '      </Peers>',
+          '    </Discovery>'
+        ]
+      : ['    <Discovery><ParticipantIndex>auto</ParticipantIndex></Discovery>'];
+
+  const configText = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<CycloneDDS xmlns="https://cdds.io/config">',
+    '  <Domain id="any">',
+    '    <General>',
+    `      <AllowMulticast>${scenario === 'wifi_fleet' ? 'false' : 'spdp'}</AllowMulticast>`,
+    '      <MaxMessageSize>65500B</MaxMessageSize>',
+    '    </General>',
+    '    <Internal>',
+    '      <SocketReceiveBufferSize min="10MB"/>',
+    '      <Watermarks><WhcHigh>8MB</WhcHigh></Watermarks>',
+    '    </Internal>',
+    ...peersBlock,
+    '  </Domain>',
+    '</CycloneDDS>'
+  ].join('\n');
+
+  return {
+    filename: 'cyclonedds.xml',
+    transportSummary:
+      scenario === 'wifi_fleet'
+        ? 'CycloneDDS unicast peers (AllowMulticast=false) preventing Wi-Fi beacon flood'
+        : 'CycloneDDS 10MB kernel socket ring for LiDAR/RGB-D bursts',
+    whyItBreaksWarning,
+    launchEnvSnippet:
+      'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\nexport CYCLONEDDS_URI=file://$PWD/cyclonedds.xml\nsudo sysctl -w net.core.rmem_max=26214400',
+    configText
+  };
+}
+
+export interface DriveSizingInput {
+  robotMassKg: number;
+  drivenWheels: number;
+  wheelRadiusM: number;
+  maxGradeDeg: number;
+  targetSpeedMs: number;
+  accelMs2: number;
+  rollingMu: number;
+  staticFrictionMu: number;
+  gearRatio: number;
+  drivetrainEfficiency: number;
+  packVoltageV: number;
+  packWh: number;
+}
+
+export interface DriveSizingResult {
+  gradeForceN: number;
+  rollingForceN: number;
+  accelForceN: number;
+  totalForceN: number;
+  tractionCeilingN: number;
+  isTractionLimited: boolean;
+  wheelTorqueNm: number;
+  motorTorqueNm: number;
+  wheelRpm: number;
+  motorRpm: number;
+  mechPowerW: number;
+  elecPowerW: number;
+  peakCurrentA: number;
+  continuousRuntimeMin: number;
+  equationsSummary: string;
+}
+
+/**
+ * First-principles mobile/joint drive motor, gearbox torque & battery sizing calculator.
+ */
+export function computeDriveSizing(input: DriveSizingInput): DriveSizingResult {
+  const g = 9.80665;
+  const mass = Math.max(0.5, input.robotMassKg || 25);
+  const wheels = Math.max(1, Math.round(input.drivenWheels || 2));
+  const radius = Math.max(0.02, input.wheelRadiusM || 0.1);
+  const thetaRad = (Math.max(0, Math.min(60, input.maxGradeDeg || 0)) * Math.PI) / 180;
+  const v = Math.max(0.05, input.targetSpeedMs || 1.2);
+  const a = Math.max(0, input.accelMs2 || 0.8);
+  const muR = Math.max(0.002, input.rollingMu || 0.02);
+  const muS = Math.max(0.05, input.staticFrictionMu || 0.65);
+  const ratio = Math.max(1, input.gearRatio || 15);
+  const eta = Math.max(0.25, Math.min(0.99, input.drivetrainEfficiency || 0.82));
+  const volts = Math.max(6, input.packVoltageV || 24);
+  const packWh = Math.max(10, input.packWh || 480);
+
+  const gradeForceN = mass * g * Math.sin(thetaRad);
+  const rollingForceN = muR * mass * g * Math.cos(thetaRad);
+  const accelForceN = mass * a;
+  const totalForceN = gradeForceN + rollingForceN + accelForceN;
+  const tractionCeilingN = muS * mass * g * Math.cos(thetaRad);
+  const isTractionLimited = totalForceN > tractionCeilingN;
+
+  const totalAxleTorqueNm = totalForceN * radius;
+  const wheelTorqueNm = totalAxleTorqueNm / wheels;
+  const motorTorqueNm = wheelTorqueNm / (ratio * eta);
+  const wheelRpm = (v / (2 * Math.PI * radius)) * 60;
+  const motorRpm = wheelRpm * ratio;
+
+  const mechPowerW = totalForceN * v;
+  const avionicsDrawW = 25;
+  const elecPowerW = mechPowerW / eta + avionicsDrawW;
+  const peakCurrentA = elecPowerW / volts;
+  const usableWh = packWh * 0.85;
+  const continuousRuntimeMin = (usableWh / elecPowerW) * 60;
+
+  const equationsSummary = [
+    `F_total = m*g*(sin(theta) + mu_r*cos(theta)) + m*a = ${gradeForceN.toFixed(1)} + ${rollingForceN.toFixed(1)} + ${accelForceN.toFixed(1)} = ${totalForceN.toFixed(1)} N`,
+    `T_wheel = (F_total * r) / N = ${wheelTorqueNm.toFixed(2)} N·m  |  T_motor = T_wheel / (G * eta) = ${motorTorqueNm.toFixed(3)} N·m`,
+    `RPM_motor = (v / (2*pi*r)) * 60 * G = ${motorRpm.toFixed(0)} RPM  |  P_elec = P_mech/eta + 25W = ${elecPowerW.toFixed(0)} W`,
+    `Runtime (85% DoD) = (0.85 * ${packWh.toFixed(0)} Wh / ${elecPowerW.toFixed(0)} W) * 60 = ${continuousRuntimeMin.toFixed(1)} min`
+  ].join('\n');
+
+  return {
+    gradeForceN,
+    rollingForceN,
+    accelForceN,
+    totalForceN,
+    tractionCeilingN,
+    isTractionLimited,
+    wheelTorqueNm,
+    motorTorqueNm,
+    wheelRpm,
+    motorRpm,
+    mechPowerW,
+    elecPowerW,
+    peakCurrentA,
+    continuousRuntimeMin,
+    equationsSummary
+  };
+}

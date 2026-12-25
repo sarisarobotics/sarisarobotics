@@ -45,23 +45,23 @@ const domainsIndexJsonLd = {
   canonicalPath="/domains/"
   jsonLd={domainsIndexJsonLd}
 >
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#090B10]">
     <div class="sr-container">
       <div class="max-w-3xl">
-        <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#06B6D4]">
           5 + 1 Encyclopedia Architecture
         </p>
-        <h1 class="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[52px]">
+        <h1 class="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[52px]">
           Five physical domains. One verified core stack.
         </h1>
-        <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Non-ROS flight stacks, subsea acoustics, orbital flight software, and dynamic humanoid control sit equally beside ground AMRs. Every domain follows the exact same six-plate engineering structure.
+        <p class="mt-4 text-[17px] leading-[1.52] text-[#475569] dark:text-[#94A3B8]">
+          Staged with high-precision honesty: Ground and Humanoids offer Flagship Deep blueprints &amp; production failure guides; Air, Water, and Space provide curated Reference Blueprints backed by shared cross-cutting core libraries.
         </p>
       </div>
 
       <!-- 3-Tier Information Architecture SVG Map -->
-      <figure class="mt-10 rounded-[18px] border border-black/[0.06] bg-[#F5F5F7] p-4 dark:border-white/[0.1] dark:bg-[#1D1D1F] sm:p-6">
-        <figcaption class="mb-3 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+      <figure class="mt-10 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-6">
+        <figcaption class="mb-3 text-[13px] font-medium text-[#0F172A] dark:text-[#F3F5F8]">
           Every domain link opens a standardized 6-plate engineering hub backed by shared cross-cutting libraries
         </figcaption>
         <svg
@@ -75,7 +75,7 @@ const domainsIndexJsonLd = {
             Main Window ( / )
           </text>
           <text x="360" y="49" text-anchor="middle" fill="var(--text-secondary)" font-size="12">
-            Mission · 5-Era Lifecycle · Domain Gateway
+            Hero · 4-Era Lifecycle · Domain Atlas
           </text>
 
           <line x1="360" y1="60" x2="360" y2="82" stroke="var(--accent)" stroke-width="1.5" />
@@ -121,7 +121,7 @@ const domainsIndexJsonLd = {
             { cx: 184, x: 130, l1: '2. Canonical', l2: 'Books' },
             { cx: 302, x: 248, l1: '3. Verified', l2: 'GitHub Stacks' },
             { cx: 418, x: 364, l1: '4. University', l2: 'Courses' },
-            { cx: 536, x: 482, l1: '5. Real-World', l2: 'Deployments' },
+            { cx: 536, x: 482, l1: '5. Architecture &', l2: 'Deployments' },
             { cx: 654, x: 600, l1: '6. Industry', l2: 'Updates' }
           ].map((plate) => (
             <g>
@@ -136,66 +136,83 @@ const domainsIndexJsonLd = {
 
       <!-- 5 Equal Physical Domain Cards -->
       <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {domainSummaries.map(({ domain, nativeCount, totalLinkedCount, booksCount, coursesCount, deploymentsCount }) => {
+        {domainSummaries.map(({ domain, nativeCount, totalLinkedCount, booksCount, deploymentsCount }) => {
           const accent = getDomainAccent(domain.slug);
+          const isFlagship = domain.depthTier === 'flagship_deep';
           return (
             <a href={`/domains/${domain.slug}/`} class={`sr-card flex flex-col justify-between p-6 ${accent.leftBorderClass} ${accent.subtleBgClass}`}>
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class={`rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 py-1 text-[12px] font-mono font-medium dark:border-[#27272A] dark:bg-[#18181B] ${accent.badgeTextClass}`}>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class={`rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[12px] font-mono font-medium dark:border-[#1D2433] dark:bg-[#171D2A] ${accent.badgeTextClass}`}>
                     {domain.code}
                   </span>
-                  <span class="font-mono text-[12px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
-                    {nativeCount} native · {totalLinkedCount} linked
+                  <span
+                    class:list={[
+                      'rounded-[5px] px-2.5 py-1 font-mono text-[12px] font-semibold',
+                      isFlagship
+                        ? 'bg-[#10B981] text-[#022C22]'
+                        : 'border border-[#D97706]/50 bg-[#F59E0B]/10 text-[#92400E] dark:border-[#F59E0B]/50 dark:text-[#FCD34D]'
+                    ]}
+                  >
+                    {isFlagship ? 'Flagship Deep' : 'Reference Blueprint'}
                   </span>
                 </div>
 
                 <div class="mt-4 flex items-center justify-between gap-3">
-                  <h2 class="text-[22px] font-semibold tracking-[-0.02em] text-[#09090B] dark:text-[#FAFAFA]">
-                    {domain.name}
-                  </h2>
+                  <div>
+                    <h2 class="text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8]">
+                      {domain.name}
+                    </h2>
+                    <p class="mt-0.5 font-mono text-[12px] text-[#0369A1] dark:text-[#22D3EE]">
+                      {domain.flagshipMiddleware}
+                    </p>
+                  </div>
                   <DomainSchematic slug={domain.slug} size="sm" />
                 </div>
-                <p class="mt-2 text-[15px] leading-[1.48] text-[#52525B] dark:text-[#A1A1AA]">
+                <p class="mt-2.5 text-[15px] leading-[1.48] text-[#475569] dark:text-[#94A3B8]">
                   {domain.tagline}
                 </p>
 
-                <p class="mt-4 rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] p-3 text-[13px] leading-[1.45] text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                <p class="mt-3 text-[12px] font-mono text-[#475569] dark:text-[#94A3B8]">
+                  <strong class="font-semibold text-[#0F172A] dark:text-[#F3F5F8]">Prod example:</strong> {domain.productionExample}
+                </p>
+
+                <p class="mt-3 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[13px] leading-[1.45] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]">
                   <strong class="font-semibold">Failure focus:</strong> {domain.failureModes[0].title}
                 </p>
               </div>
 
-              <div class="mt-5 flex items-center justify-between border-t border-[#E4E4E7] pt-4 text-[13px] text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
-                <span>{booksCount} books · {coursesCount} courses · {deploymentsCount} deployments</span>
-                <span class="font-medium text-[#2563EB] dark:text-[#60A5FA]">Open hub &rarr;</span>
+              <div class="mt-5 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[13px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
+                <span class="font-mono text-[12px]">{nativeCount} native &middot; {totalLinkedCount} linked &middot; {booksCount} books &middot; {deploymentsCount} proofs</span>
+                <span class="font-medium text-[#0369A1] dark:text-[#22D3EE]">Open plate &rarr;</span>
               </div>
             </a>
           );
         })}
 
         <!-- Cross-Cutting Hub Card cleanly balancing the 3x2 grid -->
-        <a href="/explore/" class="sr-card flex flex-col justify-between p-6 border-[#0066CC]/20 dark:border-[#2997FF]/30">
+        <a href="/explore/" class="sr-card flex flex-col justify-between p-6 border-[#0284C7]/25 dark:border-[#06B6D4]/30">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-[#0066CC]/10 px-2.5 py-1 text-[12px] font-mono font-medium text-[#0055AD] dark:bg-[#2997FF]/20 dark:text-[#7CC4FF]">
+              <span class="rounded-[5px] bg-[#0284C7]/10 px-2.5 py-1 text-[12px] font-mono font-medium text-[#0369A1] dark:bg-[#06B6D4]/15 dark:text-[#22D3EE]">
                 + 1 SHARED LAYER
               </span>
-              <span class="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+              <span class="font-mono text-[12px] font-medium text-[#0369A1] dark:text-[#22D3EE]">
                 All {allResources.length} cards
               </span>
             </div>
 
-            <h2 class="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <h2 class="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8]">
               Cross-Cutting Core Stack
             </h2>
-            <p class="mt-2 text-[15px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p class="mt-2 text-[15px] leading-[1.48] text-[#475569] dark:text-[#94A3B8]">
               Maintained once and linked everywhere: ROS 2 middleware, Pinocchio dynamics, GTSAM SLAM, MuJoCo, PlotJuggler MCAP debugging, and VLA policies.
             </p>
           </div>
 
-          <div class="mt-5 flex items-center justify-between border-t border-black/[0.06] pt-4 text-[13px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1A6]">
+          <div class="mt-5 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[13px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
             <span>Includes Workbench &amp; Compare</span>
-            <span class="font-medium text-[#0066CC] dark:text-[#2997FF]">Explore index &rarr;</span>
+            <span class="font-medium text-[#0369A1] dark:text-[#22D3EE]">Explore index &rarr;</span>
           </div>
         </a>
       </div>
@@ -207,13 +224,13 @@ const domainsIndexJsonLd = {
     <div class="sr-container">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#94A3B8]">
             Shared Foundation Layer
           </p>
-          <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+          <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[36px]">
             Cross-Cutting Core Libraries
           </h2>
-          <p class="mt-2 text-[16px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="mt-2 text-[16px] leading-[1.5] text-[#475569] dark:text-[#94A3B8]">
             Universal dynamics, estimation, simulation, and MCAP debugging packages shared across Ground, Air, Water, Space, and Humanoids.
           </p>
         </div>

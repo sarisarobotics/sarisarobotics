@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Download, GitCompare, Plus, X } from 'lucide-react';
+import { HARDWARE_SPEC_MATRIX } from '../../content/hardware-specs';
 import { formatRosSupportSummary, formatUpstreamPushAge, getVerificationEvidence } from '../../lib/verification';
 import {
   DIFFICULTY_LABELS,
@@ -25,7 +26,13 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const [highlightDiffs, setHighlightDiffs] = useState(true);
   const [onlyDiffs, setOnlyDiffs] = useState(false);
+  const [hwCategory, setHwCategory] = useState<'all' | 'IMU' | 'LiDAR & Depth' | 'Compute & Flight Controller'>('all');
   const [ready, setReady] = useState(false);
+
+  const filteredHardware = useMemo(() => {
+    if (hwCategory === 'all') return HARDWARE_SPEC_MATRIX;
+    return HARDWARE_SPEC_MATRIX.filter((h) => h.category === hwCategory);
+  }, [hwCategory]);
 
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
@@ -418,6 +425,82 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
           </div>
         </div>
       )}
+
+      {/* Hardware, Sensor & Compute Comparison Matrix */}
+      <section id="hardware-matrix" className="mt-12 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-7">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+              Hardware &amp; Sensor Spec Matrix
+            </p>
+            <h2 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[28px]">
+              IMU, LiDAR, Depth Camera &amp; Compute Comparison
+            </h2>
+            <p className="mt-1 text-[14px] text-[#475569] dark:text-[#94A3B8]">
+              Side-by-side datasheet figures: gyro bias instability, interface bus speed, environmental/shock envelope, ROS 2 driver status, and price tier.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter hardware category">
+            {(['all', 'IMU', 'LiDAR & Depth', 'Compute & Flight Controller'] as const).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setHwCategory(cat)}
+                aria-pressed={hwCategory === cat}
+                className={`min-h-[38px] rounded-[8px] px-3.5 font-mono text-[12px] font-semibold transition-colors ${
+                  hwCategory === cat
+                    ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                }`}
+              >
+                {cat === 'all' ? `All (${HARDWARE_SPEC_MATRIX.length})` : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-[#E2E8F0] font-mono text-[12px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
+                <th className="sticky left-0 z-10 bg-[#FFFFFF] py-2.5 pr-4 font-medium dark:bg-[#11151E]">Component</th>
+                <th className="py-2.5 pr-4 font-medium">Category</th>
+                <th className="py-2.5 pr-4 font-medium">Interface Bus</th>
+                <th className="py-2.5 pr-4 font-medium">Key Performance Spec</th>
+                <th className="py-2.5 pr-4 font-medium">Shock / Env</th>
+                <th className="py-2.5 pr-4 font-medium">ROS 2 Driver</th>
+                <th className="py-2.5 font-medium">Price Tier</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1D2433]">
+              {filteredHardware.map((item) => (
+                <tr key={item.id} className="align-top text-[#0F172A] dark:text-[#F3F5F8]">
+                  <td className="sticky left-0 z-10 bg-[#FFFFFF] py-3.5 pr-4 dark:bg-[#11151E]">
+                    <div className="font-semibold">{item.name}</div>
+                    <div className="text-[12px] text-[#475569] dark:text-[#94A3B8]">{item.vendor} · {item.bestFor}</div>
+                  </td>
+                  <td className="py-3.5 pr-4 font-mono text-[12px] text-[#0369A1] dark:text-[#22D3EE]">{item.category}</td>
+                  <td className="py-3.5 pr-4 font-mono text-[12px]">{item.interfaceBus}</td>
+                  <td className="py-3.5 pr-4">{item.keyMetric}</td>
+                  <td className="py-3.5 pr-4 text-[#475569] dark:text-[#94A3B8]">{item.shockOrEnv}</td>
+                  <td className="py-3.5 pr-4">
+                    <span
+                      className={`inline-block rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-medium ${
+                        item.rosDriverStatus === 'Official ROS 2'
+                          ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#10B981]'
+                          : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                      }`}
+                    >
+                      {item.rosDriverStatus}
+                    </span>
+                  </td>
+                  <td className="py-3.5 font-mono text-[12px] font-semibold">{item.priceTier}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

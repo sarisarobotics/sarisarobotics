@@ -9,6 +9,10 @@ const workbenchJsonLd = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Any (Browser-Local)',
   featureList: [
+    '2026 ROS 2 / Ubuntu / Gazebo / Jetson Compatibility Matrix & Dockerfile Generator',
+    'Client-Side URDF / Xacro Sanity Validator & Inertia Helper',
+    'DDS / rmw_zenoh_cpp QoS Config Generator',
+    'Drive Motor, Gearbox Torque & Battery Sizing Calculator',
     'ROS REP-103 Quaternion to Euler Converter',
     'URDF Inertia Tensor Calculator',
     'Differential-Drive Kinematics Sizer',
@@ -23,19 +27,27 @@ const workbenchJsonLd = {
 ---
 
 <BaseLayout
-  title="Robotics Engineering Workbench — Pose, URDF, Kinematics, UAV & Sensor Tools"
-  description="Browser-local engineering calculators for robotics engineers: ROS REP-103 quaternion to Euler converter, URDF inertia tensor generator, differential-drive kinematics, UAV thrust & flight endurance estimator, sensor bandwidth sizing, Hub YAML builder, and 3D TF inspector."
+  title="Robotics Engineering Workbench — ROS 2 Matrix, URDF Validator, DDS QoS & Kinematics"
+  description="13 browser-local robotics engineering calculators and generators: ROS 2 Lyrical/Jazzy/JetPack Dockerfile builder, URDF XML validator, DDS/Zenoh QoS generator, motor & battery sizing, quaternion/TF2, and 3D viewer. Zero server uploads."
   canonicalPath="/workbench/"
   jsonLd={workbenchJsonLd}
 >
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#090B10]">
     <div class="sr-container">
       <div class="max-w-3xl">
-        <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="rounded-[5px] bg-[#10B981] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#022C22]">
+            100% Browser-Local · No Login · Zero Upload
+          </span>
+          <span class="font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">
+            13 Deterministic Instruments
+          </span>
+        </div>
+        <h1 class="mt-3 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[52px]">
           Robotics Engineering Workbench
         </h1>
-        <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Browser-local calculators for transforms, URDF inertia, wheel limits, UAV thrust margin, sensor budgets, and interactive TF frames. Zero uploads or server tracking.
+        <p class="mt-4 text-[17px] leading-[1.52] text-[#475569] dark:text-[#94A3B8]">
+          Compatibility Dockerfiles, URDF sanity checks, DDS/Zenoh QoS profiles, motor &amp; battery sizing, coordinate frames, and UAV endurance math running strictly inside your browser.
         </p>
       </div>
 

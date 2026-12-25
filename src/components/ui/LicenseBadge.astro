@@ -13,11 +13,11 @@ const { status, spdx, licenseScope = 'single', compact = false } = Astro.props;
 
 const styleMap: Record<LicenseVerificationStatus, { classes: string; isOsi?: boolean }> = {
   verified_osi: {
-    classes: 'bg-[#22C55E] text-[#052E16] font-semibold group-hover:shadow-[0_0_12px_rgba(34,197,94,0.35)]',
+    classes: 'bg-[#10B981] text-[#022C22] font-semibold group-hover:shadow-[0_0_12px_rgba(16,185,129,0.35)]',
     isOsi: true
   },
   verified_open_content: {
-    classes: 'border border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-[#18181B] dark:text-[#93C5FD]'
+    classes: 'border border-[#0891B2] bg-[#ECFEFF] text-[#155E75] dark:border-[#06B6D4] dark:bg-[#11151E] dark:text-[#67E8F9]'
   },
   verified_non_commercial_or_custom: {
     classes: 'border border-[#D97706] bg-transparent text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]'

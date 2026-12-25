@@ -5,7 +5,7 @@ import ResourceCard from '../../components/ui/ResourceCard.astro';
 import { getPublishedResources } from '../../services/catalog';
 import { PHYSICAL_DOMAINS, type PhysicalDomainSpec } from '../../content/domains';
 import { getDomainAccent } from '../../lib/domain-theme';
-import { formatUpstreamPushAge } from '../../lib/verification';
+import { formatUpstreamPushAge, getRosEolWarning, getVerificationLevelBadge } from '../../lib/verification';
 import type { RoboticsResource } from '../../types/robotics';
 
 export function getStaticPaths() {
@@ -21,6 +21,7 @@ interface Props {
 
 const { domain } = Astro.props;
 const accent = getDomainAccent(domain.slug);
+const isFlagship = domain.depthTier === 'flagship_deep';
 const allResources = await getPublishedResources();
 const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
 
@@ -33,6 +34,9 @@ const crossCuttingResources = domain.crossCuttingResourceSlugs
   .filter((r): r is RoboticsResource => Boolean(r));
 
 const allHealthRows = [...nativeResources, ...crossCuttingResources];
+const simulatorOptions = Array.from(
+  new Set(nativeResources.flatMap((r) => r.simulators))
+).slice(0, 6);
 
 function formatDate(iso: string | null): string {
   if (!iso) return 'Unknown';
@@ -105,9 +109,29 @@ const domainJsonLd = [
       <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-3xl">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class={`rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 py-1 text-[12px] font-mono font-semibold dark:border-[#27272A] dark:bg-[#18181B] ${accent.badgeTextClass}`}>
+            <span class={`rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[12px] font-mono font-semibold dark:border-[#1D2433] dark:bg-[#11151E] ${accent.badgeTextClass}`}>
               {domain.code}
             </span>
+            <span
+              class:list={[
+                'rounded-[5px] px-2.5 py-1 font-mono text-[12px] font-semibold',
+                isFlagship
+                  ? 'bg-[#10B981] text-[#022C22]'
+                  : 'border border-[#D97706]/50 bg-[#F59E0B]/10 text-[#92400E] dark:border-[#F59E0B]/50 dark:text-[#FCD34D]'
+              ]}
+            >
+              {isFlagship ? 'Flagship Deep · Complete Reference' : 'Reference Blueprint'}
+            </span>
+            {!isFlagship && (
+              <a
+                href="https://github.com/sarisarobotics/sarisarobotics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[12px] font-medium text-[#0369A1] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#11151E] dark:text-[#22D3EE] dark:hover:border-[#06B6D4]"
+              >
+                Verify / Contribute via GitHub PR &nearr;
+              </a>
+            )}
             <span class="text-[13px] font-mono font-medium text-[#52525B] dark:text-[#A1A1AA]">
               {nativeResources.length} domain-native · {crossCuttingResources.length} shared core
             </span>
@@ -115,11 +139,16 @@ const domainJsonLd = [
 
           <div class="mt-3 flex items-center gap-4">
             <DomainSchematic slug={domain.slug} size="md" />
-            <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[52px]">
-              {domain.name}
-            </h1>
+            <div>
+              <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[52px]">
+                {domain.name}
+              </h1>
+              <p class="mt-1 font-mono text-[13px] font-medium text-[#0369A1] dark:text-[#22D3EE]">
+                {domain.flagshipMiddleware} &middot; Prod: {domain.productionExample}
+              </p>
+            </div>
           </div>
-          <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="mt-4 text-[17px] leading-[1.52] text-[#475569] dark:text-[#94A3B8]">
             {domain.deck}
           </p>
         </div>
@@ -165,40 +194,72 @@ const domainJsonLd = [
         </div>
       </div>
 
-      <!-- Domain Envelope Strip -->
-      <div class="mt-8 grid grid-cols-1 gap-4 rounded-[18px] bg-[#F5F5F7] p-5 dark:bg-[#1D1D1F] sm:grid-cols-3">
+      <!-- Domain Envelope & Hardware Specs Strip -->
+      <div class="mt-8 grid grid-cols-1 gap-4 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:grid-cols-3">
         <div>
-          <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
             Coordinate Frame Standard
           </p>
-          <p class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <p class="mt-1 font-mono text-[13px] text-[#0F172A] dark:text-[#F3F5F8]">
             {domain.frameConvention}
           </p>
         </div>
         <div>
-          <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
             Typical Control Loop Rates
           </p>
-          <p class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <p class="mt-1 font-mono text-[13px] text-[#0F172A] dark:text-[#F3F5F8]">
             {domain.controlRates}
           </p>
         </div>
         <div class="flex flex-col justify-between gap-2">
           <div>
-            <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
               Scoped Filters
             </p>
             <div class="mt-1 flex flex-wrap gap-3 text-[13px]">
-              <a href={domain.exploreFilterHref} class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+              <a href={domain.exploreFilterHref} class="font-medium text-[#0369A1] hover:underline dark:text-[#22D3EE]">
                 Explore filtered cards &rarr;
               </a>
               {domain.legacyHubHref && (
-                <a href={domain.legacyHubHref} class="font-medium text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]">
+                <a href={domain.legacyHubHref} class="font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F3F5F8]">
                   {domain.legacyHubLabel} &rarr;
                 </a>
               )}
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Domain Hardware, Power, Comms & BOM Cost Tiers -->
+      <div class="mt-4 grid grid-cols-1 gap-4 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] lg:grid-cols-12">
+        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div>
+            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">Compute Envelope</dt>
+            <dd class="mt-1 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8]">{domain.hardwareEnvelope.compute}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">Power Bus &amp; Budget</dt>
+            <dd class="mt-1 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8]">{domain.hardwareEnvelope.power}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">Telemetry &amp; Comms</dt>
+            <dd class="mt-1 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8]">{domain.hardwareEnvelope.comms}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">Primary Sensor Suite</dt>
+            <dd class="mt-1 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8]">{domain.hardwareEnvelope.sensors}</dd>
+          </div>
+        </dl>
+        <div class="border-t border-[#E2E8F0] pt-4 dark:border-[#1D2433] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#0369A1] dark:text-[#22D3EE]">
+            Typical BOM Cost Tiers
+          </p>
+          <ul class="mt-2 space-y-1.5 font-mono text-[12px] text-[#0F172A] dark:text-[#F3F5F8]">
+            <li><span class="font-semibold text-[#475569] dark:text-[#94A3B8]">Hobby:</span> {domain.hardwareEnvelope.bomTiers.hobby}</li>
+            <li><span class="font-semibold text-[#475569] dark:text-[#94A3B8]">Research:</span> {domain.hardwareEnvelope.bomTiers.research}</li>
+            <li><span class="font-semibold text-[#475569] dark:text-[#94A3B8]">Production:</span> {domain.hardwareEnvelope.bomTiers.production}</li>
+          </ul>
         </div>
       </div>
 
@@ -370,70 +431,142 @@ const domainJsonLd = [
         </a>
       </div>
 
-      <!-- Native Domain Resource Cards -->
-      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {nativeResources.map((res) => (
-          <div data-audience-item={res.audience_mode ?? 'both'}>
-            <ResourceCard resource={res} />
-          </div>
+      <!-- Inline Tier & Simulator Compatibility Filters -->
+      <div class="mt-5 flex flex-wrap items-center gap-2 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 dark:border-[#1D2433] dark:bg-[#11151E]">
+        <span class="mr-1 font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+          Tier:
+        </span>
+        {['all', 'L3', 'L2', 'L1'].map((tier) => (
+          <button
+            type="button"
+            data-tier-filter={tier}
+            aria-pressed={tier === 'all' ? 'true' : 'false'}
+            class:list={[
+              'domain-stack-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors',
+              tier === 'all'
+                ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+            ]}
+          >
+            {tier === 'all' ? 'All Tiers' : tier}
+          </button>
         ))}
+        {simulatorOptions.length > 0 && (
+          <>
+            <span class="ml-3 mr-1 font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+              Sim:
+            </span>
+            <button
+              type="button"
+              data-sim-filter="all"
+              aria-pressed="true"
+              class="domain-sim-filter-btn min-h-[34px] rounded-[6px] bg-[#0F172A] px-3 font-mono text-[12px] font-medium text-white dark:bg-[#06B6D4] dark:text-[#042F2E]"
+            >
+              All Sims
+            </button>
+            {simulatorOptions.map((sim) => (
+              <button
+                type="button"
+                data-sim-filter={sim.toLowerCase()}
+                aria-pressed="false"
+                class="domain-sim-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]"
+              >
+                {sim}
+              </button>
+            ))}
+          </>
+        )}
+      </div>
+
+      <!-- Native Domain Resource Cards -->
+      <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {nativeResources.map((res) => {
+          const vTier = getVerificationLevelBadge(res).level;
+          const simsAttr = res.simulators.map((s) => s.toLowerCase()).join('|');
+          return (
+            <div
+              data-audience-item={res.audience_mode ?? 'both'}
+              data-stack-card="true"
+              data-tier={vTier}
+              data-sim={simsAttr}
+            >
+              <ResourceCard resource={res} />
+            </div>
+          );
+        })}
       </div>
 
       <!-- Verification Health Matrix Table -->
-      <div class="mt-10 rounded-[18px] border border-black/[0.06] bg-white p-5 dark:border-white/[0.1] dark:bg-[#000000] sm:p-6">
+      <div class="mt-10 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-[19px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <h3 class="text-[19px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
             Machine-Verified Repository Health ({allHealthRows.length} native &amp; shared packages)
           </h3>
-          <span class="font-mono text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
-            License · ROS Distro · Last Push · Status
+          <span class="font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">
+            Tier &middot; License &middot; ROS Distro &middot; Last Push &middot; EOL Check
           </span>
         </div>
 
         <div class="mt-4 overflow-x-auto">
-          <table class="w-full min-w-[680px] border-collapse text-left text-[13px]">
+          <table class="w-full min-w-[760px] border-collapse text-left text-[13px]">
             <thead>
-              <tr class="border-b border-black/[0.1] font-mono text-[12px] text-[#6E6E73] dark:border-white/[0.14] dark:text-[#A1A1A6]">
+              <tr class="border-b border-[#E2E8F0] font-mono text-[12px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
                 <th class="py-2.5 pr-4 font-medium">Resource</th>
+                <th class="py-2.5 pr-4 font-medium">Tier</th>
                 <th class="py-2.5 pr-4 font-medium">SPDX License</th>
                 <th class="py-2.5 pr-4 font-medium">ROS 2 / Middleware</th>
                 <th class="py-2.5 pr-4 font-medium">Simulators</th>
-                <th class="py-2.5 pr-4 font-medium">Status</th>
+                <th class="py-2.5 pr-4 font-medium">Status / EOL</th>
                 <th class="py-2.5 font-medium">Last Push</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
-              {allHealthRows.map((row) => (
-                <tr class="text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  <td class="py-3 pr-4 font-medium">
-                    <a href={`/resources/${row.slug}/`} class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">
-                      {row.title}
-                    </a>
-                  </td>
-                  <td class="py-3 pr-4 font-mono text-[12px]">
-                    {row.license_spdx ?? 'Check upstream'}
-                  </td>
-                  <td class="py-3 pr-4 text-[#6E6E73] dark:text-[#A1A1A6]">
-                    {row.supported_ros_distributions.length > 0
-                      ? row.supported_ros_distributions.join(', ')
-                      : row.frameworks.slice(0, 2).join(', ') || 'Standalone'}
-                  </td>
-                  <td class="py-3 pr-4 text-[#6E6E73] dark:text-[#A1A1A6]">
-                    {row.simulators.slice(0, 2).join(', ') || 'Hardware / Standalone'}
-                  </td>
-                  <td class="py-3 pr-4 capitalize">
-                    <span class="rounded-full bg-[#047857]/10 px-2 py-0.5 text-[12px] font-medium text-[#065F46] dark:bg-[#34D399]/15 dark:text-[#6EE7B7]">
-                      {row.maintenance_status}
-                    </span>
-                  </td>
-                  <td class="py-3 font-mono text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                    {formatDate(row.latest_repository_update)}
-                    {formatUpstreamPushAge(row.latest_repository_update) && (
-                      <span class="ml-1.5 text-[#526075] dark:text-[#9AA7BD]">({formatUpstreamPushAge(row.latest_repository_update)})</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-[#1D2433]">
+              {allHealthRows.map((row) => {
+                const tier = getVerificationLevelBadge(row);
+                const eol = getRosEolWarning(row);
+                return (
+                  <tr class="text-[#0F172A] dark:text-[#F3F5F8]">
+                    <td class="py-3 pr-4 font-medium">
+                      <a href={`/resources/${row.slug}/`} class="hover:text-[#0284C7] dark:hover:text-[#22D3EE]">
+                        {row.title}
+                      </a>
+                    </td>
+                    <td class="py-3 pr-4 font-mono text-[12px] font-semibold">
+                      <span class="rounded-[5px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 dark:border-[#1D2433] dark:bg-[#171D2A]">
+                        {tier.level}
+                      </span>
+                    </td>
+                    <td class="py-3 pr-4 font-mono text-[12px]">
+                      {row.license_spdx ?? 'Check upstream'}
+                    </td>
+                    <td class="py-3 pr-4 text-[#475569] dark:text-[#94A3B8]">
+                      {row.supported_ros_distributions.length > 0
+                        ? row.supported_ros_distributions.join(', ')
+                        : row.frameworks.slice(0, 2).join(', ') || 'Standalone'}
+                    </td>
+                    <td class="py-3 pr-4 text-[#475569] dark:text-[#94A3B8]">
+                      {row.simulators.slice(0, 2).join(', ') || 'Hardware / Standalone'}
+                    </td>
+                    <td class="py-3 pr-4">
+                      {eol.badgeText ? (
+                        <span class="rounded-[5px] bg-[#EF4444]/15 px-2 py-0.5 font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">
+                          {eol.badgeText}
+                        </span>
+                      ) : (
+                        <span class="rounded-[5px] bg-[#10B981]/15 px-2 py-0.5 font-mono text-[12px] font-medium capitalize text-[#047857] dark:text-[#6EE7B7]">
+                          {row.maintenance_status}
+                        </span>
+                      )}
+                    </td>
+                    <td class="py-3 font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">
+                      {formatDate(row.latest_repository_update)}
+                      {formatUpstreamPushAge(row.latest_repository_update) && (
+                        <span class="ml-1.5 text-[#475569] dark:text-[#94A3B8]">({formatUpstreamPushAge(row.latest_repository_update)})</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -542,15 +675,59 @@ const domainJsonLd = [
   <!-- PLATE 5: REAL-WORLD DEPLOYMENTS ("WHERE EXACTLY IT IS USED") -->
   <section id="plate-5-deployments" class="sr-section sr-surface">
     <div class="sr-container">
-      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
-        Plate 5 · Production Proof
+      <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+        Plate 5 &middot; Production Architecture &amp; Proof
       </p>
-      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[36px]">
         Where Exactly It Is Used
       </h2>
-      <p class="mt-2 max-w-2xl text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Real operating environments paired with explicit verification labels separating audited disclosures from unverified vendor claims.
+      <p class="mt-2 max-w-2xl text-[16px] text-[#475569] dark:text-[#94A3B8]">
+        Reference system dataflow paired with real operating environments and explicit verification labels separating audited disclosures from vendor claims.
       </p>
+
+      <!-- Production System Pipeline Diagram & Operational Constraints -->
+      <div class="mt-8 rounded-[10px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 dark:border-[#1D2433] dark:bg-[#11151E] sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-[18px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
+            {domain.productionPipeline.title}
+          </h3>
+          <span class="font-mono text-[12px] text-[#0369A1] dark:text-[#22D3EE]">
+            End-to-End Runtime Signal Flow
+          </span>
+        </div>
+
+        <ol class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {domain.productionPipeline.nodes.map((node, idx) => (
+            <li class="relative flex flex-col justify-between rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-[#1D2433] dark:bg-[#090B10]">
+              <div>
+                <span class="font-mono text-[12px] font-semibold text-[#0369A1] dark:text-[#22D3EE]">
+                  0{idx + 1} &middot; {node.step}
+                </span>
+                <p class="mt-1.5 text-[14px] font-semibold leading-[1.35] text-[#0F172A] dark:text-[#F3F5F8]">
+                  {node.stack}
+                </p>
+              </div>
+              <p class="mt-2 border-t border-[#E2E8F0] pt-2 font-mono text-[12px] text-[#475569] dark:border-[#1D2433] dark:text-[#94A3B8]">
+                {node.protocol}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-5 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#1D2433] dark:bg-[#090B10]">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+            Field Operational Constraints
+          </p>
+          <ul class="mt-2 grid grid-cols-1 gap-2 text-[13px] leading-[1.48] text-[#0F172A] dark:text-[#F3F5F8] md:grid-cols-2">
+            {domain.productionPipeline.constraints.map((c) => (
+              <li class="flex gap-2">
+                <span aria-hidden="true" class="font-mono text-[#0369A1] dark:text-[#22D3EE]">-&gt;</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {domain.deployments.map((dep) => (
@@ -669,33 +846,80 @@ const domainJsonLd = [
         production_ref: 'Focused on field deployment reality, license gates, latency failure modes, and production references.'
       };
 
+      const tierBtns = Array.from(document.querySelectorAll('[data-tier-filter]'));
+      const simBtns = Array.from(document.querySelectorAll('[data-sim-filter]'));
+      let activeTier = 'all';
+      let activeSim = 'all';
+
+      function getCurrentAudience() {
+        const activeBtn = buttons.find((b) => b.getAttribute('aria-pressed') === 'true');
+        return activeBtn ? activeBtn.getAttribute('data-audience-btn') || 'all' : 'all';
+      }
+
+      function applyVisibility() {
+        const aud = getCurrentAudience();
+        items.forEach((el) => {
+          const isStackCard = el.hasAttribute('data-stack-card');
+          const itemAudience = el.getAttribute('data-audience-item') || 'both';
+          let visible = aud === 'all' || itemAudience === 'both' || itemAudience === aud;
+          if (visible && isStackCard) {
+            const cardTier = el.getAttribute('data-tier') || '';
+            const cardSim = el.getAttribute('data-sim') || '';
+            if (activeTier !== 'all' && cardTier !== activeTier) visible = false;
+            if (activeSim !== 'all' && !cardSim.includes(activeSim)) visible = false;
+          }
+          if (visible) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        });
+      }
+
       function applyMode(mode) {
         buttons.forEach((btn) => {
           const active = btn.getAttribute('data-audience-btn') === mode;
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
           if (active) {
             btn.className =
-              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]';
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-[8px] px-4 text-[13px] font-semibold transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]';
           } else {
             btn.className =
-              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full border border-black/[0.12] bg-white px-4 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:border-[#0066CC] dark:border-white/[0.16] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]';
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-[8px] border border-[#E2E8F0] bg-white px-4 text-[13px] font-medium text-[#0F172A] transition-colors hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#11151E] dark:text-[#F3F5F8]';
           }
         });
 
-        items.forEach((el) => {
-          const itemAudience = el.getAttribute('data-audience-item') || 'both';
-          const visible = mode === 'all' || itemAudience === 'both' || itemAudience === mode;
-          if (visible) {
-            el.classList.remove('hidden');
-          } else {
-            el.classList.add('hidden');
-          }
-        });
+        applyVisibility();
 
         if (hint && hints[mode]) {
           hint.textContent = hints[mode];
         }
       }
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.getAttribute('data-tier-filter') || 'all';
+          tierBtns.forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.className = on
+              ? 'domain-stack-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+              : 'domain-stack-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]';
+          });
+          applyVisibility();
+        });
+      });
+
+      simBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSim = btn.getAttribute('data-sim-filter') || 'all';
+          simBtns.forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.className = on
+              ? 'domain-sim-filter-btn min-h-[34px] rounded-[6px] px-3 font-mono text-[12px] font-medium transition-colors bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+              : 'domain-sim-filter-btn min-h-[34px] rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12px] font-medium text-[#0F172A] hover:border-[#0284C7] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]';
+          });
+          applyVisibility();
+        });
+      });
 
       const initialParam = new URLSearchParams(window.location.search).get('mode');
       if (initialParam === 'learning_path' || initialParam === 'production_ref') {

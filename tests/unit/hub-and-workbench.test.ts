@@ -2,15 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { VERIFIED_RESOURCES } from '../../src/content/catalog';
 import { buildRoboticsCardYaml, buildUseSnippets, getHubBucket, getHubId } from '../../src/lib/hub';
 import {
+  ROS_COMPAT_MATRIX,
   calculateNav2CostmapParams,
   computeDiffDriveKinematics,
+  computeDriveSizing,
   computeUrdfInertia,
   estimateSensorBandwidth,
   estimateUavFlight,
   eulerDegToQuaternion,
+  generateCompatDockerfile,
+  generateDdsQosConfig,
   generateTfTreePreset,
   generateWorkbenchCardYaml,
-  quaternionToEuler
+  quaternionToEuler,
+  validateUrdfXmlClientSide
 } from '../../src/lib/robotics-math';
 import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../src/lib/verification';
 
@@ -294,5 +299,43 @@ describe('Robotics Workbench all 6 deterministic instruments', () => {
     });
     expect(smallCm.isInflationValid).toBe(false);
     expect(smallCm.nav2Yaml).toContain('robot_radius: 0.350');
+  });
+
+  it('INST-10..13: generates 2026 ROS compat Dockerfiles, validates URDF XML, builds DDS configs & sizes drive torque', () => {
+    expect(ROS_COMPAT_MATRIX.some((r) => r.rosDistro.includes('Lyrical Luth'))).toBe(true);
+    const lyrical = generateCompatDockerfile('lyrical-2604', 'nav2_amr');
+    expect(lyrical.dockerfile).toContain('FROM ros:lyrical-ros-base');
+    expect(lyrical.aptSetup).toContain('ros-lyrical-navigation2');
+    const noetic = generateCompatDockerfile('noetic-classic', 'base_dev');
+    expect(noetic.warnings.some((w) => w.includes('EOL'))).toBe(true);
+
+    const brokenUrdf = validateUrdfXmlClientSide(
+      `<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="bad"><link name="a"/><joint name="j" type="fixed"><parent link="missing"/><child link="a"/></joint></robot>`
+    );
+    expect(brokenUrdf.isValid).toBe(false);
+    expect(brokenUrdf.issues.some((i) => i.message.includes('Missing <inertial>'))).toBe(true);
+    expect(brokenUrdf.issues.some((i) => i.message.includes('Broken chain'))).toBe(true);
+
+    const zenoh = generateDdsQosConfig('zenoh', 'wifi_fleet');
+    expect(zenoh.filename).toBe('zenoh_session_config.json5');
+    expect(zenoh.whyItBreaksWarning).toContain('RELIABLE');
+
+    const drive = computeDriveSizing({
+      robotMassKg: 30,
+      drivenWheels: 2,
+      wheelRadiusM: 0.1,
+      maxGradeDeg: 10,
+      targetSpeedMs: 1.5,
+      accelMs2: 0.5,
+      rollingMu: 0.02,
+      staticFrictionMu: 0.7,
+      gearRatio: 15,
+      drivetrainEfficiency: 0.85,
+      packVoltageV: 24,
+      packWh: 500
+    });
+    expect(drive.wheelTorqueNm).toBeGreaterThan(3);
+    expect(drive.isTractionLimited).toBe(false);
+    expect(drive.continuousRuntimeMin).toBeGreaterThan(60);
   });
 });

@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
 import { REFERENCE_ARCHITECTURES } from '../content/architectures';
 import { ENGINEERING_CASE_STUDIES } from '../content/case-studies';
+import { PHYSICAL_DOMAINS } from '../content/domains';
 import { CATEGORIES } from '../content/taxonomy';
 import { getHubBucket, getHubId } from '../lib/hub';
+import { ROS_COMPAT_MATRIX } from '../lib/robotics-math';
 import {
   getCollections,
   getEngineeringGuides,
@@ -26,6 +28,7 @@ export const GET: APIRoute = async () => {
     founder: 'Sarisa Sai Dinesh',
     url: 'https://sarisarobotics.pages.dev/',
     counts: {
+      domains: PHYSICAL_DOMAINS.length,
       resources: resources.length,
       collections: collections.length,
       guides: guides.length,
@@ -33,6 +36,28 @@ export const GET: APIRoute = async () => {
       architectures: REFERENCE_ARCHITECTURES.length,
       caseStudies: ENGINEERING_CASE_STUDIES.length
     },
+    domains: PHYSICAL_DOMAINS.map((d) => ({
+      slug: d.slug,
+      code: d.code,
+      name: d.name,
+      depthTier: d.depthTier,
+      tagline: d.tagline,
+      href: `/domains/${d.slug}/`
+    })),
+    compatibility: ROS_COMPAT_MATRIX.map((r) => ({
+      id: r.id,
+      ros: r.rosDistro,
+      ubuntu: r.ubuntu,
+      gazebo: r.gazebo,
+      eol: r.eolLabel,
+      status: r.status
+    })),
+    learningPaths: paths.map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
+      href: `/paths/#${p.slug}`
+    })),
     resources: resources.map((r) => ({
       slug: r.slug,
       hubId: getHubId(r),
@@ -87,6 +112,26 @@ export const GET: APIRoute = async () => {
     })),
     workbench: [
       {
+        title: '2026 Compatibility Matrix & Dockerfile Generator',
+        summary: 'Pair ROS 2 Lyrical (26.04), Jazzy (24.04), Humble (22.04), and JetPack 6/7 with exact Gazebo versions & copyable Dockerfiles.',
+        href: '/workbench/?tool=compat'
+      },
+      {
+        title: 'URDF / Xacro Sanity Validator',
+        summary: 'Client-side XML validator catching missing inertia, zero mass, mm-vs-m STL mesh scale traps, and orphan joint links.',
+        href: '/workbench/?tool=urdfcheck'
+      },
+      {
+        title: 'DDS & rmw_zenoh_cpp QoS Config Generator',
+        summary: 'Generate CycloneDDS, FastDDS, or Zenoh router configs eliminating Wi-Fi SPDP multicast storms.',
+        href: '/workbench/?tool=dds'
+      },
+      {
+        title: 'Drive Motor, Gearbox & Battery Sizer',
+        summary: 'Compute hill-climb torque, traction slip limits, motor RPM, and 85% DoD runtime in SI or Imperial units.',
+        href: '/workbench/?tool=drivesizing'
+      },
+      {
         title: 'Quaternion ↔ Euler RPY Converter',
         summary: 'Convert ROS REP-103 quaternions, Euler degrees/radians, and rotation matrices locally.',
         href: '/workbench/?tool=quaternion'
@@ -108,13 +153,28 @@ export const GET: APIRoute = async () => {
       },
       {
         title: 'UAV Thrust-to-Weight & Flight Sizer',
-        summary: 'Evaluate multirotor thrust margin, agile payload headroom, and 80% hover endurance.',
+        summary: 'Evaluate multirotor thrust margin, agile payload headroom, and hover endurance.',
         href: '/workbench/?tool=uav'
+      },
+      {
+        title: 'TF2 Tree Inspector',
+        summary: 'Verify map->odom->base_link REP-105 frames and generate static_transform_publisher CLI commands.',
+        href: '/workbench/?tool=tftree'
+      },
+      {
+        title: 'Nav2 Costmap Parameter Helper',
+        summary: 'Validate robot inscribed/circumscribed radii against Nav2 inflation layers.',
+        href: '/workbench/?tool=costmap'
       },
       {
         title: 'Robotics Card YAML Generator',
         summary: 'Author compliant SARISA robotics YAML frontmatter.',
         href: '/workbench/?tool=yaml'
+      },
+      {
+        title: 'Interactive 3D Kinematics & TF Frame Viewer',
+        summary: 'On-demand WebGL viewer inspecting UAV attitude, 6-DOF manipulator frames, and AMR wheel odometry.',
+        href: '/workbench/?tool=inspector'
       }
     ]
   };

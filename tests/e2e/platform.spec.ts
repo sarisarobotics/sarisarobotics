@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SARISA Robotics Platform E2E Verification', () => {
-  test('homepage renders 3-section encyclopedia layout, 5-era lifecycle, 5 domain links, and 0 console errors', async ({ page }) => {
+  test('homepage renders 5-band decision hub layout, interactive 4-era lifecycle, 5 domain links, and 0 console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -14,10 +14,16 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /The structured engineering encyclopedia for every physical domain of robotics/i })
+      page.getByRole('heading', { name: /Pick verified robotics stacks, size hardware/i })
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Where robotics started, where it stands today/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /How robotics evolved from fixed cells to Physical AI/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Choose your physical domain/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Browser-Local Engineering Workbench/i })).toBeVisible();
+
+    // Interactive 4-era selector switches inline panel state
+    await page.getByRole('tab', { name: /Era 1.*Industrial/i }).click();
+    await expect(page.locator('#era-panel-title')).toContainText(/Industrial/i);
+
     await expect(page.getByRole('link', { name: /Ground/i }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /Humanoids/i }).first()).toBeVisible();
 
@@ -108,6 +114,14 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
     await page.goto('/workbench/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: /Robotics Engineering Workbench/i })).toBeVisible();
+    await page.getByRole('tab', { name: /Compat Matrix & Dockerfile/i }).click();
+    await expect(page.locator('pre').filter({ hasText: 'FROM ros:jazzy-ros-base' })).toBeVisible();
+    await page.getByRole('tab', { name: /URDF Sanity Validator/i }).click();
+    await expect(page.getByText(/Parsed:/i)).toBeVisible();
+    await page.getByRole('tab', { name: /DDS & Zenoh QoS Config/i }).click();
+    await expect(page.locator('pre').filter({ hasText: 'ZENOH_SESSION_CONFIG_URI' })).toBeVisible();
+    await page.getByRole('tab', { name: /Drive Motor & Battery Sizing/i }).click();
+    await expect(page.getByText(/Per-Wheel Torque/i)).toBeVisible();
     await page.getByRole('tab', { name: /Inertia Tensor/i }).click();
     await expect(page.locator('pre').filter({ hasText: '<inertial>' })).toBeVisible();
     await page.getByRole('tab', { name: /UAV Thrust/i }).click();
@@ -155,6 +169,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   test('All key public, community, guide, architecture, case-study, and SEO routes return 200', async ({ page }) => {
     const routes = [
       '/', '/domains/', '/domains/ground/', '/domains/air/', '/domains/water/', '/domains/space/', '/domains/humanoids/',
+      '/paths/', '/changelog/',
       '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
       '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/underwater-and-space-autonomy/', '/collections/',
@@ -169,6 +184,16 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       const resp = await page.goto(r, { waitUntil: 'domcontentloaded' });
       expect(resp?.status(), `Route ${r} status`).toBe(200);
     }
+
+    // Verify Interactive Roadmap Paths & Hardware Matrix
+    await page.goto('/paths/', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Interactive Robotics Paths/i })).toBeVisible();
+    await page.getByRole('button', { name: 'With Hardware' }).click();
+    await expect(page.getByText(/Hardware Bench Workflow/i)).toBeVisible();
+
+    await page.goto('/compare/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#hardware-matrix')).toBeVisible();
+    await expect(page.getByText('Bosch BMI088 (6-DOF MEMS)')).toBeVisible();
 
     // Mobile nav drawer + theme toggle + zero horizontal overflow across viewports
     await page.setViewportSize({ width: 375, height: 812 });
@@ -187,11 +212,13 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await menuBtn.click();
     await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
 
-    // Verify 6-plate standardized Domain Hub + Audience toggle
+    // Verify 6-plate standardized Domain Hub + Audience toggle + Production Pipeline
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/domains/humanoids/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: /System Physics & Failure Modes/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Where Exactly It Is Used/i })).toBeVisible();
+    await expect(page.getByText(/Flagship Deep/i).first()).toBeVisible();
+    await expect(page.getByText(/End-to-End Runtime Signal Flow/i)).toBeVisible();
     await page.getByRole('button', { name: /Engineers \(Production Ref\)/i }).click();
     await expect(page.getByText(/Focused on field deployment reality/i)).toBeVisible();
   });

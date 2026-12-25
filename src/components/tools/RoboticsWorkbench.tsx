@@ -5,16 +5,24 @@ import {
   Check,
   Compass,
   Copy,
+  Cpu,
   FileCode2,
   Gauge,
+  Network,
   Orbit,
   Plane,
   RotateCcw,
+  ShieldCheck,
+  Wrench,
   GitBranch,
   Layers
 } from 'lucide-react';
 import {
+  ROS_COMPAT_MATRIX,
   calculateNav2CostmapParams,
+  computeDriveSizing,
+  generateCompatDockerfile,
+  generateDdsQosConfig,
   generateTfTreePreset,
   generateWorkbenchCardYaml,
   computeDiffDriveKinematics,
@@ -23,6 +31,10 @@ import {
   estimateUavFlight,
   eulerDegToQuaternion,
   quaternionToEuler,
+  validateUrdfXmlClientSide,
+  type CompatGoal,
+  type DdsRmwType,
+  type DdsScenario,
   type InertiaShape,
   type TfTreePresetKey
 } from '../../lib/robotics-math';
@@ -30,6 +42,10 @@ import {
 const LazyRobotics3DViewport = lazy(() => import('../ui/Robotics3DViewport'));
 
 type ToolId =
+  | 'compat'
+  | 'urdfcheck'
+  | 'dds'
+  | 'drivesizing'
   | 'quaternion'
   | 'inertia'
   | 'bandwidth'
@@ -112,6 +128,34 @@ export default function RoboticsWorkbench() {
   const [cmScaling, setCmScaling] = useState('3.0');
   const [cmResolution, setCmResolution] = useState('0.05');
 
+  // 10. 2026 ROS 2 / Ubuntu / Gazebo / Jetson Compat Matrix & Dockerfile Generator
+  const [compatTarget, setCompatTarget] = useState<string>('jazzy-2404');
+  const [compatGoal, setCompatGoal] = useState<CompatGoal>('nav2_amr');
+
+  // 11. Client-Side URDF / Xacro Sanity Validator
+  const [urdfSampleXml, setUrdfSampleXml] = useState<string>(
+    `<robot name="amr_base">\n  <link name="base_footprint"/>\n  <link name="chassis_link">\n    <inertial>\n      <mass value="12.5"/>\n      <inertia ixx="0.21" ixy="0" ixz="0" iyy="0.34" iyz="0" izz="0.41"/>\n    </inertial>\n    <visual>\n      <geometry><mesh filename="package://amr_desc/meshes/body.stl"/></geometry>\n    </visual>\n  </link>\n  <joint name="base_to_chassis" type="fixed">\n    <parent link="base_footprint"/>\n    <child link="chassis_link"/>\n  </joint>\n</robot>`
+  );
+
+  // 12. DDS / rmw_zenoh_cpp QoS Config Generator
+  const [ddsRmw, setDdsRmw] = useState<DdsRmwType>('zenoh');
+  const [ddsScenario, setDdsScenario] = useState<DdsScenario>('wifi_fleet');
+
+  // 13. Drive Motor, Gearbox & Battery Sizing (SI + Imperial UI toggle)
+  const [driveUnits, setDriveUnits] = useState<'metric' | 'imperial'>('metric');
+  const [driveMass, setDriveMass] = useState('28');
+  const [driveWheels, setDriveWheels] = useState('2');
+  const [driveRadius, setDriveRadius] = useState('0.10');
+  const [driveGradeDeg, setDriveGradeDeg] = useState('12');
+  const [driveSpeed, setDriveSpeed] = useState('1.4');
+  const [driveAccel, setDriveAccel] = useState('0.8');
+  const [driveMuRoll, setDriveMuRoll] = useState('0.025');
+  const [driveMuStatic, setDriveMuStatic] = useState('0.65');
+  const [driveGear, setDriveGear] = useState('16');
+  const [driveEta, setDriveEta] = useState('0.82');
+  const [driveVolts, setDriveVolts] = useState('24');
+  const [driveWh, setDriveWh] = useState('576');
+
   function applyQuatPreset(rollDeg: number, pitchDeg: number, yawDeg: number) {
     const q = eulerDegToQuaternion(rollDeg, pitchDeg, yawDeg);
     setQx(q.x.toFixed(6));
@@ -129,9 +173,31 @@ export default function RoboticsWorkbench() {
     const t = (rawTool === 'urdf' ? 'inertia' : rawTool) as ToolId | null;
     if (
       t &&
-      ['quaternion', 'inertia', 'bandwidth', 'diffdrive', 'uav', 'tftree', 'costmap', 'yaml', 'inspector'].includes(t)
+      [
+        'compat',
+        'urdfcheck',
+        'dds',
+        'drivesizing',
+        'quaternion',
+        'inertia',
+        'bandwidth',
+        'diffdrive',
+        'uav',
+        'tftree',
+        'costmap',
+        'yaml',
+        'inspector'
+      ].includes(t)
     ) {
       setActiveTool(t);
+    }
+    const targetParam = params.get('target');
+    if (targetParam && ROS_COMPAT_MATRIX.some((r) => r.id === targetParam)) {
+      setCompatTarget(targetParam);
+    }
+    const goalParam = params.get('goal') as CompatGoal | null;
+    if (goalParam && ['nav2_amr', 'px4_sitl', 'isaac_perception', 'base_dev'].includes(goalParam)) {
+      setCompatGoal(goalParam);
     }
     const preset = params.get('preset');
     if (preset === 'ned-enu') {
@@ -249,6 +315,85 @@ export default function RoboticsWorkbench() {
     [cmMode, cmRadius, cmLen, cmWidth, cmInflation, cmScaling, cmResolution]
   );
 
+  const compatResult = useMemo(
+    () => generateCompatDockerfile(compatTarget, compatGoal),
+    [compatTarget, compatGoal]
+  );
+
+  const urdfValidationResult = useMemo(
+    () => validateUrdfXmlClientSide(urdfSampleXml),
+    [urdfSampleXml]
+  );
+
+  const ddsConfigResult = useMemo(
+    () => generateDdsQosConfig(ddsRmw, ddsScenario),
+    [ddsRmw, ddsScenario]
+  );
+
+  const driveSizingResult = useMemo(() => {
+    const rawMass = Number(driveMass) || 28;
+    const rawRadius = Number(driveRadius) || (driveUnits === 'imperial' ? 4 : 0.1);
+    const rawSpeed = Number(driveSpeed) || (driveUnits === 'imperial' ? 4.5 : 1.4);
+    const rawAccel = Number(driveAccel) || (driveUnits === 'imperial' ? 2.6 : 0.8);
+    return computeDriveSizing({
+      robotMassKg: driveUnits === 'imperial' ? rawMass * 0.453592 : rawMass,
+      drivenWheels: Number(driveWheels) || 2,
+      wheelRadiusM: driveUnits === 'imperial' ? rawRadius * 0.0254 : rawRadius,
+      maxGradeDeg: Number(driveGradeDeg) || 0,
+      targetSpeedMs: driveUnits === 'imperial' ? rawSpeed * 0.3048 : rawSpeed,
+      accelMs2: driveUnits === 'imperial' ? rawAccel * 0.3048 : rawAccel,
+      rollingMu: Number(driveMuRoll) || 0.025,
+      staticFrictionMu: Number(driveMuStatic) || 0.65,
+      gearRatio: Number(driveGear) || 16,
+      drivetrainEfficiency: Number(driveEta) || 0.82,
+      packVoltageV: Number(driveVolts) || 24,
+      packWh: Number(driveWh) || 576
+    });
+  }, [
+    driveUnits,
+    driveMass,
+    driveWheels,
+    driveRadius,
+    driveGradeDeg,
+    driveSpeed,
+    driveAccel,
+    driveMuRoll,
+    driveMuStatic,
+    driveGear,
+    driveEta,
+    driveVolts,
+    driveWh
+  ]);
+
+  function selectTool(id: ToolId) {
+    setActiveTool(id);
+    if (typeof window !== 'undefined') {
+      const next = new URL(window.location.href);
+      next.searchParams.set('tool', id);
+      window.history.replaceState(null, '', next.toString());
+    }
+  }
+
+  function toggleDriveUnits(next: 'metric' | 'imperial') {
+    if (next === driveUnits) return;
+    const m = Number(driveMass) || 0;
+    const r = Number(driveRadius) || 0;
+    const v = Number(driveSpeed) || 0;
+    const a = Number(driveAccel) || 0;
+    if (next === 'imperial') {
+      setDriveMass((m / 0.453592).toFixed(1));
+      setDriveRadius((r / 0.0254).toFixed(2));
+      setDriveSpeed((v / 0.3048).toFixed(2));
+      setDriveAccel((a / 0.3048).toFixed(2));
+    } else {
+      setDriveMass((m * 0.453592).toFixed(1));
+      setDriveRadius((r * 0.0254).toFixed(3));
+      setDriveSpeed((v * 0.3048).toFixed(2));
+      setDriveAccel((a * 0.3048).toFixed(2));
+    }
+    setDriveUnits(next);
+  }
+
   function copy(key: string, text: string) {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
@@ -256,6 +401,38 @@ export default function RoboticsWorkbench() {
   }
 
   const tools = [
+    {
+      id: 'compat',
+      tag: '2026 MATRIX',
+      label: 'Compat Matrix & Dockerfile',
+      benefit: 'Pair Lyrical/Jazzy/Humble/JetPack with pinned Gazebo + Dockerfile.',
+      whenToUse: 'Use before creating any ROS 2 workspace or Orin image so Ubuntu, Gazebo, and EOL windows match.',
+      icon: Cpu
+    },
+    {
+      id: 'urdfcheck',
+      tag: 'ZERO-UPLOAD',
+      label: 'URDF Sanity Validator',
+      benefit: 'Catch missing inertia, zero mass, mm-vs-m mesh traps & orphan joints.',
+      whenToUse: 'Paste proprietary URDF or Xacro XML locally to catch contact physics bombs before Gazebo or MuJoCo launches.',
+      icon: ShieldCheck
+    },
+    {
+      id: 'dds',
+      tag: 'DDS / ZENOH',
+      label: 'DDS & Zenoh QoS Config',
+      benefit: 'Generate Wi-Fi unicast CycloneDDS, FastDDS, or Zenoh router configs.',
+      whenToUse: 'Eliminate SPDP multicast storms and dropped PointCloud2 frames across robot fleets or LiDAR buses.',
+      icon: Network
+    },
+    {
+      id: 'drivesizing',
+      tag: 'TORQUE / BATT',
+      label: 'Drive Motor & Battery Sizing',
+      benefit: 'Size motor torque, slip traction ceiling & 85% DoD runtime with equations.',
+      whenToUse: 'Use during CAD & actuator selection to verify hill-climb torque, slip margin, and usable Wh runtime.',
+      icon: Wrench
+    },
     {
       id: 'quaternion',
       tag: 'TF / REP-103',
@@ -336,11 +513,11 @@ export default function RoboticsWorkbench() {
 
   return (
     <div className="space-y-8">
-      {/* 3x3 Symmetrical Instrument Selector */}
+      {/* Symmetrical Instrument Selector */}
       <div
         role="tablist"
         aria-label="Workbench engineering tools"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
         {tools.map((tool) => {
           const Icon = tool.icon;
@@ -351,7 +528,7 @@ export default function RoboticsWorkbench() {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setActiveTool(tool.id)}
+              onClick={() => selectTool(tool.id)}
               className={`flex min-h-[92px] flex-col justify-between rounded-[10px] border p-4 text-left transition-all duration-150 ${
                 active
                   ? 'border-[#2563EB] border-l-[3px] bg-[#EFF6FF]/80 text-[#09090B] shadow-sm dark:border-[#3B82F6] dark:bg-[#18181B] dark:text-[#FAFAFA]'
@@ -382,6 +559,477 @@ export default function RoboticsWorkbench() {
           </span>
           <span className="font-mono text-[12px] text-[#2563EB] dark:text-[#60A5FA]">LOCAL // 0 UPLOADS</span>
         </div>
+        {/* TOOL 10: 2026 ROS 2 / Ubuntu / Gazebo / Jetson Compat Matrix + Dockerfile Generator */}
+        {activeTool === 'compat' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 className="text-[21px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
+                  Late-2026 ROS 2, Ubuntu, Gazebo &amp; JetPack Compatibility Matrix
+                </h2>
+                <p className="mt-1 text-[14px] text-[#475569] dark:text-[#94A3B8]">
+                  Select your target OS / hardware and mission stack to output safe EOL-verified package pairs and ready-to-build Dockerfiles.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => copy('compat-df', compatResult.dockerfile)}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] bg-[#06B6D4] px-4 text-[13px] font-semibold text-[#042F2E] hover:bg-[#0891B2] hover:text-white"
+              >
+                {copiedKey === 'compat-df' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                {copiedKey === 'compat-df' ? 'Copied Dockerfile' : 'Copy Dockerfile'}
+              </button>
+            </div>
+
+            <div className="overflow-x-auto rounded-[10px] border border-[#E2E8F0] dark:border-[#1D2433]">
+              <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[12px] text-[#475569] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#94A3B8]">
+                    <th className="px-3.5 py-2.5 font-medium">Select Target</th>
+                    <th className="px-3.5 py-2.5 font-medium">Base OS / L4T</th>
+                    <th className="px-3.5 py-2.5 font-medium">Gazebo</th>
+                    <th className="px-3.5 py-2.5 font-medium">Support EOL</th>
+                    <th className="px-3.5 py-2.5 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1D2433]">
+                  {ROS_COMPAT_MATRIX.map((r) => {
+                    const selected = r.id === compatTarget;
+                    return (
+                      <tr
+                        key={r.id}
+                        className={selected ? 'bg-[#EFF6FF] dark:bg-[#171D2A]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#171D2A]/50'}
+                      >
+                        <td className="px-3.5 py-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setCompatTarget(r.id)}
+                            className="font-semibold text-left text-[#0F172A] hover:text-[#0284C7] dark:text-[#F3F5F8] dark:hover:text-[#22D3EE]"
+                          >
+                            {selected ? '● ' : '○ '}
+                            {r.rosDistro}
+                          </button>
+                        </td>
+                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">{r.ubuntu}</td>
+                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-[#475569] dark:text-[#94A3B8]">{r.gazebo}</td>
+                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-[#0F172A] dark:text-[#F3F5F8]">{r.eolLabel}</td>
+                        <td className="px-3.5 py-2.5">
+                          <span
+                            className={`rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-semibold uppercase ${
+                              r.status === 'recommended'
+                                ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#10B981]'
+                                : r.status === 'maintenance'
+                                  ? 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FCD34D]'
+                                  : 'bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#FCA5A5]'
+                            }`}
+                          >
+                            {r.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {([
+                { id: 'nav2_amr', label: 'Nav2 Ground AMR' },
+                { id: 'px4_sitl', label: 'PX4 / MAVROS Aerial' },
+                { id: 'isaac_perception', label: 'CUDA / Perception' },
+                { id: 'base_dev', label: 'Zenoh + Foxglove Dev' }
+              ] as const).map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setCompatGoal(g.id)}
+                  className={`min-h-[44px] rounded-[8px] border px-3.5 text-[13px] font-semibold transition-colors ${
+                    compatGoal === g.id
+                      ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                  }`}
+                >
+                  Goal: {g.label}
+                </button>
+              ))}
+            </div>
+
+            {compatResult.warnings.length > 0 && (
+              <div className="rounded-[8px] border border-[#F59E0B]/50 bg-[#FFFBEB] p-4 text-[13px] text-[#92400E] dark:bg-[#1C1408] dark:text-[#FCD34D]">
+                <strong className="font-semibold">Compatibility alert: </strong>
+                {compatResult.warnings.join(' ')}
+              </div>
+            )}
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Dockerfile ({compatResult.row.baseImage})</span>
+                  <button
+                    type="button"
+                    onClick={() => copy('compat-df', compatResult.dockerfile)}
+                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                  >
+                    {copiedKey === 'compat-df' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#6EE7B7]">{compatResult.dockerfile}</pre>
+              </div>
+              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Native Host apt Snippet</span>
+                  <button
+                    type="button"
+                    onClick={() => copy('compat-apt', compatResult.aptSetup)}
+                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                  >
+                    {copiedKey === 'compat-apt' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#93C5FD]">{compatResult.aptSetup}</pre>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 11: Client-Side URDF / Xacro Sanity Validator */}
+        {activeTool === 'urdfcheck' && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[21px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
+                    URDF / Xacro Sanity Validator
+                  </h2>
+                  <p className="mt-1 text-[13px] text-[#475569] dark:text-[#94A3B8]">
+                    Runs locally on pasted XML — never leaves your browser tab.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setUrdfSampleXml(
+                      `<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="broken_arm">\n  <link name="base_link"/>\n  <link name="wrist_link">\n    <inertial><mass value="0"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>\n    <visual><geometry><mesh filename="package://arm/wrist.stl"/></geometry></visual>\n  </link>\n  <joint name="j1" type="revolute">\n    <parent link="missing_parent"/>\n    <child link="wrist_link"/>\n  </joint>\n</robot>`
+                    )
+                  }
+                  className="sr-btn-secondary min-h-[38px] text-[12px]"
+                >
+                  Load Buggy Sample
+                </button>
+              </div>
+
+              <label className="block">
+                <span className="sr-only">Paste URDF or Xacro XML</span>
+                <textarea
+                  value={urdfSampleXml}
+                  onChange={(e) => setUrdfSampleXml(e.target.value)}
+                  rows={14}
+                  className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-[12px] text-[#0F172A] focus:border-[#0284C7] focus:outline-none dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]"
+                />
+              </label>
+            </div>
+
+            <div className="space-y-4 rounded-[10px] border border-[#1D2433] bg-[#090B10] p-5 text-[#F3F5F8] lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1D2433] pb-3">
+                <div>
+                  <span className="font-mono text-[12px] text-[#94A3B8]">
+                    Parsed: {urdfValidationResult.linkCount} links &middot; {urdfValidationResult.jointCount} joints
+                  </span>
+                </div>
+                <span
+                  className={`rounded-[5px] px-2.5 py-1 font-mono text-[12px] font-semibold ${
+                    urdfValidationResult.isValid
+                      ? 'bg-[#10B981] text-[#022C22]'
+                      : 'bg-[#EF4444]/20 text-[#FCA5A5]'
+                  }`}
+                >
+                  {urdfValidationResult.isValid ? 'PASS (No Blocking Errors)' : 'FAIL (Solver Hazards Found)'}
+                </span>
+              </div>
+
+              {urdfValidationResult.issues.length === 0 ? (
+                <p className="rounded-[8px] border border-[#10B981]/40 bg-[#10B981]/10 p-4 text-[14px] text-[#6EE7B7]">
+                  All parsed links contain positive mass and diagonal inertia, and all joint chains resolve cleanly.
+                </p>
+              ) : (
+                <ul className="space-y-3">
+                  {urdfValidationResult.issues.map((issue, i) => (
+                    <li
+                      key={`${issue.element}-${i}`}
+                      className={`rounded-[8px] border p-3.5 ${
+                        issue.severity === 'error'
+                          ? 'border-[#EF4444]/40 bg-[#EF4444]/10'
+                          : 'border-[#F59E0B]/40 bg-[#F59E0B]/10'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 font-mono text-[12px]">
+                        <span className="font-semibold text-[#F3F5F8]">{issue.element}</span>
+                        <span className={issue.severity === 'error' ? 'text-[#FCA5A5]' : 'text-[#FCD34D]'}>
+                          {issue.severity.toUpperCase()}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[13px] text-[#F3F5F8]">{issue.message}</p>
+                      <p className="mt-1.5 text-[12px] text-[#94A3B8]">
+                        <strong className="text-[#22D3EE]">Fix:</strong> {issue.fixHint}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 12: DDS / rmw_zenoh_cpp QoS Config Generator */}
+        {activeTool === 'dds' && (
+          <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="mb-2 font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+                  Middleware RMW Implementation
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {([
+                    { id: 'zenoh', label: 'rmw_zenoh' },
+                    { id: 'cyclonedds', label: 'CycloneDDS' },
+                    { id: 'fastdds', label: 'FastDDS' }
+                  ] as const).map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setDdsRmw(r.id)}
+                      className={`min-h-[44px] rounded-[8px] border px-2 font-mono text-[12px] font-semibold ${
+                        ddsRmw === r.id
+                          ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                      }`}
+                    >
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
+                  Operating Scenario
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {([
+                    { id: 'wifi_fleet', label: 'Wi-Fi / Fleet' },
+                    { id: 'high_rate_lidar', label: '3D LiDAR Bus' },
+                    { id: 'single_host_shm', label: 'Single Host SHM' }
+                  ] as const).map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setDdsScenario(s.id)}
+                      className={`min-h-[44px] rounded-[8px] border px-2 font-mono text-[12px] font-semibold ${
+                        ddsScenario === s.id
+                          ? 'border-[#0284C7] bg-[#0F172A] text-white dark:border-[#06B6D4] dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1D2433] dark:bg-[#090B10] dark:text-[#F3F5F8]'
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[8px] border border-[#F59E0B]/50 bg-[#FFFBEB] p-4 text-[13px] leading-[1.5] text-[#92400E] dark:bg-[#1C1408] dark:text-[#FCD34D]">
+              <strong className="font-semibold">Why default RELIABLE + KEEP_LAST(10) fails here: </strong>
+              {ddsConfigResult.whyItBreaksWarning}
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">{ddsConfigResult.filename}</span>
+                  <button
+                    type="button"
+                    onClick={() => copy('dds-cfg', ddsConfigResult.configText)}
+                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                  >
+                    {copiedKey === 'dds-cfg' ? 'Copied' : 'Copy Config'}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#6EE7B7]">{ddsConfigResult.configText}</pre>
+              </div>
+              <div className="rounded-[10px] border border-[#1D2433] bg-[#090B10] p-4 text-[#F3F5F8]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Launch Environment Exports</span>
+                  <button
+                    type="button"
+                    onClick={() => copy('dds-env', ddsConfigResult.launchEnvSnippet)}
+                    className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                  >
+                    {copiedKey === 'dds-env' ? 'Copied' : 'Copy Exports'}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto font-mono text-[12px] leading-relaxed text-[#93C5FD]">{ddsConfigResult.launchEnvSnippet}</pre>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 13: Drive Motor, Gearbox & Battery Sizing Calculator */}
+        {activeTool === 'drivesizing' && (
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-[21px] font-semibold text-[#0F172A] dark:text-[#F3F5F8]">
+                  Drive Motor &amp; Battery Sizer
+                </h2>
+                <div className="inline-flex rounded-[8px] border border-[#E2E8F0] p-0.5 dark:border-[#1D2433]">
+                  <button
+                    type="button"
+                    onClick={() => toggleDriveUnits('metric')}
+                    className={`rounded-[6px] px-3 py-1 font-mono text-[12px] font-semibold ${
+                      driveUnits === 'metric'
+                        ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                        : 'text-[#475569] dark:text-[#94A3B8]'
+                    }`}
+                  >
+                    SI (kg, m, N·m)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleDriveUnits('imperial')}
+                    className={`rounded-[6px] px-3 py-1 font-mono text-[12px] font-semibold ${
+                      driveUnits === 'imperial'
+                        ? 'bg-[#0F172A] text-white dark:bg-[#06B6D4] dark:text-[#042F2E]'
+                        : 'text-[#475569] dark:text-[#94A3B8]'
+                    }`}
+                  >
+                    Imperial (lb, in, lb-in)
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3.5">
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                    Mass ({driveUnits === 'metric' ? 'kg' : 'lb'})
+                  </span>
+                  <input type="number" step="0.5" value={driveMass} onChange={(e) => setDriveMass(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Driven Wheels / Actuators</span>
+                  <input type="number" min="1" max="12" value={driveWheels} onChange={(e) => setDriveWheels(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                    Wheel Radius ({driveUnits === 'metric' ? 'm' : 'in'})
+                  </span>
+                  <input type="number" step="0.01" value={driveRadius} onChange={(e) => setDriveRadius(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Max Slope (deg)</span>
+                  <input type="number" step="1" value={driveGradeDeg} onChange={(e) => setDriveGradeDeg(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                    Target Speed ({driveUnits === 'metric' ? 'm/s' : 'ft/s'})
+                  </span>
+                  <input type="number" step="0.1" value={driveSpeed} onChange={(e) => setDriveSpeed(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                    Accel ({driveUnits === 'metric' ? 'm/s²' : 'ft/s²'})
+                  </span>
+                  <input type="number" step="0.1" value={driveAccel} onChange={(e) => setDriveAccel(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Gear Ratio (G:1)</span>
+                  <input type="number" step="1" value={driveGear} onChange={(e) => setDriveGear(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Efficiency (eta)</span>
+                  <input type="number" step="0.02" min="0.25" max="0.99" value={driveEta} onChange={(e) => setDriveEta(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Pack Voltage (V)</span>
+                  <input type="number" step="1" value={driveVolts} onChange={(e) => setDriveVolts(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Battery Energy (Wh)</span>
+                  <input type="number" step="10" value={driveWh} onChange={(e) => setDriveWh(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Rolling Coeff (mu_r)</span>
+                  <input type="number" step="0.005" value={driveMuRoll} onChange={(e) => setDriveMuRoll(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">Static Traction (mu_s)</span>
+                  <input type="number" step="0.05" value={driveMuStatic} onChange={(e) => setDriveMuStatic(e.target.value)} className={inputCls} />
+                </label>
+              </div>
+            </div>
+
+            <div className="space-y-4 rounded-[10px] border border-[#1D2433] bg-[#090B10] p-5 text-[#F3F5F8] lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-[#1D2433] pb-3">
+                <span className="font-mono text-[12px] font-semibold text-[#94A3B8]">Torque, Slip &amp; 85% DoD Runtime</span>
+                <button
+                  type="button"
+                  onClick={() => copy('drive-eq', driveSizingResult.equationsSummary)}
+                  className="font-mono text-[12px] text-[#22D3EE] hover:underline"
+                >
+                  {copiedKey === 'drive-eq' ? 'Copied' : 'Copy Equations'}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Per-Wheel Torque</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#22D3EE] tabular-nums">
+                    {driveUnits === 'metric'
+                      ? `${driveSizingResult.wheelTorqueNm.toFixed(2)} N·m`
+                      : `${(driveSizingResult.wheelTorqueNm * 8.85075).toFixed(1)} lb-in`}
+                  </div>
+                </div>
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Motor Shaft Torque</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#F3F5F8] tabular-nums">
+                    {driveUnits === 'metric'
+                      ? `${driveSizingResult.motorTorqueNm.toFixed(3)} N·m`
+                      : `${(driveSizingResult.motorTorqueNm * 8.85075).toFixed(2)} lb-in`}
+                  </div>
+                </div>
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Motor Speed</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#F3F5F8] tabular-nums">
+                    {driveSizingResult.motorRpm.toFixed(0)} RPM
+                  </div>
+                </div>
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Peak Bus Draw</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#F3F5F8] tabular-nums">
+                    {driveSizingResult.elecPowerW.toFixed(0)} W ({driveSizingResult.peakCurrentA.toFixed(1)} A)
+                  </div>
+                </div>
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Est. Slope Runtime</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#10B981] tabular-nums">
+                    {driveSizingResult.continuousRuntimeMin.toFixed(1)} min
+                  </div>
+                </div>
+                <div className="rounded-[8px] bg-[#11151E] p-3">
+                  <div className="text-[11px] text-[#94A3B8]">Tire Traction Check</div>
+                  <div className={`mt-1 text-[14px] font-semibold ${driveSizingResult.isTractionLimited ? 'text-[#FCA5A5]' : 'text-[#10B981]'}`}>
+                    {driveSizingResult.isTractionLimited ? 'Slip Risk!' : 'Within Grip'}
+                  </div>
+                </div>
+              </div>
+
+              <pre className="overflow-x-auto rounded-[8px] bg-[#11151E] p-3.5 font-mono text-[12px] leading-relaxed text-[#6EE7B7]">
+                {driveSizingResult.equationsSummary}
+              </pre>
+            </div>
+          </div>
+        )}
+
         {/* TOOL 1: Quaternion <-> Euler */}
         {activeTool === 'quaternion' && (
           <div className="grid gap-8 lg:grid-cols-12">

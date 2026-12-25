@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveRoadmapHub from '../components/learning/InteractiveRoadmapHub';
+import { getLearningPaths } from '../services/catalog';
+
+const paths = await getLearningPaths();
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+
+const pathsJsonLd = {
+  '@type': 'CollectionPage',
+  name: 'SARISA Robotics Interactive Visual Learning Paths',
+  url: `${siteBase}/paths/`,
+  description: 'Interactive roadmap.sh-style dependency graphs for Ground ROS 2 AMRs, PX4 UAV autonomy, SLAM, and Physical AI with Sim-Only vs With Hardware modes.'
+};
+---
+
+<BaseLayout
+  title="Interactive Robotics Visual Paths — ROS 2, Nav2, PX4 & Physical AI"
+  description="Interactive dependency roadmaps for robotics engineers: track milestones locally, switch Sim-Only vs Hardware modes, and launch Workbench tools per step."
+  canonicalPath="/paths/"
+  jsonLd={pathsJsonLd}
+>
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#090B10] !pb-10 sm:!pb-14">
+    <div class="sr-container">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0369A1] dark:text-[#22D3EE]">
+            Visual Competency Dependency Graph
+          </p>
+          <h1 class="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F5F8] sm:text-[52px]">
+            Interactive Robotics Paths
+          </h1>
+          <p class="mt-4 text-[17px] leading-[1.52] text-[#475569] dark:text-[#94A3B8]">
+            Click any milestone node to switch between <strong class="font-semibold text-[#0F172A] dark:text-[#F3F5F8]">Sim-Only</strong> and <strong class="font-semibold text-[#0F172A] dark:text-[#F3F5F8]">With Hardware</strong> instructions, run verification checks, and track completion in your browser.
+          </p>
+        </div>
+
+        <a href="/learning-paths/" class="sr-btn-secondary shrink-0 min-h-[44px] text-[14px]">
+          Track Overview &amp; Capstone Index ({paths.length}) &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <InteractiveRoadmapHub client:load paths={paths} />
+    </div>
+  </section>
+</BaseLayout>

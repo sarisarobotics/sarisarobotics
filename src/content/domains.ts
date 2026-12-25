@@ -54,11 +54,36 @@ export interface DomainWorkbenchLink {
   purpose: string;
 }
 
+export interface DomainHardwareEnvelope {
+  compute: string;
+  power: string;
+  comms: string;
+  sensors: string;
+  bomTiers: {
+    hobby: string;
+    research: string;
+    production: string;
+  };
+}
+
+export interface DomainProductionPipeline {
+  title: string;
+  nodes: Array<{
+    step: string;
+    stack: string;
+    protocol: string;
+  }>;
+  constraints: string[];
+}
+
 export interface PhysicalDomainSpec {
   slug: Exclude<DomainGroup, 'core-stack'>;
   name: string;
   shortLabel: string;
   code: string;
+  depthTier: 'flagship_deep' | 'reference_blueprint';
+  flagshipMiddleware: string;
+  productionExample: string;
   tagline: string;
   deck: string;
   nonRosReality: string;
@@ -67,6 +92,8 @@ export interface PhysicalDomainSpec {
   exploreFilterHref: string;
   legacyHubHref?: string;
   legacyHubLabel?: string;
+  hardwareEnvelope: DomainHardwareEnvelope;
+  productionPipeline: DomainProductionPipeline;
   primer: {
     overview: string;
     physicsFocus: string[];
@@ -98,12 +125,39 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
     name: 'Ground Robotics',
     shortLabel: 'Ground',
     code: 'UGV · AMR · AV',
+    depthTier: 'flagship_deep',
+    flagshipMiddleware: 'ROS 2 Lyrical / Jazzy · Nav2',
+    productionExample: 'Amazon Proteus, Locus Origin, OTTO 1500 AMRs',
     tagline: 'Wheeled mobile robots, warehouse AMRs, off-road UGVs, and autonomous vehicles.',
-    deck: 'Canonical textbooks, version-checked Nav2 and Autoware stacks, wheel-slip failure modes, production warehouse deployments, and factor-graph SLAM tooling.',
-    nonRosReality: 'Production AV and agricultural stacks often bypass ROS nodes for zero-copy IPC, custom DDS, or real-time RTOS telemetry.',
+    deck: 'Flagship Deep Blueprint: Canonical textbooks, version-checked Nav2 & Autoware stacks, BOM tiers, MCAP production pipelines, and wheel-slip failure modes.',
+    nonRosReality: 'Production AV and agricultural stacks often bypass ROS nodes for zero-copy IPC, CycloneDDS/Zenoh, or real-time RTOS telemetry.',
     frameConvention: 'ROS REP-103 / REP-105 ENU (map -> odom -> base_link)',
     controlRates: '20–50 Hz local planner · 100–500 Hz wheel odometry',
     exploreFilterHref: '/explore/?domain=mobile_robotics',
+    hardwareEnvelope: {
+      compute: 'Raspberry Pi 5 / Intel NUC (ROS 2) to Jetson Orin NX / AGX (3D VSLAM + perception)',
+      power: '24V / 48V LiFePO4 packs (400 Wh – 2.5 kWh); auto-docking contact plates',
+      comms: 'Enterprise Wi-Fi 6/6E roaming via rmw_zenoh_cpp router + CANopen / EtherCAT motor bus',
+      sensors: '2D/3D LiDAR + Wheel Quadrature Encoders + 6-axis IMU + Downward Depth Cameras',
+      bomTiers: {
+        hobby: '$350–$900 (Linorobot2 / TurtleBot-class Pi 5 + 2D LiDAR + differential gearmotors)',
+        research: '$3,500–$12,000 (TurtleBot 4 / Clearpath Husky class + Orin Nano + D455 + 3D LiDAR)',
+        production: '$25,000–$85,000 (ISO 3691-4 safety PLd LiDARs, CANopen servo drives, IP65 chassis)'
+      }
+    },
+    productionPipeline: {
+      title: 'Production Fleet AMR Architecture (ROS 2 + MCAP Ring Buffer)',
+      nodes: [
+        { step: 'Sensors & Wheel Bus', stack: '2D/3D LiDAR + IMU + CANopen', protocol: '100 Hz /scan · /imu · /odom' },
+        { step: 'Edge Compute', stack: 'ros2_control + EKF + STVL Nav2', protocol: '50 Hz MPPI /map->odom->base' },
+        { step: 'Health & Watchdogs', stack: 'Lifecycle Manager + Hardware E-Stop', protocol: 'ROS 2 Lifecycle + Safety PLd' },
+        { step: 'Telemetry Ring Buffer', stack: 'Local MCAP + Foxglove over VPN', protocol: 'rmw_zenoh_cpp / WebSocket' }
+      ],
+      constraints: [
+        'Use Best-Effort QoS + Zenoh router across Wi-Fi roaming cells to eliminate FastDDS discovery storms.',
+        'Record 60-second circular MCAP slices locally so black-box collision post-mortems never depend on Wi-Fi.'
+      ]
+    },
     primer: {
       overview:
         'Ground mobility spans differential-drive warehouse AMRs, omnidirectional shop-floor platforms, Ackermann autonomous road vehicles, and RTK-guided field tractors. Unlike unconstrained 3D flight, ground systems rely heavily on contact kinematics, non-holonomic constraints, costmap inflation geometry, and fused wheel-IMU odometry to survive reflective floors, dynamic crowds, and outdoor terrain.',
@@ -263,14 +317,41 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
     name: 'Aerial Robotics',
     shortLabel: 'Air',
     code: 'UAV · VTOL · eVTOL',
+    depthTier: 'reference_blueprint',
+    flagshipMiddleware: 'PX4 BSD-3 · ArduPilot GPL-3',
+    productionExample: 'Zipline Platform 2, Alphabet Wing, Skydio X10',
     tagline: 'Multirotors, fixed-wing aircraft, autonomous VTOLs, and GPS-denied swarms.',
-    deck: 'PX4 vs. ArduPilot licensing clarity, aerospace NED frame transformations, VIO drift mitigation, compliant Blue UAS context, and SITL workflows.',
+    deck: 'Reference Blueprint: PX4 vs. ArduPilot licensing clarity, aerospace NED frame transformations, VIO drift mitigation, and SITL workflows.',
     nonRosReality: 'Core inner-loop attitude and EKF2/EKF3 state estimation run natively on PX4 (BSD-3-Clause) or ArduPilot (GPL-3.0) firmware on STM32/NuttX/ChibiOS—NOT inside ROS nodes.',
     frameConvention: 'MAVLink Aerospace NED (North-East-Down) <-> ROS REP-103 ENU',
     controlRates: '400–1,000 Hz inner attitude loop · 50–100 Hz offboard trajectory',
     exploreFilterHref: '/explore/?domain=aerial_robotics',
     legacyHubHref: '/aerial-robotics/',
     legacyHubLabel: 'Aerial Category Directory',
+    hardwareEnvelope: {
+      compute: 'STM32H753 Pixhawk 6X FCU + Jetson Orin NX / CM4 companion via 100M Ethernet uXRCE-DDS',
+      power: '6S–12S LiPo / Li-Ion (100–800 Wh); strict >= 2.0:1 thrust-to-weight safety margin',
+      comms: 'MAVLink2 telemetry radio (915 MHz / 2.4 GHz) + RC safety override + LTE/5G BVLOS link',
+      sensors: 'Triple vibration-isolated IMUs + Barometer + GNSS/RTK + Global-Shutter Stereo VIO',
+      bomTiers: {
+        hobby: '$450–$1,100 (Holybro X500 + Pixhawk 6C + ELRS RC + Gazebo SITL rig)',
+        research: '$2,800–$7,500 (Carbon quad/hex + Pixhawk 6X + Jetson Orin NX + Stereo/Livox Mid-360)',
+        production: '$18,000–$90,000+ (NDAA-compliant Blue UAS avionics, parachute safety, BVLOS ADS-B)'
+      }
+    },
+    productionPipeline: {
+      title: 'Offboard UAV Companion Pipeline (PX4 + uXRCE-DDS)',
+      nodes: [
+        { step: 'Pixhawk 6X FCU', stack: 'PX4 EKF2 + Rate/Attitude Control', protocol: '1000 Hz DShot / NuttX RTOS' },
+        { step: 'Ethernet DDS Link', stack: 'MicroXRCEAgent · Frame Transform', protocol: 'uXRCE-DDS (NED <-> ENU)' },
+        { step: 'Companion Jetson', stack: 'VINS-Fusion / OpenVINS + EGO-Planner', protocol: '50 Hz TrajectorySetpoint' },
+        { step: 'Safety & Replay', stack: 'RC Geofence Failsafe + ULog / MCAP', protocol: 'PlotJuggler ULog Review' }
+      ],
+      constraints: [
+        'Never stream companion VIO over slow 57600 baud telemetry UART; use 100M Ethernet uXRCE-DDS or dedicated high-baud UART.',
+        'Isolate proprietary commercial autonomy outside GPL-3.0 code or ship on BSD-3-Clause PX4.'
+      ]
+    },
     primer: {
       overview:
         'Aerial autonomy demands hard real-time stabilization on resource-constrained microcontroller flight controllers (Pixhawk FMUv5/6X), paired with companion computers (NVIDIA Jetson, Raspberry Pi CM4) handling visual-inertial odometry, collision avoidance, and mission planning over uXRCE-DDS or MAVLink.',
@@ -427,14 +508,41 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
     name: 'Water & Subsea Robotics',
     shortLabel: 'Water',
     code: 'AUV · ROV · USV',
+    depthTier: 'reference_blueprint',
+    flagshipMiddleware: 'BlueOS · ArduSub · MOOS-IvP',
+    productionExample: 'Kongsberg HUGIN AUVs, Saildrone USVs, BlueROV2',
     tagline: 'Remotely operated vehicles, untethered AUVs, surface vessels, and marine acoustics.',
-    deck: 'Hydrodynamic damping control, acoustic DVL/USBL localization without RF/GPS, ArduSub & BlueOS flight stacks, MOOS-IvP autonomy, and offshore deployments.',
+    deck: 'Reference Blueprint: Hydrodynamic damping control, acoustic DVL/USBL localization without RF/GPS, ArduSub & BlueOS stacks, and MOOS-IvP autonomy.',
     nonRosReality: 'Autonomous underwater vehicles widely run MOOS-IvP, BlueOS/ArduSub, or custom C++ backseat drivers rather than standard ROS over Wi-Fi, because RF waves vanish within centimeters of seawater.',
     frameConvention: 'SNAME Hydrodynamic Body Axes + Local Acoustic Tangent Grid',
     controlRates: '50–200 Hz thruster mixer · 1–10 Hz acoustic DVL/USBL aiding',
     exploreFilterHref: '/explore/?domain=underwater_robotics',
     legacyHubHref: '/underwater-robotics/',
     legacyHubLabel: 'Underwater Category Directory',
+    hardwareEnvelope: {
+      compute: 'Raspberry Pi 4/5 (BlueOS Docker Extensions) + Navigator/Pixhawk FCU or NVIDIA Orin subsea canisters',
+      power: '14.8V–25.2V Lithium-ion inside 100 m–6,000 m pressure-rated acrylic/titanium enclosures',
+      comms: 'Neutrally buoyant HomePlug AV tether (ROV) or Acoustic Modem + Iridium/Starlink on surface (AUV/USV)',
+      sensors: 'Doppler Velocity Log (DVL) + Depth Barometer + Multibeam/Scanning Sonar + Low-Light Optical',
+      bomTiers: {
+        hobby: '$1,500–$4,500 (Tethered inspection ROV kit + BlueOS + ArduSub + scanning sonar)',
+        research: '$8,000–$35,000 (BlueROV2 Heavy + WaterLinked DVL A50 + Ping360 + Orca4 ROS 2)',
+        production: '$150,000–$2M+ (6,000 m synthetic aperture sonar AUVs & offshore subsea fleets)'
+      }
+    },
+    productionPipeline: {
+      title: 'Subsea ROV / AUV Backseat Autonomy Architecture',
+      nodes: [
+        { step: 'Subsea Navigation', stack: 'DVL Bottom-Lock + IMU + Barometer', protocol: '1–10 Hz Acoustic Velocity Aiding' },
+        { step: 'BlueOS / FCU Bus', stack: 'ArduSub + BlueOS Extensions (MAVLink2)', protocol: '200 Hz 6-DOF Thruster Mixer' },
+        { step: 'Backseat Mission', stack: 'MOOS-IvP or Orca4 Nav2 Container', protocol: 'Waypoint & Acoustic Keep-Alive' },
+        { step: 'Topside Console', stack: 'Ping-Viewer + Cockpit / QGC over Tether', protocol: 'HomePlug AV Ethernet Umbilical' }
+      ],
+      constraints: [
+        'Every Wi-Fi telemetry command fails under 5 cm of seawater; verify vacuum O-ring seals before each deployment.',
+        'Include passive syntactic positive buoyancy so loss of thruster power returns the vehicle safely to the surface.'
+      ]
+    },
     primer: {
       overview:
         'Subsea and marine robotics operate inside an electromagnetically opaque, high-pressure fluid medium. Engineers must model added mass, quadratic drag, buoyancy-gravity restoring moments, acoustic multipath noise, and watertight connector reliability across ROVs (tethered inspection), AUVs (untethered long-range survey), and USVs (surface craft).',
@@ -576,14 +684,41 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
     name: 'Space & Planetary Robotics',
     shortLabel: 'Space',
     code: 'Orbital · Rover · Flight SW',
+    depthTier: 'reference_blueprint',
+    flagshipMiddleware: 'NASA F\' · NASA cFS · Space ROS',
+    productionExample: 'NASA Ingenuity/Perseverance, ISS Astrobee, MDA Canadarm3',
     tagline: 'Flight-qualified spacecraft buses, planetary rovers, ISS free-flyers, and Space ROS.',
-    deck: 'NASA F Prime (F\'), Core Flight System (cFS), deterministic Space ROS distributions, radiation-hardened compute constraints, and orbital servicing deployments.',
+    deck: 'Reference Blueprint: NASA F Prime (F\'), Core Flight System (cFS), deterministic Space ROS distributions, radiation-hardened compute constraints, and orbital servicing deployments.',
     nonRosReality: 'Heritage flight software relies overwhelmingly on NASA F\' (C++ embedded components) and NASA cFS (Apache-2.0 C/OSAL) under NPR 7150 verification; Space ROS adds a deterministic qualification layer atop ROS 2.',
     frameConvention: 'J2000 ECI Inertial · Body / Rocker-Bogie Rover Frames · CCSDS Time',
     controlRates: '1–10 Hz attitude determination & safe-mode · sub-Hz Earth telemetry loops',
     exploreFilterHref: '/explore/?domain=space_robotics',
     legacyHubHref: '/space-robotics/',
     legacyHubLabel: 'Space Category Directory',
+    hardwareEnvelope: {
+      compute: 'Rad-tolerant LEON4 / RAD750 / Cortex-R52 flight controllers paired with Space-grade FPGA / SoC vision accelerators',
+      power: 'Solar arrays + Radiation-tested Li-Ion battery buses under strict thermal heater duty cycles',
+      comms: 'S/X/Ka-band CCSDS packetized deep-space relay with multi-second to 20-minute round-trip latency',
+      sensors: 'Star Trackers + Rad-Hard Sun Sensors + Hazard Avoidance Stereo Cameras + Rim/Orbital LiDAR',
+      bomTiers: {
+        hobby: '$500–$2,500 (NASA JPL Open Source Rover aluminum rocker-bogie + F Prime on Raspberry Pi)',
+        research: '$15,000–$65,000 (Air-bearing microgravity testbeds + Space ROS Jazzy + cFS QEMU HITL)',
+        production: '$500,000–Flight Class (NPR 7150 certified rad-hardened avionics & vacuum-qualified actuators)'
+      }
+    },
+    productionPipeline: {
+      title: 'Flight-Qualified Spacecraft & Rover Control Architecture',
+      nodes: [
+        { step: 'Avionics Bus', stack: 'Star Tracker + IMU + Wheel Encoders', protocol: 'CCSDS / SpaceWire / MIL-STD-1553' },
+        { step: 'Deterministic FSW', stack: 'NASA cFS (OSAL) or F\' Components', protocol: 'Static Allocation RTEMS / Linux' },
+        { step: 'FDIR & Watchdogs', stack: 'Fault Detection, Isolation & Safe Mode', protocol: 'NPR 7150 Command Sequencing' },
+        { step: 'Payload Autonomy', stack: 'Space ROS Jazzy High-Level Planning', protocol: 'Delayed Ground Telemetry Replay' }
+      ],
+      constraints: [
+        'Keep safety-critical FDIR inside static C/C++ (cFS/F\') isolated from dynamic memory allocations in vision payloads.',
+        'Account for lunar/Mars razor-sharp lighting and zero atmospheric scattering in every perception dataset.'
+      ]
+    },
     primer: {
       overview:
         'Space robotics engineers build autonomous software and mechanisms that must execute years after launch without physical servicing. Ground-in-the-loop teleoperation suffers round-trip latencies from seconds (Earth-Moon) to tens of minutes (Mars), forcing onboard fault detection, isolation and recovery (FDIR), deterministic memory allocation, and photorealistic regolith / orbital lighting simulation.',
@@ -732,12 +867,39 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
     name: 'Humanoids & Legged Robotics',
     shortLabel: 'Humanoids',
     code: 'Bipeds · Whole-Body · VLA',
+    depthTier: 'flagship_deep',
+    flagshipMiddleware: 'MuJoCo · Isaac Lab · Unitree SDK2 · LeRobot',
+    productionExample: 'Agility Digit (65k+ hrs), Electric Atlas, Unitree G1',
     tagline: 'Bipedal locomotion, whole-body MPC, GPU sim-to-real RL, and generalist dexterous manipulation.',
-    deck: 'NVIDIA Isaac Lab and DeepMind MuJoCo stacks, Unitree SDK2 / CycloneDDS drivers, LeRobot VLA policies, sim-to-real failure modes, and audited deployment clarity.',
+    deck: 'Flagship Deep Blueprint: NVIDIA Isaac Lab and DeepMind MuJoCo stacks, Unitree SDK2 / CycloneDDS drivers, LeRobot VLA policies, sim-to-real failure modes, and audited deployment clarity.',
     nonRosReality: 'High-rate 500–1,000 Hz whole-body joint torque control and GPU reinforcement learning run directly over CycloneDDS (`unitree_sdk2`), `Pinocchio` RBDL, and PyTorch/JAX (`IsaacLab`, `MuJoCo`, `LeRobot`) rather than heavyweight ROS nodelets.',
     frameConvention: 'Pinocchio / MuJoCo Floating-Base World-to-Pelvis SE(3) Frames',
     controlRates: '500–1,000 Hz joint PD/torque inner loop · 50–100 Hz RL/MPC policy',
     exploreFilterHref: '/explore/?domain=humanoids',
+    hardwareEnvelope: {
+      compute: 'Real-time x86/ARM servo host (1 kHz CycloneDDS) + NVIDIA Jetson Orin NX/AGX for 30 Hz VLA / vision inference',
+      power: '48V–54V high-discharge packs; 90 min–4 hr runtime under continuous quasi-direct-drive knee torque',
+      comms: 'Deterministic 1 kHz EtherCAT or CycloneDDS RT over shielded GbE bus between actuators & MCU',
+      sensors: 'Joint Absolute Encoders + Pelvis/IMU + Egocentric Stereo RGB-D + Wrist Force/Torque & Tactile Arrays',
+      bomTiers: {
+        hobby: '$400–$1,600 (SO-101 / LeRobot bimanual leader-follower arms for tabletop VLA imitation)',
+        research: '$16,000–$45,000 (Unitree G1 EDU + Isaac Lab GPU sim-to-real + MuJoCo Menagerie assets)',
+        production: '$150,000–Commercial RaaS (Factory fleet tote-handlers with certified BMS & thermal derating)'
+      }
+    },
+    productionPipeline: {
+      title: 'Sim-to-Real Whole-Body Locomotion & VLA Control Architecture',
+      nodes: [
+        { step: 'GPU RL / VLA Train', stack: 'Isaac Lab + MuJoCo MJX + LeRobot', protocol: 'Domain-Randomized Policies (ONNX)' },
+        { step: 'Whole-Body MPC', stack: 'Pinocchio + OCS2 (50–100 Hz)', protocol: 'Zero-Copy Pelvis / CoM Reference' },
+        { step: '1 kHz Servo Bus', stack: 'Unitree SDK2 / CycloneDDS RT', protocol: '1000 Hz PD + Torque Actuators' },
+        { step: 'Sim-vs-Real Audit', stack: 'PlotJuggler + MCAP Joint Traces', protocol: 'Thermal Derate & Audited Uptime' }
+      ],
+      constraints: [
+        'Inject realistic 2–4 ms bus delay & armature reflected inertia during RL training to prevent aluminum joint oscillations on hardware.',
+        'Track audited task share (e.g., Unitree 9.01% disclosure) separately from curated marketing reels.'
+      ]
+    },
     primer: {
       overview:
         'Humanoids and dynamic legged systems sit at the frontier of underactuated control, high-DOF rigid-body dynamics, and Vision-Language-Action (VLA) foundation models. Bridging the 90-minute battery window and hardware fragility gap requires accurate actuator friction identification, GPU-parallel domain randomization in Isaac Lab or MuJoCo, and transparent scrutiny between staged demo clips and audited industrial throughput.',

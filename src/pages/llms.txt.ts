@@ -1,51 +1,50 @@
 import type { APIRoute } from 'astro';
-import { getHubId } from '../lib/hub';
-import { CATEGORIES } from '../content/taxonomy';
-import { getCollections, getEngineeringGuides, getPublishedResources } from '../services/catalog';
-import { DOMAIN_LABELS, RESOURCE_TYPE_LABELS } from '../types/robotics';
+import { HARDWARE_SPEC_MATRIX } from '../content/hardware-specs';
+import { PHYSICAL_DOMAINS } from '../content/domains';
+import { ROS_COMPAT_MATRIX } from '../lib/robotics-math';
+import { getPublishedResources } from '../services/catalog';
 
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const [resources, collections, guides] = await Promise.all([
-    getPublishedResources(),
-    getCollections(),
-    getEngineeringGuides()
-  ]);
+  const resources = await getPublishedResources();
+  const baseUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 
-  const lines: string[] = [
-    '# SARISA Robotics — The Open Robotics Engineering Hub',
+  const lines = [
+    '# SARISA Robotics',
     '',
-    '> Founded and curated by Sarisa Sai Dinesh. Verification-first open robotics hub for VLA & perception models, open-source robot platforms, ROS 2 middleware, physics simulators, aerial UAS stacks, hardware drivers, datasets, and local browser engineering tools.',
+    '> Robotics Engineering Decision Hub & Browser-Local Workbench created by Sarisa Sai Dinesh.',
+    '> License-audited open robotics software, 5 physical domain encyclopedias, hardware spec comparisons, and 13 zero-upload browser tools.',
     '',
-    '- Website: https://sarisarobotics.pages.dev/',
-    '- JSON Hub Index: https://sarisarobotics.pages.dev/hub-index.json',
-    '- Organization GitHub: https://github.com/sarisarobotics',
+    '## Key Platform Endpoints',
+    `- Hub Index JSON: ${baseUrl}/hub-index.json`,
+    `- Explore Catalogue (${resources.length} verified stacks): ${baseUrl}/explore/`,
+    `- 5 Physical Domains Atlas: ${baseUrl}/domains/`,
+    `- Browser-Local Workbench (13 tools): ${baseUrl}/workbench/`,
+    `- Stack & Hardware Spec Comparator (${HARDWARE_SPEC_MATRIX.length} sensors/compute): ${baseUrl}/compare/`,
+    `- Interactive Visual Learning Paths: ${baseUrl}/paths/`,
+    `- Verification Methodology & L1–L3 Tiers: ${baseUrl}/verification/`,
+    `- Platform Changelog: ${baseUrl}/changelog/`,
     '',
-    '## Core Sections',
-    ...CATEGORIES.map((c) => `- [${c.name}](https://sarisarobotics.pages.dev/${c.slug}/): ${c.description}`),
-    '- [Robotics Workbench (Browser Tools)](https://sarisarobotics.pages.dev/workbench/): Quaternion-RPY converter, URDF inertia calculator, rosbag bandwidth estimator, Hub YAML generator.',
-    '- [Smart Discovery & Roadmaps](https://sarisarobotics.pages.dev/discover/): Natural-language stack matching and learning roadmaps.',
-    '- [Compare Stacks](https://sarisarobotics.pages.dev/compare/): Side-by-side framework, ROS distro, license, and hardware matrix.',
+    '## 5 Physical Domains (Flagship Deep vs Reference Blueprints)',
+    ...PHYSICAL_DOMAINS.map(
+      (d) =>
+        `- ${d.name} (${d.code}, ${d.depthTier === 'flagship_deep' ? 'Flagship Deep' : 'Reference Blueprint'}): ${baseUrl}/domains/${d.slug}/ — ${d.flagshipMiddleware}`
+    ),
     '',
-    `## Verified Curated Catalogue (${resources.length} resources)`,
+    '## Late-2026 ROS 2 / Ubuntu / Gazebo Compatibility Matrix',
+    ...ROS_COMPAT_MATRIX.map(
+      (r) => `- ${r.rosDistro} | ${r.ubuntu} | ${r.gazebo} | EOL: ${r.eolLabel} | Status: ${r.status}`
+    ),
+    '',
+    '## Curated Verified Stack Profiles',
     ...resources.map(
       (r) =>
-        `- [${r.title} (${getHubId(r)})](https://sarisarobotics.pages.dev/resources/${r.slug}/): [${RESOURCE_TYPE_LABELS[r.resource_type]} | ${DOMAIN_LABELS[r.primary_domain]} | ${r.license_spdx || 'No license verified'}] ${r.short_description}`
-    ),
-    '',
-    `## Curated Collections (${collections.length})`,
-    ...collections.map(
-      (c) => `- [${c.title}](https://sarisarobotics.pages.dev/collections/${c.slug}/): ${c.subtitle}`
-    ),
-    '',
-    `## Engineering Guides (${guides.length})`,
-    ...guides.map(
-      (g) => `- [${g.title}](https://sarisarobotics.pages.dev/guides/${g.slug}/): ${g.summary}`
+        `- [${r.title}](${baseUrl}/resources/${r.slug}/) (${r.license_spdx ?? r.license_verification_status}) — ${r.short_description}`
     )
   ];
 
-  return new Response(lines.join('\n') + '\n', {
+  return new Response(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=3600'
