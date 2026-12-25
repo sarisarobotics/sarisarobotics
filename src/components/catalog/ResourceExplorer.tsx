@@ -668,8 +668,8 @@ export default function ResourceExplorer({
               }
               className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 filters.licenseStatus === 'verified_osi'
-                  ? 'bg-[#141210] text-white dark:bg-[#C9B8A0] dark:text-[#0A0A0A] dark:font-semibold'
-                  : 'bg-[#E8F5E9] text-[#14532D] hover:opacity-90 dark:bg-[#062E1B] dark:text-[#6EE7B7]'
+                  ? 'bg-[#0066D6] text-white dark:bg-[#006AE0] dark:text-white font-medium'
+                  : 'bg-[#34C759]/15 text-[#157830] hover:opacity-90 dark:bg-[#34C759]/18 dark:text-[#4ADE80]'
               }`}
             >
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -708,8 +708,8 @@ export default function ResourceExplorer({
                 onClick={() => updateFilter('resourceType', filters.resourceType === rt ? '' : rt)}
                 className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                   filters.resourceType === rt
-                    ? 'bg-[#141210] text-white dark:bg-[#C9B8A0] dark:text-[#0A0A0A] dark:font-semibold'
-                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#73573D] dark:bg-white/[0.04] dark:text-white dark:hover:text-[#E8D5B7]'
+                    ? 'bg-[#0066D6] text-white dark:bg-[#006AE0] dark:text-white font-medium'
+                    : 'bg-black/[0.04] text-[#1D1D1F] hover:text-[#005BBF] dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:text-[#5CB0FF]'
                 }`}
               >
                 {RESOURCE_TYPE_LABELS[rt]}
@@ -722,8 +722,8 @@ export default function ResourceExplorer({
               onClick={() => updateFilter('query', filters.query === preset ? '' : preset)}
               className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                 filters.query === preset
-                  ? 'bg-[#A78B71]/25 text-[#141210] dark:bg-[#A78B71]/30 dark:text-[#E8D5B7]'
-                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#73573D] dark:bg-white/[0.04] dark:text-white dark:hover:text-[#E8D5B7]'
+                  ? 'bg-[#007AFF]/15 text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
+                  : 'bg-black/[0.04] text-[#1D1D1F] hover:text-[#005BBF] dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:text-[#5CB0FF]'
               }`}
             >
               {preset}
@@ -732,7 +732,7 @@ export default function ResourceExplorer({
         </div>
 
         {nlSuggestion && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#A78B71]/35 bg-[#A78B71]/15 px-4 py-2.5 text-[13px] text-[#141210] dark:text-[#E8D5B7]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-4 py-2.5 text-[13px] text-[#005BBF] dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/15 dark:text-[#5CB0FF]">
             <span>
               Detected intent: <strong>{nlSuggestion.inferredReasons.join(' · ')}</strong>
             </span>

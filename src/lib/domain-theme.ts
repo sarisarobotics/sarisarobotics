@@ -9,55 +9,55 @@ export interface DomainAccentStyle {
   badgeTextClass: string;
 }
 
-/* Strictly Gold / Bronze / Champagne Spectrum (no blue/purple gradients) */
+/* Native macOS Semantic Accents (#007AFF Blue, #34C759 Green, #FF9500 Amber, #5856D6 Indigo, 1px hairline rule) */
 const DOMAIN_ACCENTS: Record<DomainGroup, DomainAccentStyle> = {
   ground: {
     slug: 'ground',
     label: 'Ground',
-    dotColor: '#A78B71',
-    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
-    subtleBgClass: 'bg-[#A78B71]/[0.05]',
-    badgeTextClass: 'text-[#73573D] dark:text-[#E8D5B7]'
+    dotColor: '#34C759',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#34C759]/[0.05]',
+    badgeTextClass: 'text-[#157830] dark:text-[#4ADE80]'
   },
   air: {
     slug: 'air',
     label: 'Air',
-    dotColor: '#C9B8A0',
-    leftBorderClass: 'border-l-[3px] border-l-[#8C6D4F] dark:border-l-[#C9B8A0]',
-    subtleBgClass: 'bg-[#C9B8A0]/[0.05]',
-    badgeTextClass: 'text-[#5C432C] dark:text-[#C9B8A0]'
+    dotColor: '#007AFF',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#007AFF]/[0.05]',
+    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
   },
   water: {
     slug: 'water',
     label: 'Water',
-    dotColor: '#9C836B',
-    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
-    subtleBgClass: 'bg-[#A78B71]/[0.04]',
-    badgeTextClass: 'text-[#73573D] dark:text-[#C9B8A0]'
+    dotColor: '#0EA5E9',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#0EA5E9]/[0.05]',
+    badgeTextClass: 'text-[#0369A1] dark:text-[#38BDF8]'
   },
   space: {
     slug: 'space',
     label: 'Space',
-    dotColor: '#E8D5B7',
-    leftBorderClass: 'border-l-[3px] border-l-[#5C432C] dark:border-l-[#E8D5B7]',
-    subtleBgClass: 'bg-[#E8D5B7]/[0.05]',
-    badgeTextClass: 'text-[#5C432C] dark:text-[#E8D5B7]'
+    dotColor: '#5856D6',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#5856D6]/[0.05]',
+    badgeTextClass: 'text-[#4340B3] dark:text-[#8E8DF0]'
   },
   humanoids: {
     slug: 'humanoids',
     label: 'Humanoids',
-    dotColor: '#B89778',
-    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#D4B483]',
-    subtleBgClass: 'bg-[#A78B71]/[0.06]',
-    badgeTextClass: 'text-[#73573D] dark:text-[#E8D5B7]'
+    dotColor: '#FF9500',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#FF9500]/[0.05]',
+    badgeTextClass: 'text-[#9A5B00] dark:text-[#FFB340]'
   },
   'core-stack': {
     slug: 'core-stack',
     label: 'Core Stack',
-    dotColor: '#A78B71',
-    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
-    subtleBgClass: 'bg-[#A78B71]/[0.05]',
-    badgeTextClass: 'text-[#73573D] dark:text-[#C9B8A0]'
+    dotColor: '#007AFF',
+    leftBorderClass: '',
+    subtleBgClass: 'bg-[#007AFF]/[0.05]',
+    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
   }
 };
 

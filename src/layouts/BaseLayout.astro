@@ -66,7 +66,7 @@ const mergedJsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,10 +79,10 @@ const mergedJsonLd = {
       (() => {
         try {
           const saved = localStorage.getItem('sarisa_theme');
-          const useDark = saved ? saved === 'dark' : true;
+          const useDark = saved ? saved === 'dark' : false;
           document.documentElement.classList.toggle('dark', useDark);
         } catch {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
@@ -104,51 +104,30 @@ const mergedJsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="bg-dots min-h-screen bg-[#FAF8F5] text-[#141210] dark:bg-[#0A0A0A] dark:text-white font-sans antialiased relative overflow-x-clip">
-    <!-- Subtle Warm Gold & Bronze Radial Aura (strictly gold/bronze spectrum, no blue/purple) -->
+  <body class="min-h-screen text-[#1D1D1F] dark:text-[#F5F5F7] font-sans antialiased relative overflow-x-clip">
+    <!-- z-0 Ambient Soft Mesh Color Orbs Behind Frosted Glass Layers -->
     <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div
-        class="absolute -top-40 left-1/2 h-[540px] w-[760px] -translate-x-1/2 rounded-full blur-[120px] opacity-30 dark:opacity-100"
-        style="background: radial-gradient(circle, rgba(167, 139, 113, 0.16), transparent 68%);"
-      ></div>
+      <div class="absolute -top-32 left-[-8%] h-[480px] w-[480px] rounded-full bg-[#007AFF]/20 blur-3xl opacity-50 dark:bg-[#0A84FF]/20"></div>
+      <div class="absolute top-12 right-[-6%] h-[460px] w-[460px] rounded-full bg-[#5856D6]/18 blur-3xl opacity-50 dark:bg-[#5856D6]/24"></div>
+      <div class="absolute bottom-[-120px] left-[28%] h-[420px] w-[520px] rounded-full bg-[#34C759]/14 blur-3xl opacity-50 dark:bg-[#0D9488]/20"></div>
+      <div class="macos-noise fixed inset-0"></div>
     </div>
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[#0A0A0A] dark:focus:bg-[#E8D5B7]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#0066D6] focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-white"
     >
       Skip to content
     </a>
 
     <Header currentPath={normalizedPath} />
 
-    <main id="main-content" class="relative z-10 min-h-[calc(100vh-14rem)] pt-[76px] sm:pt-[84px]">
+    <main id="main-content" class="relative z-10 min-h-[calc(100vh-14rem)] pt-[64px]">
       <slot />
     </main>
 
     <div class="relative z-10">
       <Footer />
     </div>
-
-    <script is:inline>
-      (() => {
-        const els = Array.from(document.querySelectorAll('.reveal-on-scroll'));
-        if (!els.length || typeof IntersectionObserver === 'undefined') return;
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.setAttribute('data-reveal', 'visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08 }
-        );
-        els.forEach((el) => io.observe(el));
-      })();
-    </script>
   </body>
 </html>
