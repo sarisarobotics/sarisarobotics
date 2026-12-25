@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DomainSchematic from '../components/ui/DomainSchematic.astro';
+import { getDomainAccent } from '../lib/domain-theme';
 import { getPublishedResources } from '../services/catalog';
 import { PHYSICAL_DOMAINS } from '../content/domains';
 import type { RoboticsResource } from '../types/robotics';
@@ -98,29 +99,30 @@ const roboticsEras = [
   jsonLd={homeJsonLd}
 >
   <!-- SECTION 1: ABOVE-THE-FOLD MISSION + SEARCH + 3-AUDIENCE STRIP -->
-  <section class="sr-section sr-tech-grid bg-[#FFFFFF] dark:bg-[#07090E]">
+  <section class="sr-section sr-tech-grid bg-[#FFFFFF] dark:bg-[#0A0A0B]">
     <div class="sr-container">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="inline-flex items-center rounded-full bg-[#F5F5F7] px-3.5 py-1 text-[12px] font-medium text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]">
-          Wikipedia for Robotics &middot; {allResources.length} Verified Stacks
+        <p class="inline-flex items-center gap-2 rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] px-3 py-1 font-mono text-[12px] font-medium text-[#09090B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden="true"></span>
+          Engineering Encyclopedia &middot; {allResources.length} Verified Stacks
         </p>
 
-        <h1 class="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+        <h1 class="mt-5 text-[36px] font-bold leading-[1.06] tracking-[-0.03em] text-[#09090B] dark:text-[#FAFAFA] sm:text-[56px]">
           The structured engineering encyclopedia for every physical domain of robotics.
         </h1>
 
-        <p class="mt-5 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Built for students, software engineers, and hardware builders. Every domain pairs canonical books, machine-checked GitHub stacks, failure modes, and audited deployments.
+        <p class="mt-5 text-[16px] leading-[1.6] text-[#52525B] dark:text-[#A1A1AA]">
+          Built for students, autonomy engineers, and hardware builders. Every domain pairs canonical books, SPDX-verified GitHub stacks, failure modes, and audited deployments.
         </p>
 
-        <!-- Primary Search Pill -->
+        <!-- Precision Search Bar -->
         <form id="home-hero-form" action="/explore/" method="get" role="search" class="mx-auto mt-8 max-w-2xl">
-          <div class="relative flex items-center rounded-full border border-black/[0.12] bg-[#F5F5F7] p-1.5 shadow-sm transition-colors focus-within:border-[#0066CC] focus-within:bg-white dark:border-white/[0.16] dark:bg-[#1D1D1F] dark:focus-within:border-[#2997FF] dark:focus-within:bg-[#000000]">
+          <div class="relative flex items-center rounded-[10px] border border-[#D4D4D8] bg-[#F8F8FA] p-1.5 transition-colors focus-within:border-[#2563EB] focus-within:bg-white dark:border-[#27272A] dark:bg-[#111113] dark:focus-within:border-[#3B82F6] dark:focus-within:bg-[#18181B]">
             <label for="home-hero-search" class="sr-only">
               Search robotics software, domains, textbooks, and tools
             </label>
             <svg
-              class="ml-4 h-5 w-5 shrink-0 text-[#6E6E73] dark:text-[#A1A1A6]"
+              class="ml-3.5 h-5 w-5 shrink-0 text-[#52525B] dark:text-[#A1A1AA]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -135,39 +137,39 @@ const roboticsEras = [
               name="q"
               type="search"
               placeholder="Search PX4, Nav2, NASA cFS, MuJoCo, BlueOS..."
-              class="w-full bg-transparent px-3 py-2.5 text-[16px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none dark:text-[#F5F5F7] dark:placeholder:text-[#A1A1A6]"
+              class="w-full bg-transparent px-3 py-2.5 text-[15px] text-[#09090B] placeholder:text-[#52525B] focus:outline-none dark:text-[#FAFAFA] dark:placeholder:text-[#A1A1AA]"
             />
-            <button type="submit" class="sr-btn-primary min-h-[44px] shrink-0 px-6 text-[14px]">
+            <button type="submit" class="sr-btn-primary min-h-[42px] shrink-0 px-5 text-[14px]">
               Search
             </button>
           </div>
 
-          <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px]">
-            <span class="text-[#6E6E73] dark:text-[#A1A1A6]">Try:</span>
-            <a href="/explore/?q=Nav2" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3 text-[#1D1D1F] hover:text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-[12px] font-mono">
+            <span class="text-[#52525B] dark:text-[#A1A1AA]">Queries:</span>
+            <a href="/explore/?q=Nav2" class="inline-flex min-h-[34px] items-center rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-[#09090B] hover:border-[#2563EB] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3B82F6]">
               Nav2
             </a>
-            <a href="/explore/?q=PX4" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3 text-[#1D1D1F] hover:text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+            <a href="/explore/?q=PX4" class="inline-flex min-h-[34px] items-center rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-[#09090B] hover:border-[#2563EB] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3B82F6]">
               PX4 Autopilot
             </a>
-            <a href="/domains/space/" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3 text-[#1D1D1F] hover:text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+            <a href="/domains/space/" class="inline-flex min-h-[34px] items-center rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-[#09090B] hover:border-[#2563EB] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3B82F6]">
               NASA cFS
             </a>
-            <a href="/domains/humanoids/" class="inline-flex min-h-[36px] items-center rounded-full bg-[#F5F5F7] px-3 text-[#1D1D1F] hover:text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+            <a href="/domains/humanoids/" class="inline-flex min-h-[34px] items-center rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-[#09090B] hover:border-[#2563EB] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3B82F6]">
               Unitree SDK2
             </a>
           </div>
         </form>
 
         <!-- Compact Engineering Trust Bar -->
-        <div class="mx-auto mt-7 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-black/[0.08] bg-[#FFFFFF]/90 px-5 py-2.5 text-[12px] font-mono text-[#526075] dark:border-white/[0.12] dark:bg-[#101520]/90 dark:text-[#9AA7BD]">
-          <span><strong class="text-[#0B1220] dark:text-[#F1F5F9]">{osiCount}/{allResources.length}</strong> OSI Audited</span>
+        <div class="mx-auto mt-7 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-[8px] border border-[#E4E4E7] bg-[#F8F8FA]/95 px-5 py-2.5 text-[12px] font-mono text-[#52525B] dark:border-[#27272A] dark:bg-[#111113]/95 dark:text-[#A1A1AA]">
+          <span><strong class="text-[#09090B] dark:text-[#FAFAFA]">{osiCount}/{allResources.length}</strong> OSI Audited</span>
           <span aria-hidden="true">&middot;</span>
-          <span><strong class="text-[#0B1220] dark:text-[#F1F5F9]">5 + 1</strong> Physical Domains</span>
+          <span><strong class="text-[#09090B] dark:text-[#FAFAFA]">5 + 1</strong> Physical Domains</span>
           <span aria-hidden="true">&middot;</span>
           <span>Weekly GitHub Health Sync</span>
           <span aria-hidden="true">&middot;</span>
-          <a href="/verification/" class="text-[#0057D8] hover:underline dark:text-[#2997FF]">
+          <a href="/verification/" class="text-[#2563EB] hover:underline dark:text-[#60A5FA]">
             Audit Protocol &rarr;
           </a>
         </div>
@@ -354,32 +356,35 @@ const roboticsEras = [
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {domainCards.map((domain) => (
-          <a href={`/domains/${domain.slug}/`} class="sr-card flex flex-col justify-between p-5">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[12px] font-medium text-[#0057D8] dark:text-[#2997FF]">
-                  {domain.code}
-                </span>
-                <DomainSchematic slug={domain.slug} size="sm" />
+        {domainCards.map((domain) => {
+          const accent = getDomainAccent(domain.slug);
+          return (
+            <a href={`/domains/${domain.slug}/`} class={`sr-card flex flex-col justify-between p-5 ${accent.leftBorderClass} ${accent.subtleBgClass}`}>
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class={`font-mono text-[12px] font-semibold ${accent.badgeTextClass}`}>
+                    {domain.code}
+                  </span>
+                  <DomainSchematic slug={domain.slug} size="sm" />
+                </div>
+                <h3 class="mt-2.5 text-[18px] font-semibold tracking-[-0.015em] text-[#09090B] dark:text-[#FAFAFA]">
+                  {domain.shortLabel}
+                </h3>
+                <p class="mt-2 text-[14px] leading-[1.48] text-[#52525B] dark:text-[#A1A1AA]">
+                  {domain.tagline}
+                </p>
               </div>
-              <h3 class="mt-2.5 text-[21px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {domain.shortLabel}
-              </h3>
-              <p class="mt-2 text-[14px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
-                {domain.tagline}
-              </p>
-            </div>
-            <div class="mt-5 border-t border-black/[0.06] pt-3.5 text-[13px] dark:border-white/[0.08]">
-              <span class="block text-[#6E6E73] dark:text-[#A1A1A6]">
-                {domain.nativeCount} verified stacks
-              </span>
-              <span class="mt-1 inline-flex items-center font-medium text-[#0066CC] dark:text-[#2997FF]">
-                6-plate hub &rarr;
-              </span>
-            </div>
-          </a>
-        ))}
+              <div class="mt-5 border-t border-[#E4E4E7] pt-3.5 text-[13px] dark:border-[#27272A]">
+                <span class="block font-mono text-[12px] text-[#52525B] dark:text-[#A1A1AA]">
+                  {domain.nativeCount} verified stacks
+                </span>
+                <span class="mt-1 inline-flex items-center font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                  6-plate hub &rarr;
+                </span>
+              </div>
+            </a>
+          );
+        })}
       </div>
 
       <!-- Crisp Shared Tools & Verification Bar (no heavy grids on Main Window) -->

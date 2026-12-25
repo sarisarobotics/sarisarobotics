@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DomainSchematic from '../../components/ui/DomainSchematic.astro';
 import ResourceCard from '../../components/ui/ResourceCard.astro';
+import { getDomainAccent } from '../../lib/domain-theme';
 import { getPublishedResources } from '../../services/catalog';
 import { CORE_STACK_SLUGS, PHYSICAL_DOMAINS } from '../../content/domains';
 import type { RoboticsResource } from '../../types/robotics';
@@ -135,39 +136,42 @@ const domainsIndexJsonLd = {
 
       <!-- 5 Equal Physical Domain Cards -->
       <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {domainSummaries.map(({ domain, nativeCount, totalLinkedCount, booksCount, coursesCount, deploymentsCount }) => (
-          <a href={`/domains/${domain.slug}/`} class="sr-card flex flex-col justify-between p-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[12px] font-mono font-medium text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
-                  {domain.code}
-                </span>
-                <span class="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">
-                  {nativeCount} native · {totalLinkedCount} linked
-                </span>
+        {domainSummaries.map(({ domain, nativeCount, totalLinkedCount, booksCount, coursesCount, deploymentsCount }) => {
+          const accent = getDomainAccent(domain.slug);
+          return (
+            <a href={`/domains/${domain.slug}/`} class={`sr-card flex flex-col justify-between p-6 ${accent.leftBorderClass} ${accent.subtleBgClass}`}>
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class={`rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 py-1 text-[12px] font-mono font-medium dark:border-[#27272A] dark:bg-[#18181B] ${accent.badgeTextClass}`}>
+                    {domain.code}
+                  </span>
+                  <span class="font-mono text-[12px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                    {nativeCount} native · {totalLinkedCount} linked
+                  </span>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-3">
+                  <h2 class="text-[22px] font-semibold tracking-[-0.02em] text-[#09090B] dark:text-[#FAFAFA]">
+                    {domain.name}
+                  </h2>
+                  <DomainSchematic slug={domain.slug} size="sm" />
+                </div>
+                <p class="mt-2 text-[15px] leading-[1.48] text-[#52525B] dark:text-[#A1A1AA]">
+                  {domain.tagline}
+                </p>
+
+                <p class="mt-4 rounded-[6px] border border-[#E4E4E7] bg-[#F8F8FA] p-3 text-[13px] leading-[1.45] text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                  <strong class="font-semibold">Failure focus:</strong> {domain.failureModes[0].title}
+                </p>
               </div>
 
-              <div class="mt-4 flex items-center justify-between gap-3">
-                <h2 class="text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  {domain.name}
-                </h2>
-                <DomainSchematic slug={domain.slug} size="sm" />
+              <div class="mt-5 flex items-center justify-between border-t border-[#E4E4E7] pt-4 text-[13px] text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                <span>{booksCount} books · {coursesCount} courses · {deploymentsCount} deployments</span>
+                <span class="font-medium text-[#2563EB] dark:text-[#60A5FA]">Open hub &rarr;</span>
               </div>
-              <p class="mt-2 text-[15px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
-                {domain.tagline}
-              </p>
-
-              <p class="mt-4 rounded-xl bg-[#F5F5F7] p-3 text-[13px] leading-[1.45] text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
-                <strong class="font-semibold">Failure focus:</strong> {domain.failureModes[0].title}
-              </p>
-            </div>
-
-            <div class="mt-5 flex items-center justify-between border-t border-black/[0.06] pt-4 text-[13px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1A6]">
-              <span>{booksCount} books · {coursesCount} courses · {deploymentsCount} deployments</span>
-              <span class="font-medium text-[#0066CC] dark:text-[#2997FF]">Open hub &rarr;</span>
-            </div>
-          </a>
-        ))}
+            </a>
+          );
+        })}
 
         <!-- Cross-Cutting Hub Card cleanly balancing the 3x2 grid -->
         <a href="/explore/" class="sr-card flex flex-col justify-between p-6 border-[#0066CC]/20 dark:border-[#2997FF]/30">

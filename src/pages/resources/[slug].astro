@@ -6,6 +6,7 @@ import BookmarkButton from '../../components/community/BookmarkButton';
 import ResourceHubCardPanel from '../../components/resources/ResourceHubCardPanel';
 import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
 import { getPhysicalDomainBySlug } from '../../content/domains';
+import { getDomainAccent } from '../../lib/domain-theme';
 import { getHubId, getPublisherInfo } from '../../lib/hub';
 import { formatUpstreamPushAge, getVerificationEvidence } from '../../lib/verification';
 import { getPublishedResources } from '../../services/catalog';
@@ -32,6 +33,7 @@ interface Props {
 }
 
 const { resource, allResources } = Astro.props;
+const accent = getDomainAccent(resource);
 const hubId = getHubId(resource);
 const publisher = getPublisherInfo(resource);
 const evidence = getVerificationEvidence(resource);
@@ -197,7 +199,7 @@ const jsonLd = [
 
       <!-- 5-Metric Key Facts Grid (License, ROS, Language, Stars, Last Checked) -->
       <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div class="sr-card bg-[#F5F5F7] p-4 border-transparent dark:bg-[#1D1D1F]">
+        <div class={`sr-card bg-[#F8F8FA] p-4 dark:bg-[#111113] ${accent.leftBorderClass}`}>
           <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">License</dt>
           <dd class="mt-2">
             <LicenseBadge

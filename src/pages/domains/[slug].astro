@@ -4,6 +4,7 @@ import DomainSchematic from '../../components/ui/DomainSchematic.astro';
 import ResourceCard from '../../components/ui/ResourceCard.astro';
 import { getPublishedResources } from '../../services/catalog';
 import { PHYSICAL_DOMAINS, type PhysicalDomainSpec } from '../../content/domains';
+import { getDomainAccent } from '../../lib/domain-theme';
 import { formatUpstreamPushAge } from '../../lib/verification';
 import type { RoboticsResource } from '../../types/robotics';
 
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const { domain } = Astro.props;
+const accent = getDomainAccent(domain.slug);
 const allResources = await getPublishedResources();
 const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
 
@@ -45,12 +47,12 @@ function audienceBadgeText(mode: string): string {
 
 function evidenceBadgeClasses(label: string): string {
   if (label === 'Audited Deployment' || label === 'Audited Disclosure') {
-    return 'bg-[#047857]/10 text-[#065F46] dark:bg-[#34D399]/15 dark:text-[#6EE7B7]';
+    return 'bg-[#22C55E] text-[#052E16] font-semibold';
   }
   if (label === 'Verified Deployment') {
-    return 'bg-[#0066CC]/10 text-[#0055AD] dark:bg-[#2997FF]/15 dark:text-[#7CC4FF]';
+    return 'border border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-[#18181B] dark:text-[#93C5FD]';
   }
-  return 'bg-[#B45309]/10 text-[#92400E] dark:bg-[#FBBF24]/15 dark:text-[#FDE68A]';
+  return 'border border-[#D97706] bg-transparent text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]';
 }
 
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
@@ -90,24 +92,24 @@ const domainJsonLd = [
   jsonLd={domainJsonLd}
 >
   <!-- Top Header + Audience Mode Toggle -->
-  <section class="sr-tech-grid border-b border-black/[0.06] bg-[#FFFFFF] py-12 dark:border-white/[0.1] dark:bg-[#07090E] sm:py-16">
+  <section class={`sr-tech-grid border-b border-[#E4E4E7] bg-[#FFFFFF] py-12 dark:border-[#27272A] dark:bg-[#0A0A0B] sm:py-16 ${accent.subtleBgClass}`}>
     <div class="sr-container">
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
-        <a href="/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Home</a>
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[13px] text-[#52525B] dark:text-[#A1A1AA]">
+        <a href="/" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA]">Home</a>
         <span aria-hidden="true">/</span>
-        <a href="/domains/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Domains</a>
+        <a href="/domains/" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA]">Domains</a>
         <span aria-hidden="true">/</span>
-        <span class="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{domain.name}</span>
+        <span class="font-medium text-[#09090B] dark:text-[#FAFAFA]">{domain.name}</span>
       </nav>
 
       <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-3xl">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="rounded-full bg-[#0066CC]/10 px-3 py-1 text-[12px] font-mono font-semibold text-[#0055AD] dark:bg-[#2997FF]/20 dark:text-[#7CC4FF]">
+            <span class={`rounded-[5px] border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 py-1 text-[12px] font-mono font-semibold dark:border-[#27272A] dark:bg-[#18181B] ${accent.badgeTextClass}`}>
               {domain.code}
             </span>
-            <span class="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
-              {nativeResources.length} domain-native stacks · {crossCuttingResources.length} shared core packages
+            <span class="text-[13px] font-mono font-medium text-[#52525B] dark:text-[#A1A1AA]">
+              {nativeResources.length} domain-native · {crossCuttingResources.length} shared core
             </span>
           </div>
 

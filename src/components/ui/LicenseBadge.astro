@@ -11,26 +11,22 @@ interface Props {
 
 const { status, spdx, licenseScope = 'single', compact = false } = Astro.props;
 
-const styleMap: Record<LicenseVerificationStatus, { classes: string; dot: string }> = {
+const styleMap: Record<LicenseVerificationStatus, { classes: string; isOsi?: boolean }> = {
   verified_osi: {
-    classes: 'bg-[#E8F5E9] text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]',
-    dot: 'bg-[#15803D] dark:bg-[#34D399]'
+    classes: 'bg-[#22C55E] text-[#052E16] font-semibold group-hover:shadow-[0_0_12px_rgba(34,197,94,0.35)]',
+    isOsi: true
   },
   verified_open_content: {
-    classes: 'bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]',
-    dot: 'bg-[#0066CC] dark:bg-[#2997FF]'
+    classes: 'border border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-[#18181B] dark:text-[#93C5FD]'
   },
   verified_non_commercial_or_custom: {
-    classes: 'bg-[#FEF3C7] text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]',
-    dot: 'bg-[#B45309] dark:bg-[#FBBF24]'
+    classes: 'border border-[#D97706] bg-transparent text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]'
   },
   unverified_no_license: {
-    classes: 'bg-[#F5F5F7] text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]',
-    dot: 'bg-[#6E6E73] dark:bg-[#A1A1A6]'
+    classes: 'border border-[#DC2626] bg-transparent text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]'
   },
   unverified_pending: {
-    classes: 'bg-[#F5F5F7] text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]',
-    dot: 'bg-[#6E6E73] dark:bg-[#A1A1A6]'
+    classes: 'border border-[#DC2626] bg-transparent text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]'
   }
 };
 
@@ -38,7 +34,11 @@ const style = styleMap[status];
 const label = formatVerificationBadgeLabel(status, spdx, compact, licenseScope);
 ---
 
-<span class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium ${style.classes}`}>
-  <span class={`h-1.5 w-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true"></span>
+<span class={`inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-medium transition-shadow duration-150 ${style.classes}`}>
+  {style.isOsi && (
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+      <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
   <span>{label}</span>
 </span>

@@ -332,11 +332,11 @@ export default function RoboticsWorkbench() {
 
   const activeToolMeta = tools.find((t) => t.id === activeTool)!;
   const inputCls =
-    'mt-1.5 w-full min-h-[44px] rounded-xl border border-black/[0.12] bg-white px-3.5 text-[14px] tabular-nums text-[#1D1D1F] focus:border-[#0066CC] focus:outline-none dark:border-white/[0.16] dark:bg-black dark:text-[#F5F5F7] dark:focus:border-[#2997FF]';
+    'mt-1.5 w-full min-h-[44px] rounded-[8px] border border-[#E4E4E7] bg-white px-3.5 font-mono text-[14px] tabular-nums text-[#09090B] focus:border-[#2563EB] focus:outline-none dark:border-[#27272A] dark:bg-[#0A0A0B] dark:text-[#FAFAFA] dark:focus:border-[#3B82F6]';
 
   return (
     <div className="space-y-8">
-      {/* 3x3 Symmetrical Tool Launcher Overview Cards Grid acting as Accessible Tablist */}
+      {/* 3x3 Symmetrical Instrument Selector */}
       <div
         role="tablist"
         aria-label="Workbench engineering tools"
@@ -352,20 +352,20 @@ export default function RoboticsWorkbench() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTool(tool.id)}
-              className={`flex min-h-[96px] flex-col justify-between rounded-[16px] border p-4 text-left transition-all ${
+              className={`flex min-h-[92px] flex-col justify-between rounded-[10px] border p-4 text-left transition-all duration-150 ${
                 active
-                  ? 'border-[#0066CC] bg-[#E6F2FF]/65 text-[#1D1D1F] shadow-sm dark:border-[#2997FF] dark:bg-[#0A2540] dark:text-[#F5F5F7]'
-                  : 'border-black/[0.06] bg-[#F5F5F7] text-[#1D1D1F] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:border-white/[0.2]'
+                  ? 'border-[#2563EB] border-l-[3px] bg-[#EFF6FF]/80 text-[#09090B] shadow-sm dark:border-[#3B82F6] dark:bg-[#18181B] dark:text-[#FAFAFA]'
+                  : 'border-[#E4E4E7] bg-[#F8F8FA] text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#3F3F46] dark:hover:bg-[#18181B]'
               }`}
             >
               <div className="flex w-full items-center justify-between gap-2">
-                <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${active ? 'text-[#0066CC] dark:text-[#2997FF]' : ''}`}>
+                <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${active ? 'text-[#2563EB] dark:text-[#60A5FA]' : ''}`}>
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{tool.label}</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">{tool.tag}</span>
+                <span className="font-mono text-[12px] font-medium text-[#52525B] dark:text-[#A1A1AA]">{tool.tag}</span>
               </div>
-              <p className="mt-2 text-[12px] leading-[1.4] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <p className="mt-2 text-[13px] leading-[1.45] text-[#52525B] dark:text-[#A1A1AA]">
                 {tool.benefit}
               </p>
             </button>
@@ -373,11 +373,14 @@ export default function RoboticsWorkbench() {
         })}
       </div>
 
-      {/* Main Active Tool Card — Clear "When to Use" Guidance + Inputs Left, Output Right */}
-      <div className="sr-card min-w-0 max-w-full overflow-hidden p-5 sm:p-8 space-y-6" role="tabpanel" aria-label={activeToolMeta.label}>
-        <div className="rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[13px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
-          <strong className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">When to use {activeToolMeta.label}: </strong>
-          {activeToolMeta.whenToUse}
+      {/* Main Active Instrument Readout Panel */}
+      <div className="sr-card min-w-0 max-w-full overflow-hidden border-l-[3px] border-l-[#2563EB] p-5 sm:p-8 space-y-6 dark:border-l-[#3B82F6]" role="tabpanel" aria-label={activeToolMeta.label}>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-3 text-[13px] text-[#52525B] dark:border-[#27272A] dark:bg-[#0A0A0B] dark:text-[#A1A1AA]">
+          <span>
+            <strong className="font-semibold text-[#09090B] dark:text-[#FAFAFA]">Instrument scope: </strong>
+            {activeToolMeta.whenToUse}
+          </span>
+          <span className="font-mono text-[12px] text-[#2563EB] dark:text-[#60A5FA]">LOCAL // 0 UPLOADS</span>
         </div>
         {/* TOOL 1: Quaternion <-> Euler */}
         {activeTool === 'quaternion' && (

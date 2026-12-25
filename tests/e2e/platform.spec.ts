@@ -177,10 +177,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     expect(overflow).toBe(false);
 
     const themeBtn = page.locator('#theme-toggle');
-    await themeBtn.click();
     await expect(page.locator('html')).toHaveClass(/dark/);
     await themeBtn.click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await themeBtn.click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
 
     const menuBtn = page.getByRole('button', { name: 'Toggle navigation menu' });
     await menuBtn.click();
