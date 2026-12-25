@@ -386,6 +386,30 @@ html.dark .sr-grid-light {
   color: #ffffff;
 }
 
+#tier-mode-sim[aria-pressed="true"],
+#tier-mode-hw[aria-pressed="true"] {
+  background-color: #141210;
+  color: #ffffff;
+}
+
+html.dark #tier-mode-sim[aria-pressed="true"],
+html.dark #tier-mode-hw[aria-pressed="true"] {
+  background-color: #ffffff;
+  color: #0a0a0a;
+}
+
+#tier-mode-sim[aria-pressed="false"],
+#tier-mode-hw[aria-pressed="false"] {
+  background-color: transparent;
+  color: #4a453e;
+}
+
+html.dark #tier-mode-sim[aria-pressed="false"],
+html.dark #tier-mode-hw[aria-pressed="false"] {
+  background-color: transparent;
+  color: #d1d5db;
+}
+
 /* =========================================================================
    UNIVERSAL GOLD-ON-OBSIDIAN & FROSTED GLASS HARMONIZATION (NO BLUE/PURPLE)
    ========================================================================= */
