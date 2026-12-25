@@ -1,0 +1,40 @@
+name: Weekly Catalog Health Verification
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-catalog-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync live GitHub stars, commit timestamps, and archive flags
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github-health.mjs
+
+      - name: Regenerate seed SQL & verify catalog integrity
+        run: |
+          node scripts/generate-seed-sql.mjs
+          npm run verify:catalog
+
+      - name: Run build & unit tests
+        run: |
+          npx vitest run
+          npm run build

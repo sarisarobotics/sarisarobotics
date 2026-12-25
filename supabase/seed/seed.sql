@@ -60,6 +60,7 @@ INSERT INTO public.tags (slug, name) VALUES ('camera-calibration', 'camera-calib
 INSERT INTO public.tags (slug, name) VALUES ('camera-imu', 'camera-imu') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('can-bus', 'can-bus') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('cc-by-4-0', 'cc-by-4.0') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('cfs', 'cfs') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('colcon', 'colcon') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('computer-vision', 'computer-vision') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('control', 'control') ON CONFLICT (slug) DO NOTHING;
@@ -114,8 +115,10 @@ INSERT INTO public.tags (slug, name) VALUES ('fmuv6x', 'fmuv6x') ON CONFLICT (sl
 INSERT INTO public.tags (slug, name) VALUES ('foundation-models', 'foundation-models') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('foxglove', 'foxglove') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('fprime', 'fprime') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('g1', 'g1') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gazebo', 'gazebo') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('genesis', 'genesis') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('go2', 'go2') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gps-denied', 'gps-denied') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gps-rtk', 'gps-rtk') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('gpu-physics', 'gpu-physics') ON CONFLICT (slug) DO NOTHING;
@@ -200,6 +203,7 @@ INSERT INTO public.tags (slug, name) VALUES ('opencv', 'opencv') ON CONFLICT (sl
 INSERT INTO public.tags (slug, name) VALUES ('openvdb', 'openvdb') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('optimal-control', 'optimal-control') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('orb-slam3', 'orb-slam3') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('osal', 'osal') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('ouster', 'ouster') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('parquet', 'parquet') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('path-planning', 'path-planning') ON CONFLICT (slug) DO NOTHING;
@@ -6080,6 +6084,126 @@ INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM pu
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'space-ros' AND t.slug = 'static-analysis' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'space-ros' AND t.slug = 'space' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'space-ros' AND t.slug = 'nasa' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'NASA Core Flight System (cFS)', 'nasa-cfs', 'Reusable Apache-2.0 flight software framework deployed across flagship spacecraft, human spaceflight, and CubeSat missions.', 'NASA cFS (Core Flight System) provides an OS-abstracted (OSAL), platform-abstracted (PSP) layered architecture with software bus pub/sub messaging, executive services, table management, and QEMU CI test targets.', 'Runs deterministic spacecraft command, telemetry, and onboard fault-management applications on RTOS and embedded Linux avionics.', '{"Deployed on flagship planetary and lunar NASA spacecraft missions","OSAL & PSP hardware portability across RTEMS, VxWorks, and Linux","Software Bus publish/subscribe telemetry routing","Automated QEMU continuous integration verification suite"}'::TEXT[],
+  'framework'::public.resource_type_enum, 'space_robotics'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
+  'https://github.com/nasa/cFS', 'https://github.com/nasa/cFS', 'nasa', 'cFS',
+  'NASA Goddard / cFS', 'https://github.com/nasa/cFS/blob/main/README.md',
+  'https://github.com/nasa/cFS/blob/main/README.md', NULL, '{"C","CMake"}'::TEXT[], '{"cFS","cFE","OSAL"}'::TEXT[], '{"CMake","GCC","OSAL"}'::TEXT[],
+  '{}'::TEXT[], 'not_applicable', NULL,
+  '{}'::TEXT[], '{"CubeSats","Lunar Landers","Spacecraft Avionics"}'::TEXT[], '{"Ubuntu Linux","VxWorks / RTEMS"}'::TEXT[],
+  '{"Linux workstation or RTOS flight target"}'::TEXT[], 'Clone nasa/cFS recursively and follow the bundled cFS Demo Quickstart or GitHub QEMU CI workflow.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', 'https://github.com/nasa/cFS/blob/main/LICENSE',
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Verified Apache-2.0 license in nasa/cFS LICENSE file.',
+  1637, 435, 112,
+  '2026-12-25T01:19:35Z', 'active'::public.maintenance_status_enum,
+  '2026-12-25T12:00:00Z', '2026-12-25T12:00:00Z',
+  'automated_check', NULL,
+  'published'::public.publication_status_enum, FALSE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'nasa-cfs' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'nasa-cfs' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'space' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'nasa' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'cfs' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'flight-software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'osal' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'nasa-cfs' AND t.slug = 'embedded' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'Unitree SDK2 (DDS Low-Level Interface)', 'unitree-sdk2', 'BSD-3-Clause C++ CycloneDDS robotics SDK for real-time joint torque control and state feedback on Unitree G1 humanoids and Go2 quadrupeds.', 'Unitree SDK2 enables direct deterministic CycloneDDS communication with modern Unitree legged and humanoid actuators on ARM64/x86_64 Linux workstations without heavier ROS runtime overhead.', 'Streams high-rate motor commands, IMU states, and battery telemetry over CycloneDDS 0.10.2 on Go2/B2 quadrupeds and G1/H1 humanoids.', '{"Low-latency CycloneDDS motor state/command channels","Supports Unitree Go2, B2, H1, and G1 platforms","Standalone CMake build for ARM64 & x86_64 Linux","Python bindings via unitree_sdk2py ecosystem"}'::TEXT[],
+  'library'::public.resource_type_enum, 'humanoids'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
+  'https://github.com/unitreerobotics/unitree_sdk2', 'https://github.com/unitreerobotics/unitree_sdk2', 'unitreerobotics', 'unitree_sdk2',
+  'Unitree Robotics', 'https://github.com/unitreerobotics',
+  'https://github.com/unitreerobotics/unitree_sdk2/blob/main/README.md', NULL, '{"C++"}'::TEXT[], '{"CycloneDDS"}'::TEXT[], '{"CMake","GCC","CycloneDDS 0.10.2"}'::TEXT[],
+  '{}'::TEXT[], 'not_applicable', NULL,
+  '{"MuJoCo"}'::TEXT[], '{"Unitree G1","Unitree H1","Unitree Go2"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Unitree Go2 / G1 robot or companion onboard Jetson/PC"}'::TEXT[], 'Build with mkdir build && cd build && cmake .. && make following unitreerobotics/unitree_sdk2 README.', 'intermediate'::public.difficulty_level_enum,
+  'BSD 3-Clause License', 'BSD-3-Clause', 'https://github.com/unitreerobotics/unitree_sdk2/blob/main/LICENSE',
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Verified BSD-3-Clause license in unitreerobotics/unitree_sdk2 LICENSE.',
+  1505, 409, 17,
+  '2026-12-24T06:17:38Z', 'active'::public.maintenance_status_enum,
+  '2026-12-25T12:00:00Z', '2026-12-25T12:00:00Z',
+  'automated_check', NULL,
+  'published'::public.publication_status_enum, FALSE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'unitree-sdk2' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'unitree-sdk2' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'humanoids' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'unitree' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'cyclonedds' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'g1' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'go2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'cpp' ON CONFLICT DO NOTHING;
 
 -- Curated Collections
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('essential-ros2-autonomy-stack', 'Essential ROS 2 Autonomy Stack', 'Production middleware, navigation, manipulation, SLAM, and real-time control packages.', 'Building a modern autonomous robot in ROS 2 requires coordinating deterministic hardware interfaces, localization, path planning, and fault-tolerant task execution. This collection brings together the verified foundational repositories that power production ground robots and mobile manipulators.', 'Robotics software engineers and graduate researchers deploying ROS 2 Humble/Jazzy systems.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
@@ -6180,6 +6304,7 @@ INSERT INTO public.learning_paths (slug, title, description, target_audience, di
 INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('starting-with-robotic-simulation', 'Starting with Robotic Simulation & Digital Twins', 'Select the right simulator for physics fidelity, sensor emulation, or RL throughput across Gazebo, MuJoCo, Webots, and NVIDIA Isaac Sim.', 'Robotics engineers, simulation leads, and AI researchers', 'beginner'::public.difficulty_level_enum, 16, '{"Match simulation engines to task requirements (contact physics vs sensor realism)","Bridge Gazebo sensor topics into ROS 2 with ros_gz_bridge","Avoid common sim-to-real discrepancies in inertia, friction, and latency"}'::TEXT[], FALSE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
 INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('ai-and-computer-vision-for-robotics', 'AI & Computer Vision for Robotics', 'Combine 2D/3D perception (OpenCV, PCL, Open3D, MMDetection3D) with modern manipulation policy learning (LeRobot, Octo, Open X-Embodiment).', 'ML engineers entering physical AI and perception teams', 'intermediate'::public.difficulty_level_enum, 22, '{"Process depth clouds and perform ICP registration with Open3D and PCL","Deploy real-time RGB-D and stereo pipelines on Jetson Orin edge compute","Train and evaluate visuomotor policies on open manipulation datasets"}'::TEXT[], TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
 INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('embodied-ai-and-vla-policies', 'Embodied AI, Imitation Learning & VLA Fine-Tuning', 'Go from bilateral leader-follower teleoperation and LeRobot HDF5/Parquet episodes to fine-tuning Action-Chunking Transformers and Vision-Language-Action policies.', 'Physical AI researchers, ML engineers, and manipulation builders', 'advanced'::public.difficulty_level_enum, 26, '{"Assemble and calibrate low-cost bimanual hardware rigs like SO-ARM100 with Dynamixel SDK","Record synchronized RGB + joint-state trajectories in LeRobot / MCAP datasets","Train and deploy ACT, Diffusion Policy, Octo, and OpenVLA checkpoints smoothly at control rates"}'::TEXT[], TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
+INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('underwater-and-space-autonomy', 'Underwater AUV & Spaceflight Robotics Track', 'Build marine buoyancy/ArduSub navigation missions with Orca4 in Gazebo Harmonic alongside deterministic NASA F Prime / Space ROS avionics.', 'Marine ROV/AUV engineers and aerospace robotics builders', 'advanced'::public.difficulty_level_enum, 24, '{"Configure ArduSub + MAVROS telemetry over BlueOS and verify Gazebo Harmonic buoyancy","Design 3D underwater waypoints using Orca4 Nav2 plugins","Separate deterministic flight components with NASA JPL F Prime and Space ROS Jazzy"}'::TEXT[], TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
 
 -- Engineering Guides
 INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('ros2-architecture-and-tf2-frames', 'ROS 2 Middleware Architecture & REP-105 Coordinate Frames', 'How DDS QoS profiles, lifecycle nodes, and the map -> odom -> base_link tf2 tree prevent silent synchronization bugs on mobile robots.', '## Why Coordinate Conventions Decide Autonomy Reliability

@@ -110,7 +110,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "per_package",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-nav2",
@@ -215,7 +218,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-moveit2",
@@ -319,7 +325,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ros2-control",
@@ -420,7 +429,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-btcpp",
@@ -521,7 +533,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-microros",
@@ -624,7 +639,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-px4",
@@ -731,7 +749,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html"
+    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html",
+    "domain_group": "air",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ardupilot",
@@ -835,7 +856,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://ardupilot.org/dev/docs/ros2.html"
+    "ros_evidence_url": "https://ardupilot.org/dev/docs/ros2.html",
+    "domain_group": "air",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mavsdk",
@@ -932,7 +956,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "air",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mavros",
@@ -1033,7 +1060,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "air",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-opencv",
@@ -1137,7 +1167,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "bridge",
-    "ros_evidence_url": "https://github.com/ros-perception/vision_opencv"
+    "ros_evidence_url": "https://github.com/ros-perception/vision_opencv",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-pcl",
@@ -1240,7 +1273,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "bridge",
-    "ros_evidence_url": "https://github.com/ros-perception/perception_pcl"
+    "ros_evidence_url": "https://github.com/ros-perception/perception_pcl",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-open3d",
@@ -1338,7 +1374,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": "https://www.open3d.org/docs/latest/"
+    "ros_evidence_url": "https://www.open3d.org/docs/latest/",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-slam-toolbox",
@@ -1440,7 +1479,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-open-vins",
@@ -1540,7 +1582,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/rpng/open_vins/blob/master/ov_msckf/package.xml"
+    "ros_evidence_url": "https://github.com/rpng/open_vins/blob/master/ov_msckf/package.xml",
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-orb-slam3",
@@ -1633,7 +1678,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-vins-fusion",
@@ -1728,7 +1776,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "ros1_only",
-    "ros_evidence_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/master/vins_estimator/package.xml"
+    "ros_evidence_url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/master/vins_estimator/package.xml",
+    "domain_group": "air",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-gazebo",
@@ -1834,7 +1885,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mujoco",
@@ -1931,7 +1985,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "community_port",
-    "ros_evidence_url": "https://mujoco.readthedocs.io/en/latest/"
+    "ros_evidence_url": "https://mujoco.readthedocs.io/en/latest/",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-webots",
@@ -2031,7 +2088,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-isaac-sim",
@@ -2135,7 +2195,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "NVIDIA Isaac Sim Asset License (3D models & textures)"
     },
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/ros2_landing_page.html"
+    "ros_evidence_url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/ros2_landing_page.html",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-cosys-airsim",
@@ -2234,7 +2297,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/Cosys-Lab/Cosys-AirSim/tree/ros2"
+    "ros_evidence_url": "https://github.com/Cosys-Lab/Cosys-AirSim/tree/ros2",
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-drake",
@@ -2326,7 +2392,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-coppeliasim",
@@ -2419,7 +2488,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://manual.coppeliarobotics.com/"
+    "ros_evidence_url": "https://manual.coppeliarobotics.com/",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-turtlebot4",
@@ -2515,7 +2587,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-autoware",
@@ -2616,7 +2691,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-lerobot",
@@ -2712,7 +2790,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-so-arm100",
@@ -2804,7 +2885,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "community_port",
-    "ros_evidence_url": "https://github.com/TheRobotStudio/SO-ARM100"
+    "ros_evidence_url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-blueos",
@@ -2896,7 +2980,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": "https://blueos.cloud/docs/"
+    "ros_evidence_url": "https://blueos.cloud/docs/",
+    "domain_group": "water",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ego-planner-v2",
@@ -2992,7 +3079,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "ros1_only",
-    "ros_evidence_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2/blob/main/README.md"
+    "ros_evidence_url": "https://github.com/ZJU-FAST-Lab/EGO-Planner-v2/blob/main/README.md",
+    "domain_group": "air",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-unitree-ros2",
@@ -3088,7 +3178,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/unitreerobotics/unitree_ros2/blob/master/README.md"
+    "ros_evidence_url": "https://github.com/unitreerobotics/unitree_ros2/blob/master/README.md",
+    "domain_group": "humanoids",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-odri",
@@ -3180,7 +3273,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-agopengps",
@@ -3266,7 +3362,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "ground",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-jpl-rover",
@@ -3359,7 +3458,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/nasa-jpl/osr-rover-code/blob/master/README.md"
+    "ros_evidence_url": "https://github.com/nasa-jpl/osr-rover-code/blob/master/README.md",
+    "domain_group": "space",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mmdetection3d",
@@ -3450,7 +3552,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-isaac-ros",
@@ -3549,7 +3654,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "runtime": "Licensed for use exclusively on systems equipped with NVIDIA GPUs"
     },
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/"
+    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-octo",
@@ -3640,7 +3748,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-oxe",
@@ -3729,7 +3840,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "CC-BY-4.0 (repository materials; sub-datasets carry per-source terms)"
     },
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-realsense-ros",
@@ -3826,7 +3940,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-zed-ros2",
@@ -3924,7 +4041,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/stereolabs/zed-ros2-wrapper/blob/master/README.md"
+    "ros_evidence_url": "https://github.com/stereolabs/zed-ros2-wrapper/blob/master/README.md",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-sllidar-ros2",
@@ -4016,7 +4136,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/Slamtec/sllidar_ros2/blob/main/README.md"
+    "ros_evidence_url": "https://github.com/Slamtec/sllidar_ros2/blob/main/README.md",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-livox-ros2",
@@ -4113,7 +4236,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/Livox-SDK/livox_ros_driver2/blob/master/README.md"
+    "ros_evidence_url": "https://github.com/Livox-SDK/livox_ros_driver2/blob/master/README.md",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-pixhawk-hw",
@@ -4196,7 +4322,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "air",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-jetson-containers",
@@ -4290,7 +4419,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://www.jetson-ai-lab.com/"
+    "ros_evidence_url": "https://www.jetson-ai-lab.com/",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-nuscenes",
@@ -4381,7 +4513,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-kitti",
@@ -4468,7 +4603,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-euroc",
@@ -4557,7 +4695,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-tum-rgbd",
@@ -4641,7 +4782,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-ros2-docs",
@@ -4736,7 +4880,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-nav2-docs",
@@ -4826,7 +4973,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/ros-navigation/docs.nav2.org/branches"
+    "ros_evidence_url": "https://github.com/ros-navigation/docs.nav2.org/branches",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-px4-docs",
@@ -4918,7 +5068,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html"
+    "ros_evidence_url": "https://docs.px4.io/main/en/ros2/user_guide.html",
+    "domain_group": "air",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-modern-robotics",
@@ -5012,7 +5165,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "Free educational open access preprint PDF via Northwestern University"
     },
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-articulated-robotics",
@@ -5102,7 +5258,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://articulatedrobotics.xyz/"
+    "ros_evidence_url": "https://articulatedrobotics.xyz/",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-openvla",
@@ -5201,7 +5360,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "Pretrained on Open X-Embodiment / BridgeData V2 (per-dataset terms)"
     },
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-openpi",
@@ -5301,7 +5463,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "Fine-tuning recipes reference upstream datasets such as DROID and LIBERO"
     },
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-isaac-lab",
@@ -5407,7 +5572,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "runtime": "Depends on NVIDIA Isaac Sim / Omniverse EULA (when using Omniverse backends)"
     },
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://isaac-sim.github.io/IsaacLab"
+    "ros_evidence_url": "https://isaac-sim.github.io/IsaacLab",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-genesis-world",
@@ -5504,7 +5672,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-pinocchio",
@@ -5611,7 +5782,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-linorobot2",
@@ -5710,7 +5884,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/linorobot/linorobot2/tree/lyrical"
+    "ros_evidence_url": "https://github.com/linorobot/linorobot2/tree/lyrical",
+    "domain_group": "ground",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-lerobot-pusht",
@@ -5803,7 +5980,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-rerun",
@@ -5904,7 +6084,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "bridge",
-    "ros_evidence_url": "https://rerun.com/docs"
+    "ros_evidence_url": "https://rerun.com/docs",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mcap",
@@ -6001,7 +6184,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "bridge",
-    "ros_evidence_url": "https://github.com/ros2/rosbag2"
+    "ros_evidence_url": "https://github.com/ros2/rosbag2",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mujoco-menagerie",
@@ -6099,7 +6285,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "data": "Per-model OSI licenses in subdirectory LICENSE files (MIT, BSD-3-Clause, BSD-3-Clause-Clear, Apache-2.0)"
     },
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-gtsam",
@@ -6201,7 +6390,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ros2-controllers",
@@ -6299,7 +6491,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-image-pipeline",
@@ -6399,7 +6594,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-stvl",
@@ -6497,7 +6695,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-fast-planner",
@@ -6590,7 +6791,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "air",
+    "audience_mode": "production_ref",
+    "verification_tier": "academic_benchmark"
   },
   {
     "id": "res-moveit-task-constructor",
@@ -6688,7 +6892,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-unitree-rl-gym",
@@ -6784,7 +6991,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "humanoids",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-depthai-ros",
@@ -6884,7 +7094,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ouster-ros",
@@ -6983,7 +7196,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-dynamixel-sdk",
@@ -7082,7 +7298,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-imu-tools",
@@ -7177,7 +7396,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-robot-localization",
@@ -7278,7 +7500,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "ground",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-kiss-icp",
@@ -7377,7 +7602,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/PRBonn/kiss-icp/tree/main/ros"
+    "ros_evidence_url": "https://github.com/PRBonn/kiss-icp/tree/main/ros",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-fast-lio",
@@ -7471,7 +7699,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "community_port",
-    "ros_evidence_url": "https://github.com/hku-mars/FAST_LIO/blob/ROS2/README.md"
+    "ros_evidence_url": "https://github.com/hku-mars/FAST_LIO/blob/ROS2/README.md",
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-isaac-ros-visual-slam",
@@ -7569,7 +7800,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
       "runtime": "NVIDIA Isaac ROS / cuVSLAM binary libraries restricted to NVIDIA GPUs"
     },
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_visual_slam/index.html"
+    "ros_evidence_url": "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_visual_slam/index.html",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-plotjuggler",
@@ -7670,7 +7904,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-foxglove-sdk",
@@ -7770,7 +8007,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ros-gz",
@@ -7867,7 +8107,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-px4-ros-com",
@@ -7962,7 +8205,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/PX4/px4_ros_com/blob/main/README.md"
+    "ros_evidence_url": "https://github.com/PX4/px4_ros_com/blob/main/README.md",
+    "domain_group": "air",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mrs-uav-system",
@@ -8060,7 +8306,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/ctu-mrs/mrs_uav_system/blob/ros2/README.md"
+    "ros_evidence_url": "https://github.com/ctu-mrs/mrs_uav_system/blob/ros2/README.md",
+    "domain_group": "air",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ocs2",
@@ -8157,7 +8406,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/leggedrobotics/ocs2/blob/ros2/README.md"
+    "ros_evidence_url": "https://github.com/leggedrobotics/ocs2/blob/ros2/README.md",
+    "domain_group": "humanoids",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-bullet3",
@@ -8249,7 +8501,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-openpilot",
@@ -8342,7 +8597,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "ground",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-kalibr",
@@ -8434,7 +8692,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "ros1_only",
-    "ros_evidence_url": "https://github.com/ethz-asl/kalibr/blob/master/aslam_offline_calibration/kalibr/package.xml"
+    "ros_evidence_url": "https://github.com/ethz-asl/kalibr/blob/master/aslam_offline_calibration/kalibr/package.xml",
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-mujoco-mpc",
@@ -8526,7 +8787,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-brax",
@@ -8621,7 +8885,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-rmw-zenoh",
@@ -8719,7 +8986,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "human_verified_at": null,
     "license_scope": "single",
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+    "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml",
+    "domain_group": "core-stack",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-orca4-bluerov2",
@@ -8815,7 +9085,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/clydemcqueen/orca4/blob/main/.github/workflows/build_test.yml"
+    "ros_evidence_url": "https://github.com/clydemcqueen/orca4/blob/main/.github/workflows/build_test.yml",
+    "domain_group": "water",
+    "audience_mode": "both",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-project-dave-sim",
@@ -8909,7 +9182,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "ros1_only",
-    "ros_evidence_url": "https://github.com/Field-Robotics-Lab/dave/blob/master/models/dave_worlds/package.xml"
+    "ros_evidence_url": "https://github.com/Field-Robotics-Lab/dave/blob/master/models/dave_worlds/package.xml",
+    "domain_group": "water",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-ping-viewer",
@@ -8996,7 +9272,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "water",
+    "audience_mode": "learning_path",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-nasa-fprime",
@@ -9088,7 +9367,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "not_applicable",
-    "ros_evidence_url": null
+    "ros_evidence_url": null,
+    "domain_group": "space",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-nasa-astrobee",
@@ -9183,7 +9465,10 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "community_port",
-    "ros_evidence_url": "https://github.com/nasa/astrobee/blob/ros2/.github/workflows/ci_pr_ros2.yml"
+    "ros_evidence_url": "https://github.com/nasa/astrobee/blob/ros2/.github/workflows/ci_pr_ros2.yml",
+    "domain_group": "space",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   },
   {
     "id": "res-space-ros",
@@ -9277,6 +9562,193 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "verification_method": "automated_check",
     "human_verified_at": null,
     "ros_support_tier": "official",
-    "ros_evidence_url": "https://github.com/space-ros/space-ros/blob/main/Dockerfile"
+    "ros_evidence_url": "https://github.com/space-ros/space-ros/blob/main/Dockerfile",
+    "domain_group": "space",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
+  },
+  {
+    "id": "res-nasa-cfs",
+    "title": "NASA Core Flight System (cFS)",
+    "slug": "nasa-cfs",
+    "short_description": "Reusable Apache-2.0 flight software framework deployed across flagship spacecraft, human spaceflight, and CubeSat missions.",
+    "full_description": "NASA cFS (Core Flight System) provides an OS-abstracted (OSAL), platform-abstracted (PSP) layered architecture with software bus pub/sub messaging, executive services, table management, and QEMU CI test targets.",
+    "what_it_does": "Runs deterministic spacecraft command, telemetry, and onboard fault-management applications on RTOS and embedded Linux avionics.",
+    "main_features": [
+      "Deployed on flagship planetary and lunar NASA spacecraft missions",
+      "OSAL & PSP hardware portability across RTEMS, VxWorks, and Linux",
+      "Software Bus publish/subscribe telemetry routing",
+      "Automated QEMU continuous integration verification suite"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "space_robotics",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "space",
+      "nasa",
+      "cfs",
+      "flight-software",
+      "osal",
+      "embedded"
+    ],
+    "source_url": "https://github.com/nasa/cFS",
+    "documentation_url": "https://github.com/nasa/cFS/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "cFS",
+      "cFE",
+      "OSAL"
+    ],
+    "dependencies": [
+      "CMake",
+      "GCC",
+      "OSAL"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "CubeSats",
+      "Lunar Landers",
+      "Spacecraft Avionics"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "VxWorks / RTEMS"
+    ],
+    "hardware_requirements": [
+      "Linux workstation or RTOS flight target"
+    ],
+    "installation_notes": "Clone nasa/cFS recursively and follow the bundled cFS Demo Quickstart or GitHub QEMU CI workflow.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T12:00:00Z",
+    "updated_at": "2026-12-25T12:00:00Z",
+    "github_url": "https://github.com/nasa/cFS",
+    "github_owner": "nasa",
+    "github_repo": "cFS",
+    "programming_languages": [
+      "C",
+      "CMake"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/nasa/cFS/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified Apache-2.0 license in nasa/cFS LICENSE file.",
+    "repository_stars": 1637,
+    "repository_forks": 435,
+    "repository_open_issues": 112,
+    "latest_repository_update": "2026-12-25T01:19:35Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T12:00:00Z",
+    "last_verified_at": "2026-12-25T12:00:00Z",
+    "publisher_name": "NASA Goddard / cFS",
+    "publisher_url": "https://github.com/nasa/cFS/blob/main/README.md",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null,
+    "domain_group": "space",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
+  },
+  {
+    "id": "res-unitree-sdk2",
+    "title": "Unitree SDK2 (DDS Low-Level Interface)",
+    "slug": "unitree-sdk2",
+    "short_description": "BSD-3-Clause C++ CycloneDDS robotics SDK for real-time joint torque control and state feedback on Unitree G1 humanoids and Go2 quadrupeds.",
+    "full_description": "Unitree SDK2 enables direct deterministic CycloneDDS communication with modern Unitree legged and humanoid actuators on ARM64/x86_64 Linux workstations without heavier ROS runtime overhead.",
+    "what_it_does": "Streams high-rate motor commands, IMU states, and battery telemetry over CycloneDDS 0.10.2 on Go2/B2 quadrupeds and G1/H1 humanoids.",
+    "main_features": [
+      "Low-latency CycloneDDS motor state/command channels",
+      "Supports Unitree Go2, B2, H1, and G1 platforms",
+      "Standalone CMake build for ARM64 & x86_64 Linux",
+      "Python bindings via unitree_sdk2py ecosystem"
+    ],
+    "resource_type": "library",
+    "primary_domain": "humanoids",
+    "secondary_domains": [
+      "middleware"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "humanoids",
+      "unitree",
+      "cyclonedds",
+      "g1",
+      "go2",
+      "cpp"
+    ],
+    "source_url": "https://github.com/unitreerobotics/unitree_sdk2",
+    "documentation_url": "https://github.com/unitreerobotics/unitree_sdk2/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "CycloneDDS"
+    ],
+    "dependencies": [
+      "CMake",
+      "GCC",
+      "CycloneDDS 0.10.2"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [
+      "MuJoCo"
+    ],
+    "supported_platforms": [
+      "Unitree G1",
+      "Unitree H1",
+      "Unitree Go2"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "Unitree Go2 / G1 robot or companion onboard Jetson/PC"
+    ],
+    "installation_notes": "Build with mkdir build && cd build && cmake .. && make following unitreerobotics/unitree_sdk2 README.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T12:00:00Z",
+    "updated_at": "2026-12-25T12:00:00Z",
+    "github_url": "https://github.com/unitreerobotics/unitree_sdk2",
+    "github_owner": "unitreerobotics",
+    "github_repo": "unitree_sdk2",
+    "programming_languages": [
+      "C++"
+    ],
+    "license_spdx": "BSD-3-Clause",
+    "license_name": "BSD 3-Clause License",
+    "license_url": "https://github.com/unitreerobotics/unitree_sdk2/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified BSD-3-Clause license in unitreerobotics/unitree_sdk2 LICENSE.",
+    "repository_stars": 1505,
+    "repository_forks": 409,
+    "repository_open_issues": 17,
+    "latest_repository_update": "2026-12-24T06:17:38Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T12:00:00Z",
+    "last_verified_at": "2026-12-25T12:00:00Z",
+    "publisher_name": "Unitree Robotics",
+    "publisher_url": "https://github.com/unitreerobotics",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null,
+    "domain_group": "humanoids",
+    "audience_mode": "production_ref",
+    "verification_tier": "upstream_verified"
   }
 ];

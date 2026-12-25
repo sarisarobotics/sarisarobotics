@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceCard from '../../components/ui/ResourceCard.astro';
+import { getPublishedResources } from '../../services/catalog';
+import { CORE_STACK_SLUGS, PHYSICAL_DOMAINS } from '../../content/domains';
+import type { RoboticsResource } from '../../types/robotics';
+
+const allResources = await getPublishedResources();
+const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
+const coreStackResources = CORE_STACK_SLUGS.map((slug) => bySlug.get(slug)).filter(
+  (r): r is RoboticsResource => Boolean(r)
+);
+
+const domainSummaries = PHYSICAL_DOMAINS.map((domain) => {
+  const nativeStacks = domain.nativeResourceSlugs
+    .map((s) => bySlug.get(s))
+    .filter((r): r is RoboticsResource => Boolean(r));
+  const crossStacks = domain.crossCuttingResourceSlugs
+    .map((s) => bySlug.get(s))
+    .filter((r): r is RoboticsResource => Boolean(r));
+  return {
+    domain,
+    nativeCount: nativeStacks.length,
+    totalLinkedCount: nativeStacks.length + crossStacks.length,
+    booksCount: domain.books.length,
+    coursesCount: domain.courses.length,
+    deploymentsCount: domain.deployments.length
+  };
+});
+---
+
+<BaseLayout
+  title="Physical Robotics Domains — Ground, Air, Water, Space & Humanoids"
+  description="The SARISA 5 + 1 Robotics Encyclopedia: five equal physical mobility domains (Ground, Air, Water, Space, Humanoids) anchored by one shared Cross-Cutting Core Stack."
+  canonicalPath="/domains/"
+>
+  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <div class="max-w-3xl">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+          5 + 1 Encyclopedia Architecture
+        </p>
+        <h1 class="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[52px]">
+          Five physical domains. One verified core stack.
+        </h1>
+        <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+          Non-ROS flight stacks, subsea acoustics, orbital flight software, and dynamic humanoid control sit equally beside ground AMRs. Every domain follows the exact same six-plate engineering structure.
+        </p>
+      </div>
+
+      <!-- 3-Tier Information Architecture SVG Map -->
+      <figure class="mt-10 rounded-[18px] border border-black/[0.06] bg-[#F5F5F7] p-4 dark:border-white/[0.1] dark:bg-[#1D1D1F] sm:p-6">
+        <figcaption class="mb-3 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Every domain link opens a standardized 6-plate engineering hub backed by shared cross-cutting libraries
+        </figcaption>
+        <svg
+          class="block w-full h-auto"
+          viewBox="0 0 720 336"
+          role="img"
+          aria-label="Three-tier encyclopedia architecture linking Main Window to five physical domain hubs, the shared cross-cutting core stack, and six standardized engineering plates per domain"
+        >
+          <rect x="190" y="10" width="340" height="50" rx="10" fill="var(--bg-page)" stroke="var(--accent)" stroke-width="1.8" />
+          <text x="360" y="32" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="600">
+            Main Window ( / )
+          </text>
+          <text x="360" y="49" text-anchor="middle" fill="var(--text-secondary)" font-size="12">
+            Mission · 5-Era Lifecycle · Domain Gateway
+          </text>
+
+          <line x1="360" y1="60" x2="360" y2="82" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="74" y1="82" x2="646" y2="82" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="74" y1="82" x2="74" y2="100" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="217" y1="82" x2="217" y2="100" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="360" y1="82" x2="360" y2="100" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="503" y1="82" x2="503" y2="100" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="646" y1="82" x2="646" y2="100" stroke="var(--accent)" stroke-width="1.5" />
+
+          <g>
+            <rect x="12" y="100" width="124" height="52" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="1.4" />
+            <text x="74" y="123" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="600">Ground</text>
+            <text x="74" y="141" text-anchor="middle" fill="var(--text-secondary)" font-size="12">UGV / AMR</text>
+
+            <rect x="155" y="100" width="124" height="52" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="1.4" />
+            <text x="217" y="123" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="600">Air</text>
+            <text x="217" y="141" text-anchor="middle" fill="var(--text-secondary)" font-size="12">UAV / eVTOL</text>
+
+            <rect x="298" y="100" width="124" height="52" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="1.4" />
+            <text x="360" y="123" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="600">Water</text>
+            <text x="360" y="141" text-anchor="middle" fill="var(--text-secondary)" font-size="12">AUV / ROV</text>
+
+            <rect x="441" y="100" width="124" height="52" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="1.4" />
+            <text x="503" y="123" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="600">Space</text>
+            <text x="503" y="141" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Orbital / Rover</text>
+
+            <rect x="584" y="100" width="124" height="52" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="1.4" />
+            <text x="646" y="123" text-anchor="middle" fill="var(--text-primary)" font-size="13.5" font-weight="600">Humanoids</text>
+            <text x="646" y="141" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Bipeds / VLA</text>
+          </g>
+
+          <rect x="12" y="170" width="696" height="36" rx="8" fill="var(--bg-page)" stroke="var(--accent)" stroke-width="1.4" />
+          <text x="360" y="193" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600">
+            Shared Cross-Cutting Stack: Pinocchio · GTSAM · MuJoCo · ROS 2 · PlotJuggler · VLAs · Workbench
+          </text>
+
+          <line x1="360" y1="206" x2="360" y2="232" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="66" y1="232" x2="654" y2="232" stroke="var(--accent)" stroke-width="1.5" />
+
+          {[
+            { cx: 66, x: 12, l1: '1. Primer &', l2: 'Failure Modes' },
+            { cx: 184, x: 130, l1: '2. Canonical', l2: 'Books' },
+            { cx: 302, x: 248, l1: '3. Verified', l2: 'GitHub Stacks' },
+            { cx: 418, x: 364, l1: '4. University', l2: 'Courses' },
+            { cx: 536, x: 482, l1: '5. Real-World', l2: 'Deployments' },
+            { cx: 654, x: 600, l1: '6. Industry', l2: 'Updates' }
+          ].map((plate) => (
+            <g>
+              <line x1={plate.cx} y1="232" x2={plate.cx} y2="250" stroke="var(--accent)" stroke-width="1.5" />
+              <rect x={plate.x} y="250" width="108" height="68" rx="10" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-opacity="0.24" stroke-width="1.2" />
+              <text x={plate.cx} y="280" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600">{plate.l1}</text>
+              <text x={plate.cx} y="298" text-anchor="middle" fill="var(--text-secondary)" font-size="12">{plate.l2}</text>
+            </g>
+          ))}
+        </svg>
+      </figure>
+
+      <!-- 5 Equal Physical Domain Cards -->
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {domainSummaries.map(({ domain, nativeCount, totalLinkedCount, booksCount, coursesCount, deploymentsCount }) => (
+          <a href={`/domains/${domain.slug}/`} class="sr-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[12px] font-mono font-medium text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
+                  {domain.code}
+                </span>
+                <span class="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+                  {nativeCount} native · {totalLinkedCount} linked
+                </span>
+              </div>
+
+              <h2 class="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {domain.name}
+              </h2>
+              <p class="mt-2 text-[15px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {domain.tagline}
+              </p>
+
+              <p class="mt-4 rounded-xl bg-[#F5F5F7] p-3 text-[13px] leading-[1.45] text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
+                <strong class="font-semibold">Failure focus:</strong> {domain.failureModes[0].title}
+              </p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-black/[0.06] pt-4 text-[13px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1A6]">
+              <span>{booksCount} books · {coursesCount} courses · {deploymentsCount} deployments</span>
+              <span class="font-medium text-[#0066CC] dark:text-[#2997FF]">Open hub &rarr;</span>
+            </div>
+          </a>
+        ))}
+
+        <!-- Cross-Cutting Hub Card cleanly balancing the 3x2 grid -->
+        <a href="/explore/" class="sr-card flex flex-col justify-between p-6 border-[#0066CC]/20 dark:border-[#2997FF]/30">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-[#0066CC]/10 px-2.5 py-1 text-[12px] font-mono font-medium text-[#0055AD] dark:bg-[#2997FF]/20 dark:text-[#7CC4FF]">
+                + 1 SHARED LAYER
+              </span>
+              <span class="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+                All {allResources.length} cards
+              </span>
+            </div>
+
+            <h2 class="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Cross-Cutting Core Stack
+            </h2>
+            <p class="mt-2 text-[15px] leading-[1.48] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Maintained once and linked everywhere: ROS 2 middleware, Pinocchio dynamics, GTSAM SLAM, MuJoCo, PlotJuggler MCAP debugging, and VLA policies.
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-black/[0.06] pt-4 text-[13px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#A1A1A6]">
+            <span>Includes Workbench &amp; Compare</span>
+            <span class="font-medium text-[#0066CC] dark:text-[#2997FF]">Explore index &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Cross-Cutting Stack Preview -->
+  <section class="sr-section sr-surface">
+    <div class="sr-container">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Shared Foundation Layer
+          </p>
+          <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+            Cross-Cutting Core Libraries
+          </h2>
+          <p class="mt-2 text-[16px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Universal dynamics, estimation, simulation, and MCAP debugging packages shared across Ground, Air, Water, Space, and Humanoids.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/workbench/" class="sr-btn-secondary min-h-[44px] text-[14px]">Open Workbench</a>
+          <a href="/compare/" class="sr-btn-secondary min-h-[44px] text-[14px]">Compare Stacks</a>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {coreStackResources.slice(0, 6).map((res) => (
+          <ResourceCard resource={res} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

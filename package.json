@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "verify:catalog": "node scripts/verify-catalog.mjs",
+    "sync:health": "node scripts/sync-github-health.mjs",
     "seed:sql": "node --experimental-strip-types scripts/generate-seed-sql.mjs",
     "cf:dev": "npx wrangler pages dev dist",
     "cf:deploy": "npm run build && npx wrangler pages deploy dist --project-name sarisarobotics"

@@ -60,6 +60,12 @@ export type RosSupportTier =
 
 export type VerificationMethod = 'automated_check' | 'human_verified';
 
+export type DomainGroup = 'ground' | 'air' | 'water' | 'space' | 'humanoids' | 'core-stack';
+
+export type AudienceMode = 'learning_path' | 'production_ref' | 'both';
+
+export type VerificationTier = 'audited_deployment' | 'vendor_claim' | 'academic_benchmark' | 'upstream_verified';
+
 export type MaintenanceStatus = 'active' | 'maintained' | 'archived' | 'unknown';
 
 export type SubmissionStatus = 'pending' | 'approved' | 'rejected' | 'needs_info';
@@ -124,6 +130,9 @@ export interface RoboticsResource {
   ros_evidence_url?: string | null;
   verification_method?: VerificationMethod | null;
   human_verified_at?: string | null;
+  domain_group?: DomainGroup;
+  audience_mode?: AudienceMode;
+  verification_tier?: VerificationTier;
   repository_stars: number | null;
   repository_forks: number | null;
   repository_open_issues: number | null;

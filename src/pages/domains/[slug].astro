@@ -1,0 +1,673 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceCard from '../../components/ui/ResourceCard.astro';
+import { getPublishedResources } from '../../services/catalog';
+import { PHYSICAL_DOMAINS, type PhysicalDomainSpec } from '../../content/domains';
+import type { RoboticsResource } from '../../types/robotics';
+
+export function getStaticPaths() {
+  return PHYSICAL_DOMAINS.map((domain) => ({
+    params: { slug: domain.slug },
+    props: { domain }
+  }));
+}
+
+interface Props {
+  domain: PhysicalDomainSpec;
+}
+
+const { domain } = Astro.props;
+const allResources = await getPublishedResources();
+const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
+
+const nativeResources = domain.nativeResourceSlugs
+  .map((s) => bySlug.get(s))
+  .filter((r): r is RoboticsResource => Boolean(r));
+
+const crossCuttingResources = domain.crossCuttingResourceSlugs
+  .map((s) => bySlug.get(s))
+  .filter((r): r is RoboticsResource => Boolean(r));
+
+const allHealthRows = [...nativeResources, ...crossCuttingResources];
+
+function formatDate(iso: string | null): string {
+  if (!iso) return 'Unknown';
+  return new Date(iso).toISOString().slice(0, 10);
+}
+
+function audienceBadgeText(mode: string): string {
+  if (mode === 'learning_path') return 'Student Path';
+  if (mode === 'production_ref') return 'Production Ref';
+  return 'All Engineers';
+}
+
+function evidenceBadgeClasses(label: string): string {
+  if (label === 'Audited Deployment' || label === 'Audited Disclosure') {
+    return 'bg-[#047857]/10 text-[#065F46] dark:bg-[#34D399]/15 dark:text-[#6EE7B7]';
+  }
+  if (label === 'Verified Deployment') {
+    return 'bg-[#0066CC]/10 text-[#0055AD] dark:bg-[#2997FF]/15 dark:text-[#7CC4FF]';
+  }
+  return 'bg-[#B45309]/10 text-[#92400E] dark:bg-[#FBBF24]/15 dark:text-[#FDE68A]';
+}
+---
+
+<BaseLayout
+  title={`${domain.name} (${domain.code}) — 6-Plate Engineering Hub`}
+  description={domain.deck}
+  canonicalPath={`/domains/${domain.slug}/`}
+>
+  <!-- Top Header + Audience Mode Toggle -->
+  <section class="border-b border-black/[0.06] bg-[#FFFFFF] py-12 dark:border-white/[0.1] dark:bg-[#000000] sm:py-16">
+    <div class="sr-container">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+        <a href="/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/domains/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Domains</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{domain.name}</span>
+      </nav>
+
+      <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-[#0066CC]/10 px-3 py-1 text-[12px] font-mono font-semibold text-[#0055AD] dark:bg-[#2997FF]/20 dark:text-[#7CC4FF]">
+              {domain.code}
+            </span>
+            <span class="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              {nativeResources.length} domain-native stacks · {crossCuttingResources.length} shared core packages
+            </span>
+          </div>
+
+          <h1 class="mt-3 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[52px]">
+            {domain.name}
+          </h1>
+          <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+            {domain.deck}
+          </p>
+        </div>
+
+        <!-- Audience Mode Switcher -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Reading Lens
+          </span>
+          <div
+            role="group"
+            aria-label="Filter domain encyclopedia by engineering audience"
+            class="inline-flex flex-wrap gap-2"
+          >
+            <button
+              type="button"
+              data-audience-btn="all"
+              aria-pressed="true"
+              class="audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]"
+            >
+              All ({domain.failureModes.length + domain.books.length + domain.courses.length + domain.deployments.length})
+            </button>
+            <button
+              type="button"
+              data-audience-btn="learning_path"
+              aria-pressed="false"
+              class="audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full border border-black/[0.12] bg-white px-4 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:border-[#0066CC] dark:border-white/[0.16] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
+            >
+              Students (Learning Path)
+            </button>
+            <button
+              type="button"
+              data-audience-btn="production_ref"
+              aria-pressed="false"
+              class="audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full border border-black/[0.12] bg-white px-4 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:border-[#0066CC] dark:border-white/[0.16] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
+            >
+              Engineers (Production Ref)
+            </button>
+          </div>
+          <p id="audience-mode-hint" class="text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Showing full 6-plate reference for both students and working production engineers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Domain Envelope Strip -->
+      <div class="mt-8 grid grid-cols-1 gap-4 rounded-[18px] bg-[#F5F5F7] p-5 dark:bg-[#1D1D1F] sm:grid-cols-3">
+        <div>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Coordinate Frame Standard
+          </p>
+          <p class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {domain.frameConvention}
+          </p>
+        </div>
+        <div>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Typical Control Loop Rates
+          </p>
+          <p class="mt-1 font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {domain.controlRates}
+          </p>
+        </div>
+        <div class="flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Scoped Filters
+            </p>
+            <div class="mt-1 flex flex-wrap gap-3 text-[13px]">
+              <a href={domain.exploreFilterHref} class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
+                Explore filtered cards &rarr;
+              </a>
+              {domain.legacyHubHref && (
+                <a href={domain.legacyHubHref} class="font-medium text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]">
+                  {domain.legacyHubLabel} &rarr;
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Plate Jump Nav -->
+      <nav aria-label="Domain encyclopedia plates" class="mt-6 flex flex-wrap gap-2">
+        <a href="#plate-1-primer" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">1. Primer &amp; Failure Modes</a>
+        <a href="#plate-2-books" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">2. Canonical Books</a>
+        <a href="#plate-3-stacks" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">3. GitHub Stacks</a>
+        <a href="#plate-4-courses" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">4. Video Courses</a>
+        <a href="#plate-5-deployments" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">5. Deployments</a>
+        <a href="#plate-6-feeds" class="inline-flex min-h-[44px] items-center rounded-full border border-black/[0.08] px-3.5 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.14] dark:text-[#F5F5F7]">6. Industry Updates</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- PLATE 1: PRIMER, PHYSICS & FAILURE MODES -->
+  <section id="plate-1-primer" class="sr-section sr-surface">
+    <div class="sr-container">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        Plate 1 · Primer &amp; Engineering Physics
+      </p>
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+        System Physics &amp; Failure Modes
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="sr-card p-6 lg:col-span-5">
+          <h3 class="text-[20px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Non-ROS vs. Middleware Reality
+          </h3>
+          <p class="mt-3 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            {domain.primer.overview}
+          </p>
+          <p class="mt-4 rounded-xl bg-[#F5F5F7] p-4 text-[14px] leading-[1.5] text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
+            <strong class="font-semibold">Production reality:</strong> {domain.nonRosReality}
+          </p>
+          <ul class="mt-5 space-y-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+            {domain.primer.physicsFocus.map((point) => (
+              <li class="flex gap-2.5">
+                <span aria-hidden="true" class="text-[#0066CC] dark:text-[#2997FF]">&bull;</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[20px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Common Field Failure Modes &amp; Gotchas
+            </h3>
+            <span class="text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">Field-tested mitigations</span>
+          </div>
+
+          {domain.failureModes.map((fm) => (
+            <article
+              data-audience-item={fm.audience}
+              class="sr-card p-5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  {fm.title}
+                </h4>
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#A1A1A6]">
+                  {audienceBadgeText(fm.audience)}
+                </span>
+              </div>
+              <dl class="mt-3 space-y-2 text-[14px] leading-[1.5]">
+                <div>
+                  <dt class="inline font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Symptom: </dt>
+                  <dd class="inline text-[#6E6E73] dark:text-[#A1A1A6]">{fm.symptom}</dd>
+                </div>
+                <div>
+                  <dt class="inline font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Root cause: </dt>
+                  <dd class="inline text-[#6E6E73] dark:text-[#A1A1A6]">{fm.rootCause}</dd>
+                </div>
+                <div>
+                  <dt class="inline font-semibold text-[#0066CC] dark:text-[#2997FF]">Mitigation: </dt>
+                  <dd class="inline text-[#1D1D1F] dark:text-[#F5F5F7]">{fm.mitigation}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 2: CANONICAL BOOKS -->
+  <section id="plate-2-books" class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        Plate 2 · Canonical Literature
+      </p>
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+        Foundational Books &amp; Manuals
+      </h2>
+      <p class="mt-2 max-w-2xl text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Evergreen mathematical textbooks and official architecture manuals, distinguishing free open online editions from print editions.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {domain.books.map((book) => (
+          <article data-audience-item={book.audience} class="sr-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-[#0066CC]/10 px-2.5 py-0.5 text-[12px] font-medium text-[#0055AD] dark:bg-[#2997FF]/15 dark:text-[#7CC4FF]">
+                  {book.accessType}
+                </span>
+                <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  {audienceBadgeText(book.audience)}
+                </span>
+              </div>
+              <h3 class="mt-3 text-[19px] font-semibold leading-[1.3] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {book.title}
+              </h3>
+              <p class="mt-1 text-[14px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                {book.authors}
+              </p>
+              <p class="mt-3 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {book.note}
+              </p>
+            </div>
+
+            {(book.url || book.companionUrl) && (
+              <div class="mt-5 flex flex-wrap gap-3 border-t border-black/[0.06] pt-4 text-[13px] dark:border-white/[0.08]">
+                {book.url && (
+                  <a
+                    href={book.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[36px] items-center font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+                  >
+                    Open edition &nearr;
+                  </a>
+                )}
+                {book.companionUrl && (
+                  <a
+                    href={book.companionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[36px] items-center font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
+                  >
+                    {book.companionLabel ?? 'Companion repo'} &nearr;
+                  </a>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 3: MACHINE-VERIFIED GITHUB STACKS + HEALTH MATRIX + SHARED CORE STACK + WORKBENCH -->
+  <section id="plate-3-stacks" class="sr-section sr-surface">
+    <div class="sr-container">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+            Plate 3 · Active Code &amp; Verification Health
+          </p>
+          <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+            Verified GitHub Stacks &amp; Compatibility Matrix
+          </h2>
+        </div>
+        <a href="/compare/" class="sr-btn-secondary min-h-[44px] text-[14px]">
+          Compare stacks side-by-side &rarr;
+        </a>
+      </div>
+
+      <!-- Native Domain Resource Cards -->
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {nativeResources.map((res) => (
+          <div data-audience-item={res.audience_mode ?? 'both'}>
+            <ResourceCard resource={res} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Verification Health Matrix Table -->
+      <div class="mt-10 rounded-[18px] border border-black/[0.06] bg-white p-5 dark:border-white/[0.1] dark:bg-[#000000] sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-[19px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Machine-Verified Repository Health ({allHealthRows.length} native &amp; shared packages)
+          </h3>
+          <span class="font-mono text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            License · ROS Distro · Last Push · Status
+          </span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[680px] border-collapse text-left text-[13px]">
+            <thead>
+              <tr class="border-b border-black/[0.1] font-mono text-[12px] text-[#6E6E73] dark:border-white/[0.14] dark:text-[#A1A1A6]">
+                <th class="py-2.5 pr-4 font-medium">Resource</th>
+                <th class="py-2.5 pr-4 font-medium">SPDX License</th>
+                <th class="py-2.5 pr-4 font-medium">ROS 2 / Middleware</th>
+                <th class="py-2.5 pr-4 font-medium">Simulators</th>
+                <th class="py-2.5 pr-4 font-medium">Status</th>
+                <th class="py-2.5 font-medium">Last Push</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+              {allHealthRows.map((row) => (
+                <tr class="text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <td class="py-3 pr-4 font-medium">
+                    <a href={`/resources/${row.slug}/`} class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">
+                      {row.title}
+                    </a>
+                  </td>
+                  <td class="py-3 pr-4 font-mono text-[12px]">
+                    {row.license_spdx ?? 'Check upstream'}
+                  </td>
+                  <td class="py-3 pr-4 text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {row.supported_ros_distributions.length > 0
+                      ? row.supported_ros_distributions.join(', ')
+                      : row.frameworks.slice(0, 2).join(', ') || 'Standalone'}
+                  </td>
+                  <td class="py-3 pr-4 text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {row.simulators.slice(0, 2).join(', ') || 'Hardware / Standalone'}
+                  </td>
+                  <td class="py-3 pr-4 capitalize">
+                    <span class="rounded-full bg-[#047857]/10 px-2 py-0.5 text-[12px] font-medium text-[#065F46] dark:bg-[#34D399]/15 dark:text-[#6EE7B7]">
+                      {row.maintenance_status}
+                    </span>
+                  </td>
+                  <td class="py-3 font-mono text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {formatDate(row.latest_repository_update)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cross-Cutting Shared Core Libraries + Tailored Workbench Instruments -->
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="sr-card p-6 lg:col-span-7">
+          <h3 class="text-[19px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Shared Cross-Cutting Core Packages Linked Here
+          </h3>
+          <p class="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Maintained once across SARISA so physics engines, SLAM back-ends, and plotters stay consistent.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            {crossCuttingResources.map((core) => (
+              <a
+                href={`/resources/${core.slug}/`}
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] px-4 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0066CC] hover:text-[#0066CC] dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7] dark:hover:border-[#2997FF] dark:hover:text-[#2997FF]"
+              >
+                <span>{core.title}</span>
+                {core.license_spdx && (
+                  <span class="font-mono text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {core.license_spdx}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="sr-card p-6 lg:col-span-5">
+          <h3 class="text-[19px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Domain Workbench Instruments
+          </h3>
+          <p class="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Zero-upload browser calculators tailored to {domain.shortLabel.toLowerCase()} engineering.
+          </p>
+          <div class="mt-4 space-y-2.5">
+            {domain.workbenchLinks.map((tool) => (
+              <a
+                href={tool.href}
+                class="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-black/[0.08] px-4 py-2.5 text-[14px] hover:border-[#0066CC] dark:border-white/[0.12] dark:hover:border-[#2997FF]"
+              >
+                <span>
+                  <span class="block font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{tool.label}</span>
+                  <span class="block text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">{tool.purpose}</span>
+                </span>
+                <span class="font-medium text-[#0066CC] dark:text-[#2997FF]">&rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 4: VIDEO COURSES & LECTURES -->
+  <section id="plate-4-courses" class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        Plate 4 · Courses &amp; University Syllabi
+      </p>
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+        Verified Video Courses &amp; Lectures
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {domain.courses.map((course) => (
+          <article data-audience-item={course.audience} class="sr-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">
+                  {course.institution}
+                </span>
+                <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  {audienceBadgeText(course.audience)}
+                </span>
+              </div>
+              <h3 class="mt-2.5 text-[19px] font-semibold leading-[1.3] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {course.title}
+              </h3>
+              <p class="mt-1 text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                {course.instructor}
+              </p>
+              <p class="mt-3 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {course.note}
+              </p>
+            </div>
+            <div class="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
+              <a
+                href={course.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[36px] items-center text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+              >
+                Open syllabus / lectures &nearr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 5: REAL-WORLD DEPLOYMENTS ("WHERE EXACTLY IT IS USED") -->
+  <section id="plate-5-deployments" class="sr-section sr-surface">
+    <div class="sr-container">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        Plate 5 · Production Proof
+      </p>
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+        Where Exactly It Is Used
+      </h2>
+      <p class="mt-2 max-w-2xl text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Real operating environments paired with explicit verification labels separating audited disclosures from unverified vendor claims.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {domain.deployments.map((dep) => (
+          <article data-audience-item={dep.audience} class="sr-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class:list={['rounded-full px-2.5 py-0.5 text-[12px] font-semibold', evidenceBadgeClasses(dep.evidenceLabel)]}>
+                  {dep.evidenceLabel}
+                </span>
+                <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  {audienceBadgeText(dep.audience)}
+                </span>
+              </div>
+
+              <h3 class="mt-3 text-[20px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {dep.organization}
+              </h3>
+              <p class="mt-1 text-[14px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+                {dep.system}
+              </p>
+
+              <dl class="mt-3 space-y-1.5 text-[13px] leading-[1.5]">
+                <div>
+                  <dt class="inline font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Environment: </dt>
+                  <dd class="inline text-[#6E6E73] dark:text-[#A1A1A6]">{dep.environment}</dd>
+                </div>
+                <div>
+                  <dt class="inline font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Reported envelope: </dt>
+                  <dd class="inline text-[#6E6E73] dark:text-[#A1A1A6]">{dep.specs}</dd>
+                </div>
+              </dl>
+
+              <p class="mt-3 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {dep.note}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 6: INDUSTRY UPDATES, CONFERENCES & FEEDS + OTHER DOMAINS -->
+  <section id="plate-6-feeds" class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+    <div class="sr-container">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0066CC] dark:text-[#2997FF]">
+        Plate 6 · Ongoing Signal
+      </p>
+      <h2 class="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[36px]">
+        Industry Updates, Conferences &amp; Feeds
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {domain.feeds.map((feed) => (
+          <a
+            href={feed.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sr-card flex flex-col justify-between p-6"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]">
+                  {feed.kind}
+                </span>
+                <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">{feed.cadence}</span>
+              </div>
+              <h3 class="mt-3 text-[19px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {feed.name}
+              </h3>
+              <p class="mt-2 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {feed.note}
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-[13px] font-medium text-[#0066CC] dark:text-[#2997FF]">
+              Visit source &nearr;
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Horizontal Sibling Domain Strip -->
+      <div class="mt-14 border-t border-black/[0.06] pt-8 dark:border-white/[0.1]">
+        <h3 class="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Explore All 5 Physical Domains
+        </h3>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          {PHYSICAL_DOMAINS.map((item) => (
+            <a
+              href={`/domains/${item.slug}/`}
+              aria-current={item.slug === domain.slug ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors',
+                item.slug === domain.slug
+                  ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000]'
+                  : 'border border-black/[0.1] bg-[#F5F5F7] text-[#1D1D1F] hover:border-[#0066CC] dark:border-white/[0.12] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]'
+              ]}
+            >
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-audience-btn]'));
+      const items = Array.from(document.querySelectorAll('[data-audience-item]'));
+      const hint = document.getElementById('audience-mode-hint');
+
+      const hints = {
+        all: 'Showing full 6-plate reference for both students and working production engineers.',
+        learning_path: 'Focused on foundational textbooks, university courses, beginner stacks, and intuitive failure modes.',
+        production_ref: 'Focused on field deployment reality, license gates, latency failure modes, and production references.'
+      };
+
+      function applyMode(mode) {
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-audience-btn') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.className =
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]';
+          } else {
+            btn.className =
+              'audience-toggle-btn inline-flex min-h-[44px] items-center rounded-full border border-black/[0.12] bg-white px-4 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:border-[#0066CC] dark:border-white/[0.16] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]';
+          }
+        });
+
+        items.forEach((el) => {
+          const itemAudience = el.getAttribute('data-audience-item') || 'both';
+          const visible = mode === 'all' || itemAudience === 'both' || itemAudience === mode;
+          if (visible) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+
+        if (hint && hints[mode]) {
+          hint.textContent = hints[mode];
+        }
+      }
+
+      const initialParam = new URLSearchParams(window.location.search).get('mode');
+      if (initialParam === 'learning_path' || initialParam === 'production_ref') {
+        applyMode(initialParam);
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-audience-btn') || 'all';
+          applyMode(next);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

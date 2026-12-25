@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SARISA Robotics Platform E2E Verification', () => {
-  test('homepage renders Apple-inspired hero, goals, featured projects, workbench preview, and 0 console errors', async ({ page }) => {
+  test('homepage renders 3-section encyclopedia layout, 5-era lifecycle, 5 domain links, and 0 console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -13,12 +13,13 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /SARISA Robotics/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
-    await expect(page.getByRole('heading', { name: /Find robotics software you can trust/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Start from what you are building/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Featured stacks/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Browser engineering workbench/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Structured robotics learning paths/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /How we verify every listing/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /The structured engineering encyclopedia for every physical domain of robotics/i })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Where robotics started, where it stands today/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Choose your physical domain/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Ground/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Humanoids/i }).first()).toBeVisible();
 
     // Ensure WebGL / Three.js 3D hero is NOT mounted on homepage
     await expect(page.locator('canvas')).toHaveCount(0);
@@ -151,7 +152,8 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
   test('All key public, community, guide, architecture, case-study, and SEO routes return 200', async ({ page }) => {
     const routes = [
-      '/', '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
+      '/', '/domains/', '/domains/ground/', '/domains/air/', '/domains/water/', '/domains/space/', '/domains/humanoids/',
+      '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
       '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/underwater-and-space-autonomy/', '/collections/',
       '/collections/open-source-uav-software-stack/', '/collections/underwater-and-space-robotics-stacks/', '/guides/px4-offboard-ros2-architecture/',
@@ -181,5 +183,13 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     const menuBtn = page.getByRole('button', { name: 'Toggle navigation menu' });
     await menuBtn.click();
     await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
+
+    // Verify 6-plate standardized Domain Hub + Audience toggle
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/domains/humanoids/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: /System Physics & Failure Modes/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Where Exactly It Is Used/i })).toBeVisible();
+    await page.getByRole('button', { name: /Engineers \(Production Ref\)/i }).click();
+    await expect(page.getByText(/Focused on field deployment reality/i)).toBeVisible();
   });
 });
