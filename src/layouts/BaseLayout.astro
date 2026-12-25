@@ -147,13 +147,7 @@ const mergedJsonLd = {
           },
           { threshold: 0.08 }
         );
-        els.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top > window.innerHeight * 0.95) {
-            el.setAttribute('data-reveal', 'pending');
-            io.observe(el);
-          }
-        });
+        els.forEach((el) => io.observe(el));
       })();
     </script>
   </body>
