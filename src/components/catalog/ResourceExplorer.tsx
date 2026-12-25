@@ -668,7 +668,7 @@ export default function ResourceExplorer({
               }
               className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 filters.licenseStatus === 'verified_osi'
-                  ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black dark:font-semibold'
+                  ? 'bg-[#141210] text-white dark:bg-[#C9B8A0] dark:text-[#0A0A0A] dark:font-semibold'
                   : 'bg-[#E8F5E9] text-[#14532D] hover:opacity-90 dark:bg-[#062E1B] dark:text-[#6EE7B7]'
               }`}
             >
@@ -708,8 +708,8 @@ export default function ResourceExplorer({
                 onClick={() => updateFilter('resourceType', filters.resourceType === rt ? '' : rt)}
                 className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                   filters.resourceType === rt
-                    ? 'bg-[#B91C1C] text-white dark:bg-[#ef233c] dark:text-black dark:font-semibold'
-                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#B91C1C] dark:bg-black dark:text-[#F5F5F7]'
+                    ? 'bg-[#141210] text-white dark:bg-[#C9B8A0] dark:text-[#0A0A0A] dark:font-semibold'
+                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#73573D] dark:bg-white/[0.04] dark:text-white dark:hover:text-[#E8D5B7]'
                 }`}
               >
                 {RESOURCE_TYPE_LABELS[rt]}
@@ -722,8 +722,8 @@ export default function ResourceExplorer({
               onClick={() => updateFilter('query', filters.query === preset ? '' : preset)}
               className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-medium shrink-0 transition-colors ${
                 filters.query === preset
-                  ? 'bg-red-100 text-[#991B1B] dark:bg-red-950/70 dark:text-[#FDA4AF]'
-                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#B91C1C] dark:bg-black dark:text-[#F5F5F7]'
+                  ? 'bg-[#A78B71]/25 text-[#141210] dark:bg-[#A78B71]/30 dark:text-[#E8D5B7]'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#73573D] dark:bg-white/[0.04] dark:text-white dark:hover:text-[#E8D5B7]'
               }`}
             >
               {preset}
@@ -732,7 +732,7 @@ export default function ResourceExplorer({
         </div>
 
         {nlSuggestion && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E6F2FF] px-4 py-2.5 text-[13px] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#A78B71]/35 bg-[#A78B71]/15 px-4 py-2.5 text-[13px] text-[#141210] dark:text-[#E8D5B7]">
             <span>
               Detected intent: <strong>{nlSuggestion.inferredReasons.join(' · ')}</strong>
             </span>

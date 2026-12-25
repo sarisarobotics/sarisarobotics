@@ -682,7 +682,7 @@ export default function RoboticsWorkbench() {
                   <button
                     type="button"
                     onClick={() => copy('compat-apt', compatResult.aptSetup)}
-                    className="font-mono text-[12px] text-[#FF5A6E] hover:underline"
+                    className="font-mono text-[12px] text-[#C9B8A0] hover:underline"
                   >
                     {copiedKey === 'compat-apt' ? 'Copied' : 'Copy'}
                   </button>
@@ -771,7 +771,7 @@ export default function RoboticsWorkbench() {
                       </div>
                       <p className="mt-1 text-[13px] text-[#F3F5F8]">{issue.message}</p>
                       <p className="mt-1.5 text-[12px] text-zinc-400">
-                        <strong className="text-[#FF5A6E]">Fix:</strong> {issue.fixHint}
+                        <strong className="text-[#E8D5B7]">Fix:</strong> {issue.fixHint}
                       </p>
                     </li>
                   ))}

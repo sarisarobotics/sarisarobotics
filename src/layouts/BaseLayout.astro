@@ -66,7 +66,7 @@ const mergedJsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,10 +79,10 @@ const mergedJsonLd = {
       (() => {
         try {
           const saved = localStorage.getItem('sarisa_theme');
-          const useDark = saved ? saved === 'dark' : false;
+          const useDark = saved ? saved === 'dark' : true;
           document.documentElement.classList.toggle('dark', useDark);
         } catch {
-          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('dark');
         }
       })();
     </script>
@@ -104,26 +104,25 @@ const mergedJsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="min-h-screen bg-[#FDFCF8] text-[#292524] dark:bg-[#141210] dark:text-[#F5F5F4] font-outfit antialiased relative overflow-x-clip">
-    <!-- Persistent Softly Paper Fractal Grain Texture (0.35 opacity, pointer-events: none) -->
-    <div aria-hidden="true" class="softly-grain pointer-events-none fixed inset-0 z-50"></div>
-
-    <!-- Ambient Softly Warm Pastel Blobs (Light) & Warm Dusk Blobs (Dark) -->
+  <body class="bg-dots min-h-screen bg-[#FAF8F5] text-[#141210] dark:bg-[#0A0A0A] dark:text-white font-sans antialiased relative overflow-x-clip">
+    <!-- Subtle Warm Gold & Bronze Radial Aura (strictly gold/bronze spectrum, no blue/purple) -->
     <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div class="softly-blob absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[#FFE4E1]/60 blur-[90px] dark:bg-[#FFB7B2]/[0.07]"></div>
-      <div class="softly-blob absolute top-16 -right-24 h-[440px] w-[440px] rounded-full bg-[#E6E6FA]/60 blur-[95px] dark:bg-[#EFEDF4]/[0.05]" style="animation-delay: -2.8s;"></div>
+      <div
+        class="absolute -top-40 left-1/2 h-[540px] w-[760px] -translate-x-1/2 rounded-full blur-[120px] opacity-30 dark:opacity-100"
+        style="background: radial-gradient(circle, rgba(167, 139, 113, 0.16), transparent 68%);"
+      ></div>
     </div>
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#292524] focus:px-4 focus:py-2 focus:text-[14px] focus:font-semibold focus:text-white dark:focus:bg-[#FFB7B2] dark:focus:text-[#292524]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[#0A0A0A] dark:focus:bg-[#E8D5B7]"
     >
       Skip to content
     </a>
 
     <Header currentPath={normalizedPath} />
 
-    <main id="main-content" class="relative z-10 min-h-[calc(100vh-14rem)] pt-[88px] sm:pt-[96px]">
+    <main id="main-content" class="relative z-10 min-h-[calc(100vh-14rem)] pt-[76px] sm:pt-[84px]">
       <slot />
     </main>
 

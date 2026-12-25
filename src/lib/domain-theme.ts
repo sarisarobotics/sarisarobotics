@@ -9,54 +9,55 @@ export interface DomainAccentStyle {
   badgeTextClass: string;
 }
 
+/* Strictly Gold / Bronze / Champagne Spectrum (no blue/purple gradients) */
 const DOMAIN_ACCENTS: Record<DomainGroup, DomainAccentStyle> = {
   ground: {
     slug: 'ground',
     label: 'Ground',
-    dotColor: '#65A30D',
-    leftBorderClass: 'border-l-[3px] border-l-[#65A30D] dark:border-l-[#84CC16]',
-    subtleBgClass: 'bg-[#65A30D]/[0.05]',
-    badgeTextClass: 'text-[#3F6212] dark:text-[#BEF264]'
+    dotColor: '#A78B71',
+    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
+    subtleBgClass: 'bg-[#A78B71]/[0.05]',
+    badgeTextClass: 'text-[#73573D] dark:text-[#E8D5B7]'
   },
   air: {
     slug: 'air',
     label: 'Air',
-    dotColor: '#06B6D4',
-    leftBorderClass: 'border-l-[3px] border-l-[#0891B2] dark:border-l-[#22D3EE]',
-    subtleBgClass: 'bg-[#06B6D4]/[0.05]',
-    badgeTextClass: 'text-[#155E75] dark:text-[#67E8F9]'
+    dotColor: '#C9B8A0',
+    leftBorderClass: 'border-l-[3px] border-l-[#8C6D4F] dark:border-l-[#C9B8A0]',
+    subtleBgClass: 'bg-[#C9B8A0]/[0.05]',
+    badgeTextClass: 'text-[#5C432C] dark:text-[#C9B8A0]'
   },
   water: {
     slug: 'water',
     label: 'Water',
-    dotColor: '#14B8A6',
-    leftBorderClass: 'border-l-[3px] border-l-[#0D9488] dark:border-l-[#2DD4BF]',
-    subtleBgClass: 'bg-[#14B8A6]/[0.05]',
-    badgeTextClass: 'text-[#115E59] dark:text-[#5EEAD4]'
+    dotColor: '#9C836B',
+    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
+    subtleBgClass: 'bg-[#A78B71]/[0.04]',
+    badgeTextClass: 'text-[#73573D] dark:text-[#C9B8A0]'
   },
   space: {
     slug: 'space',
     label: 'Space',
-    dotColor: '#8B5CF6',
-    leftBorderClass: 'border-l-[3px] border-l-[#7C3AED] dark:border-l-[#A78BFA]',
-    subtleBgClass: 'bg-[#8B5CF6]/[0.06]',
-    badgeTextClass: 'text-[#5B21B6] dark:text-[#DDD6FE]'
+    dotColor: '#E8D5B7',
+    leftBorderClass: 'border-l-[3px] border-l-[#5C432C] dark:border-l-[#E8D5B7]',
+    subtleBgClass: 'bg-[#E8D5B7]/[0.05]',
+    badgeTextClass: 'text-[#5C432C] dark:text-[#E8D5B7]'
   },
   humanoids: {
     slug: 'humanoids',
     label: 'Humanoids',
-    dotColor: '#F59E0B',
-    leftBorderClass: 'border-l-[3px] border-l-[#D97706] dark:border-l-[#FBBF24]',
-    subtleBgClass: 'bg-[#F59E0B]/[0.05]',
-    badgeTextClass: 'text-[#92400E] dark:text-[#FDE68A]'
+    dotColor: '#B89778',
+    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#D4B483]',
+    subtleBgClass: 'bg-[#A78B71]/[0.06]',
+    badgeTextClass: 'text-[#73573D] dark:text-[#E8D5B7]'
   },
   'core-stack': {
     slug: 'core-stack',
     label: 'Core Stack',
-    dotColor: '#FFB7B2',
-    leftBorderClass: 'border-l-[3px] border-l-[#9F1239] dark:border-l-[#FFB7B2]',
-    subtleBgClass: 'bg-[#FFB7B2]/[0.08]',
-    badgeTextClass: 'text-[#9F1239] dark:text-[#FFB7B2]'
+    dotColor: '#A78B71',
+    leftBorderClass: 'border-l-[3px] border-l-[#73573D] dark:border-l-[#A78B71]',
+    subtleBgClass: 'bg-[#A78B71]/[0.05]',
+    badgeTextClass: 'text-[#73573D] dark:text-[#C9B8A0]'
   }
 };
 
