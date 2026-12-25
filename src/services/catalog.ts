@@ -47,7 +47,10 @@ function mapDbResource(row: DbResourceRow): RoboticsResource {
           verification_method: curated.verification_method ?? row.verification_method,
           human_verified_at: curated.human_verified_at ?? row.human_verified_at,
           metadata_checked_at: curated.metadata_checked_at ?? row.metadata_checked_at,
-          last_verified_at: curated.last_verified_at ?? row.last_verified_at
+          last_verified_at: curated.last_verified_at ?? row.last_verified_at,
+          domain_group: curated.domain_group ?? row.domain_group,
+          audience_mode: curated.audience_mode ?? row.audience_mode,
+          verification_tier: curated.verification_tier ?? row.verification_tier
         }
       : {}),
     categories,
@@ -161,7 +164,14 @@ export async function getPublishedResources(): Promise<RoboticsResource[]> {
       return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
     }
 
-    return (data as DbResourceRow[]).map(mapDbResource);
+    const mapped = (data as DbResourceRow[]).map(mapDbResource);
+    const seen = new Set(mapped.map((r) => r.slug));
+    for (const curated of VERIFIED_RESOURCES) {
+      if (curated.publication_status === 'published' && !seen.has(curated.slug)) {
+        mapped.push(curated);
+      }
+    }
+    return mapped;
   } catch {
     return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
   }
