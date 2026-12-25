@@ -46,6 +46,7 @@ export default function SubmissionForm() {
   const [autofillNotice, setAutofillNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [claimSlug, setClaimSlug] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
@@ -102,6 +103,40 @@ export default function SubmissionForm() {
 
   useEffect(() => {
     setHydrated(true);
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    const claim = (sp.get('claim') || sp.get('update') || '').trim();
+    if (!claim) return;
+
+    (async () => {
+      try {
+        const resp = await fetch('/hub-catalog.json');
+        if (!resp.ok) return;
+        const list = (await resp.json()) as Array<{
+          slug: string;
+          title: string;
+          source_url: string;
+          github_url?: string | null;
+          resource_type: ResourceType;
+          primary_domain: RoboticsDomain;
+          short_description: string;
+          documentation_url?: string | null;
+        }>;
+        const target = list.find((item) => item.slug === claim);
+        if (!target) return;
+        setClaimSlug(target.slug);
+        setResourceName(target.title);
+        setResourceUrl(target.source_url);
+        if (target.github_url) setGithubUrl(target.github_url);
+        setResourceType(target.resource_type);
+        setPrimaryDomain(target.primary_domain);
+        if (!description) setDescription(target.short_description);
+        if (target.documentation_url) setDocumentationUrl(target.documentation_url);
+        setSubmitterNotes(`Maintainer claim / metadata update for card slug: ${target.slug}`);
+      } catch {
+        // Ignore claim prefill network failure cleanly
+      }
+    })();
   }, []);
 
   const [turnstileReadyToLoad, setTurnstileReadyToLoad] = useState(false);
@@ -292,6 +327,15 @@ export default function SubmissionForm() {
 
       {/* Step 1: 4 Required Fields + Instant GitHub Autofill */}
       <div className="space-y-5">
+        {claimSlug && (
+          <div className="rounded-2xl bg-[#E6F2FF] px-4 py-3 text-[13px] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+            <strong>Maintainer claim / metadata update:</strong> pre-filled from{' '}
+            <a href={`/resources/${claimSlug}/`} className="underline font-semibold">
+              {claimSlug}
+            </a>
+            . Edit outdated fields or add updated ROS/license notes below.
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] pb-4 dark:border-white/[0.1]">
           <div>
             <h2 className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Core Details</h2>

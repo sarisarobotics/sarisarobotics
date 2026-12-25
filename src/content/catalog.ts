@@ -5205,13 +5205,13 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
   },
   {
     "id": "res-openpi",
-    "title": "openpi (\u03c0\u2080 & \u03c0\u2080.\u2085 Robotics VLA)",
+    "title": "openpi (π₀ & π₀.₅ Robotics VLA)",
     "slug": "openpi",
-    "short_description": "Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching \u03c0\u2080, \u03c0\u2080-FAST, and \u03c0\u2080.\u2085 models.",
-    "full_description": "openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (\u03c0\u2080, \u03c0\u2080.\u2085) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.",
+    "short_description": "Open-source Physical Intelligence VLA checkpoints and JAX/PyTorch fine-tuning stack covering flow-matching π₀, π₀-FAST, and π₀.₅ models.",
+    "full_description": "openpi distributes base and fine-tuned Vision-Language-Action checkpoints from Physical Intelligence across flow-matching (π₀, π₀.₅) and FAST autoregressive action-tokenization architectures, with inference servers and LeRobot-compatible dataset pipelines for ALOHA, DROID, and custom manipulators.",
     "what_it_does": "Runs high-frequency chunked action generation from multi-camera images, robot proprioception states, and task prompts.",
     "main_features": [
-      "Open-weight \u03c0\u2080, \u03c0\u2080-FAST, and \u03c0\u2080.\u2085 flow-matching and autoregressive VLA policies",
+      "Open-weight π₀, π₀-FAST, and π₀.₅ flow-matching and autoregressive VLA policies",
       "Inference WebSocket server decoupling GPU policy execution from real-time robot loops",
       "Out-of-the-box fine-tuning pipelines compatible with LeRobot dataset schemas",
       "Dockerfile workflows and PyTorch / JAX checkpoint conversion"
@@ -8256,7 +8256,7 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "title": "comma.ai openpilot (Autonomous Driving OS)",
     "slug": "openpilot",
     "short_description": "Production-deployed open robotics driving system delivering end-to-end neural path planning, lane-centering, and ACC across 300+ vehicle models.",
-    "full_description": "Built on an autonomous robotics architecture with Cereal Cap\u2019n Proto messaging, neural vision policies, Kalman localization, and CAN bus actuation.",
+    "full_description": "Built on an autonomous robotics architecture with Cereal Cap’n Proto messaging, neural vision policies, Kalman localization, and CAN bus actuation.",
     "what_it_does": "Runs real-time vision-based steering and longitudinal control pipelines alongside hardware-in-the-loop replay tools.",
     "main_features": [
       "End-to-end temporal neural driving policy running on embedded Snapdragon/GPU",
@@ -8720,5 +8720,563 @@ export const VERIFIED_RESOURCES: RoboticsResource[] = [
     "license_scope": "single",
     "ros_support_tier": "official",
     "ros_evidence_url": "https://raw.githubusercontent.com/ros/rosdistro/master/lyrical/distribution.yaml"
+  },
+  {
+    "id": "res-orca4-bluerov2",
+    "title": "Orca4 (BlueROV2 ROS 2 AUV Stack)",
+    "slug": "orca4-bluerov2",
+    "short_description": "ROS 2 Humble AUV navigation and control stack for BlueROV2 combining ArduSub, MAVROS, 3D Nav2 plugins, and Gazebo Harmonic.",
+    "full_description": "Orca4 provides ROS 2 packages enabling Autonomous Underwater Vehicle missions on the BlueRobotics BlueROV2. It integrates ArduSub over MAVROS alongside custom 3D straight-line Nav2 planner and pure-pursuit controller plugins, simulated stereo ORB-SLAM seafloor tracking, and Gazebo Harmonic hydrodynamics.",
+    "what_it_does": "Bridges ArduSub flight control, MAVROS telemetry, 3D underwater waypoints, and simulated seafloor SLAM inside Gazebo Harmonic.",
+    "main_features": [
+      "ROS 2 Humble build_test CI-verified workspace",
+      "Custom 3D Nav2 planner, pure pursuit controller, and goal checker plugins",
+      "ArduSub + Gazebo Harmonic buoyancy and thruster simulation bridge",
+      "Barometer depth and simulated seafloor pose estimation"
+    ],
+    "resource_type": "project",
+    "primary_domain": "underwater_robotics",
+    "secondary_domains": [
+      "mobile_robotics",
+      "simulation"
+    ],
+    "categories": [
+      "projects",
+      "software"
+    ],
+    "tags": [
+      "ros2",
+      "auv",
+      "bluerov2",
+      "ardusub",
+      "underwater",
+      "nav2",
+      "gazebo"
+    ],
+    "source_url": "https://github.com/clydemcqueen/orca4",
+    "documentation_url": "https://github.com/clydemcqueen/orca4/blob/main/README.md",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Nav2",
+      "MAVROS",
+      "ArduSub"
+    ],
+    "dependencies": [
+      "ArduPilot ArduSub",
+      "mavros",
+      "ardupilot_gazebo",
+      "Gazebo Harmonic"
+    ],
+    "supported_ros_distributions": [
+      "Humble"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "BlueROV2",
+      "Autonomous Underwater Vehicles (AUVs)"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux"
+    ],
+    "hardware_requirements": [
+      "BlueRobotics BlueROV2 or Ubuntu x86_64/ARM64 for SITL"
+    ],
+    "installation_notes": "Clone clydemcqueen/orca4 workspace.repos in a ROS 2 Humble container or Ubuntu 22.04 host with Gazebo Harmonic and ardupilot_gazebo.",
+    "difficulty_level": "intermediate",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/clydemcqueen/orca4",
+    "github_owner": "clydemcqueen",
+    "github_repo": "orca4",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": "MIT",
+    "license_name": "MIT License",
+    "license_url": "https://github.com/clydemcqueen/orca4/blob/main/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified MIT license in clydemcqueen/orca4 LICENSE file.",
+    "repository_stars": 204,
+    "repository_forks": 51,
+    "repository_open_issues": 6,
+    "latest_repository_update": "2026-06-26T15:54:42Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "clydemcqueen",
+    "publisher_url": "https://github.com/clydemcqueen",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/clydemcqueen/orca4/blob/main/.github/workflows/build_test.yml"
+  },
+  {
+    "id": "res-project-dave-sim",
+    "title": "Project DAVE Underwater Simulator",
+    "slug": "project-dave-sim",
+    "short_description": "Open-source underwater Gazebo simulation environment featuring DVL, multibeam sonar, USBL, and seafloor worlds for maritime vehicles.",
+    "full_description": "Developed by the Field Robotics Lab (NPS), Project DAVE extends Gazebo/UUV Simulation with realistic acoustic sensor models including Doppler Velocity Logs (DVL), multibeam imaging sonars, USBL beacons, and underwater manipulation environments.",
+    "what_it_does": "Simulates underwater vehicle hydrodynamics, seabed bathymetry, and marine acoustic sensor plugins inside Gazebo.",
+    "main_features": [
+      "DVL, multibeam sonar, and USBL Gazebo sensor plugins",
+      "Curated underwater worlds, ship hulls, and manipulation tasks",
+      "Dockerized ROS 1 Noetic + Gazebo build environment",
+      "Extends uuv_simulator hydrodynamic and thruster models"
+    ],
+    "resource_type": "simulator",
+    "primary_domain": "underwater_robotics",
+    "secondary_domains": [
+      "simulation"
+    ],
+    "categories": [
+      "simulators",
+      "research"
+    ],
+    "tags": [
+      "underwater",
+      "gazebo",
+      "sonar",
+      "dvl",
+      "auv",
+      "simulation"
+    ],
+    "source_url": "https://field-robotics-lab.github.io/dave.doc/",
+    "documentation_url": "https://field-robotics-lab.github.io/dave.doc/",
+    "demo_url": null,
+    "frameworks": [
+      "Gazebo",
+      "ROS 1",
+      "UUV Simulator"
+    ],
+    "dependencies": [
+      "gazebo_ros",
+      "ds_sim",
+      "uuv_sensor_ros_plugins"
+    ],
+    "supported_ros_distributions": [
+      "ROS 1 (Noetic)"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "ROVs",
+      "AUVs",
+      "Underwater Manipulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Docker"
+    ],
+    "hardware_requirements": [
+      "x86_64 Linux workstation with GPU recommended for sonar shaders"
+    ],
+    "installation_notes": "Build via the Docker image or vcstool workspace documented at field-robotics-lab.github.io/dave.doc (ROS 1 Noetic / catkin).",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/Field-Robotics-Lab/dave",
+    "github_owner": "Field-Robotics-Lab",
+    "github_repo": "dave",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/Field-Robotics-Lab/dave/blob/master/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified Apache-2.0 license in Field-Robotics-Lab/dave LICENSE file.",
+    "repository_stars": 299,
+    "repository_forks": 107,
+    "repository_open_issues": 36,
+    "latest_repository_update": "2024-08-19T01:00:35Z",
+    "maintenance_status": "unknown",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "Field-Robotics-Lab (NPS)",
+    "publisher_url": "https://field-robotics-lab.github.io/dave.doc/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "ros1_only",
+    "ros_evidence_url": "https://github.com/Field-Robotics-Lab/dave/blob/master/models/dave_worlds/package.xml"
+  },
+  {
+    "id": "res-ping-viewer",
+    "title": "Blue Robotics Ping-Viewer",
+    "slug": "ping-viewer",
+    "short_description": "Cross-platform open-source GUI and telemetry logger for Blue Robotics Ping1D echosounders and Ping360 scanning sonars.",
+    "full_description": "Ping-Viewer connects directly over serial or UDP/MAVLink bridges to Blue Robotics Ping1D altimeters and Ping360 scanning imaging sonars, enabling real-time waterfall visualization, acoustic profile tuning, and CSV/binary sonar recording.",
+    "what_it_does": "Visualizes, tunes, and records bathymetric echosounder and 360-degree scanning sonar streams from underwater vehicles.",
+    "main_features": [
+      "Real-time Ping1D waterfall and Ping360 polar sonar plots",
+      "Ping-Protocol telemetry logging and UDP network routing via BlueOS",
+      "Built-in firmware flashing and gain/speed-of-sound controls",
+      "Cross-platform Qt C++ installers for Linux, macOS, and Windows"
+    ],
+    "resource_type": "engineering_tool",
+    "primary_domain": "underwater_robotics",
+    "secondary_domains": [
+      "hardware_sensors"
+    ],
+    "categories": [
+      "hardware",
+      "software"
+    ],
+    "tags": [
+      "sonar",
+      "bluerov2",
+      "ping-protocol",
+      "echosounder",
+      "underwater"
+    ],
+    "source_url": "https://docs.bluerobotics.com/ping-viewer/",
+    "documentation_url": "https://docs.bluerobotics.com/ping-viewer/",
+    "demo_url": null,
+    "frameworks": [
+      "Qt",
+      "Ping-Protocol"
+    ],
+    "dependencies": [
+      "Qt 6",
+      "Ping1D / Ping360 firmware"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "Ping1D",
+      "Ping360",
+      "BlueROV2"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Windows",
+      "macOS"
+    ],
+    "hardware_requirements": [
+      "Blue Robotics Ping1D / Ping360 sonar (serial or BlueOS UDP bridge)"
+    ],
+    "installation_notes": "Download prebuilt releases from GitHub or build from source following docs.bluerobotics.com/ping-viewer/.",
+    "difficulty_level": "beginner",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/bluerobotics/ping-viewer",
+    "github_owner": "bluerobotics",
+    "github_repo": "ping-viewer",
+    "programming_languages": [
+      "C++"
+    ],
+    "license_spdx": "GPL-3.0",
+    "license_name": "GNU General Public License v3.0",
+    "license_url": "https://github.com/bluerobotics/ping-viewer/blob/master/LICENSE.md",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified GPL-3.0 license in bluerobotics/ping-viewer LICENSE.md.",
+    "repository_stars": 66,
+    "repository_forks": 47,
+    "repository_open_issues": 92,
+    "latest_repository_update": "2026-08-12T20:06:51Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "Blue Robotics",
+    "publisher_url": "https://docs.bluerobotics.com/ping-viewer/",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
+  },
+  {
+    "id": "res-nasa-fprime",
+    "title": "NASA JPL F´ (F Prime Flight Software)",
+    "slug": "nasa-fprime",
+    "short_description": "Flight-proven, component-driven C++ embedded framework deployed on Mars Ingenuity, CubeSats, and small spacecraft.",
+    "full_description": "Originally developed at NASA Jet Propulsion Laboratory, F´ (F Prime) decomposes flight and robotics embedded software into statically bounded components connected through typed ports, code-generated FPP models, unit/integration testing harnesses, and ground data systems.",
+    "what_it_does": "Provides deterministic component-based flight software architecture, code generation, and command/telemetry tooling for embedded robotics and spacecraft.",
+    "main_features": [
+      "Battle-tested on Mars Ingenuity helicopter and CubeSat missions",
+      "FPP modeling language generating C++ component boilerplate",
+      "Deterministic memory and thread-safe queued port messaging",
+      "Integrated Web GDS (Ground Data System) and CI unit test runner"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "space_robotics",
+    "secondary_domains": [
+      "middleware",
+      "aerial_robotics"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "space",
+      "fprime",
+      "flight-software",
+      "jpl",
+      "embedded",
+      "cpp"
+    ],
+    "source_url": "https://fprime.jpl.nasa.gov",
+    "documentation_url": "https://fprime.jpl.nasa.gov/latest/docs/",
+    "demo_url": null,
+    "frameworks": [
+      "F Prime (F´)",
+      "FPP"
+    ],
+    "dependencies": [
+      "CMake",
+      "Python 3.10+",
+      "C++17 compiler"
+    ],
+    "supported_ros_distributions": [],
+    "simulators": [],
+    "supported_platforms": [
+      "CubeSats",
+      "Planetary Rovers",
+      "Flight Computers",
+      "ARM / Linux"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "macOS",
+      "Embedded RTOS"
+    ],
+    "hardware_requirements": [
+      "Linux/macOS dev workstation; ARM/x86/RTOS flight targets"
+    ],
+    "installation_notes": "Bootstrap via pip install fprime-tools and initialize a deployment with fprime-util following fprime.jpl.nasa.gov.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/nasa/fprime",
+    "github_owner": "nasa",
+    "github_repo": "fprime",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/nasa/fprime/blob/devel/LICENSE.txt",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified Apache-2.0 license in nasa/fprime LICENSE.txt.",
+    "repository_stars": 11963,
+    "repository_forks": 1767,
+    "repository_open_issues": 611,
+    "latest_repository_update": "2026-12-24T09:33:28Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "NASA JPL",
+    "publisher_url": "https://fprime.jpl.nasa.gov",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "not_applicable",
+    "ros_evidence_url": null
+  },
+  {
+    "id": "res-nasa-astrobee",
+    "title": "NASA Astrobee Robot Software",
+    "slug": "nasa-astrobee",
+    "short_description": "Onboard flight software, sparse vision localization, docking autonomy, and Gazebo simulator for NASA ISS free-flying Astrobee robots.",
+    "full_description": "Contains the C++ flight software, microgravity guidance/navigation/control, sparse visual localization, perching arm control, and Gazebo ISS simulation environment powering NASA Astrobee robots aboard the International Space Station.",
+    "what_it_does": "Runs autonomous free-flying navigation, vision localization, docking, and virtual ISS simulation for orbital robotics research.",
+    "main_features": [
+      "Microgravity GNC, impeller propulsion control, and docking/perching",
+      "Sparse map vision-based localization inside ISS module geometry",
+      "Full Gazebo virtual ISS world simulator for ground testing",
+      "ROS 1 master branch plus experimental ROS 2 Rolling branch"
+    ],
+    "resource_type": "project",
+    "primary_domain": "space_robotics",
+    "secondary_domains": [
+      "simulation",
+      "ai_perception"
+    ],
+    "categories": [
+      "projects",
+      "simulators"
+    ],
+    "tags": [
+      "space",
+      "iss",
+      "nasa",
+      "astrobee",
+      "gazebo",
+      "localization"
+    ],
+    "source_url": "https://www.nasa.gov/astrobee",
+    "documentation_url": "https://nasa.github.io/astrobee/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 1",
+      "ROS 2 (Rolling branch)",
+      "Gazebo"
+    ],
+    "dependencies": [
+      "Gazebo",
+      "Docker",
+      "ROS middleware"
+    ],
+    "supported_ros_distributions": [
+      "ROS 1 (Noetic)",
+      "Rolling"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Astrobee Free-Flyer",
+      "Orbital Space Simulators"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Docker"
+    ],
+    "hardware_requirements": [
+      "x86_64 Linux workstation with Docker / Gazebo support"
+    ],
+    "installation_notes": "Use the Docker build scripts in nasa/astrobee for ROS 1 Noetic (master) or check the ros2 branch CI configuration for Rolling builds.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/nasa/astrobee",
+    "github_owner": "nasa",
+    "github_repo": "astrobee",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": "Apache-2.0",
+    "license_name": "Apache License 2.0",
+    "license_url": "https://github.com/nasa/astrobee/blob/master/LICENSE",
+    "license_verification_status": "verified_osi",
+    "license_scope": "single",
+    "license_notes": "Verified Apache-2.0 license in nasa/astrobee LICENSE file (additional third-party notices listed in licenses.csv).",
+    "repository_stars": 1447,
+    "repository_forks": 388,
+    "repository_open_issues": 33,
+    "latest_repository_update": "2025-12-02T17:42:45Z",
+    "maintenance_status": "maintained",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "NASA Ames / Astrobee",
+    "publisher_url": "https://www.nasa.gov/astrobee",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "community_port",
+    "ros_evidence_url": "https://github.com/nasa/astrobee/blob/ros2/.github/workflows/ci_pr_ros2.yml"
+  },
+  {
+    "id": "res-space-ros",
+    "title": "Space ROS",
+    "slug": "space-ros",
+    "short_description": "Qualification-focused ROS 2 distribution built on Jazzy with static-analysis verification tooling for flight and lunar robotics.",
+    "full_description": "Initiated by NASA, Blue Origin, and Open Robotics, Space ROS curates a deterministic Docker-built ROS 2 Jazzy distribution integrating IKOS and Cobra static analyzers alongside strict coding and verification workflows for space-qualified software.",
+    "what_it_does": "Packages a verifiable ROS 2 Jazzy distribution integrated with static-analysis tooling for spaceflight and aerospace robotics applications.",
+    "main_features": [
+      "Deterministic Docker build targeting ROS_DISTRO=\"jazzy\"",
+      "Integrated NASA IKOS static analyzer and ament_cobra MISRA/NASA C checks",
+      "Curated ros2.repos + spaceros.repos dependency lock manifests",
+      "Reference Mars rover and Canadarm2 space simulation demos"
+    ],
+    "resource_type": "framework",
+    "primary_domain": "space_robotics",
+    "secondary_domains": [
+      "middleware",
+      "simulation"
+    ],
+    "categories": [
+      "software",
+      "projects"
+    ],
+    "tags": [
+      "space-ros",
+      "ros2",
+      "jazzy",
+      "static-analysis",
+      "space",
+      "nasa"
+    ],
+    "source_url": "https://space.ros.org",
+    "documentation_url": "https://space-ros.github.io/docs/rolling/",
+    "demo_url": null,
+    "frameworks": [
+      "ROS 2",
+      "Space ROS",
+      "IKOS"
+    ],
+    "dependencies": [
+      "Docker Buildx",
+      "Ubuntu Noble / ROS 2 Jazzy sources"
+    ],
+    "supported_ros_distributions": [
+      "Jazzy"
+    ],
+    "simulators": [
+      "Gazebo"
+    ],
+    "supported_platforms": [
+      "Planetary Rovers",
+      "Orbital Manipulators",
+      "Linux Hosts"
+    ],
+    "supported_operating_systems": [
+      "Ubuntu Linux",
+      "Docker"
+    ],
+    "hardware_requirements": [
+      "x86_64/ARM64 Linux workstation with Docker Buildx"
+    ],
+    "installation_notes": "Run ./build.sh from space-ros/space-ros using Docker Buildx to compile the verified ROS 2 Jazzy + IKOS base image.",
+    "difficulty_level": "advanced",
+    "publication_status": "published",
+    "featured": false,
+    "created_at": "2026-12-25T11:30:00Z",
+    "updated_at": "2026-12-25T11:30:00Z",
+    "github_url": "https://github.com/space-ros/space-ros",
+    "github_owner": "space-ros",
+    "github_repo": "space-ros",
+    "programming_languages": [
+      "C++",
+      "Python"
+    ],
+    "license_spdx": "Licensed per package",
+    "license_name": "Licensed per package (Apache-2.0 Dockerfile; upstream licenses in ros2.repos)",
+    "license_url": "https://github.com/space-ros/space-ros/blob/main/ros2.repos",
+    "license_verification_status": "verified_osi",
+    "license_scope": "per_package",
+    "license_notes": "space-ros/space-ros Dockerfile is Apache-2.0 and pulls curated ROS 2 packages declared in ros2.repos and spaceros.repos.",
+    "repository_stars": 257,
+    "repository_forks": 56,
+    "repository_open_issues": 13,
+    "latest_repository_update": "2026-12-23T12:53:47Z",
+    "maintenance_status": "active",
+    "metadata_checked_at": "2026-12-25T11:30:00Z",
+    "last_verified_at": "2026-12-25T11:30:00Z",
+    "publisher_name": "Space ROS (Open Robotics / NASA)",
+    "publisher_url": "https://space.ros.org",
+    "verification_method": "automated_check",
+    "human_verified_at": null,
+    "ros_support_tier": "official",
+    "ros_evidence_url": "https://github.com/space-ros/space-ros/blob/main/Dockerfile"
   }
 ];

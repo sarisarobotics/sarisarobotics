@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { VERIFIED_RESOURCES } from '../../src/content/catalog';
 import { buildRoboticsCardYaml, buildUseSnippets, getHubBucket, getHubId } from '../../src/lib/hub';
 import {
+  calculateNav2CostmapParams,
   computeDiffDriveKinematics,
   computeUrdfInertia,
   estimateSensorBandwidth,
   estimateUavFlight,
   eulerDegToQuaternion,
+  generateTfTreePreset,
   generateWorkbenchCardYaml,
   quaternionToEuler
 } from '../../src/lib/robotics-math';
@@ -256,5 +258,41 @@ describe('Robotics Workbench all 6 deterministic instruments', () => {
     });
     expect(emptyYaml).toContain('hub_id: "upstream/robotics-stack"');
     expect(emptyYaml).toContain('license_spdx: "Not verified"');
+
+    const mobileTf = generateTfTreePreset('mobile_amr', 'lidar_top', 0.12, 0.35, 90);
+    expect(mobileTf.edges[0].parent).toBe('map');
+    expect(mobileTf.edges[0].child).toBe('odom');
+    expect(mobileTf.staticTransformCli).toContain('--child-frame-id lidar_top');
+    expect(mobileTf.staticTransformCli).toContain('--yaw 1.5708');
+
+    const px4Tf = generateTfTreePreset('aerial_px4', 'stereo_cam', -0.05, 0.08, 0);
+    expect(px4Tf.convention).toContain('NED');
+    expect(px4Tf.staticTransformCli).toContain('--frame-id base_link');
+
+    const validCm = calculateNav2CostmapParams({
+      footprintMode: 'rectangular',
+      robotRadiusM: 0.25,
+      lengthM: 0.6,
+      widthM: 0.4,
+      inflationRadiusM: 0.65,
+      costScalingFactor: 3.0,
+      resolutionM: 0.05
+    });
+    expect(validCm.inscribedRadiusM).toBeCloseTo(0.2, 5);
+    expect(validCm.circumscribedRadiusM).toBeCloseTo(Math.hypot(0.3, 0.2), 5);
+    expect(validCm.isInflationValid).toBe(true);
+    expect(validCm.nav2Yaml).toContain('footprint:');
+
+    const smallCm = calculateNav2CostmapParams({
+      footprintMode: 'circular',
+      robotRadiusM: 0.35,
+      lengthM: 0,
+      widthM: 0,
+      inflationRadiusM: 0.25,
+      costScalingFactor: 5.0,
+      resolutionM: 0.05
+    });
+    expect(smallCm.isInflationValid).toBe(false);
+    expect(smallCm.nav2Yaml).toContain('robot_radius: 0.350');
   });
 });

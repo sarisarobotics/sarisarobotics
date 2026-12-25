@@ -35,26 +35,44 @@ const goalCards = [
   {
     title: 'Drone',
     summary: 'PX4 and ArduPilot flight stacks, MAVLink, VIO, and SITL.',
-    href: '/explore/?domain=aerial_robotics',
+    href: '/aerial-robotics/',
     icon: 'drone'
   },
   {
     title: 'Robot arm',
     summary: 'MoveIt 2 kinematics, URDF inertia, grippers, and policies.',
-    href: '/explore/?domain=manipulation',
+    href: '/explore/?domain=manipulators',
     icon: 'arm'
   },
   {
     title: 'Simulation',
     summary: 'Physics engines, sensor plugins, USD worlds, and RL suites.',
-    href: '/explore/?type=simulator',
+    href: '/simulators/',
     icon: 'sim'
   },
   {
     title: 'Perception',
     summary: 'Computer vision, depth estimation, 3D point clouds, and SLAM.',
-    href: '/explore/?domain=computer_vision',
+    href: '/explore/?domain=ai_perception',
     icon: 'vision'
+  },
+  {
+    title: 'Underwater',
+    summary: 'ArduSub AUV navigation, BlueOS, Ping sonars, and marine Gazebo.',
+    href: '/underwater-robotics/',
+    icon: 'water'
+  },
+  {
+    title: 'Space',
+    summary: 'NASA JPL F Prime, Space ROS (Jazzy), Astrobee, and rovers.',
+    href: '/space-robotics/',
+    icon: 'space'
+  },
+  {
+    title: 'Hardware',
+    summary: 'LiDARs, depth cameras, IMUs, flight boards, and ROS 2 drivers.',
+    href: '/hardware/',
+    icon: 'chip'
   }
 ];
 
@@ -65,19 +83,19 @@ const workbenchHighlights = [
     href: '/workbench/?tool=quaternion'
   },
   {
+    title: 'TF2 Tree Inspector',
+    summary: 'Inspect map -> odom -> base_link chains and static TF2 CLI cmds.',
+    href: '/workbench/?tool=tftree'
+  },
+  {
+    title: 'Nav2 Costmap Helper',
+    summary: 'Check robot footprint vs inflation radius clearance and export YAML.',
+    href: '/workbench/?tool=costmap'
+  },
+  {
     title: 'URDF Inertia',
     summary: 'Generate checked box, cylinder, and sphere <inertial> XML.',
     href: '/workbench/?tool=inertia'
-  },
-  {
-    title: 'Sensor Bandwidth',
-    summary: 'Size uncompressed LiDAR/RGB-D throughput and rosbag storage.',
-    href: '/workbench/?tool=bandwidth'
-  },
-  {
-    title: 'UAV Thrust / Hover',
-    summary: 'Estimate multirotor thrust-to-weight ratio and hover endurance.',
-    href: '/workbench/?tool=uav'
   }
 ];
 
@@ -165,7 +183,7 @@ const jsonLd = {
         </p>
       </div>
 
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {goalCards.map((goal) => (
           <a
             href={goal.href}
@@ -207,6 +225,25 @@ const jsonLd = {
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
                     <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                )}
+                {goal.icon === 'water' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M3 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0" stroke-linecap="round" />
+                    <path d="M6 11h12l2 2H4l2-2Z" stroke-linejoin="round" />
+                    <path d="M10 11V8h4v3" />
+                  </svg>
+                )}
+                {goal.icon === 'space' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-25 12 12)" />
+                  </svg>
+                )}
+                {goal.icon === 'chip' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2" />
+                    <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" stroke-linecap="round" />
                   </svg>
                 )}
               </div>

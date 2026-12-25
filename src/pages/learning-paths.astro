@@ -9,12 +9,14 @@ const [paths, guides] = await Promise.all([
 ]);
 
 const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
-  'getting-started-with-ros2': { url: '/workbench/?tool=quaternion', label: 'Practice REP-103 Transforms' },
-  'autonomous-mobile-robotics-with-nav2': { url: '/workbench/?tool=diffdrive', label: 'Check Diff-Drive Kinematics' },
+  'getting-started-with-ros2': { url: '/workbench/?tool=tftree', label: 'Inspect REP-105 TF Tree' },
+  'autonomous-mobile-robotics-with-nav2': { url: '/workbench/?tool=costmap', label: 'Check Nav2 Costmap Margins' },
   'building-an-autonomous-uav-with-px4': { url: '/workbench/?tool=uav', label: 'Size UAV Thrust & Hover Time' },
-  'slam-and-localization-engineering': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
-  'robot-simulation-and-digital-twins': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
-  'robotics-ai-and-computer-vision': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' }
+  'learning-slam-and-localization': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
+  'starting-with-robotic-simulation': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
+  'ai-and-computer-vision-for-robotics': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' },
+  'embodied-ai-and-vla-policies': { url: '/workbench/?tool=yaml', label: 'Scaffold Hub Card YAML' },
+  'underwater-and-space-autonomy': { url: '/workbench/?tool=tftree', label: 'Inspect AUV / Flight TF Tree' }
 };
 ---
 

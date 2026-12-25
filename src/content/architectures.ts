@@ -227,5 +227,50 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       'Train locomotion policy in Isaac Lab / Brax with friction, mass, and latency randomization.',
       'Run sim-to-sim zero-shot evaluation in MuJoCo prior to deploying onto Jetson unitree_ros2.'
     ]
+  },
+  {
+    slug: 'underwater-auv-and-space-robotics-stack',
+    code: 'ARCH-06',
+    title: 'Underwater AUV & Spaceflight Verified Software Stack',
+    domain: 'underwater_robotics',
+    summary:
+      'Extreme-environment autonomy pairing Orca4 + ArduSub + Gazebo Harmonic marine buoyancy models with deterministic NASA F Prime / Space ROS avionics.',
+    ros_distro: 'ROS 2 Humble / Jazzy (Space ROS)',
+    frame_chain: 'map (ENU) -> odom -> base_link (BlueROV2) · F´ Port Graph (Space)',
+    compute_profile: 'BlueOS Raspberry Pi / Jetson Orin (AUV) or Linux / RTOS Flight SBC (Space)',
+    workbench_tool_href: '/workbench/?tool=tftree',
+    workbench_tool_label: 'Inspect TF2 Frame Trees & Margins',
+    compare_slugs: ['orca4-bluerov2', 'ardupilot', 'nasa-fprime', 'space-ros'],
+    layers: [
+      {
+        layer: '01 · Marine & Subsea Vehicle Stack',
+        role: 'ArduSub thruster mixing, BlueOS MAVLink bridge & Ping sonar telemetry',
+        interfaces: 'MAVROS /mavros/state · BlueOS UDP / Ping-Protocol',
+        resource_slugs: ['orca4-bluerov2', 'blueos', 'ping-viewer', 'ardupilot']
+      },
+      {
+        layer: '02 · Underwater & Orbital Simulation',
+        role: 'Gazebo Harmonic hydrodynamic thrust and ISS microgravity worlds',
+        interfaces: 'BuoyancyPlugin · Acoustic DVL / Sparse Vision Map',
+        resource_slugs: ['project-dave-sim', 'gazebo-sim', 'nasa-astrobee']
+      },
+      {
+        layer: '03 · Deterministic Flight Software',
+        role: 'Static memory component frameworks and verified Space ROS tooling',
+        interfaces: 'FPP Typed Ports · IKOS / Cobra Static Analysis',
+        resource_slugs: ['nasa-fprime', 'space-ros', 'nasa-jpl-open-source-rover']
+      },
+      {
+        layer: '04 · Verification & Mission Logging',
+        role: 'MCAP / ULog telemetry replay and hardware-in-the-loop regression',
+        interfaces: 'rosbag2 MCAP · F Prime Web GDS',
+        resource_slugs: ['foxglove-sdk', 'plotjuggler']
+      }
+    ],
+    reproducible_steps: [
+      'Validate buoyancy & rigid-body link inertia tensors in Workbench URDF Inertia before underwater sim runs.',
+      'Check NED/ENU vehicle transforms via Workbench Quaternion Converter and TF2 Tree Inspector.',
+      'Run Orca4 Gazebo Harmonic AUV tests or bootstrap an F´ deployment locally before hardware deployment.'
+    ]
   }
 ];

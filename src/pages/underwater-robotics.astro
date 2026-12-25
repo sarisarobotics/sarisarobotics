@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const allResources = await getPublishedResources();
+const underwaterResources = allResources.filter(
+  (r) =>
+    r.primary_domain === 'underwater_robotics' ||
+    r.secondary_domains.includes('underwater_robotics')
+);
+---
+
+<BaseLayout
+  title="Underwater Robotics & Marine Autonomy (AUV / ROV)"
+  description="Verified open-source underwater robotics stacks: BlueROV2 ROS 2 Nav2 (Orca4), ArduSub, BlueOS, Ping-Viewer sonar tools, and Project DAVE Gazebo."
+  canonicalPath="/underwater-robotics/"
+>
+  <CategoryDirectoryShell
+    eyebrow="Marine & Subsea Domain Hub"
+    title="Underwater Robotics & AUVs"
+    description="Open-source ROV/AUV flight controllers, ROS 2 underwater navigation, acoustic sonar viewers, and Gazebo marine simulators."
+    resources={underwaterResources}
+    initialFilters={{ domain: 'underwater_robotics' }}
+    presetScopeLabel="Underwater"
+  />
+</BaseLayout>

@@ -9,9 +9,13 @@ import {
   Gauge,
   Orbit,
   Plane,
-  RotateCcw
+  RotateCcw,
+  GitBranch,
+  Layers
 } from 'lucide-react';
 import {
+  calculateNav2CostmapParams,
+  generateTfTreePreset,
   generateWorkbenchCardYaml,
   computeDiffDriveKinematics,
   computeUrdfInertia,
@@ -19,12 +23,22 @@ import {
   estimateUavFlight,
   eulerDegToQuaternion,
   quaternionToEuler,
-  type InertiaShape
+  type InertiaShape,
+  type TfTreePresetKey
 } from '../../lib/robotics-math';
 
 const LazyRobotics3DViewport = lazy(() => import('../ui/Robotics3DViewport'));
 
-type ToolId = 'quaternion' | 'inertia' | 'bandwidth' | 'diffdrive' | 'uav' | 'yaml' | 'inspector';
+type ToolId =
+  | 'quaternion'
+  | 'inertia'
+  | 'bandwidth'
+  | 'diffdrive'
+  | 'uav'
+  | 'tftree'
+  | 'costmap'
+  | 'yaml'
+  | 'inspector';
 
 export default function RoboticsWorkbench() {
   const [activeTool, setActiveTool] = useState<ToolId>('quaternion');
@@ -82,6 +96,22 @@ export default function RoboticsWorkbench() {
   const [cardSimulators, setCardSimulators] = useState('Gazebo, Isaac Sim');
   const [cardSource, setCardSource] = useState('https://github.com/org-or-author/ros2-autonomous-stack');
 
+  // 7. TF2 Tree Inspector
+  const [tfPreset, setTfPreset] = useState<TfTreePresetKey>('mobile_amr');
+  const [tfSensorChild, setTfSensorChild] = useState('laser_link');
+  const [tfOffsetX, setTfOffsetX] = useState('0.18');
+  const [tfOffsetZ, setTfOffsetZ] = useState('0.24');
+  const [tfYawDeg, setTfYawDeg] = useState('0');
+
+  // 8. Nav2 Costmap Parameter Helper
+  const [cmMode, setCmMode] = useState<'circular' | 'rectangular'>('rectangular');
+  const [cmRadius, setCmRadius] = useState('0.22');
+  const [cmLen, setCmLen] = useState('0.62');
+  const [cmWidth, setCmWidth] = useState('0.46');
+  const [cmInflation, setCmInflation] = useState('0.65');
+  const [cmScaling, setCmScaling] = useState('3.0');
+  const [cmResolution, setCmResolution] = useState('0.05');
+
   function applyQuatPreset(rollDeg: number, pitchDeg: number, yawDeg: number) {
     const q = eulerDegToQuaternion(rollDeg, pitchDeg, yawDeg);
     setQx(q.x.toFixed(6));
@@ -99,7 +129,7 @@ export default function RoboticsWorkbench() {
     const t = (rawTool === 'urdf' ? 'inertia' : rawTool) as ToolId | null;
     if (
       t &&
-      ['quaternion', 'inertia', 'bandwidth', 'diffdrive', 'uav', 'yaml', 'inspector'].includes(t)
+      ['quaternion', 'inertia', 'bandwidth', 'diffdrive', 'uav', 'tftree', 'costmap', 'yaml', 'inspector'].includes(t)
     ) {
       setActiveTool(t);
     }
@@ -193,6 +223,32 @@ export default function RoboticsWorkbench() {
     [cardOwner, cardRepo, cardTitle, cardDomain, cardLicense, cardDistros, cardSimulators, cardSource]
   );
 
+  const tfTreeResult = useMemo(
+    () =>
+      generateTfTreePreset(
+        tfPreset,
+        tfSensorChild,
+        Number(tfOffsetX) || 0,
+        Number(tfOffsetZ) || 0,
+        Number(tfYawDeg) || 0
+      ),
+    [tfPreset, tfSensorChild, tfOffsetX, tfOffsetZ, tfYawDeg]
+  );
+
+  const costmapResult = useMemo(
+    () =>
+      calculateNav2CostmapParams({
+        footprintMode: cmMode,
+        robotRadiusM: Number(cmRadius) || 0.22,
+        lengthM: Number(cmLen) || 0.62,
+        widthM: Number(cmWidth) || 0.46,
+        inflationRadiusM: Number(cmInflation) || 0.65,
+        costScalingFactor: Number(cmScaling) || 3.0,
+        resolutionM: Number(cmResolution) || 0.05
+      }),
+    [cmMode, cmRadius, cmLen, cmWidth, cmInflation, cmScaling, cmResolution]
+  );
+
   function copy(key: string, text: string) {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
@@ -249,6 +305,22 @@ export default function RoboticsWorkbench() {
       icon: FileCode2
     },
     {
+      id: 'tftree',
+      tag: 'ROS 2 TF2',
+      label: 'TF2 Tree Inspector',
+      benefit: 'Verify map->odom->base_link chains & static TF CLI.',
+      whenToUse: 'Use when debugging dropped laser scans, Nav2 costmap transforms, or URDF sensor mounts.',
+      icon: GitBranch
+    },
+    {
+      id: 'costmap',
+      tag: 'Nav2',
+      label: 'Nav2 Costmap Helper',
+      benefit: 'Validate robot footprint vs inflation clearance & YAML.',
+      whenToUse: 'Use when tuning inflation_radius and cost_scaling_factor so planners do not clip corners.',
+      icon: Layers
+    },
+    {
       id: 'inspector',
       tag: 'WebGL',
       label: '3D Frame Viewer',
@@ -264,11 +336,11 @@ export default function RoboticsWorkbench() {
 
   return (
     <div className="space-y-8">
-      {/* Tool Launcher Overview Cards Grid acting as Accessible Tablist */}
+      {/* 3x3 Symmetrical Tool Launcher Overview Cards Grid acting as Accessible Tablist */}
       <div
         role="tablist"
         aria-label="Workbench engineering tools"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
       >
         {tools.map((tool) => {
           const Icon = tool.icon;
@@ -946,7 +1018,206 @@ export default function RoboticsWorkbench() {
           </div>
         )}
 
-        {/* TOOL 7: On-Demand 3D TF Frame Viewer (removed from Home hero, loaded dynamically only when selected) */}
+        {/* TOOL 7: ROS 2 TF2 Tree Inspector */}
+        {activeTool === 'tftree' && (
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="min-w-0 space-y-5 lg:col-span-5">
+              <div>
+                <h2 className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  ROS 2 TF2 Coordinate Tree Inspector
+                </h2>
+                <p className="mt-1.5 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  Check REP-105 parent-child relationships and generate <code>static_transform_publisher</code> sensor mounts.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['mobile_amr', 'Mobile AMR'],
+                    ['aerial_px4', 'PX4 Drone'],
+                    ['manipulator_arm', '6-DOF Arm'],
+                    ['auv_bluerov2', 'BlueROV2 AUV']
+                  ] as const
+                ).map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setTfPreset(k)}
+                    className={`min-h-[38px] rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+                      tfPreset === k
+                        ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                        : 'bg-[#F5F5F7] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block col-span-2">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Sensor Child Frame ID</span>
+                  <input type="text" value={tfSensorChild} onChange={(e) => setTfSensorChild(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">X Offset (m)</span>
+                  <input type="number" step="0.01" value={tfOffsetX} onChange={(e) => setTfOffsetX(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Z Offset (m)</span>
+                  <input type="number" step="0.01" value={tfOffsetZ} onChange={(e) => setTfOffsetZ(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block col-span-2">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Yaw Rotation (deg)</span>
+                  <input type="number" step="1" value={tfYawDeg} onChange={(e) => setTfYawDeg(e.target.value)} className={inputCls} />
+                </label>
+              </div>
+            </div>
+
+            <div className="min-w-0 space-y-4 rounded-[18px] bg-[#000000] p-5 sm:p-6 text-[#F5F5F7] lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.14]">
+                <div>
+                  <span className="text-[14px] font-semibold text-[#F5F5F7]">{tfTreeResult.title}</span>
+                  <p className="text-[12px] text-[#A1A1A6]">{tfTreeResult.convention}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copy('tftree', tfTreeResult.staticTransformCli)}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3.5 text-[12px] font-medium text-[#F5F5F7] hover:text-[#2997FF]"
+                >
+                  {copiedKey === 'tftree' ? <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {copiedKey === 'tftree' ? 'Copied CLI' : 'Copy TF2 CLI'}
+                </button>
+              </div>
+
+              <div className="space-y-2.5">
+                {tfTreeResult.edges.map((edge, idx) => (
+                  <div key={edge.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#1D1D1F] px-4 py-3 text-[13px]">
+                    <div className="flex items-center gap-2 font-mono">
+                      <span className="text-[#A1A1A6]">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="text-[#F5F5F7] font-semibold">{edge.parent}</span>
+                      <span className="text-[#2997FF]">&rarr;</span>
+                      <span className="text-[#6EE7B7] font-semibold">{edge.child}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[12px]">
+                      <span className={`rounded-full px-2.5 py-0.5 font-medium ${edge.relation === 'static' ? 'bg-black text-[#A1A1A6]' : 'bg-[#0A2540] text-[#7DD3FC]'}`}>
+                        {edge.relation}{edge.rateHz ? ` (${edge.rateHz} Hz)` : ''}
+                      </span>
+                      <span className="text-[#A1A1A6] hidden sm:inline">{edge.note}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <pre className="overflow-x-auto rounded-xl bg-[#1D1D1F] p-4 font-mono text-[12px] leading-relaxed text-[#7DD3FC]">
+                {tfTreeResult.staticTransformCli}
+              </pre>
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 8: Nav2 Costmap & Footprint Helper */}
+        {activeTool === 'costmap' && (
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="min-w-0 space-y-5 lg:col-span-5">
+              <div>
+                <h2 className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  Nav2 Costmap &amp; Footprint Helper
+                </h2>
+                <p className="mt-1.5 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  Verify inscribed vs circumscribed robot radii and export <code>inflation_layer</code> YAML parameters.
+                </p>
+              </div>
+              <div className="flex gap-2">
+                {(['rectangular', 'circular'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setCmMode(m)}
+                    className={`min-h-[38px] rounded-full px-4 text-[12px] font-medium capitalize transition-colors ${
+                      cmMode === m
+                        ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                        : 'bg-[#F5F5F7] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]'
+                    }`}
+                  >
+                    {m} base
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {cmMode === 'circular' ? (
+                  <label className="block col-span-2">
+                    <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Robot Radius (m)</span>
+                    <input type="number" step="0.01" value={cmRadius} onChange={(e) => setCmRadius(e.target.value)} className={inputCls} />
+                  </label>
+                ) : (
+                  <>
+                    <label className="block">
+                      <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Length X (m)</span>
+                      <input type="number" step="0.01" value={cmLen} onChange={(e) => setCmLen(e.target.value)} className={inputCls} />
+                    </label>
+                    <label className="block">
+                      <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Width Y (m)</span>
+                      <input type="number" step="0.01" value={cmWidth} onChange={(e) => setCmWidth(e.target.value)} className={inputCls} />
+                    </label>
+                  </>
+                )}
+                <label className="block">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Inflation Radius (m)</span>
+                  <input type="number" step="0.01" value={cmInflation} onChange={(e) => setCmInflation(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Cost Scaling Factor</span>
+                  <input type="number" step="0.1" value={cmScaling} onChange={(e) => setCmScaling(e.target.value)} className={inputCls} />
+                </label>
+                <label className="block col-span-2">
+                  <span className="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Grid Resolution (m/cell)</span>
+                  <input type="number" step="0.01" value={cmResolution} onChange={(e) => setCmResolution(e.target.value)} className={inputCls} />
+                </label>
+              </div>
+            </div>
+
+            <div className="min-w-0 space-y-4 rounded-[18px] bg-[#000000] p-5 sm:p-6 text-[#F5F5F7] lg:col-span-7">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.14]">
+                <span className="text-[13px] font-semibold text-[#A1A1A6]">Nav2 Costmap Parameters</span>
+                <button
+                  type="button"
+                  onClick={() => copy('costmap', costmapResult.nav2Yaml)}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3.5 text-[12px] font-medium text-[#F5F5F7] hover:text-[#2997FF]"
+                >
+                  {copiedKey === 'costmap' ? <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {copiedKey === 'costmap' ? 'Copied YAML' : 'Copy Nav2 YAML'}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-xl bg-[#1D1D1F] p-3.5">
+                  <div className="text-[11px] text-[#A1A1A6]">Inscribed / Circumscribed</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#F5F5F7] tabular-nums">
+                    {costmapResult.inscribedRadiusM.toFixed(2)}m / {costmapResult.circumscribedRadiusM.toFixed(2)}m
+                  </div>
+                </div>
+                <div className="rounded-xl bg-[#1D1D1F] p-3.5">
+                  <div className="text-[11px] text-[#A1A1A6]">Grid Density</div>
+                  <div className="mt-1 font-mono text-[16px] font-semibold text-[#2997FF] tabular-nums">
+                    {costmapResult.cellsAcrossRobot.toFixed(1)} cells
+                  </div>
+                </div>
+                <div className="rounded-xl bg-[#1D1D1F] p-3.5">
+                  <div className="text-[11px] text-[#A1A1A6]">Safety Check</div>
+                  <div className={`mt-1 text-[14px] font-semibold ${costmapResult.isInflationValid ? 'text-[#6EE7B7]' : 'text-amber-300'}`}>
+                    {costmapResult.isInflationValid ? 'Valid Clearance' : 'Too Small'}
+                  </div>
+                </div>
+              </div>
+
+              <pre className="overflow-x-auto rounded-xl bg-[#1D1D1F] p-4 font-mono text-[12px] leading-relaxed text-[#6EE7B7]">
+                {costmapResult.nav2Yaml}
+              </pre>
+            </div>
+          </div>
+        )}
+
+        {/* TOOL 9: On-Demand 3D TF Frame Viewer */}
         {activeTool === 'inspector' && (
           <div className="space-y-4">
             <div>

@@ -367,3 +367,176 @@ export function generateWorkbenchCardYaml(input: RoboticsCardYamlInput): string 
     '---'
   ].join('\n');
 }
+
+export type TfTreePresetKey = 'mobile_amr' | 'aerial_px4' | 'manipulator_arm' | 'auv_bluerov2';
+
+export interface TfTreeEdge {
+  id: string;
+  parent: string;
+  child: string;
+  relation: 'dynamic' | 'static';
+  rateHz?: number;
+  note: string;
+}
+
+export interface TfTreeResult {
+  preset: TfTreePresetKey;
+  title: string;
+  convention: string;
+  edges: TfTreeEdge[];
+  staticTransformCli: string;
+}
+
+/**
+ * Generates standard ROS 2 REP-103/105 TF2 transform hierarchies and ready-to-run
+ * tf2_ros static_transform_publisher CLI commands for sensor extrinsics.
+ */
+export function generateTfTreePreset(
+  preset: TfTreePresetKey,
+  sensorChildFrame = 'laser_link',
+  offsetX = 0.15,
+  offsetZ = 0.22,
+  yawDeg = 0
+): TfTreeResult {
+  const safeChild = (sensorChildFrame || 'sensor_link').replace(/[^a-zA-Z0-9_/-]/g, '') || 'sensor_link';
+  const x = Number.isFinite(offsetX) ? offsetX : 0;
+  const z = Number.isFinite(offsetZ) ? offsetZ : 0;
+  const yawRad = ((Number.isFinite(yawDeg) ? yawDeg : 0) * Math.PI) / 180;
+
+  if (preset === 'aerial_px4') {
+    return {
+      preset,
+      title: 'PX4 uXRCE-DDS + Companion VIO Tree',
+      convention: 'ROS 2 ENU (map/odom) <-> PX4 NED/FRD body bridge',
+      edges: [
+        { id: 'e1', parent: 'map', child: 'odom', relation: 'dynamic', rateHz: 10, note: 'VIO loop closure / GPS fusion offset' },
+        { id: 'e2', parent: 'odom', child: 'base_link', relation: 'dynamic', rateHz: 100, note: 'PX4 EKF2 odometry aligned to FLU/ENU' },
+        { id: 'e3', parent: 'base_link', child: 'imu_link', relation: 'static', note: 'Mounted Pixhawk IMU center' },
+        { id: 'e4', parent: 'base_link', child: safeChild, relation: 'static', note: 'Stereo VIO / depth sensor extrinsic' }
+      ],
+      staticTransformCli: `ros2 run tf2_ros static_transform_publisher --x ${x.toFixed(3)} --y 0.000 --z ${z.toFixed(3)} --roll 0.000 --pitch 0.000 --yaw ${yawRad.toFixed(4)} --frame-id base_link --child-frame-id ${safeChild}`
+    };
+  }
+
+  if (preset === 'manipulator_arm') {
+    return {
+      preset,
+      title: '6-DOF MoveIt 2 & Eye-in-Hand Manipulator Tree',
+      convention: 'REP-103 Right-Handed URDF Kinematic Chain',
+      edges: [
+        { id: 'e1', parent: 'world', child: 'base_link', relation: 'static', note: 'Fixed table / pedestal mount' },
+        { id: 'e2', parent: 'base_link', child: 'link_1..6', relation: 'dynamic', rateHz: 250, note: 'robot_state_publisher from /joint_states' },
+        { id: 'e3', parent: 'link_1..6', child: 'tool0', relation: 'static', note: 'End-effector TCP mounting flange' },
+        { id: 'e4', parent: 'tool0', child: safeChild, relation: 'static', note: 'Wrist camera extrinsic calibration' }
+      ],
+      staticTransformCli: `ros2 run tf2_ros static_transform_publisher --x ${x.toFixed(3)} --y 0.000 --z ${z.toFixed(3)} --roll 0.000 --pitch 0.000 --yaw ${yawRad.toFixed(4)} --frame-id tool0 --child-frame-id ${safeChild}`
+    };
+  }
+
+  if (preset === 'auv_bluerov2') {
+    return {
+      preset,
+      title: 'Orca4 / BlueROV2 Marine AUV Tree',
+      convention: 'REP-105 ENU Surface Frame + Subsea Barometer/IMU',
+      edges: [
+        { id: 'e1', parent: 'map', child: 'odom', relation: 'dynamic', rateHz: 10, note: 'Seafloor visual slam / USBL drift correction' },
+        { id: 'e2', parent: 'odom', child: 'base_link', relation: 'dynamic', rateHz: 50, note: 'ArduSub EKF depth + IMU attitude' },
+        { id: 'e3', parent: 'base_link', child: 'base_footprint', relation: 'static', note: 'Hydrodynamic planing projection' },
+        { id: 'e4', parent: 'base_link', child: safeChild, relation: 'static', note: 'Down-facing camera or Ping360 sonar' }
+      ],
+      staticTransformCli: `ros2 run tf2_ros static_transform_publisher --x ${x.toFixed(3)} --y 0.000 --z ${z.toFixed(3)} --roll 0.000 --pitch 0.000 --yaw ${yawRad.toFixed(4)} --frame-id base_link --child-frame-id ${safeChild}`
+    };
+  }
+
+  return {
+    preset: 'mobile_amr',
+    title: 'Nav2 Ground Mobile Robot Tree (REP-105)',
+    convention: 'map -> odom -> base_link (X Forward, Y Left, Z Up ENU)',
+    edges: [
+      { id: 'e1', parent: 'map', child: 'odom', relation: 'dynamic', rateHz: 5, note: 'slam_toolbox / AMCL global correction (jumps allowed)' },
+      { id: 'e2', parent: 'odom', child: 'base_link', relation: 'dynamic', rateHz: 50, note: 'EKF wheel + IMU continuous local odometry' },
+      { id: 'e3', parent: 'base_link', child: 'base_footprint', relation: 'static', note: 'Z=0 floor contact projection for Nav2 costmaps' },
+      { id: 'e4', parent: 'base_link', child: safeChild, relation: 'static', note: 'Rigid URDF LiDAR / RGB-D mount' }
+    ],
+    staticTransformCli: `ros2 run tf2_ros static_transform_publisher --x ${x.toFixed(3)} --y 0.000 --z ${z.toFixed(3)} --roll 0.000 --pitch 0.000 --yaw ${yawRad.toFixed(4)} --frame-id base_link --child-frame-id ${safeChild}`
+  };
+}
+
+export interface Nav2CostmapInput {
+  footprintMode: 'circular' | 'rectangular';
+  robotRadiusM: number;
+  lengthM: number;
+  widthM: number;
+  inflationRadiusM: number;
+  costScalingFactor: number;
+  resolutionM: number;
+}
+
+export interface Nav2CostmapResult {
+  inscribedRadiusM: number;
+  circumscribedRadiusM: number;
+  paddingMarginM: number;
+  cellsAcrossRobot: number;
+  isInflationValid: boolean;
+  midwayCost0to252: number;
+  nav2Yaml: string;
+}
+
+/**
+ * Computes Nav2 costmap inscribed/circumscribed radii, inflation clearance check,
+ * exponential obstacle decay cost, and ready-to-paste nav2_params.yaml config.
+ */
+export function calculateNav2CostmapParams(input: Nav2CostmapInput): Nav2CostmapResult {
+  const safeRes = Math.max(0.01, input.resolutionM || 0.05);
+  const safeScale = Math.max(0.1, input.costScalingFactor || 3.0);
+  const inflation = Math.max(0.05, input.inflationRadiusM || 0.55);
+
+  const rawRadius = Math.max(0.05, input.robotRadiusM || 0.22);
+  const safeL = Math.max(0.05, input.lengthM || 0.6);
+  const safeW = Math.max(0.05, input.widthM || 0.45);
+
+  const inscribedRadiusM =
+    input.footprintMode === 'circular' ? rawRadius : Math.min(safeL, safeW) / 2;
+  const circumscribedRadiusM =
+    input.footprintMode === 'circular' ? rawRadius : Math.hypot(safeL / 2, safeW / 2);
+
+  const paddingMarginM = inflation - inscribedRadiusM;
+  const isInflationValid = inflation > circumscribedRadiusM + 0.05;
+  const cellsAcrossRobot = (inscribedRadiusM * 2) / safeRes;
+
+  const sampleDist = inscribedRadiusM + Math.max(0.02, paddingMarginM / 2);
+  const midwayCost0to252 =
+    sampleDist <= inflation
+      ? Math.round(Math.exp(-1.0 * safeScale * Math.max(0, sampleDist - inscribedRadiusM)) * 252)
+      : 0;
+
+  const halfL = (safeL / 2).toFixed(3);
+  const halfW = (safeW / 2).toFixed(3);
+  const footprintLine =
+    input.footprintMode === 'circular'
+      ? `robot_radius: ${rawRadius.toFixed(3)}`
+      : `footprint: "[[${halfL}, ${halfW}], [${halfL}, -${halfW}], [-${halfL}, -${halfW}], [-${halfL}, ${halfW}]]"`;
+
+  const nav2Yaml = [
+    'local_costmap:',
+    '  local_costmap:',
+    '    ros__parameters:',
+    `      resolution: ${safeRes.toFixed(3)}`,
+    `      ${footprintLine}`,
+    '      plugins: ["voxel_layer", "inflation_layer"]',
+    '      inflation_layer:',
+    '        plugin: "nav2_costmap_2d::InflationLayer"',
+    `        cost_scaling_factor: ${safeScale.toFixed(2)}`,
+    `        inflation_radius: ${inflation.toFixed(3)}`
+  ].join('\n');
+
+  return {
+    inscribedRadiusM,
+    circumscribedRadiusM,
+    paddingMarginM,
+    cellsAcrossRobot,
+    isInflationValid,
+    midwayCost0to252,
+    nav2Yaml
+  };
+}

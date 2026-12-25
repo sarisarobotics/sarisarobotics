@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
+import { getPublishedResources } from '../services/catalog';
+
+const allResources = await getPublishedResources();
+const spaceResources = allResources.filter(
+  (r) =>
+    r.primary_domain === 'space_robotics' ||
+    r.secondary_domains.includes('space_robotics')
+);
+---
+
+<BaseLayout
+  title="Space & Planetary Robotics"
+  description="Verified open-source spaceflight and planetary robotics software: NASA JPL F Prime, Space ROS (Jazzy), NASA Astrobee, and JPL Open Source Rover."
+  canonicalPath="/space-robotics/"
+>
+  <CategoryDirectoryShell
+    eyebrow="Spaceflight & Orbital Domain Hub"
+    title="Space Robotics"
+    description="Flight-proven embedded spacecraft frameworks, deterministic ROS 2 Space ROS distributions, ISS free-flyers, and planetary rovers."
+    resources={spaceResources}
+    initialFilters={{ domain: 'space_robotics' }}
+    presetScopeLabel="Space"
+  />
+</BaseLayout>

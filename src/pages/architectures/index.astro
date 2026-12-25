@@ -17,6 +17,44 @@ import { DOMAIN_LABELS } from '../../types/robotics';
       <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
         System blueprints pairing sensors, state estimation, control loops, TF frames, and verified open-source packages.
       </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            badge: '2026 Mobile Robot Stack',
+            title: 'ROS 2 Jazzy + Nav2 + SLAM',
+            note: 'ros2_control + slam_toolbox + Gazebo Harmonic + Foxglove MCAP.',
+            href: '/architectures/autonomous-mobile-robot-nav2/'
+          },
+          {
+            badge: '2026 Aerial SITL Stack',
+            title: 'PX4 v1.15+ + uXRCE-DDS + VIO',
+            note: 'PX4 EKF2 + MicroXRCEAgent + OpenVINS / EGO-Planner-v2.',
+            href: '/architectures/gps-denied-px4-uav-autonomy/'
+          },
+          {
+            badge: '2026 Manipulation & VLA',
+            title: 'MoveIt 2 + LeRobot + OpenVLA',
+            note: 'Dynamixel ros2_control + LeRobot datasets + MuJoCo rollout check.',
+            href: '/architectures/six-dof-manipulator-embodied-vla/'
+          },
+          {
+            badge: '2026 Underwater & Space',
+            title: 'Orca4 BlueROV2 + NASA F Prime',
+            note: 'ArduSub + Gazebo marine hydrodynamics + deterministic flight SW.',
+            href: '/architectures/underwater-auv-and-space-robotics-stack/'
+          }
+        ].map((rec) => (
+          <a href={rec.href} class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F] flex flex-col justify-between">
+            <div>
+              <span class="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">{rec.badge}</span>
+              <h2 class="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{rec.title}</h2>
+              <p class="mt-1.5 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">{rec.note}</p>
+            </div>
+            <span class="mt-3 text-[13px] font-medium text-[#0066CC] dark:text-[#2997FF]">Open blueprint &rarr;</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 

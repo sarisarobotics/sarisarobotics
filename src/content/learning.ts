@@ -192,6 +192,33 @@ export const LEARNING_PATHS: LearningPath[] = [
         'Published Hub Card YAML passes Workbench Card Builder checks'
       ]
     }
+  },
+  {
+    id: 'lp-underwater-space',
+    slug: 'underwater-and-space-autonomy',
+    title: 'Underwater AUV & Spaceflight Robotics Track',
+    description:
+      'Build marine buoyancy/ArduSub navigation missions with Orca4 in Gazebo Harmonic alongside deterministic NASA F Prime / Space ROS avionics.',
+    target_audience: 'Marine ROV/AUV engineers and aerospace robotics builders',
+    difficulty_level: 'advanced',
+    estimated_hours: 24,
+    outcomes: [
+      'Configure ArduSub + MAVROS telemetry over BlueOS and verify Gazebo Harmonic buoyancy',
+      'Design 3D underwater waypoints using Orca4 Nav2 plugins',
+      'Separate deterministic flight components with NASA JPL F Prime and Space ROS Jazzy'
+    ],
+    featured: true,
+    publication_status: 'published',
+    guide_slugs: ['ros2-architecture-and-tf2-frames', 'choosing-a-robotics-simulator'],
+    recommended_resource_slugs: ['orca4-bluerov2', 'blueos', 'ping-viewer', 'nasa-fprime', 'nasa-astrobee', 'space-ros'],
+    capstone: {
+      title: 'Project: Simulated BlueROV2 Autonomous Station-Keeping + Telemetry Inspection',
+      deliverable: 'Reproducible Orca4 Gazebo Harmonic mission plus F Prime command/telemetry loop validated locally.',
+      verification_criteria: [
+        'Static and odometry transforms verified cleanly in Workbench TF2 Tree Inspector',
+        'Rigid-body thruster/buoyancy inertias checked in Workbench URDF Inertia'
+      ]
+    }
   }
 ];
 

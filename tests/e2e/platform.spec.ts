@@ -109,6 +109,10 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('pre').filter({ hasText: '<inertial>' })).toBeVisible();
     await page.getByRole('tab', { name: /UAV Thrust/i }).click();
     await expect(page.getByText('Thrust-to-Weight Ratio', { exact: true })).toBeVisible();
+    await page.getByRole('tab', { name: /TF2 Tree Inspector/i }).click();
+    await expect(page.locator('pre').filter({ hasText: 'static_transform_publisher' })).toBeVisible();
+    await page.getByRole('tab', { name: /Nav2 Costmap Helper/i }).click();
+    await expect(page.locator('pre').filter({ hasText: 'nav2_costmap_2d::InflationLayer' })).toBeVisible();
     await page.getByRole('tab', { name: /3D Frame Viewer/i }).click();
     await expect(page.getByText(/3D TF Kinematics Viewer/i)).toBeVisible();
   });
@@ -124,6 +128,10 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: /Getting Started with ROS 2/i })).toBeVisible();
     await expect(page.getByText('Capstone project', { exact: true })).toBeVisible();
     await expect(page.locator('details').first()).toHaveAttribute('open', '');
+
+    await page.goto('/submit/?claim=px4-autopilot', { waitUntil: 'networkidle' });
+    await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
+    await expect(page.locator('#sub-name')).toHaveValue('PX4 Autopilot');
 
     await page.goto('/submit/', { waitUntil: 'load' });
     await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
@@ -144,11 +152,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   test('All key public, community, guide, architecture, case-study, and SEO routes return 200', async ({ page }) => {
     const routes = [
       '/', '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
-      '/aerial-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
-      '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/collections/',
-      '/collections/open-source-uav-software-stack/', '/guides/px4-offboard-ros2-architecture/',
+      '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
+      '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/underwater-and-space-autonomy/', '/collections/',
+      '/collections/open-source-uav-software-stack/', '/collections/underwater-and-space-robotics-stacks/', '/guides/px4-offboard-ros2-architecture/',
       '/community/', '/verification/', '/architectures/',
-      '/architectures/autonomous-mobile-robot-nav2/', '/case-studies/',
+      '/architectures/autonomous-mobile-robot-nav2/', '/architectures/underwater-auv-and-space-robotics-stack/', '/case-studies/',
       '/case-studies/px4-offboard-ned-enu-attitude-hazard/', '/account/', '/discover/',
       '/compare/', '/about/', '/submit/', '/docs/', '/contact/',
       '/hub-index.json', '/llms.txt', '/robots.txt', '/sitemap-index.xml'

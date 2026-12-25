@@ -12,6 +12,15 @@ interface Props {
 const { resource, curatorNote } = Astro.props;
 const publisher = getPublisherInfo(resource);
 const primaryLang = resource.programming_languages[0] || null;
+const primarySim = resource.simulators[0] || null;
+const maintenanceLabel =
+  resource.maintenance_status === 'active'
+    ? 'Active'
+    : resource.maintenance_status === 'maintained'
+      ? 'Maintained'
+      : resource.maintenance_status === 'archived'
+        ? 'Archived'
+        : null;
 const rosText =
   resource.supported_ros_distributions.length > 0
     ? `ROS ${resource.supported_ros_distributions.join(', ')}${
@@ -59,7 +68,7 @@ const rosText =
       </p>
     )}
 
-    <!-- 4. Soft Meta Row: Language + License + ROS Support -->
+    <!-- 4. Soft Meta Row: Language + License + ROS + Simulator / Maintenance Signals -->
     <div class="mt-4 flex flex-wrap items-center gap-1.5">
       {primaryLang && (
         <span class="inline-flex items-center rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
@@ -75,6 +84,16 @@ const rosText =
       {rosText && (
         <span class="inline-flex max-w-full truncate items-center rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
           {rosText}
+        </span>
+      )}
+      {primarySim && (
+        <span class="inline-flex items-center rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+          Sim: {primarySim}
+        </span>
+      )}
+      {maintenanceLabel && (
+        <span class="inline-flex items-center rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
+          {maintenanceLabel}
         </span>
       )}
     </div>

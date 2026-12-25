@@ -188,5 +188,33 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     ],
     created_at: '2026-12-20T00:00:00Z',
     updated_at: '2026-12-23T00:00:00Z'
+  },
+  {
+    id: 'col-underwater-space',
+    slug: 'underwater-and-space-robotics-stacks',
+    title: 'Underwater AUV & Space Robotics Stacks',
+    subtitle: 'Verified open-source submersibles, underwater acoustic sims, orbital robots, and flight frameworks.',
+    editorial_intro:
+      'Extreme-environment autonomy demands reliable buoyancy/microgravity physics, acoustic or radiation-aware telemetry, and deterministic flight software. This collection unites audited open underwater ROV/AUV stacks alongside NASA-derived space robotics frameworks.',
+    target_audience: 'Marine robotics engineers, AUV developers, and spaceflight software engineers.',
+    featured: true,
+    publication_status: 'published',
+    resource_slugs: [
+      'orca4-bluerov2',
+      'blueos',
+      'ping-viewer',
+      'project-dave-sim',
+      'ardupilot',
+      'nasa-fprime',
+      'nasa-astrobee',
+      'space-ros',
+      'nasa-jpl-open-source-rover'
+    ],
+    curator_notes: {
+      'orca4-bluerov2': 'ROS 2 Humble Nav2 + ArduSub stack with Gazebo Harmonic buoyancy simulation.',
+      'nasa-fprime': 'Flight-proven JPL component C++ framework deployed on Mars Ingenuity.'
+    },
+    created_at: '2026-12-25T11:30:00Z',
+    updated_at: '2026-12-25T11:30:00Z'
   }
 ];

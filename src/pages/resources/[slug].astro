@@ -342,8 +342,10 @@ const jsonLd = {
             </p>
           )}
           <p class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Notice an outdated license or broken link?{' '}
-            <a href="/submit/" class="underline font-medium text-[#0066CC] dark:text-[#2997FF]">Report an update</a>.
+            Upstream maintainer or contributor?{' '}
+            <a href={`/submit/?claim=${encodeURIComponent(resource.slug)}`} class="underline font-medium text-[#0066CC] dark:text-[#2997FF]">
+              Claim or update this listing &rarr;
+            </a>
           </p>
         </div>
       </div>
@@ -424,17 +426,54 @@ const jsonLd = {
             )}
           </div>
 
+          <div class="border-t border-black/[0.06] pt-4 space-y-2 dark:border-white/[0.08]">
+            <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Stack compatibility check</h3>
+            <ul class="space-y-1.5 text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">ROS:</strong> {rosSummary}</li>
+              <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Simulators:</strong> {resource.simulators.length > 0 ? resource.simulators.join(', ') : 'Standalone / Hardware'}</li>
+              <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">OS:</strong> {resource.supported_operating_systems.length > 0 ? resource.supported_operating_systems.join(', ') : 'Cross-platform'}</li>
+            </ul>
+          </div>
+
           <div class="border-t border-black/[0.06] pt-4 space-y-2.5 dark:border-white/[0.08]">
             <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Workbench tools</h3>
             <div class="flex flex-col gap-2">
-              {resource.primary_domain === 'aerial_robotics' && (
+              {(resource.primary_domain === 'mobile_robotics' || resource.primary_domain === 'autonomous_ground_vehicles') && (
+                <>
+                  <a href="/workbench/?tool=costmap" class="sr-btn-secondary w-full justify-between text-[13px]">
+                    <span>Nav2 Costmap Helper</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="/workbench/?tool=diffdrive" class="sr-btn-secondary w-full justify-between text-[13px]">
+                    <span>Diff-Drive Limits</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </>
+              )}
+              {(resource.primary_domain === 'aerial_robotics' || resource.primary_domain === 'underwater_robotics') && (
                 <a href="/workbench/?tool=uav" class="sr-btn-secondary w-full justify-between text-[13px]">
                   <span>UAV Thrust &amp; Hover</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
               )}
+              {(resource.primary_domain === 'manipulators' || resource.primary_domain === 'simulation' || resource.primary_domain === 'humanoids' || resource.primary_domain === 'space_robotics') && (
+                <a href="/workbench/?tool=inertia" class="sr-btn-secondary w-full justify-between text-[13px]">
+                  <span>URDF Inertia Generator</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+              {(resource.primary_domain === 'ai_perception' || resource.primary_domain === 'datasets_research' || resource.primary_domain === 'hardware_sensors') && (
+                <a href="/workbench/?tool=bandwidth" class="sr-btn-secondary w-full justify-between text-[13px]">
+                  <span>Sensor Bandwidth Sizer</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+              <a href="/workbench/?tool=tftree" class="sr-btn-secondary w-full justify-between text-[13px]">
+                <span>TF2 Tree Inspector</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
               <a
-                href={`/workbench/?tool=quaternion&preset=${resource.primary_domain === 'aerial_robotics' ? 'ned-enu' : 'identity'}`}
+                href={`/workbench/?tool=quaternion&preset=${resource.primary_domain === 'aerial_robotics' || resource.primary_domain === 'underwater_robotics' ? 'ned-enu' : 'identity'}`}
                 class="sr-btn-secondary w-full justify-between text-[13px]"
               >
                 <span>Pose Frame Converter</span>
@@ -445,6 +484,15 @@ const jsonLd = {
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
+          </div>
+
+          <div class="border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
+            <a
+              href={`/submit/?claim=${encodeURIComponent(resource.slug)}`}
+              class="inline-flex min-h-[36px] items-center text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+            >
+              Maintainer? Claim or update card &rarr;
+            </a>
           </div>
         </div>
       </aside>

@@ -853,6 +853,16 @@ export default function ResourceExplorer({
                               : ''}
                           </span>
                         )}
+                        {r.simulators[0] && (
+                          <span className="rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                            Sim: {r.simulators[0]}
+                          </span>
+                        )}
+                        {(r.maintenance_status === 'active' || r.maintenance_status === 'maintained' || r.maintenance_status === 'archived') && (
+                          <span className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6] capitalize">
+                            {r.maintenance_status}
+                          </span>
+                        )}
                       </div>
                     </div>
 
