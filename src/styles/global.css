@@ -70,11 +70,11 @@ html.dark {
   }
 }
 
-/* Primary layout container — 1080px Apple rhythm */
+/* Primary layout container — ~1120px Apple breathing room */
 .sr-container {
   margin-inline: auto;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   padding-inline: 1rem;
 }
 
@@ -84,9 +84,9 @@ html.dark {
   }
 }
 
-/* Section rhythm: 56px mobile, 96px desktop */
+/* Section rhythm: 64px mobile, 96px desktop (strict 8pt grid) */
 .sr-section {
-  padding-block: 56px;
+  padding-block: 64px;
 }
 
 @media (min-width: 768px) {
@@ -100,25 +100,33 @@ html.dark {
   background-color: var(--bg-surface);
 }
 
-/* Clean rounded-[18px] card with almost no borders or heavy shadows */
+/* Soft rounded-[16px] card with subtle Apple-level elevation and 200ms physical hover lift */
 .sr-card {
   background-color: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 18px;
-  transition: background-color 240ms ease, border-color 240ms ease, transform 240ms ease;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 
 .sr-card:hover {
-  border-color: rgba(0, 102, 204, 0.28);
+  border-color: rgba(0, 102, 204, 0.24);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+}
+
+a.sr-card:hover,
+button.sr-card:hover {
+  transform: translateY(-2px);
 }
 
 .sr-surface .sr-card {
-  border-color: transparent;
+  border-color: rgba(0, 0, 0, 0.04);
 }
 
 html.dark .sr-card {
   background-color: #1d1d1f;
   border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   color: #f5f5f7;
 }
 
@@ -129,6 +137,26 @@ html.dark .sr-surface .sr-card {
 
 html.dark .sr-card:hover {
   border-color: rgba(41, 151, 255, 0.42);
+  box-shadow: none;
+}
+
+@keyframes sr-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.sr-skeleton {
+  background-color: #e8e8ed;
+  border-radius: 10px;
+  animation: sr-pulse 1.5s ease-in-out infinite;
+}
+
+html.dark .sr-skeleton {
+  background-color: #2c2c2e;
 }
 
 /* Pill buttons — accessible high-contrast in both Light & Dark modes */

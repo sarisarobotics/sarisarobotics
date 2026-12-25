@@ -11,9 +11,10 @@ interface Props {
 
 const { resource, curatorNote } = Astro.props;
 const publisher = getPublisherInfo(resource);
+const primaryLang = resource.programming_languages[0] || null;
 const rosText =
   resource.supported_ros_distributions.length > 0
-    ? `ROS: ${resource.supported_ros_distributions.join(', ')}${
+    ? `ROS ${resource.supported_ros_distributions.join(', ')}${
         resource.ros_support_tier && resource.ros_support_tier !== 'not_applicable'
           ? ` (${ROS_SUPPORT_TIER_LABELS[resource.ros_support_tier]})`
           : ''
@@ -21,17 +22,19 @@ const rosText =
     : null;
 ---
 
-<article class="sr-card group flex flex-col justify-between p-6">
+<article class="sr-card group flex h-full flex-col justify-between p-6">
   <div>
+    <!-- 1. Top Type Badge + Stars -->
     <div class="flex items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
-      <span>{RESOURCE_TYPE_LABELS[resource.resource_type]} &middot; {DOMAIN_LABELS[resource.primary_domain]}</span>
+      <span class="truncate">{RESOURCE_TYPE_LABELS[resource.resource_type]} &middot; {DOMAIN_LABELS[resource.primary_domain]}</span>
       {resource.repository_stars !== null && (
-        <span class="tabular-nums" title="GitHub stars at last check">
+        <span class="shrink-0 tabular-nums" title="GitHub stars at last check">
           ★ {resource.repository_stars.toLocaleString('en-US')}
         </span>
       )}
     </div>
 
+    <!-- 2. Clear Title + Publisher -->
     <h3 class="mt-2.5 text-[21px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
       <a
         href={`/resources/${resource.slug}/`}
@@ -41,10 +44,11 @@ const rosText =
       </a>
     </h3>
 
-    <p class="mt-1 text-[12px] text-[#6E6E73] dark:text-[#A1A1A6] truncate">
+    <p class="mt-1 truncate text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
       {publisher.name}
     </p>
 
+    <!-- 3. 1-2 line Description max -->
     <p class="mt-2.5 line-clamp-2 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
       {resource.short_description}
     </p>
@@ -55,20 +59,29 @@ const rosText =
       </p>
     )}
 
-    {rosText && (
-      <p class="mt-3 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
-        {rosText}
-      </p>
-    )}
+    <!-- 4. Soft Meta Row: Language + License + ROS Support -->
+    <div class="mt-4 flex flex-wrap items-center gap-1.5">
+      {primaryLang && (
+        <span class="inline-flex items-center rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
+          {primaryLang}
+        </span>
+      )}
+      <LicenseBadge
+        status={resource.license_verification_status}
+        spdx={resource.license_spdx}
+        licenseScope={resource.license_scope}
+        compact={true}
+      />
+      {rosText && (
+        <span class="inline-flex max-w-full truncate items-center rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
+          {rosText}
+        </span>
+      )}
+    </div>
   </div>
 
-  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
-    <LicenseBadge
-      status={resource.license_verification_status}
-      spdx={resource.license_spdx}
-      licenseScope={resource.license_scope}
-      compact={false}
-    />
+  <!-- 5. Uniform Action Footer -->
+  <div class="mt-5 flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
     <a
       href={`/resources/${resource.slug}/`}
       class="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"

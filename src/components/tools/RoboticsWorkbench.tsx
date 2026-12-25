@@ -200,13 +200,62 @@ export default function RoboticsWorkbench() {
   }
 
   const tools = [
-    { id: 'quaternion', tag: 'TF / REP-103', label: 'Quaternion ↔ Euler', icon: Compass },
-    { id: 'inertia', tag: 'URDF', label: 'Inertia Tensor', icon: Box },
-    { id: 'bandwidth', tag: 'MCAP / Bus', label: 'Sensor Sizing', icon: Activity },
-    { id: 'diffdrive', tag: 'Nav2', label: 'Diff-Drive Limits', icon: Gauge },
-    { id: 'uav', tag: 'PX4 / UAV', label: 'UAV Thrust & Hover', icon: Plane },
-    { id: 'yaml', tag: 'Metadata', label: 'Card YAML', icon: FileCode2 },
-    { id: 'inspector', tag: 'WebGL', label: '3D Frame Viewer', icon: Orbit }
+    {
+      id: 'quaternion',
+      tag: 'TF / REP-103',
+      label: 'Quaternion ↔ Euler',
+      benefit: 'Convert TF2 quaternions, RPY angles, and SO(3) matrices.',
+      whenToUse: 'Use when translating sensor frames (e.g., PX4 NED to ROS 2 ENU) or checking URDF joint rotations.',
+      icon: Compass
+    },
+    {
+      id: 'inertia',
+      tag: 'URDF',
+      label: 'Inertia Tensor',
+      benefit: 'Compute box, cylinder, or sphere <inertial> XML blocks.',
+      whenToUse: 'Use before launching Gazebo or MuJoCo links so contact physics stay numerically stable.',
+      icon: Box
+    },
+    {
+      id: 'bandwidth',
+      tag: 'MCAP / Bus',
+      label: 'Sensor Sizing',
+      benefit: 'Size raw LiDAR/camera bitrate and rosbag disk storage.',
+      whenToUse: 'Use before field tests to verify USB/Ethernet link headroom and NVMe storage duration.',
+      icon: Activity
+    },
+    {
+      id: 'diffdrive',
+      tag: 'Nav2',
+      label: 'Diff-Drive Limits',
+      benefit: 'Check wheel saturation and minimum turning radius.',
+      whenToUse: 'Use when tuning Nav2 velocity limits against physical robot track width and motor RPM.',
+      icon: Gauge
+    },
+    {
+      id: 'uav',
+      tag: 'PX4 / UAV',
+      label: 'UAV Thrust & Hover',
+      benefit: 'Estimate multirotor thrust-to-weight ratio and flight time.',
+      whenToUse: 'Use when validating airframe weight budgets before outdoor autonomous PX4 flights.',
+      icon: Plane
+    },
+    {
+      id: 'yaml',
+      tag: 'Metadata',
+      label: 'Card YAML',
+      benefit: 'Scaffold structured SARISA Hub metadata YAML.',
+      whenToUse: 'Use when preparing a verified robotics stack submission for pull requests or reviews.',
+      icon: FileCode2
+    },
+    {
+      id: 'inspector',
+      tag: 'WebGL',
+      label: '3D Frame Viewer',
+      benefit: 'Inspect live 3D TF coordinate transforms on demand.',
+      whenToUse: 'Use to visually confirm roll, pitch, yaw, and altitude axes across vehicle frames.',
+      icon: Orbit
+    }
   ] as const;
 
   const activeToolMeta = tools.find((t) => t.id === activeTool)!;
@@ -215,11 +264,11 @@ export default function RoboticsWorkbench() {
 
   return (
     <div className="space-y-8">
-      {/* Instrument selector tabs with proper ARIA parent role="tablist" */}
+      {/* Tool Launcher Overview Cards Grid acting as Accessible Tablist */}
       <div
         role="tablist"
         aria-label="Workbench engineering tools"
-        className="flex flex-wrap gap-2"
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
       >
         {tools.map((tool) => {
           const Icon = tool.icon;
@@ -231,21 +280,33 @@ export default function RoboticsWorkbench() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTool(tool.id)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors ${
+              className={`flex min-h-[96px] flex-col justify-between rounded-[16px] border p-4 text-left transition-all ${
                 active
-                  ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
-                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:bg-[#2C2C2E]'
+                  ? 'border-[#0066CC] bg-[#E6F2FF]/65 text-[#1D1D1F] shadow-sm dark:border-[#2997FF] dark:bg-[#0A2540] dark:text-[#F5F5F7]'
+                  : 'border-black/[0.06] bg-[#F5F5F7] text-[#1D1D1F] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:border-white/[0.2]'
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{tool.label}</span>
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${active ? 'text-[#0066CC] dark:text-[#2997FF]' : ''}`}>
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{tool.label}</span>
+                </span>
+                <span className="text-[11px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">{tool.tag}</span>
+              </div>
+              <p className="mt-2 text-[12px] leading-[1.4] text-[#6E6E73] dark:text-[#A1A1A6]">
+                {tool.benefit}
+              </p>
             </button>
           );
         })}
       </div>
 
-      {/* Main Active Tool Card — Inputs Left, Output Right */}
-      <div className="sr-card min-w-0 max-w-full overflow-hidden p-5 sm:p-8" role="tabpanel" aria-label={activeToolMeta.label}>
+      {/* Main Active Tool Card — Clear "When to Use" Guidance + Inputs Left, Output Right */}
+      <div className="sr-card min-w-0 max-w-full overflow-hidden p-5 sm:p-8 space-y-6" role="tabpanel" aria-label={activeToolMeta.label}>
+        <div className="rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[13px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
+          <strong className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">When to use {activeToolMeta.label}: </strong>
+          {activeToolMeta.whenToUse}
+        </div>
         {/* TOOL 1: Quaternion <-> Euler */}
         {activeTool === 'quaternion' && (
           <div className="grid gap-8 lg:grid-cols-12">

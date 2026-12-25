@@ -1,46 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  { id: 'overview', label: '1. Platform Architecture' },
+  { id: 'data-model', label: '2. Data & Provenance Model' },
+  { id: 'database', label: '3. Supabase Schema & RLS' },
+  { id: 'github-sync', label: '4. GitHub Importer & Security' },
+  { id: 'local-dev', label: '5. Local Build & Test Commands' },
+  { id: 'deployment', label: '6. Cloudflare Pages Deployment' }
+];
 ---
 
 <BaseLayout
-  title="Platform Documentation"
-  description="Architecture overview, Supabase PostgreSQL schema setup, GitHub REST API importer rules, and Cloudflare Pages configuration."
+  title="Developer Documentation"
+  description="Architecture overview, data provenance schema, Supabase PostgreSQL RLS rules, local testing, and Cloudflare Pages deployment."
   canonicalPath="/docs/"
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
-    <div class="sr-container max-w-3xl">
-      <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+    <div class="sr-container">
+      <p class="text-[14px] font-medium text-[#0066CC] dark:text-[#2997FF]">Internal Developer Docs</p>
+      <h1 class="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
         Documentation
       </h1>
-      <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Architecture overview, database schema setup, server-side metadata importer rules, and deployment notes.
+      <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+        Architecture overview, license &amp; ROS verification schema, server-side metadata synchronization, and static build workflow.
       </p>
     </div>
   </section>
 
+  <!-- Sidebar Navigation + Clean Technical Docs Content -->
   <section class="sr-section sr-surface">
-    <div class="sr-container max-w-3xl space-y-6">
-      <div class="sr-card p-6 sm:p-8 space-y-3">
-        <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">1. Architecture Stack</h2>
-        <ul class="list-disc pl-5 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6] space-y-2">
-          <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Frontend:</strong> Astro static output, TypeScript, Tailwind CSS v4, and selective React interactive islands.</li>
-          <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Backend &amp; Database:</strong> Supabase PostgreSQL with Row Level Security and Edge Functions.</li>
-          <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Hosting:</strong> Cloudflare Pages serving pre-rendered static HTML from <code>dist/</code>.</li>
-        </ul>
-      </div>
+    <div class="sr-container grid gap-8 lg:grid-cols-12 lg:items-start">
+      <aside class="lg:sticky lg:top-20 lg:col-span-3" aria-label="Documentation sections">
+        <nav class="sr-card p-4">
+          <p class="px-3 pb-2 text-[12px] font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]">
+            On this page
+          </p>
+          <ul class="space-y-1 text-[14px]">
+            {sections.map((s) => (
+              <li>
+                <a
+                  href={`#${s.id}`}
+                  class="flex min-h-[38px] items-center rounded-xl px-3 font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:bg-black dark:hover:text-[#2997FF] transition-colors"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
 
-      <div class="sr-card p-6 sm:p-8 space-y-3">
-        <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">2. Database Migration &amp; Seed</h2>
-        <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Apply migrations inside <code>supabase/migrations/</code> followed by <code>supabase/seed/seed.sql</code> in Supabase, then assign administrator permissions via <code>public.admin_roles</code>.
-        </p>
-      </div>
+      <div class="space-y-6 lg:col-span-9">
+        <article id="overview" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">1. Platform Architecture</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            SARISA Robotics compiles into a static Astro site (`dist/`) so public project cards, guides, learning paths, and JSON indexes load immediately from CDN edge nodes without runtime server bottlenecks.
+          </p>
+          <ul class="list-disc pl-5 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6] space-y-1.5">
+            <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Frontend:</strong> Astro static output, TypeScript, Tailwind CSS v4, and selective React islands (`client:idle` / lazy chunks).</li>
+            <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Backend &amp; Auth:</strong> Supabase PostgreSQL with Row Level Security and Edge Functions.</li>
+            <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Machine Indexes:</strong> Prebuilt `/hub-index.json`, `/hub-catalog.json`, `/llms.txt`, and `/sitemap-index.xml`.</li>
+          </ul>
+        </article>
 
-      <div class="sr-card p-6 sm:p-8 space-y-3">
-        <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">3. Server-Side GitHub Importer &amp; Turnstile</h2>
-        <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Edge functions run with server-side secrets (<code>GITHUB_TOKEN</code>, <code>TURNSTILE_SECRET_KEY</code>). Client bundles never receive service-role or GitHub tokens.
-        </p>
+        <article id="data-model" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">2. Data &amp; Provenance Model</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            All curated entries originate in <code>supabase/seed/verified_catalog.json</code> and undergo automated validation before every build (`npm run verify:catalog`):
+          </p>
+          <ul class="list-disc pl-5 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6] space-y-1.5">
+            <li>Strict separation between `verified_osi`, `verified_open_content` (CC), `verified_non_commercial_or_custom`, and unverified repositories.</li>
+            <li>Authentic `publisher_name` &amp; `publisher_url` metadata required on every resource.</li>
+            <li>ROS compatibility tiers (`official`, `community_port`, `ros1_only`) linked directly to upstream manifests in `src/content/ros.ts`.</li>
+          </ul>
+        </article>
+
+        <article id="database" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">3. Supabase Schema &amp; RLS</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Apply sequential migrations in <code>supabase/migrations/</code> (`001`..`003`) followed by `supabase/seed/seed.sql`. Public roles read published rows only; write mutations and submission moderation require authenticated entries in <code>public.admin_roles</code>.
+          </p>
+        </article>
+
+        <article id="github-sync" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">4. GitHub Importer &amp; Security</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Sensitive tokens (<code>GITHUB_TOKEN</code>, <code>TURNSTILE_SECRET_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>) stay strictly inside Supabase Edge Functions or CI scripts. Client bundles only receive <code>PUBLIC_SUPABASE_URL</code>, <code>PUBLIC_SUPABASE_ANON_KEY</code>, and optional <code>PUBLIC_TURNSTILE_SITE_KEY</code>.
+          </p>
+        </article>
+
+        <article id="local-dev" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">5. Local Build &amp; Test Commands</h2>
+          <pre class="overflow-x-auto rounded-2xl bg-[#000000] p-4 font-mono text-[13px] leading-[1.6] text-[#F5F5F7]"><code>npm run verify:catalog
+npm run build
+npx vitest run
+node scripts/verify-links.mjs
+npx playwright test</code></pre>
+        </article>
+
+        <article id="deployment" class="sr-card p-6 sm:p-8 space-y-3 scroll-mt-20">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">6. Cloudflare Pages Deployment</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Trailing-slash canonical URLs (`trailingSlash: 'always'`) match Cloudflare Pages static directory serving cleanly:
+          </p>
+          <pre class="overflow-x-auto rounded-2xl bg-[#000000] p-4 font-mono text-[13px] leading-[1.6] text-[#F5F5F7]"><code>npx wrangler pages deploy dist --project-name=sarisarobotics</code></pre>
+        </article>
       </div>
     </div>
   </section>

@@ -72,13 +72,13 @@ const navLinks = [
         aria-label="Search robotics index"
         aria-controls="header-search-dialog"
         title="Search (⌘K)"
-        class="inline-flex h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F] transition-colors shrink-0"
+        class="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F] transition-colors shrink-0"
       >
         <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5" />
           <path d="m21 21-4.35-4.35" stroke-linecap="round" />
         </svg>
-        <span class="sr-only">Search</span>
+        <span class="sr-only">Search robotics index</span>
       </button>
 
       <button
@@ -124,44 +124,49 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Full-Screen Navigation Overlay -->
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-black/[0.08] bg-white px-4 py-5 dark:border-white/[0.1] dark:bg-[#000000] md:hidden"
+    class="hidden fixed inset-x-0 top-[52px] z-50 h-[calc(100dvh-52px)] overflow-y-auto bg-white/95 backdrop-blur-xl px-5 py-6 dark:bg-black/95 md:hidden"
   >
-    <nav aria-label="Mobile navigation" class="sr-container flex flex-col gap-1 px-0">
-      <a href="/explore/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        Explore <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/workbench/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        Tools &amp; Workbench <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/compare/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        Compare Stacks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/learning-paths/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        Learn <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/about/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        About <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/account/" class="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[17px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:text-[#F5F5F7] dark:hover:bg-[#1D1D1F]">
-        Saved Bookmarks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
-      </a>
-      <a href="/submit/" class="mt-3 sr-btn-primary w-full text-center">
-        Submit a Resource
-      </a>
+    <nav aria-label="Mobile navigation" class="sr-container flex min-h-full flex-col justify-between gap-6 px-0">
+      <div class="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+        <a href="/explore/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          Explore <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+        <a href="/workbench/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          Tools &amp; Workbench <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+        <a href="/compare/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          Compare Stacks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+        <a href="/learning-paths/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          Learn <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+        <a href="/about/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          About <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+        <a href="/account/" class="flex min-h-[54px] items-center justify-between px-2 text-[20px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+          Saved Bookmarks <span class="text-[#6E6E73] dark:text-[#A1A1A6]">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-black/[0.08] dark:border-white/[0.1]">
+        <a href="/submit/" class="sr-btn-primary w-full text-center min-h-[48px] text-[16px]">
+          Submit a Resource
+        </a>
+      </div>
     </nav>
   </div>
 </header>
 
-<!-- Instant Search Dialog (⌘K / Ctrl+K) -->
+<!-- Instant Spotlight Search Dialog (⌘K / Ctrl+K) -->
 <dialog
   id="header-search-dialog"
   aria-label="Quick robotics search"
-  class="m-auto w-full max-w-xl rounded-[18px] bg-white p-0 text-[#1D1D1F] shadow-2xl backdrop:bg-black/60 dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
+  class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-[18px] border border-black/[0.08] bg-white p-0 text-[#1D1D1F] shadow-2xl backdrop:bg-black/55 backdrop:backdrop-blur-sm dark:border-white/[0.12] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
 >
-  <form action="/explore/" method="get" role="search" class="p-5">
+  <form action="/explore/" method="get" role="search" class="p-5 sm:p-6">
     <div class="flex items-center justify-between gap-2 pb-3">
       <label for="header-search-input" class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
         Search SARISA Robotics
@@ -175,14 +180,18 @@ const navLinks = [
       </button>
     </div>
 
-    <div class="flex gap-2">
+    <div class="relative flex gap-2">
+      <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6E73] dark:text-[#A1A1A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5" />
+        <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+      </svg>
       <input
         id="header-search-input"
         name="q"
         type="search"
         placeholder="Search ROS 2 packages, PX4, MuJoCo, URDF..."
         autocomplete="off"
-        class="min-h-[44px] flex-1 rounded-full bg-[#F5F5F7] px-5 text-[15px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] dark:focus:ring-[#2997FF]"
+        class="min-h-[46px] flex-1 rounded-full bg-[#F5F5F7] pl-11 pr-4 text-[15px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] dark:focus:ring-[#2997FF]"
       />
       <button type="submit" class="sr-btn-primary shrink-0">
         Search

@@ -9,6 +9,7 @@ const [resources, collections, guides, paths] = await Promise.all([
   getLearningPaths()
 ]);
 
+const total = Math.max(resources.length, 1);
 const osiCount = resources.filter((r) => r.license_verification_status === 'verified_osi').length;
 const openContentCount = resources.filter((r) => r.license_verification_status === 'verified_open_content').length;
 const customCount = resources.filter((r) => r.license_verification_status === 'verified_non_commercial_or_custom').length;
@@ -17,6 +18,11 @@ const unverifiedCount = resources.filter(
     r.license_verification_status === 'unverified_no_license' ||
     r.license_verification_status === 'unverified_pending'
 ).length;
+
+const osiPct = ((osiCount / total) * 100).toFixed(1);
+const ccPct = ((openContentCount / total) * 100).toFixed(1);
+const customPct = ((customCount / total) * 100).toFixed(1);
+const unverifiedPct = ((unverifiedCount / total) * 100).toFixed(1);
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -50,7 +56,7 @@ const aboutJsonLd = {
         About SARISA Robotics
       </h1>
       <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Built and maintained by <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Sarisa Sai Dinesh</strong> to give robotics engineers, researchers, and students one reliable place to verify software licenses, ROS compatibility, and tooling.
+        Founded and curated by <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Sarisa Sai Dinesh</strong> so robotics engineers, researchers, and students can check license eligibility, ROS compatibility, and tooling before writing integration code.
       </p>
     </div>
   </section>
@@ -61,10 +67,10 @@ const aboutJsonLd = {
         <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div class="space-y-4 max-w-xl">
             <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Curated by Sarisa Sai Dinesh
+              Confidence before integration
             </h2>
             <p class="text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-              Every entry preserves real upstream publisher attribution, hardware requirements, and checked license files—so teams never discover an incompatible restriction late in deployment.
+              Every entry preserves upstream publisher attribution, explicit license checks, and hardware compatibility—preventing surprises between prototypes and production deployments.
             </p>
             <div class="pt-2 flex flex-wrap gap-3">
               <a
@@ -73,7 +79,7 @@ const aboutJsonLd = {
                 rel="noopener noreferrer"
                 class="sr-btn-primary"
               >
-                github.com/sarisarobotics &rarr;
+                github.com/sarisarobotics &nearr;
               </a>
               <a href="/submit/" class="sr-btn-secondary">
                 Submit a Resource
@@ -83,7 +89,7 @@ const aboutJsonLd = {
 
           <dl class="grid grid-cols-2 gap-3 shrink-0 sm:w-64">
             <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
-              <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Entries</dt>
+              <dt class="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Verified Stacks</dt>
               <dd class="mt-1 font-mono text-[24px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{resources.length}</dd>
             </div>
             <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
@@ -102,61 +108,80 @@ const aboutJsonLd = {
         </div>
       </div>
 
+      <!-- License Breakdown Visualization -->
       <div class="sr-card p-7 sm:p-8 space-y-5">
-        <h2 class="text-[24px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-          License breakdown
-        </h2>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-[24px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            License breakdown
+          </h2>
+          <span class="text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+            {resources.length} audited listings
+          </span>
+        </div>
         <p class="text-[15px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
           Public repositories are classified explicitly against upstream LICENSE files—never assumed open source by default.
         </p>
+
+        <!-- Proportional Stacked Visual Bar -->
+        <div class="flex h-3 w-full overflow-hidden rounded-full bg-[#F5F5F7] dark:bg-black" role="img" aria-label={`License proportions: ${osiCount} OSI open source, ${openContentCount} Creative Commons content, ${customCount} restricted, ${unverifiedCount} unverified`}>
+          <div style={`width: ${osiPct}%`} class="bg-[#15803D] dark:bg-[#34D399]" title={`Open source (OSI): ${osiCount}`} />
+          <div style={`width: ${ccPct}%`} class="bg-[#0066CC] dark:bg-[#2997FF]" title={`Open content (CC): ${openContentCount}`} />
+          <div style={`width: ${customPct}%`} class="bg-[#D97706] dark:bg-[#FBBF24]" title={`Restricted: ${customCount}`} />
+          <div style={`width: ${unverifiedPct}%`} class="bg-[#8E8E93] dark:bg-[#636366]" title={`Not verified: ${unverifiedCount}`} />
+        </div>
+
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <li class="rounded-2xl bg-[#E8F5E9] p-5 text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
-            <p class="font-mono text-[24px] font-semibold">{osiCount}</p>
+            <p class="font-mono text-[24px] font-semibold">{osiCount} <span class="text-[13px] font-normal">({osiPct}%)</span></p>
             <p class="mt-1 text-[14px] font-semibold">Open source (OSI)</p>
             <p class="mt-1 text-[12px] leading-[1.45]">OSI-approved software licenses (Apache-2.0, MIT, BSD-2/3, GPL, LGPL, MPL-2.0).</p>
           </li>
           <li class="rounded-2xl bg-[#E6F2FF] p-5 text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
-            <p class="font-mono text-[24px] font-semibold">{openContentCount}</p>
+            <p class="font-mono text-[24px] font-semibold">{openContentCount} <span class="text-[13px] font-normal">({ccPct}%)</span></p>
             <p class="mt-1 text-[14px] font-semibold">Open content (CC)</p>
             <p class="mt-1 text-[12px] leading-[1.45]">Creative Commons docs, hardware files, and datasets.</p>
           </li>
           <li class="rounded-2xl bg-[#FEF3C7] p-5 text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]">
-            <p class="font-mono text-[24px] font-semibold">{customCount}</p>
+            <p class="font-mono text-[24px] font-semibold">{customCount} <span class="text-[13px] font-normal">({customPct}%)</span></p>
             <p class="mt-1 text-[14px] font-semibold">Restricted</p>
             <p class="mt-1 text-[12px] leading-[1.45]">Vendor EULAs, non-commercial weights, dual commercial, or BSD-4-Clause.</p>
           </li>
           <li class="rounded-2xl bg-[#F5F5F7] p-5 text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
-            <p class="font-mono text-[24px] font-semibold">{unverifiedCount}</p>
+            <p class="font-mono text-[24px] font-semibold">{unverifiedCount} <span class="text-[13px] font-normal">({unverifiedPct}%)</span></p>
             <p class="mt-1 text-[14px] font-semibold">Not verified</p>
             <p class="mt-1 text-[12px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">Upstream source lacks an explicit top-level license file.</p>
           </li>
         </ul>
       </div>
 
+      <!-- Clean FAQ Accordion -->
       <div class="sr-card p-7 sm:p-8 space-y-4">
         <h2 class="text-[24px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
           Frequently Asked Questions
         </h2>
         <div class="divide-y divide-black/[0.08] dark:divide-white/[0.1] text-[15px]">
-          <details class="py-4" open>
-            <summary class="cursor-pointer font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
-              How should a beginner start learning robotics effectively?
+          <details class="group py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+              <span>How should a beginner start learning robotics effectively?</span>
+              <span class="text-[18px] font-normal text-[#6E6E73] transition-transform group-open:rotate-45 dark:text-[#A1A1A6]" aria-hidden="true">+</span>
             </summary>
             <p class="mt-2.5 leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
               Follow the 5-stage sequence in <a href="/learning-paths/" class="text-[#0066CC] hover:underline dark:text-[#2997FF]">Learning Paths</a>: build linear algebra and Linux fundamentals, verify physics in Gazebo or MuJoCo, reproduce an open robot stack, and move to field hardware only once simulation works reliably.
             </p>
           </details>
-          <details class="py-4">
-            <summary class="cursor-pointer font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
-              Which ROS 2 distribution should I choose (Lyrical, Jazzy, Humble, Kilted, Foxy)?
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+              <span>Which ROS 2 distribution should I choose (Lyrical, Jazzy, Humble, Kilted, Foxy)?</span>
+              <span class="text-[18px] font-normal text-[#6E6E73] transition-transform group-open:rotate-45 dark:text-[#A1A1A6]" aria-hidden="true">+</span>
             </summary>
             <p class="mt-2.5 leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
               Use <strong>ROS 2 Jazzy Jalisco</strong> (LTS through May 2029) or evaluate <strong>ROS 2 Lyrical Luth</strong> (May 2026 &ndash; May 2031 LTS, Ubuntu 26.04) once required packages are confirmed in <code>rosdistro</code>. <strong>Humble</strong> reaches EOL in May 2027, <strong>Kilted</strong> ended in November 2026, and <strong>Foxy</strong> ended in June 2023.
             </p>
           </details>
-          <details class="py-4">
-            <summary class="cursor-pointer font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
-              How are upstream projects attributed?
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
+              <span>How are upstream projects attributed?</span>
+              <span class="text-[18px] font-normal text-[#6E6E73] transition-transform group-open:rotate-45 dark:text-[#A1A1A6]" aria-hidden="true">+</span>
             </summary>
             <p class="mt-2.5 leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
               Every resource shows its authentic maintainer organization or official website, upstream source link, documented ROS compatibility tier, and automated check date.

@@ -217,6 +217,40 @@ export default function SubmissionForm() {
   };
 
   const ghReadyUrl = parseGitHubRepoUrl(resourceUrl || githubUrl)?.canonicalUrl;
+  const fieldCls =
+    'mt-1.5 w-full min-h-[44px] rounded-xl border border-black/[0.12] bg-[#F5F5F7] px-3.5 py-2.5 text-[14px] text-[#1D1D1F] placeholder-[#6E6E73] focus:border-[#0066CC] focus:outline-none dark:border-white/[0.16] dark:bg-black dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] dark:focus:border-[#2997FF]';
+  const labelCls = 'block text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]';
+  const errorCls = 'mt-1.5 text-[12px] font-medium text-[#B91C1C] dark:text-[#FCA5A5]';
+
+  if (statusMessage?.type === 'success') {
+    return (
+      <div className="sr-card p-8 sm:p-10 text-center space-y-5" role="status">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F5E9] text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
+          <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+        </div>
+        <div className="space-y-2">
+          <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Submission queued for review
+          </h2>
+          <p className="mx-auto max-w-md text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            {statusMessage.text} Maintainers will check the upstream license file, ROS distro support, and documentation links before listing it.
+          </p>
+        </div>
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setStatusMessage(null)}
+            className="sr-btn-primary"
+          >
+            Submit another resource
+          </button>
+          <a href="/explore/" className="sr-btn-secondary">
+            Explore Catalogue &rarr;
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -242,21 +276,13 @@ export default function SubmissionForm() {
       {statusMessage && (
         <div
           role="alert"
-          className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${
-            statusMessage.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-amber-300 bg-amber-50 text-amber-950'
-          }`}
+          className="flex items-start gap-3 rounded-2xl bg-[#FEF3C7] p-4 text-[14px] text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]"
         >
-          {statusMessage.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
-          ) : (
-            <AlertCircle className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
-          )}
+          <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <p className="font-medium">{statusMessage.text}</p>
             {statusMessage.requiresSetup && (
-              <p className="mt-1 text-xs text-amber-900">
+              <p className="mt-1 text-[12px]">
                 See <a href="/docs/" className="underline font-semibold">Documentation</a> for backend setup.
               </p>
             )}
@@ -285,15 +311,15 @@ export default function SubmissionForm() {
         </div>
 
         {autofillNotice && (
-          <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+          <p className="rounded-2xl bg-[#E6F2FF] px-4 py-2.5 text-[13px] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
             {autofillNotice}
           </p>
         )}
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="sub-url" className="block text-sm font-semibold text-navy-900">
-              Official or GitHub URL <span className="text-red-600">*</span>
+            <label htmlFor="sub-url" className={labelCls}>
+              Official or GitHub URL <span className="text-[#0066CC] dark:text-[#2997FF]">*</span>
             </label>
             <input
               id="sub-url"
@@ -308,14 +334,14 @@ export default function SubmissionForm() {
                 }
               }}
               placeholder="https://github.com/owner/repository or https://example.org"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={fieldCls}
             />
-            {fieldErrors.resource_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_url}</p>}
+            {fieldErrors.resource_url && <p className={errorCls}>{fieldErrors.resource_url}</p>}
           </div>
 
           <div>
-            <label htmlFor="sub-name" className="block text-sm font-semibold text-navy-900">
-              Resource Name <span className="text-red-600">*</span>
+            <label htmlFor="sub-name" className={labelCls}>
+              Resource Name <span className="text-[#0066CC] dark:text-[#2997FF]">*</span>
             </label>
             <input
               id="sub-name"
@@ -324,20 +350,20 @@ export default function SubmissionForm() {
               value={resourceName}
               onChange={(e) => setResourceName(e.target.value)}
               placeholder="e.g., FAST-LIO2, Foxglove Studio"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={fieldCls}
             />
-            {fieldErrors.resource_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.resource_name}</p>}
+            {fieldErrors.resource_name && <p className={errorCls}>{fieldErrors.resource_name}</p>}
           </div>
 
           <div>
-            <label htmlFor="sub-type" className="block text-sm font-semibold text-navy-900">
-              Resource Type <span className="text-red-600">*</span>
+            <label htmlFor="sub-type" className={labelCls}>
+              Resource Type <span className="text-[#0066CC] dark:text-[#2997FF]">*</span>
             </label>
             <select
               id="sub-type"
               value={resourceType}
               onChange={(e) => setResourceType(e.target.value as ResourceType)}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={fieldCls}
             >
               {Object.entries(RESOURCE_TYPE_LABELS).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -348,8 +374,8 @@ export default function SubmissionForm() {
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="sub-submitter-email" className="block text-sm font-semibold text-navy-900">
-              Your Contact Email (never published) <span className="text-red-600">*</span>
+            <label htmlFor="sub-submitter-email" className={labelCls}>
+              Your Contact Email (never published) <span className="text-[#0066CC] dark:text-[#2997FF]">*</span>
             </label>
             <input
               id="sub-submitter-email"
@@ -358,21 +384,21 @@ export default function SubmissionForm() {
               value={submitterEmail}
               onChange={(e) => setSubmitterEmail(e.target.value)}
               placeholder="engineer@example.org"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={fieldCls}
             />
-            {fieldErrors.submitter_email && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_email}</p>}
+            {fieldErrors.submitter_email && <p className={errorCls}>{fieldErrors.submitter_email}</p>}
           </div>
         </div>
       </div>
 
       {/* Step 2: Optional Context & Technical Metadata */}
-      <details className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
-        <summary className="cursor-pointer text-sm font-semibold text-navy-950 hover:text-blue-700">
+      <details className="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+        <summary className="min-h-[36px] cursor-pointer text-[14px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
           Optional technical details (domain, description, docs, tags)
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="sub-github" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-github" className={labelCls}>
               GitHub Repository URL
             </label>
             <input
@@ -381,20 +407,20 @@ export default function SubmissionForm() {
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
               placeholder="https://github.com/owner/repository"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
-            {fieldErrors.github_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.github_url}</p>}
+            {fieldErrors.github_url && <p className={errorCls}>{fieldErrors.github_url}</p>}
           </div>
 
           <div>
-            <label htmlFor="sub-domain" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-domain" className={labelCls}>
               Primary Domain
             </label>
             <select
               id="sub-domain"
               value={primaryDomain}
               onChange={(e) => setPrimaryDomain(e.target.value as RoboticsDomain)}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             >
               {Object.entries(DOMAIN_LABELS).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -405,7 +431,7 @@ export default function SubmissionForm() {
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="sub-desc" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-desc" className={labelCls}>
               Short Technical Summary
             </label>
             <textarea
@@ -414,12 +440,12 @@ export default function SubmissionForm() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Supported ROS versions, simulator compatibility, hardware targets..."
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
           </div>
 
           <div>
-            <label htmlFor="sub-docs" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-docs" className={labelCls}>
               Documentation URL
             </label>
             <input
@@ -428,13 +454,13 @@ export default function SubmissionForm() {
               value={documentationUrl}
               onChange={(e) => setDocumentationUrl(e.target.value)}
               placeholder="https://docs.example.org"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
-            {fieldErrors.documentation_url && <p className="mt-1 text-xs text-red-600">{fieldErrors.documentation_url}</p>}
+            {fieldErrors.documentation_url && <p className={errorCls}>{fieldErrors.documentation_url}</p>}
           </div>
 
           <div>
-            <label htmlFor="sub-tags" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-tags" className={labelCls}>
               Tags (comma-separated)
             </label>
             <input
@@ -443,12 +469,12 @@ export default function SubmissionForm() {
               value={suggestedTags}
               onChange={(e) => setSuggestedTags(e.target.value)}
               placeholder="ros2, lidar-slam, px4, cpp"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
           </div>
 
           <div>
-            <label htmlFor="sub-submitter-name" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-submitter-name" className={labelCls}>
               Your Name or Handle
             </label>
             <input
@@ -457,13 +483,13 @@ export default function SubmissionForm() {
               value={submitterName}
               onChange={(e) => setSubmitterName(e.target.value)}
               placeholder="Alex Rivera (@arivera)"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
-            {fieldErrors.submitter_name && <p className="mt-1 text-xs text-red-600">{fieldErrors.submitter_name}</p>}
+            {fieldErrors.submitter_name && <p className={errorCls}>{fieldErrors.submitter_name}</p>}
           </div>
 
           <div>
-            <label htmlFor="sub-affiliation" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-affiliation" className={labelCls}>
               Lab or Organization
             </label>
             <input
@@ -472,12 +498,12 @@ export default function SubmissionForm() {
               value={submitterAffiliation}
               onChange={(e) => setSubmitterAffiliation(e.target.value)}
               placeholder="Maintainer, Student, Autonomy Team"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="sub-notes" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="sub-notes" className={labelCls}>
               License or Testing Notes
             </label>
             <input
@@ -486,7 +512,7 @@ export default function SubmissionForm() {
               value={submitterNotes}
               onChange={(e) => setSubmitterNotes(e.target.value)}
               placeholder="Tested on ROS 2 Jazzy; Apache-2.0 LICENSE checked"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+              className={`${fieldCls} !bg-white dark:!bg-[#1D1D1F]`}
             />
           </div>
         </div>

@@ -17,7 +17,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.getByRole('heading', { name: /Start from what you are building/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Featured stacks/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Browser engineering workbench/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Structured robotics roadmap/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Structured robotics learning paths/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /How we verify every listing/i })).toBeVisible();
 
     // Ensure WebGL / Three.js 3D hero is NOT mounted on homepage
@@ -108,7 +108,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await page.getByRole('tab', { name: /Inertia Tensor/i }).click();
     await expect(page.locator('pre').filter({ hasText: '<inertial>' })).toBeVisible();
     await page.getByRole('tab', { name: /UAV Thrust/i }).click();
-    await expect(page.getByText('Thrust-to-Weight Ratio')).toBeVisible();
+    await expect(page.getByText('Thrust-to-Weight Ratio', { exact: true })).toBeVisible();
     await page.getByRole('tab', { name: /3D Frame Viewer/i }).click();
     await expect(page.getByText(/3D TF Kinematics Viewer/i)).toBeVisible();
   });
@@ -119,6 +119,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(firstDetails).not.toHaveAttribute('open', '');
     await firstDetails.locator('summary').click();
     await expect(firstDetails).toHaveAttribute('open', '');
+
+    await page.goto('/learning-paths/getting-started-with-ros2/', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: /Getting Started with ROS 2/i })).toBeVisible();
+    await expect(page.getByText('Capstone project', { exact: true })).toBeVisible();
+    await expect(page.locator('details').first()).toHaveAttribute('open', '');
 
     await page.goto('/submit/', { waitUntil: 'load' });
     await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
@@ -140,7 +145,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     const routes = [
       '/', '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
-      '/tutorials/', '/learning-paths/', '/collections/',
+      '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/collections/',
       '/collections/open-source-uav-software-stack/', '/guides/px4-offboard-ros2-architecture/',
       '/community/', '/verification/', '/architectures/',
       '/architectures/autonomous-mobile-robot-nav2/', '/case-studies/',

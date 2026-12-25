@@ -13,27 +13,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Contact &amp; Attribution
       </h1>
       <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        SARISA Robotics preserves upstream authorship, dataset citations, and explicit software licenses for every indexed entry.
+        SARISA Robotics preserves upstream authorship, dataset citations, and explicit software licenses for every listing.
       </p>
     </div>
   </section>
 
   <section class="sr-section sr-surface">
-    <div class="sr-container max-w-3xl">
-      <div class="sr-card p-6 sm:p-8 space-y-4 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
-        <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Maintainer &amp; Metadata Updates</h2>
-        <p>
-          Founded and maintained by <strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">Sarisa Sai Dinesh</strong> under{' '}
-          <a href="https://github.com/sarisarobotics" target="_blank" rel="noopener noreferrer" class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
-            github.com/sarisarobotics
-          </a>.
-        </p>
-        <p>
-          To update ROS distribution support, license classification, or documentation links for an indexed project, submit an update via{' '}
-          <a href="/submit/" class="font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]">
-            Submit a Resource
-          </a>.
-        </p>
+    <div class="sr-container max-w-3xl grid gap-6 sm:grid-cols-2">
+      <div class="sr-card flex flex-col justify-between p-6 sm:p-7 space-y-4">
+        <div class="space-y-2.5">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Maintainer &amp; Source Organization</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Curated by <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Sarisa Sai Dinesh</strong> under the SARISA Robotics organization. Issues, license audit notes, and PRs are tracked transparently on GitHub.
+          </p>
+        </div>
+        <a
+          href="https://github.com/sarisarobotics"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sr-btn-primary w-full justify-between"
+        >
+          <span>github.com/sarisarobotics</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+
+      <div class="sr-card flex flex-col justify-between p-6 sm:p-7 space-y-4">
+        <div class="space-y-2.5">
+          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Report Metadata or License Changes</h2>
+          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
+            Need to update supported ROS 2 distributions, correct attribution URLs, or suggest a verified project? Submit details directly for review.
+          </p>
+        </div>
+        <a href="/submit/" class="sr-btn-secondary w-full justify-between">
+          <span>Submit a Resource</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </section>

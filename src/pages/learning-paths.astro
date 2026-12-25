@@ -1,24 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LearningPathProgress from '../components/learning/LearningPathProgress';
-import { getEngineeringGuides, getLearningPaths, getPublishedResources } from '../services/catalog';
+import { getEngineeringGuides, getLearningPaths } from '../services/catalog';
 
-const [paths, guides, resources] = await Promise.all([
+const [paths, guides] = await Promise.all([
   getLearningPaths(),
-  getEngineeringGuides(),
-  getPublishedResources()
+  getEngineeringGuides()
 ]);
 
-const guideBySlug = new Map(guides.map((g) => [g.slug, g]));
-const resourceBySlug = new Map(resources.map((r) => [r.slug, r]));
-
 const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
-  'getting-started-ros2': { url: '/workbench/?tool=quaternion', label: 'Practice REP-103 Transforms' },
-  'autonomous-mobile-robotics': { url: '/workbench/?tool=diffdrive', label: 'Check Diff-Drive Kinematics' },
-  'building-autonomous-drone': { url: '/workbench/?tool=uav', label: 'Size UAV Thrust & Hover Time' },
-  'slam-and-localization': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
-  'simulation-and-digital-twins': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
-  'robotics-ai-and-cv': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' }
+  'getting-started-with-ros2': { url: '/workbench/?tool=quaternion', label: 'Practice REP-103 Transforms' },
+  'autonomous-mobile-robotics-with-nav2': { url: '/workbench/?tool=diffdrive', label: 'Check Diff-Drive Kinematics' },
+  'building-an-autonomous-uav-with-px4': { url: '/workbench/?tool=uav', label: 'Size UAV Thrust & Hover Time' },
+  'slam-and-localization-engineering': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
+  'robot-simulation-and-digital-twins': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
+  'robotics-ai-and-computer-vision': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' }
 };
 ---
 
@@ -35,7 +31,7 @@ const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
             Learning Paths
           </h1>
           <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-            One structured track per engineering goal, with saved browser progress and verified open-source packages.
+            Clean, goal-driven tracks with estimated hours, milestone checklists saved in your browser, and capstone projects.
           </p>
         </div>
         <a href="/tutorials/" class="sr-btn-primary shrink-0">
@@ -61,29 +57,44 @@ const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
     </div>
   </section>
 
+  <!-- Overview Grid: One Calm Card Per Track with Time Estimate, Level & Open Track CTA -->
   <section class="sr-section sr-surface">
-    <div class="sr-container space-y-6">
-      {paths.map((lp, index) => {
-        const wb = pathWorkbenchMap[lp.slug];
-        return (
-          <article class="sr-card p-6 sm:p-8 space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-black/[0.06] pb-5 dark:border-white/[0.08]">
-              <div class="max-w-2xl">
-                <p class="text-[13px] font-medium text-[#0066CC] dark:text-[#2997FF]">
-                  Track {String(index + 1).padStart(2, '0')} &middot; {lp.difficulty_level} &middot; ~{lp.estimated_hours} hrs
-                </p>
-                <h2 class="mt-1.5 text-[24px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  {lp.title}
-                </h2>
-                <p class="mt-2 text-[15px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">{lp.description}</p>
-              </div>
-              <span class="rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[12px] font-medium text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
-                {lp.target_audience}
-              </span>
-            </div>
+    <div class="sr-container">
+      <div class="grid gap-6 lg:grid-cols-2">
+        {paths.map((lp, index) => {
+          const wb = pathWorkbenchMap[lp.slug];
+          return (
+            <article class="sr-card flex h-full flex-col justify-between p-6 sm:p-8 space-y-5">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium">
+                  <span class="rounded-full bg-[#E6F2FF] px-3 py-1 text-[#004488] capitalize dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                    Track {String(index + 1).padStart(2, '0')} &middot; {lp.difficulty_level}
+                  </span>
+                  <span class="text-[#6E6E73] dark:text-[#A1A1A6]">~{lp.estimated_hours} hrs</span>
+                </div>
 
-            <div class="grid gap-6 lg:grid-cols-3">
-              <div>
+                <div>
+                  <h2 class="text-[24px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <a href={`/learning-paths/${lp.slug}/`} class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">
+                      {lp.title}
+                    </a>
+                  </h2>
+                  <p class="mt-2 line-clamp-2 text-[15px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {lp.description}
+                  </p>
+                </div>
+
+                {lp.capstone && (
+                  <div class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-[#0066CC] dark:text-[#2997FF]">
+                      Capstone project
+                    </p>
+                    <p class="mt-1 text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {lp.capstone.title}
+                    </p>
+                  </div>
+                )}
+
                 <LearningPathProgress
                   client:load
                   pathSlug={lp.slug}
@@ -93,69 +104,21 @@ const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
                 />
               </div>
 
-              <div>
-                <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Included Guides</h3>
-                <ul class="mt-3 space-y-2">
-                  {lp.guide_slugs.map((gs) => {
-                    const g = guideBySlug.get(gs);
-                    return g ? (
-                      <li>
-                        <a
-                          href={`/guides/${g.slug}/`}
-                          class="flex min-h-[44px] items-center rounded-xl bg-[#F5F5F7] px-3.5 py-2 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
-                        >
-                          {g.title} &rarr;
-                        </a>
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
+                <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  {lp.guide_slugs.length} guides &middot; {lp.recommended_resource_slugs.length} verified packages
+                </span>
+                <a
+                  href={`/learning-paths/${lp.slug}/`}
+                  class="sr-btn-primary !min-h-[40px] !px-4 text-[13px]"
+                >
+                  Open track &rarr;
+                </a>
               </div>
-
-              <div>
-                <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Open-Source Stack</h3>
-                <ul class="mt-3 space-y-2">
-                  {lp.recommended_resource_slugs.map((rs) => {
-                    const r = resourceBySlug.get(rs);
-                    return r ? (
-                      <li>
-                        <a
-                          href={`/resources/${r.slug}/`}
-                          class="flex min-h-[44px] items-center justify-between rounded-xl bg-[#F5F5F7] px-3.5 py-2 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
-                        >
-                          <span>{r.title}</span>
-                          <span class="text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                            {r.license_spdx || 'Spec'}
-                          </span>
-                        </a>
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
-              </div>
-            </div>
-
-            {lp.capstone && (
-              <details class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
-                <summary class="cursor-pointer text-[14px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
-                  Capstone Project: {lp.capstone.title}
-                </summary>
-                <div class="mt-3 space-y-2.5">
-                  <p class="text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">{lp.capstone.deliverable}</p>
-                  <ul class="grid gap-2 sm:grid-cols-2 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {lp.capstone.verification_criteria.map((c) => (
-                      <li class="flex items-start gap-2">
-                        <span class="font-semibold text-[#15803D] dark:text-[#34D399]" aria-hidden="true">&check;</span>
-                        <span>{c}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
-            )}
-          </article>
-        );
-      })}
+            </article>
+          );
+        })}
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -23,7 +23,7 @@ import {
   type SortOption
 } from '../../types/robotics';
 import { extractFacetOptions, filterAndSortResources } from '../../lib/search';
-import { getHubId } from '../../lib/hub';
+import { getPublisherInfo } from '../../lib/hub';
 import { formatVerificationBadgeLabel } from '../../lib/verification';
 import { parseNaturalLanguageQuery } from '../../lib/nl-search';
 import { ROS_SUPPORT_TIER_LABELS } from '../../content/ros';
@@ -62,6 +62,7 @@ export default function ResourceExplorer({
 }: ResourceExplorerProps) {
   const [resources, setResources] = useState<RoboticsResource[]>(initialResources);
   const [fullCatalogLoaded, setFullCatalogLoaded] = useState<boolean>(false);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const catalogFetchPromiseRef = useRef<Promise<void> | null>(null);
   const [filters, setFilters] = useState<SearchFilters>({
     sort: 'relevant',
@@ -79,6 +80,7 @@ export default function ResourceExplorer({
       return;
     }
 
+    setIsLoadingMore(true);
     const curatedBySlug = new Map(initialResources.map((r) => [r.slug, r]));
     catalogFetchPromiseRef.current = (async () => {
       try {
@@ -93,6 +95,8 @@ export default function ResourceExplorer({
         }
       } catch {
         // Keep SSR initial slice if offline
+      } finally {
+        setIsLoadingMore(false);
       }
 
       try {
@@ -326,14 +330,14 @@ export default function ResourceExplorer({
     options: Array<{ value: string; label: string }>
   ) => (
     <div>
-      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+      <label htmlFor={id} className="block text-[12px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6] mb-1.5">
         {label}
       </label>
       <select
         id={id}
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+        className="min-h-[40px] w-full rounded-xl bg-[#F5F5F7] px-3 py-2 text-[14px] text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:focus:ring-[#2997FF]"
       >
         <option value="">All</option>
         {options.map((opt) => (
@@ -416,7 +420,7 @@ export default function ResourceExplorer({
         facets.languages.map((l) => ({ value: l, label: l }))
       )}
 
-      <details className="border-t border-slate-200 pt-3 group">
+      <details className="border-t border-black/[0.08] pt-3 group dark:border-white/[0.1]">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[#1D1D1F] hover:text-[#0066CC] dark:text-[#F5F5F7] dark:hover:text-[#2997FF]">
           <span>More filters</span>
           <span className="text-[12px] font-medium text-[#0066CC] dark:text-[#2997FF] group-open:hidden">+ Expand</span>
@@ -566,10 +570,10 @@ export default function ResourceExplorer({
                 onChange={(e) => updateFilter('sort', e.target.value as SortOption)}
                 className="min-h-[44px] flex-1 sm:flex-initial sm:w-auto min-w-0 rounded-full bg-[#F5F5F7] px-4 text-[14px] font-medium text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:focus:ring-[#2997FF]"
               >
-                <option value="relevant">Most relevant</option>
-                <option value="recently_updated">Recently updated</option>
-                <option value="recently_added">Recently added</option>
-                <option value="most_stars">Most GitHub stars</option>
+                <option value="relevant">Relevance</option>
+                <option value="recently_added">Newest</option>
+                <option value="most_stars">Most starred</option>
+                <option value="recently_updated">Recently verified</option>
                 <option value="alphabetical">Alphabetical (A–Z)</option>
               </select>
             </div>
@@ -612,14 +616,14 @@ export default function ResourceExplorer({
         </div>
 
         {nlSuggestion && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2.5 text-xs">
-            <span className="text-blue-900">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E6F2FF] px-4 py-2.5 text-[13px] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+            <span>
               Detected intent: <strong>{nlSuggestion.inferredReasons.join(' · ')}</strong>
             </span>
             <button
               type="button"
               onClick={applyNaturalLanguageFilters}
-              className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-700 transition-colors"
+              className="sr-btn-primary !min-h-[36px] !px-3.5 text-[12px]"
             >
               Apply Smart Filters
             </button>
@@ -698,18 +702,57 @@ export default function ResourceExplorer({
             )}
           </div>
 
-          {filteredResources.length === 0 ? (
-            <div className="sr-card p-8 text-center">
-              <p className="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          {isLoadingMore && filteredResources.length === 0 ? (
+            <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading matching robotics resources">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div key={`skeleton-${idx}`} className="sr-card flex h-[270px] flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="sr-skeleton h-3.5 w-28" />
+                      <span className="sr-skeleton h-3.5 w-12" />
+                    </div>
+                    <div className="sr-skeleton mt-3 h-6 w-4/5" />
+                    <div className="sr-skeleton mt-2 h-3.5 w-32" />
+                    <div className="sr-skeleton mt-4 h-3.5 w-full" />
+                    <div className="sr-skeleton mt-2 h-3.5 w-3/4" />
+                  </div>
+                  <div className="flex items-center justify-between pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
+                    <span className="sr-skeleton h-6 w-28 rounded-full" />
+                    <span className="sr-skeleton h-6 w-20 rounded-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filteredResources.length === 0 ? (
+            <div className="sr-card p-8 sm:p-10 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5F5F7] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
+                <Search className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <p className="mt-4 text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 No matching robotics resources found
               </p>
               <p className="mt-2 mx-auto max-w-md text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {activeFilterChips.length > 0
-                  ? `Your current ${activeFilterChips.length} active constraint${activeFilterChips.length === 1 ? '' : 's'} left 0 intersecting entries. Remove one constraint below or reset all:`
-                  : 'Try broadening your search keyword or checking our Robotics Hub registries.'}
+                  ? `Your ${activeFilterChips.length} active constraint${activeFilterChips.length === 1 ? '' : 's'} returned 0 intersecting entries. Remove a constraint, pick a quick search below, or reset:`
+                  : 'Try broadening your keyword or jumping straight to a core stack:'}
               </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {['ROS 2', 'PX4', 'MuJoCo', 'OpenVLA'].map((sug) => (
+                  <button
+                    key={sug}
+                    type="button"
+                    onClick={() => {
+                      resetFilters();
+                      updateFilter('query', sug);
+                    }}
+                    className="inline-flex min-h-[36px] items-center rounded-full bg-[#E6F2FF] px-3.5 text-[12px] font-medium text-[#004488] hover:opacity-90 dark:bg-[#0A2540] dark:text-[#7DD3FC]"
+                  >
+                    Try &ldquo;{sug}&rdquo;
+                  </button>
+                ))}
+              </div>
               {activeFilterChips.length > 0 && (
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
                   {activeFilterChips.map((chip) => (
                     <button
                       key={`empty-${chip.key}`}
@@ -744,13 +787,13 @@ export default function ResourceExplorer({
                 {visibleResources.map((r) => (
                   <article
                     key={r.id}
-                    className="sr-card group flex flex-col justify-between p-6"
+                    className="sr-card group flex h-full flex-col justify-between p-6"
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
-                        <span>{RESOURCE_TYPE_LABELS[r.resource_type]} &middot; {DOMAIN_LABELS[r.primary_domain]}</span>
+                      <div className="flex items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <span className="truncate">{RESOURCE_TYPE_LABELS[r.resource_type]} &middot; {DOMAIN_LABELS[r.primary_domain]}</span>
                         {r.repository_stars !== null && (
-                          <span className="inline-flex items-center gap-1 tabular-nums">
+                          <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">
                             <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" aria-hidden="true" />
                             {r.repository_stars.toLocaleString('en-US')}
                           </span>
@@ -767,14 +810,14 @@ export default function ResourceExplorer({
                       </h3>
 
                       <p className="mt-1 truncate text-[12px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                        {getHubId(r)}
+                        {getPublisherInfo(r).name}
                       </p>
 
                       <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.45] text-[#6E6E73] dark:text-[#A1A1A6]">
                         {r.short_description}
                       </p>
 
-                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      <div className="mt-4 flex flex-wrap items-center gap-1.5">
                         {r.programming_languages.slice(0, 1).map((lang) => (
                           <span
                             key={lang}
@@ -783,17 +826,28 @@ export default function ResourceExplorer({
                             {lang}
                           </span>
                         ))}
-                        {r.frameworks.slice(0, 1).map((fw) => (
-                          <span
-                            key={fw}
-                            className="max-w-36 truncate rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]"
-                          >
-                            {fw}
+                        {r.license_verification_status === 'verified_osi' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5E9] px-2.5 py-0.5 text-[12px] font-medium text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
+                            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
                           </span>
-                        ))}
+                        ) : r.license_verification_status === 'verified_open_content' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
+                            <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
+                          </span>
+                        ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[12px] font-medium text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]">
+                            <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] font-medium text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]">
+                            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
+                          </span>
+                        )}
                         {r.supported_ros_distributions.length > 0 && (
-                          <span className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7]">
-                            ROS: {r.supported_ros_distributions.join(', ')}
+                          <span className="max-w-full truncate rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[12px] text-[#6E6E73] dark:bg-black dark:text-[#A1A1A6]">
+                            ROS {r.supported_ros_distributions.join(', ')}
                             {r.ros_support_tier && r.ros_support_tier !== 'not_applicable'
                               ? ` (${ROS_SUPPORT_TIER_LABELS[r.ros_support_tier]})`
                               : ''}
@@ -802,49 +856,25 @@ export default function ResourceExplorer({
                       </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-4 text-[12px] dark:border-white/[0.08]">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        {r.license_verification_status === 'verified_osi' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5E9] px-3 py-1 text-[12px] font-medium text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
-                            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
-                          </span>
-                        ) : r.license_verification_status === 'verified_open_content' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F2FF] px-3 py-1 text-[12px] font-medium text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
-                            <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
-                          </span>
-                        ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-3 py-1 text-[12px] font-medium text-[#78350F] dark:bg-[#3B2204] dark:text-[#FCD34D]">
-                            <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F7] px-3 py-1 text-[12px] font-medium text-[#424245] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]">
-                            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => toggleCompareSlug(r.slug)}
-                          aria-pressed={compareSlugs.includes(r.slug)}
-                          className={`inline-flex min-h-[36px] items-center rounded-full px-3 text-[12px] font-medium transition-colors ${
-                            compareSlugs.includes(r.slug)
-                              ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
-                              : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]'
-                          }`}
-                        >
-                          {compareSlugs.includes(r.slug) ? 'Selected' : 'Compare'}
-                        </button>
-                        <a
-                          href={`/resources/${r.slug}/`}
-                          className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
-                        >
-                          Details <span aria-hidden="true">&rarr;</span>
-                        </a>
-                      </div>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-4 text-[13px] dark:border-white/[0.08]">
+                      <a
+                        href={`/resources/${r.slug}/`}
+                        className="inline-flex min-h-[36px] items-center gap-1 font-medium text-[#0066CC] hover:underline dark:text-[#2997FF]"
+                      >
+                        View details <span aria-hidden="true">&rarr;</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => toggleCompareSlug(r.slug)}
+                        aria-pressed={compareSlugs.includes(r.slug)}
+                        className={`inline-flex min-h-[36px] items-center rounded-full px-3 text-[12px] font-medium transition-colors ${
+                          compareSlugs.includes(r.slug)
+                            ? 'bg-[#0066CC] text-white dark:bg-[#2997FF] dark:text-[#000000] dark:font-semibold'
+                            : 'bg-[#F5F5F7] text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]'
+                        }`}
+                      >
+                        {compareSlugs.includes(r.slug) ? 'Selected' : 'Compare'}
+                      </button>
                     </div>
                   </article>
                 ))}
