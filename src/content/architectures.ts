@@ -272,5 +272,50 @@ export const REFERENCE_ARCHITECTURES: ReferenceArchitecture[] = [
       'Check NED/ENU vehicle transforms via Workbench Quaternion Converter and TF2 Tree Inspector.',
       'Run Orca4 Gazebo Harmonic AUV tests or bootstrap an F´ deployment locally before hardware deployment.'
     ]
+  },
+  {
+    slug: 'uas-engineering-modular-flight-suite',
+    code: 'ARCH-07',
+    title: 'UAS_Engineering Modular 5-Stack Flight Autonomy Architecture',
+    domain: 'aerial_robotics',
+    summary:
+      'Layered multi-repo UAS workspace separating shared PX4/ArduPilot NED-ENU frame bridges (UAS_Common_Core) cleanly from Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame vehicle autonomy stacks.',
+    ros_distro: 'ROS 2 Humble / Jazzy + PX4 uXRCE-DDS & ArduPilot MAVROS',
+    frame_chain: 'PX4/ArduPilot (NED/FRD) <-> uas_flight_bridge <-> map -> odom -> base_link (ENU/FLU)',
+    compute_profile: 'Pixhawk FMUv5/6X + Jetson Orin NX / CM4 Companion + Gazebo SITL Docker Dev',
+    workbench_tool_href: '/workbench/?tool=uav',
+    workbench_tool_label: 'Verify Thrust Margin & NED ↔ ENU Transforms',
+    compare_slugs: ['uas-common-core', 'px4-autopilot', 'ardupilot', 'uas-vtol-autonomy-stack'],
+    layers: [
+      {
+        layer: '01 · Common Core & Frame Boundary',
+        role: 'NED/FRD ↔ ENU/FLU frame conversions, geofence limits & battery RTL safety manager',
+        interfaces: 'uas_flight_bridge · uas_safety_manager · uas_mission_core',
+        resource_slugs: ['uas-common-core', 'px4-autopilot', 'ardupilot', 'px4-ros-com']
+      },
+      {
+        layer: '02 · Multi-Rotor & Roadmap Autonomy',
+        role: 'Offboard obstacle avoidance, VINS GNSS-denied fusion, DSMAC & swarm consensus tracks',
+        interfaces: 'perception/ · localization/ · planning/ · control/ · mission/',
+        resource_slugs: ['uas-multirotor-autonomy-stack', 'open-vins', 'ego-planner-v2']
+      },
+      {
+        layer: '03 · Fixed-Wing & Hybrid VTOL Envelopes',
+        role: 'Dubins corridors, L1/TECS airspeed loops & abort-safe MC-to-FW transitions',
+        interfaces: 'transition_manager/ · pitot+GNSS fusion · glide-slope approach',
+        resource_slugs: ['uas-fixed-wing-autonomy-stack', 'uas-vtol-autonomy-stack', 'mavros']
+      },
+      {
+        layer: '04 · Custom Frames, Mixer & SITL Validation',
+        role: 'Parametric URDF/SDF inertia models, control allocation matrices & Gazebo/CI verification',
+        interfaces: 'description/ · control_allocation/ · docker/Dockerfile',
+        resource_slugs: ['uas-custom-frame-autonomy-stack', 'gazebo-sim', 'plotjuggler']
+      }
+    ],
+    reproducible_steps: [
+      'Build UAS_Common_Core first inside your vcstool colcon workspace and verify unit & CI YAML/XML checks.',
+      'Select vehicle stack (Multi-Rotor, Fixed-Wing, VTOL, or Custom Frame) and validate thrust/inertia parameters in Workbench.',
+      'Validate every setpoint against PX4 SITL (gz_x500 / gz_advanced_plane / gz_standard_vtol) or ArduPilot SITL before bench tests.'
+    ]
   }
 ];

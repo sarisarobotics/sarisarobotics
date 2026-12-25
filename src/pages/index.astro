@@ -1,311 +1,492 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { filterResourcesByCategorySlug, getPublishedResources } from '../services/catalog';
+import LicenseBadge from '../components/ui/LicenseBadge.astro';
+import { getEngineeringGuides, getPublishedResources } from '../services/catalog';
+import { UAS_ENGINEERING_STACKS, UAS_MULTI_ROTOR_ROADMAP } from '../content/uas-engineering';
+import type { RoboticsResource } from '../types/robotics';
 
-const allResources = await getPublishedResources();
-const aerialResources = filterResourcesByCategorySlug(allResources, 'aerial-robotics');
-const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const [allResources, allGuides] = await Promise.all([
+  getPublishedResources(),
+  getEngineeringGuides()
+]);
 
-const homeJsonLd = [
+const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
+const guideBySlug = new Map(allGuides.map((g) => [g.slug, g]));
+
+const upstreamAerial = [
+  'px4-autopilot',
+  'ardupilot',
+  'px4-ros-com',
+  'mavsdk',
+  'open-vins',
+  'ego-planner-v2'
+]
+  .map((slug) => bySlug.get(slug))
+  .filter((r): r is RoboticsResource => Boolean(r));
+
+const aerialResourcesCount = allResources.filter(
+  (r) =>
+    r.primary_domain === 'aerial_robotics' ||
+    r.secondary_domains.includes('aerial_robotics') ||
+    r.categories.includes('aerial-robotics')
+).length;
+
+const uasBlogCards = [
+  'uas-common-core-ned-enu-bridge-architecture',
+  'uas-multirotor-gnss-denied-and-swarm-roadmap',
+  'uas-fixed-wing-dubins-tecs-corridor-autonomy',
+  'uas-vtol-transition-manager-safety-envelope',
+  'uas-custom-frame-control-allocation-sysid',
+  'px4-offboard-ros2-architecture'
+]
+  .map((slug) => guideBySlug.get(slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const workbenchTools = [
   {
-    '@type': 'CollectionPage',
-    name: 'SARISA Robotics — Aerial Robotics & UAVs, Explained',
-    url: `${siteBase}/`,
-    description:
-      'Practical tutorials, ROS 2 uXRCE-DDS guides, SPDX-verified PX4/ArduPilot flight stacks, and browser UAV calculators.'
-  }
-];
-
-const topicPills = [
-  { label: 'PX4 & ArduPilot', href: '/explore/?domain=aerial_robotics' },
-  { label: 'ROS 2 Offboard', href: '/guides/px4-offboard-ros2-architecture/' },
-  { label: 'GPS-Denied VIO', href: '/guides/uav-gps-denied-vio-workflow/' },
-  { label: 'UAV Thrust Tool', href: '/workbench/?tool=uav' }
-];
-
-const featuredTutorials = [
-  {
-    kicker: 'PX4 · GAZEBO SITL',
-    title: 'Reproducible PX4 + Gazebo X500 ROS 2 Workflow',
-    desc: 'Pin MicroXRCEAgent, Gazebo Harmonic X500 worlds, and ROS 2 launch setups cleanly without host apt dependency conflicts.',
-    image: '/images/robotics/avionics.jpg',
-    href: '/guides/px4-ros2-gazebo-sitl-reproducible-workflow/'
+    title: 'UAV Thrust & Flight Time',
+    badge: 'Propulsion',
+    description: 'Check thrust-to-weight >= 2.0:1, hover throttle %, and LiPo endurance before bench tests.',
+    href: '/workbench/?tool=uav'
   },
   {
-    kicker: 'GPS-DENIED AUTONOMY',
-    title: 'Visual-Inertial Odometry & Trajectory Planning',
-    desc: 'Pair global-shutter stereo OpenVINS or VINS-Fusion with EGO-Planner-v2 B-splines for obstacle-rich corridor flight.',
-    image: '/images/robotics/lidar-compute.jpg',
-    href: '/guides/uav-gps-denied-vio-workflow/'
+    title: 'NED ↔ ENU Pose Converter',
+    badge: 'Frames',
+    description: 'Verify PX4/ArduPilot aerospace NED quaternions against ROS 2 ENU before takeoff.',
+    href: '/workbench/?tool=quaternion&preset=ned-enu'
   },
   {
-    kicker: 'SYSTEM ARCHITECTURE',
-    title: 'GPS-Denied PX4 Autonomy Stack & Fail-Safes',
-    desc: 'Review Flight Controller firmware, companion Jetson Orin links, NED-to-ENU attitude safety, and telemetry log verification.',
-    image: '/images/robotics/drone.jpg',
-    href: '/architectures/gps-denied-px4-uav-autonomy/'
-  }
-];
-
-const moreWays = [
-  {
-    title: 'Aerial Blog & Guides',
-    desc: 'Read deep-dive engineering walkthroughs on PX4 offboard setpoints, SITL containers, and sensor calibration.',
-    href: '/blog/',
-    icon: 'blog'
+    title: 'Sensor & Rosbag Sizer',
+    badge: 'Payload',
+    description: 'Calculate stereo VIO, EO/IR, and 3D LiDAR bandwidth + compressed MCAP budgets.',
+    href: '/workbench/?tool=bandwidth'
   },
   {
-    title: 'Verified UAV Stacks',
-    desc: `Explore ${aerialResources.length} license-audited aerial packages spanning PX4, ArduPilot, MAVSDK, MAVROS, and planners.`,
-    href: '/aerial-robotics/',
-    icon: 'stacks'
-  },
-  {
-    title: 'UAV Workbench & Diff',
-    desc: 'Compute multirotor hover throttle, endurance minutes, NED-ENU quaternions, and compare flight stacks locally.',
-    href: '/workbench/?tool=uav',
-    icon: 'code'
-  },
-  {
-    title: 'Getting Started Guide',
-    desc: 'Follow our numbered roadmap from PX4 Gazebo simulation through onboard companion autonomy on physical frames.',
-    href: '/getting-started/',
-    icon: 'rocket'
+    title: 'Stack Diff & Hardware Matrix',
+    badge: 'Compare',
+    description: 'Compare UAS_Common_Core, PX4 BSD-3, ArduPilot GPL-3, and IMU/autopilot specs.',
+    href: '/compare/?items=px4-autopilot,ardupilot,uas-common-core'
   }
 ];
 ---
 
 <BaseLayout
-  title="SARISA Robotics — Aerial Robotics & UAVs, Explained"
-  description="Practical tutorials, verified stacks, and zero-upload tools for PX4, ArduPilot, ROS 2 uXRCE-DDS, GPS-denied VIO, and autonomous UAV flight."
+  title="SARISA Robotics — UAS_Engineering & Aerial Autonomy Desktop"
+  description="Explore all 5 Apache-2.0 UAS_Engineering ROS 2 autonomy stacks, 4 multi-rotor roadmap tracks, aerial engineering blogs, and local UAV workbench tools in Apple macOS Liquid Glass."
   canonicalPath="/"
-  jsonLd={homeJsonLd}
 >
-  <!-- 1. HERO BAND (Clean Mascot + Headline + Terracotta Bar + Primary & Text CTAs) -->
-  <section class="bg-[#ffffff] py-12 dark:bg-[#22282c] md:py-16">
+  <!-- 1. Primary macOS Liquid Glass Desktop App Window -->
+  <section class="sr-section !pt-8 sm:!pt-10 !pb-8">
     <div class="sr-container">
-      <div class="flex flex-col items-center gap-7 text-center md:flex-row md:items-center md:gap-10 md:text-left">
-        <!-- Custom Crisp Vector Aerial Drone Mascot (128x128px matching reference mascot proportion) -->
-        <div class="shrink-0" aria-hidden="true">
-          <svg class="h-32 w-32" viewBox="0 0 128 128" fill="none">
-            <!-- Rotor Arms -->
-            <path d="M26 32L102 96M102 32L26 96" stroke="#525860" stroke-width="5" stroke-linecap="round" class="dark:stroke-[#b0b8c0]" />
-            <!-- Spinning Rotor Guards & Discs -->
-            <circle cx="24" cy="32" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
-            <circle cx="104" cy="32" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
-            <circle cx="24" cy="96" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
-            <circle cx="104" cy="96" r="18" fill="#edf0f1" fill-opacity="0.7" stroke="#20659e" stroke-width="3" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
-            <ellipse cx="24" cy="32" rx="12" ry="3.5" fill="#c46c5a" />
-            <ellipse cx="104" cy="32" rx="12" ry="3.5" fill="#c46c5a" />
-            <ellipse cx="24" cy="96" rx="12" ry="3.5" fill="#20659e" class="dark:fill-[#6cb6ed]" />
-            <ellipse cx="104" cy="96" rx="12" ry="3.5" fill="#20659e" class="dark:fill-[#6cb6ed]" />
-            <!-- Central Flight Airframe & Visor Face -->
-            <rect x="42" y="42" width="44" height="44" rx="14" fill="#20659e" stroke="#1c1e21" stroke-width="2.5" class="dark:fill-[#2b3236] dark:stroke-[#6cb6ed]" />
-            <rect x="48" y="51" width="32" height="20" rx="8" fill="#1c1e21" />
-            <!-- Friendly Stereo Sensor Eyes & Status LED -->
-            <circle cx="57" cy="61" r="3.5" fill="#8bc8f5" />
-            <circle cx="71" cy="61" r="3.5" fill="#8bc8f5" />
-            <rect x="59" y="76" width="10" height="4" rx="2" fill="#c46c5a" />
-          </svg>
-        </div>
-
-        <!-- Hero Headline, Bar, Subtitle & CTAs -->
-        <div class="max-w-[46rem]">
-          <h1 class="text-[2.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#1c1e21] dark:text-[#ffffff] sm:text-[2.85rem]">
-            Aerial robotics &amp; UAVs, explained.
-          </h1>
-          <div class="mx-auto mt-4 h-[4px] w-14 rounded-[2px] bg-[#c46c5a] dark:bg-[#d7998d] md:mx-0" aria-hidden="true"></div>
-
-          <p class="mt-4 text-[1.1rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-            Practical tutorials, verified flight stacks, and browser tools for PX4, ArduPilot, ROS 2 uXRCE-DDS, and GPS-denied drones.
-          </p>
-
-          <div class="mt-5 flex flex-wrap items-center justify-center gap-5 md:justify-start">
-            <a href="/getting-started/" class="sr-btn-primary">
-              Start learning
-            </a>
-            <a
-              href="/workbench/?tool=uav"
-              class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
-            >
-              Explore UAV tools &rarr;
-            </a>
+      <div class="mac-window overflow-hidden">
+        <!-- macOS Window Titlebar -->
+        <div class="mac-titlebar">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#FF5F57] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#FEBC2E] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28C840] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
+            </div>
+            <p class="truncate font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
+              ~/UAS_Engineering/Showcase &mdash; ROS 2 Humble / Jazzy &middot; Apache-2.0
+            </p>
           </div>
 
-          <p class="mt-8 text-[1rem] italic text-[#525860] dark:text-[#b0b8c0]">
-            Where we share field-tested knowledge to accelerate open aerial robotics.
-          </p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <a href="#uas-stacks" class="sr-pill hover:border-[#007AFF]">5 UAS Stacks</a>
+            <a href="#multirotor-roadmap" class="sr-pill hover:border-[#007AFF]">4 Roadmap Tracks</a>
+            <a href="/blog/" class="sr-pill hover:border-[#007AFF]">Aerial Blogs</a>
+            <a href="/getting-started/" class="sr-pill hover:border-[#007AFF]">Getting Started</a>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 2. LATEST ARTICLE BAND (White section holding #edf0f1 1px-bordered horizontal split card) -->
-  <section class="border-t border-[#c3cacc] bg-[#ffffff] py-12 dark:border-[#596a72] dark:bg-[#22282c]">
-    <div class="sr-container">
-      <p class="text-[0.85rem] font-bold uppercase tracking-[0.08em] text-[#a84f3d] dark:text-[#d7998d]">
-        LATEST ARTICLE
-      </p>
-
-      <article class="mt-4 grid grid-cols-1 items-center gap-6 rounded-[12px] border border-[#c3cacc] bg-[#edf0f1] p-5 dark:border-[#596a72] dark:bg-[#2b3236] md:grid-cols-[0.8fr_1.2fr] md:p-6">
-        <a href="/guides/px4-offboard-ros2-architecture/" class="block overflow-hidden rounded-[8px]">
-          <img
-            src="/images/robotics/drone.jpg"
-            alt="Autonomous PX4 quadrotor UAV flying offboard ROS 2 trajectory"
-            width="442"
-            height="249"
-            decoding="async"
-            class="aspect-[16/9] w-full rounded-[8px] object-cover transition-transform duration-200 hover:scale-[1.02]"
-          />
-        </a>
-
-        <div>
-          <h2 class="text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold leading-[1.2] text-[#20659e] dark:text-[#8bc8f5]">
-            <a href="/guides/px4-offboard-ros2-architecture/" class="underline underline-offset-4 hover:text-[#1a5586] dark:hover:text-white">
-              PX4 Offboard Control with ROS 2, uXRCE-DDS &amp; Gazebo X500
-            </a>
-          </h2>
-          <p class="mt-3 text-[1.05rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-            Learn how companion ROS 2 nodes communicate over uXRCE-DDS with PX4, convert ENU-to-NED frames safely, and run closed-loop Gazebo X500 trajectory flight.
-          </p>
-          <p class="mt-4">
-            <a
-              href="/guides/px4-offboard-ros2-architecture/"
-              class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
-            >
-              Read the latest article &rarr;
-            </a>
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 3. FEATURED TUTORIALS BAND (#edf0f1 Section, Topic Pills, 3-Column Card Grid, Browse All CTA) -->
-  <section class="border-t border-[#c3cacc] bg-[#edf0f1] py-14 dark:border-[#596a72] dark:bg-[#2b3236]">
-    <div class="sr-container">
-      <h2 class="text-[1.85rem] font-bold tracking-tight text-[#1c1e21] dark:text-[#ffffff]">
-        Featured aerial tutorials
-      </h2>
-      <p class="mt-1.5 text-[1rem] text-[#1c1e21] dark:text-[#e3e3e3]">
-        Explore practical guides covering PX4 flight stacks, GPS-denied VIO, and autonomous drone simulation.
-      </p>
-
-      <!-- Rounded Pill Filter Tags -->
-      <div class="mt-5 flex flex-wrap gap-2.5">
-        {topicPills.map((pill) => (
-          <a
-            href={pill.href}
-            class="inline-flex h-11 items-center rounded-full border border-[#c3cacc] bg-[#ffffff] px-5 text-[14px] font-medium text-[#20659e] transition-colors hover:border-[#20659e] dark:border-[#596a72] dark:bg-[#22282c] dark:text-[#8bc8f5] dark:hover:border-[#8bc8f5]"
-          >
-            {pill.label}
-          </a>
-        ))}
-      </div>
-
-      <!-- 3-Column Card Grid -->
-      <div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {featuredTutorials.map((card) => (
-          <article class="flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c3cacc] bg-[#ffffff] dark:border-[#596a72] dark:bg-[#22282c]">
-            <div>
-              <a href={card.href} class="block overflow-hidden">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  width="411"
-                  height="198"
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[16/9] w-full object-cover transition-transform duration-200 hover:scale-[1.02]"
-                />
-              </a>
-              <div class="p-5 pb-2">
-                <p class="text-[0.8rem] font-bold uppercase tracking-[0.04em] text-[#525860] dark:text-[#b0b8c0]">
-                  {card.kicker}
-                </p>
-                <h3 class="mt-2 text-[1.28rem] font-bold leading-[1.3] text-[#20659e] dark:text-[#8bc8f5]">
-                  <a href={card.href} class="underline underline-offset-4 hover:text-[#1a5586] dark:hover:text-white">
-                    {card.title}
+        <!-- Two-Pane macOS Finder + Workspace Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)]">
+          <!-- Left Recessed Finder Sidebar -->
+          <aside aria-label="UAS Workspace Explorer" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
+              UAS_Engineering (5)
+            </p>
+            <ul class="mt-2.5 space-y-1 text-[13px]">
+              {UAS_ENGINEERING_STACKS.map((stack) => (
+                <li>
+                  <a
+                    href={`/resources/${stack.slug}/`}
+                    class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
+                  >
+                    <span class="truncate font-mono text-[12px]">{stack.repoName}</span>
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759]" aria-hidden="true"></span>
                   </a>
-                </h3>
-                <p class="mt-2.5 text-[0.98rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-                  {card.desc}
+                </li>
+              ))}
+            </ul>
+
+            <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
+              Multi-Rotor Roadmap (4)
+            </p>
+            <ul class="mt-2.5 space-y-1 text-[12.5px]">
+              {UAS_MULTI_ROTOR_ROADMAP.map((track) => (
+                <li>
+                  <a
+                    href="#multirotor-roadmap"
+                    class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-1.5 text-[#1D1D1F]/80 transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
+                  >
+                    <span class="truncate font-mono text-[11.5px]">{track.folderName}</span>
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9500]" aria-hidden="true"></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 rounded-[14px] border border-black/[0.07] bg-white/60 p-3.5 text-[12px] dark:border-white/12 dark:bg-white/[0.06]">
+              <p class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Workspace Identity</p>
+              <dl class="mt-2 space-y-1 text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
+                <div class="flex justify-between gap-2">
+                  <dt>Maintainer</dt>
+                  <dd class="font-mono font-medium">Dinesh25s</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt>License</dt>
+                  <dd class="font-mono font-medium text-[#15803D] dark:text-[#6EE7B7]">Apache-2.0</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt>GitHub</dt>
+                  <dd class="font-mono text-[#005BBF] dark:text-[#5CB0FF]">Local Pre-Release</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt>Aerial Catalog</dt>
+                  <dd class="font-mono font-medium">{aerialResourcesCount} verified</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Right Main Hero & 5-Stack Desktop Grid -->
+          <div class="p-6 sm:p-8 lg:p-10">
+            <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_220px] xl:items-center">
+              <div>
+                <div class="inline-flex flex-wrap items-center gap-2">
+                  <span class="sr-pill border-[#007AFF]/25 bg-[#007AFF]/10 text-[#005BBF] dark:border-[#5CB0FF]/30 dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
+                    UAS_Engineering Workspace · Pre-Release
+                  </span>
+                  <span class="sr-pill font-mono">PX4 · ArduPilot · ROS 2</span>
+                </div>
+
+                <h1 class="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-5xl">
+                  Aerial robotics &amp; <span class="text-[#005BBF] dark:text-[#5CB0FF]">UAS_Engineering</span> stacks.
+                </h1>
+
+                <p class="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                  Modular ROS 2 autonomy across Common Core, Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame airframes — paired with verified PX4/ArduPilot catalogs, deep engineering blogs, and zero-upload UAV tools.
+                </p>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <a href="/getting-started/" class="sr-btn-primary">
+                    Getting Started
+                  </a>
+                  <a href="/aerial-robotics/" class="sr-btn-secondary">
+                    Explore {aerialResourcesCount} Aerial Stacks
+                  </a>
+                  <a href="/blog/" class="sr-btn-secondary">
+                    Read Aerial Blog &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <!-- Crisp Aerial Telemetry / Vector Airframe Tile -->
+              <div class="mac-glass p-4 text-center hidden sm:block">
+                <svg viewBox="0 0 128 128" class="mx-auto h-24 w-24" role="img" aria-label="SARISA quadrotor frame schematic">
+                  <g fill="none" stroke="currentColor" stroke-width="3" class="text-[#005BBF] dark:text-[#5CB0FF]">
+                    <line x1="28" y1="28" x2="100" y2="100" stroke-linecap="round" />
+                    <line x1="100" y1="28" x2="28" y2="100" stroke-linecap="round" />
+                    <circle cx="28" cy="28" r="15" />
+                    <circle cx="100" cy="28" r="15" />
+                    <circle cx="28" cy="100" r="15" />
+                    <circle cx="100" cy="100" r="15" />
+                    <rect x="46" y="46" width="36" height="36" rx="10" fill="rgba(0,122,255,0.12)" />
+                  </g>
+                  <circle cx="64" cy="64" r="5" fill="#007AFF" />
+                </svg>
+                <p class="mt-2 font-mono text-[11px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  NED ↔ ENU Isolation
+                </p>
+                <p class="mt-0.5 text-[11px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                  uas_flight_bridge
                 </p>
               </div>
             </div>
 
-            <div class="px-5 pt-3 pb-5">
-              <a
-                href={card.href}
-                class="font-semibold text-[#20659e] underline underline-offset-4 hover:text-[#1a5586] dark:text-[#8bc8f5]"
-              >
-                Read article &rarr;
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
+            <!-- All 5 UAS_Engineering Projects Cards -->
+            <div id="uas-stacks" class="mt-8 border-t border-black/[0.06] pt-7 dark:border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    5 Local UAS_Engineering Autonomy Stacks
+                  </h2>
+                  <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
+                    Local pre-release Apache-2.0 workspace repositories (<code class="font-mono text-[12px]">Dinesh25s</code>) awaiting public GitHub push.
+                  </p>
+                </div>
+                <a href="/architectures/uas-engineering-modular-flight-suite/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                  View ARCH-07 Diagram &rarr;
+                </a>
+              </div>
 
-      <div class="mt-9 text-center">
-        <a href="/blog/" class="sr-btn-primary">
-          Browse all articles
-        </a>
+              <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {UAS_ENGINEERING_STACKS.map((stack) => (
+                  <article class="mac-glass flex flex-col justify-between p-5">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                          {stack.categoryLabel}
+                        </span>
+                        <span class="font-mono text-[11px] font-medium text-[#15803D] dark:text-[#6EE7B7]">
+                          {stack.license} · Local
+                        </span>
+                      </div>
+
+                      <h3 class="mt-3 text-[16px] font-bold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <a href={`/resources/${stack.slug}/`} class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
+                          {stack.repoName}
+                        </a>
+                      </h3>
+
+                      <p class="mt-1 font-mono text-[11.5px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                        pkg: {stack.bringupPackage}
+                      </p>
+
+                      <p class="mt-2.5 text-[13.5px] leading-[1.52] text-[#1D1D1F]/78 dark:text-[#F5F5F7]/80">
+                        {stack.summary}
+                      </p>
+
+                      <div class="mt-3 flex flex-wrap gap-1.5">
+                        {stack.modules.slice(0, 3).map((m) => (
+                          <span class="rounded-[7px] border border-black/[0.08] bg-white/65 px-2 py-0.5 font-mono text-[11px] text-[#1D1D1F] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]">
+                            {m.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12.5px] dark:border-white/10">
+                      <a href={`/resources/${stack.slug}/`} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                        Stack Card &rarr;
+                      </a>
+                      <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#1D1D1F]/78 hover:text-[#005BBF] dark:text-[#F5F5F7]/78 dark:hover:text-[#5CB0FF]">
+                        Blog Guide
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. MORE WAYS TO LEARN BAND (White background, 4-Column Circular Blue Badges) -->
-  <section class="border-t border-[#c3cacc] bg-[#ffffff] py-14 dark:border-[#596a72] dark:bg-[#22282c]">
+  <!-- 2. Multi-Rotor Planned Roadmap Window (4 Sub-Tracks) -->
+  <section id="multirotor-roadmap" class="sr-section !pt-4 !pb-8">
     <div class="sr-container">
-      <h2 class="text-center text-[1.85rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-        More ways to learn &amp; build
-      </h2>
-
-      <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {moreWays.map((way) => (
-          <div class="flex flex-col items-center text-center">
-            <a
-              href={way.href}
-              aria-label={way.title}
-              class="flex h-20 w-20 items-center justify-center rounded-full bg-[#20659e] text-[#ffffff] transition-colors hover:bg-[#1a5586] dark:bg-[#6cb6ed] dark:text-[#101418] dark:hover:bg-[#8bc8f5]"
-            >
-              {way.icon === 'blog' && (
-                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M8 8h8M8 12h6" stroke-linecap="round" />
-                </svg>
-              )}
-              {way.icon === 'stacks' && (
-                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              )}
-              {way.icon === 'code' && (
-                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6" stroke-linecap="round" stroke-linejoin="round" />
-                  <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round" />
-                  <line x1="14" y1="4" x2="10" y2="20" stroke-linecap="round" />
-                </svg>
-              )}
-              {way.icon === 'rocket' && (
-                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              )}
-            </a>
-
-            <h3 class="mt-4 text-[1.15rem] font-bold text-[#20659e] dark:text-[#8bc8f5]">
-              <a href={way.href} class="hover:underline">
-                {way.title}
-              </a>
-            </h3>
-
-            <p class="mt-2 max-w-[260px] text-[0.95rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-              {way.desc}
+      <div class="mac-window overflow-hidden">
+        <div class="mac-titlebar">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+            </div>
+            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
+              ~/UAS_Engineering/UAS_Multi_Rotor_Autonomy_Stack — 4 Planned Sub-Tracks
             </p>
           </div>
-        ))}
+          <a href="/resources/uas-multirotor-autonomy-stack/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Parent Multi-Rotor Stack &rarr;
+          </a>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="max-w-2xl">
+            <h2 class="text-[22px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Multi-Rotor Autonomy Sub-Track Roadmap
+            </h2>
+            <p class="mt-2 text-[14.5px] leading-[1.55] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+              Four specialized research sub-stacks structured inside <code class="font-mono text-[13px]">UAS_Multi_Rotor_Autonomy_Stack</code> covering GPS-denied estimation, visual terrain correlation, decentralized swarms, and high-rate pursuit control.
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            {UAS_MULTI_ROTOR_ROADMAP.map((track) => (
+              <article class="mac-glass flex flex-col justify-between p-5">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full border border-[#FF9500]/35 bg-[#FF9500]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:border-[#FF9F0A]/40 dark:bg-[#FF9F0A]/15 dark:text-[#FDE68A]">
+                      {track.status}
+                    </span>
+                    <span class="font-mono text-[11.5px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                      {track.folderName}/
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3 text-[17px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    {track.title}
+                  </h3>
+                  <p class="mt-1 text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
+                    {track.focusArea}
+                  </p>
+                  <p class="mt-2 text-[13.5px] leading-[1.55] text-[#1D1D1F]/78 dark:text-[#F5F5F7]/80">
+                    {track.summary}
+                  </p>
+
+                  <ul class="mt-3 space-y-1.5 text-[12.5px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                    {track.pipelineNotes.map((note) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-[#005BBF] dark:text-[#5CB0FF]" aria-hidden="true">&bull;</span>
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12px] dark:border-white/10">
+                  <div class="flex flex-wrap gap-1.5">
+                    {track.relatedCatalogSlugs.slice(0, 3).map((slug) => (
+                      <a href={`/resources/${slug}/`} class="sr-pill hover:border-[#007AFF]">
+                        {slug}
+                      </a>
+                    ))}
+                  </div>
+                  <a href={track.workbenchHref} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                    Workbench &rarr;
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Aerial Engineering Blog Window -->
+  <section id="aerial-blog-window" class="sr-section !pt-4 !pb-8">
+    <div class="sr-container">
+      <div class="mac-window overflow-hidden">
+        <div class="mac-titlebar">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+            </div>
+            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
+              ~/UAS_Engineering/Blog — Deep Stack Notes &amp; Tutorials
+            </p>
+          </div>
+          <a href="/blog/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Browse all posts &rarr;
+          </a>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {uasBlogCards.map((guide) => (
+              <article class="mac-glass flex flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                    <span>{guide.estimated_minutes} min read</span>
+                    <span class="capitalize">{guide.difficulty_level}</span>
+                  </div>
+                  <h3 class="mt-2.5 text-[16px] font-bold leading-[1.35] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <a href={`/guides/${guide.slug}/`} class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
+                      {guide.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2 line-clamp-3 text-[13.5px] leading-[1.55] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                    {guide.summary}
+                  </p>
+                </div>
+                <div class="mt-4 border-t border-black/[0.06] pt-3 dark:border-white/10">
+                  <a href={`/guides/${guide.slug}/`} class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                    Read article &rarr;
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Verified Upstream Aerial Stacks + Local Workbench -->
+  <section class="sr-section !pt-4">
+    <div class="sr-container grid gap-6 lg:grid-cols-12">
+      <!-- Verified Upstream Flight Stacks -->
+      <div class="lg:col-span-7 mac-window p-6 sm:p-7">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Upstream Aerial Dependencies
+            </h2>
+            <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
+              Audited autopilots, MAVLink bridges, and VIO/planning libraries integrated by <code class="font-mono text-[12px]">UAS_Engineering</code>.
+            </p>
+          </div>
+          <a href="/explore/?domain=aerial_robotics" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            View catalog &rarr;
+          </a>
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {upstreamAerial.map((res) => (
+            <a href={`/resources/${res.slug}/`} class="mac-glass block p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[15px] text-[#1D1D1F] dark:text-[#F5F5F7]">{res.title}</span>
+                <LicenseBadge
+                  status={res.license_verification_status}
+                  spdx={res.license_spdx}
+                  compact={true}
+                />
+              </div>
+              <p class="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.45] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
+                {res.short_description}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Zero-Upload Aerial Engineering Tools -->
+      <div class="lg:col-span-5 mac-window p-6 sm:p-7">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              UAV Browser Workbench
+            </h2>
+            <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
+              100% browser-local utilities &middot; Zero uploads.
+            </p>
+          </div>
+          <a href="/workbench/?tool=uav" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Launch &rarr;
+          </a>
+        </div>
+
+        <div class="mt-5 space-y-3">
+          {workbenchTools.map((tool) => (
+            <a href={tool.href} class="mac-glass block p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[14.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{tool.title}</span>
+                <span class="sr-pill font-mono text-[11px]">{tool.badge}</span>
+              </div>
+              <p class="mt-1 text-[12.5px] leading-[1.45] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
+                {tool.description}
+              </p>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>

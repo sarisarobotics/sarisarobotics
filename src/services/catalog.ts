@@ -217,7 +217,7 @@ export async function getCollections(): Promise<CuratedCollection[]> {
 
     if (error || !data || data.length === 0) return CURATED_COLLECTIONS;
 
-    return data.map((row: Record<string, unknown>) => {
+    const mapped: CuratedCollection[] = data.map((row: Record<string, unknown>) => {
       const items = ((row.collection_resources as Array<{
         position: number;
         curator_note?: string | null;
@@ -249,6 +249,14 @@ export async function getCollections(): Promise<CuratedCollection[]> {
         updated_at: row.updated_at as string
       };
     });
+
+    const seen = new Set(mapped.map((c) => c.slug));
+    for (const curated of CURATED_COLLECTIONS) {
+      if (curated.publication_status === 'published' && !seen.has(curated.slug)) {
+        mapped.push(curated);
+      }
+    }
+    return mapped;
   } catch {
     return CURATED_COLLECTIONS;
   }

@@ -552,6 +552,21 @@ const jsonLd = [
                   </div>
                 )}
               </dl>
+            ) : resource.tags.includes('uas-engineering') ? (
+              <dl class="mt-2 divide-y divide-black/[0.06] dark:divide-white/[0.08] text-[13px]">
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Maintainer</dt>
+                  <dd class="font-mono font-semibold">{publisher.name}</dd>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Release Status</dt>
+                  <dd class="font-mono">Local Pre-Release · GitHub Pending</dd>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Maintenance</dt>
+                  <dd class="capitalize font-medium">{resource.maintenance_status}</dd>
+                </div>
+              </dl>
             ) : (
               <p class="mt-2 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 Official documentation or dataset portal outside GitHub.

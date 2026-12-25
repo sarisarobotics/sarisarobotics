@@ -3,191 +3,174 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEngineeringGuides } from '../services/catalog';
 import { REFERENCE_ARCHITECTURES } from '../content/architectures';
 import { ENGINEERING_CASE_STUDIES } from '../content/case-studies';
+import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
 
 const guides = await getEngineeringGuides();
-const architectures = REFERENCE_ARCHITECTURES;
-const caseStudies = ENGINEERING_CASE_STUDIES;
+const uasStackGuideSlugs = new Set(UAS_ENGINEERING_STACKS.map((s) => s.blogSlug));
 
-const aerialFirstImages: Record<string, string> = {
-  'px4-offboard-ros2-architecture': '/images/robotics/drone.jpg',
-  'px4-ros2-gazebo-sitl-reproducible-workflow': '/images/robotics/avionics.jpg',
-  'uav-gps-denied-vio-workflow': '/images/robotics/lidar-compute.jpg',
-  'vio-and-slam-calibration-checklist': '/images/robotics/campus.jpg',
-  'choosing-a-robotics-simulator': '/images/robotics/sim-arena.jpg'
-};
+const aerialGuides = guides.filter((g) => g.domain === 'aerial_robotics' || uasStackGuideSlugs.has(g.slug));
+const coreGuides = guides.filter((g) => g.domain !== 'aerial_robotics' && !uasStackGuideSlugs.has(g.slug));
 
-interface BlogEntry {
-  title: string;
-  href: string;
-  dateLabel: string;
-  readTime: string;
-  image: string;
-  summary: string;
-  secondaryNote: string;
-  tags: Array<{ label: string; href: string }>;
-  isAerial: boolean;
-}
-
-const entries: BlogEntry[] = [
-  ...guides.map((g) => ({
+const blogPosts = [
+  ...aerialGuides.map((g) => ({
+    id: g.slug,
+    series: uasStackGuideSlugs.has(g.slug) ? 'UAS_Engineering Stack Series' : 'Aerial & ROS 2 Guide',
     title: g.title,
     href: `/guides/${g.slug}/`,
-    dateLabel: g.domain === 'aerial_robotics' ? 'December 2026' : 'November 2026',
+    date: g.last_verified_at ? g.last_verified_at.slice(0, 10) : '2026-12-26',
     readTime: `${g.estimated_minutes} min read`,
-    image: aerialFirstImages[g.slug] || '/images/robotics/drone.jpg',
-    summary: g.summary,
-    secondaryNote:
-      g.prerequisites.length > 0
-        ? `Prerequisites: ${g.prerequisites.slice(0, 3).join(' · ')}. Includes runnable commands and Workbench verification links.`
-        : 'Includes step-by-step ROS 2 configuration, verification commands, and tested dependencies.',
+    excerpt: g.summary,
+    secondaryNote: `Prerequisites: ${g.prerequisites.slice(0, 2).join(', ') || 'ROS 2 basics'}.`,
     tags: [
-      { label: g.domain === 'aerial_robotics' ? 'aerial' : g.domain.replace(/_/g, '-'), href: `/explore/?domain=${g.domain}` },
-      { label: g.difficulty_level, href: `/explore/?difficulty=${g.difficulty_level}` },
+      { label: g.difficulty_level, href: `/guides/${g.slug}/` },
       ...g.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
-    ],
-    isAerial: g.domain === 'aerial_robotics'
+    ]
   })),
-  ...architectures
+  ...REFERENCE_ARCHITECTURES
     .filter((a) => a.domain === 'aerial_robotics')
     .map((a) => ({
-      title: `Architecture: ${a.title}`,
+      id: a.slug,
+      series: `Reference Architecture (${a.code})`,
+      title: a.title,
       href: `/architectures/${a.slug}/`,
-      dateLabel: 'December 2026',
-      readTime: '15 min read',
-      image: '/images/robotics/avionics.jpg',
-      summary: a.summary,
-      secondaryNote: `Target envelope: ${a.compute_profile}. Compare stacks directly in Workbench or Stack Comparator.`,
+      date: '2026-12-26',
+      readTime: 'Reference Blueprint',
+      excerpt: a.summary,
+      secondaryNote: `Target compute envelope: ${a.compute_profile}.`,
       tags: [
-        { label: 'uav-architecture', href: '/aerial-robotics/' },
-        { label: 'px4', href: '/resources/px4-autopilot/' },
-        { label: 'ardupilot', href: '/resources/ardupilot/' }
-      ],
-      isAerial: true
+        { label: a.ros_distro.split('+')[0].trim(), href: `/architectures/${a.slug}/` },
+        ...a.compare_slugs.slice(0, 2).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
+      ]
     })),
-  ...caseStudies
+  ...ENGINEERING_CASE_STUDIES
     .filter((cs) => cs.domain === 'aerial_robotics')
     .map((cs) => ({
-      title: `Case Study: ${cs.title}`,
+      id: cs.slug,
+      series: `Flight Case Study (${cs.code})`,
+      title: cs.title,
       href: `/case-studies/${cs.slug}/`,
-      dateLabel: 'December 2026',
-      readTime: '10 min read',
-      image: '/images/robotics/drone.jpg',
-      summary: cs.symptom,
-      secondaryNote: `Verified telemetry: ${cs.metrics_verified} ${cs.resolution_steps[0] || ''}`,
-      tags: [
-        { label: 'flight-safety', href: '/domains/air/' },
-        { label: 'px4', href: '/resources/px4-autopilot/' },
-        { label: 'ned-enu', href: '/workbench/?tool=quaternion' }
-      ],
-      isAerial: true
-    }))
-].sort((a, b) => Number(b.isAerial) - Number(a.isAerial));
+      date: '2026-12-25',
+      readTime: 'Root Cause Note',
+      excerpt: cs.symptom,
+      secondaryNote: `${cs.metrics_verified} ${cs.resolution_steps[0] || ''}`,
+      tags: cs.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
+    })),
+  ...coreGuides.map((g) => ({
+    id: g.slug,
+    series: 'Cross-Stack Simulation & Perception',
+    title: g.title,
+    href: `/guides/${g.slug}/`,
+    date: g.last_verified_at ? g.last_verified_at.slice(0, 10) : '2026-12-25',
+    readTime: `${g.estimated_minutes} min read`,
+    excerpt: g.summary,
+    secondaryNote: `Prerequisites: ${g.prerequisites.slice(0, 2).join(', ') || 'Python / C++'}.`,
+    tags: g.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
+  }))
+];
 ---
 
 <BaseLayout
-  title="Blog — Aerial Robotics, PX4 & ROS 2 Engineering Guides"
-  description="Technical blog and step-by-step UAV tutorials covering PX4 uXRCE-DDS offboard control, Gazebo X500 SITL, GPS-denied VIO, and autonomous drone architectures."
+  title="Aerial Robotics & UAS_Engineering Blog"
+  description="Practical engineering articles covering UAS_Common_Core, Multi-Rotor VINS/Swarms, Fixed-Wing Dubins/TECS, VTOL transitions, Custom Frames, and PX4 ROS 2."
   canonicalPath="/blog/"
 >
-  <div class="bg-[#ffffff] py-10 dark:bg-[#22282c]">
+  <section class="sr-section !pt-8">
     <div class="sr-container">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <!-- Left Sticky All-Posts Sidebar (Docusaurus Blog Pattern) -->
-        <aside aria-label="Blog Archive" class="hidden lg:block">
-          <div class="sticky top-[84px]">
-            <h2 class="text-[18px] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-              All posts
-            </h2>
-            <p class="mt-4 text-[14px] font-bold text-[#1c1e21] dark:text-[#e3e3e3]">
-              2026 &mdash; Aerial &amp; ROS 2
+      <div class="mac-window overflow-hidden">
+        <!-- macOS Titlebar -->
+        <div class="mac-titlebar">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+            </div>
+            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
+              ~/UAS_Engineering/Blog — {blogPosts.length} Technical Articles &amp; Field Notes
             </p>
-            <ul class="mt-2.5 space-y-2 text-[14px]">
-              {entries.map((entry, idx) => (
-                <li>
-                  <a
-                    href={`#post-${idx}`}
-                    class="block leading-[1.45] text-[#525860] hover:text-[#20659e] dark:text-[#b0b8c0] dark:hover:text-[#8bc8f5]"
-                  >
-                    {entry.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-        </aside>
+          <a href="/getting-started/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Getting Started Docs &rarr;
+          </a>
+        </div>
 
-        <!-- Right Technical Article Feed -->
-        <div class="space-y-12">
-          <header class="border-b border-[#c3cacc] pb-6 dark:border-[#596a72]">
-            <p class="text-[0.85rem] font-bold uppercase tracking-[0.08em] text-[#a84f3d] dark:text-[#d7998d]">
-              AERIAL ENGINEERING BLOG
-            </p>
-            <h1 class="mt-2 text-[2.2rem] font-bold text-[#1c1e21] dark:text-[#ffffff] sm:text-[2.6rem]">
-              UAV &amp; Aerial Robotics Guides
-            </h1>
-            <p class="mt-2 text-[1rem] text-[#525860] dark:text-[#b0b8c0]">
-              Practical engineering walkthroughs across PX4 Autopilot, ArduPilot, ROS 2 uXRCE-DDS, Gazebo SITL, and GPS-denied VIO.
-            </p>
-          </header>
-
-          {entries.map((entry, idx) => (
-            <article
-              id={`post-${idx}`}
-              class="border-b border-[#c3cacc]/70 pb-10 last:border-b-0 dark:border-[#596a72]/70"
-            >
-              <h2 class="text-[1.65rem] font-bold leading-[1.25] text-[#20659e] dark:text-[#8bc8f5] sm:text-[2rem]">
-                <a href={entry.href} class="hover:underline">
-                  {entry.title}
-                </a>
-              </h2>
-              <p class="mt-2 text-[14px] text-[#525860] dark:text-[#b0b8c0]">
-                {entry.dateLabel} &middot; {entry.readTime}
+        <div class="grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)]">
+          <!-- Left Frosted Article Index Sidebar -->
+          <aside aria-label="Blog post navigation" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
+            <div class="lg:sticky lg:top-20">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
+                All Engineering Posts ({blogPosts.length})
               </p>
-
-              <!-- Docusaurus Blog previewRow (1fr thumbnail : 2fr excerpt) -->
-              <div class="mt-5 grid grid-cols-1 items-start gap-6 md:grid-cols-[1fr_2fr]">
-                <a href={entry.href} class="block overflow-hidden rounded-[8px] border border-[#c3cacc] dark:border-[#596a72]">
-                  <img
-                    src={entry.image}
-                    alt={entry.title}
-                    width="320"
-                    height="180"
-                    loading={idx > 1 ? 'lazy' : 'eager'}
-                    decoding="async"
-                    class="aspect-[16/9] w-full object-cover"
-                  />
-                </a>
-                <div class="space-y-3 text-[1rem] leading-[1.65] text-[#1c1e21] dark:text-[#e3e3e3]">
-                  <p>{entry.summary}</p>
-                  <p class="text-[0.95rem] text-[#525860] dark:text-[#b0b8c0]">{entry.secondaryNote}</p>
-                </div>
-              </div>
-
-              <!-- Tag Pills Row + Bordered Read More Button -->
-              <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-2 text-[13px]">
-                  <span class="font-bold text-[#1c1e21] dark:text-[#ffffff]">Tags:</span>
-                  {entry.tags.map((tag) => (
+              <ul class="mt-3 space-y-1 text-[13px]">
+                {blogPosts.map((post) => (
+                  <li>
                     <a
-                      href={tag.href}
-                      class="inline-flex items-center rounded border border-[#c3cacc] bg-[#edf0f1] px-2.5 py-0.5 text-[12px] font-medium text-[#20659e] hover:border-[#20659e] dark:border-[#596a72] dark:bg-[#2b3236] dark:text-[#8bc8f5]"
+                      href={`#post-${post.id}`}
+                      class="block rounded-[10px] px-2.5 py-1.5 leading-snug text-[#1D1D1F]/85 transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7]/85 dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
                     >
-                      {tag.label}
+                      {post.title}
                     </a>
-                  ))}
-                </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
 
-                <a
-                  href={entry.href}
-                  class="inline-flex items-center rounded-[6px] border border-[#c3cacc] bg-[#ffffff] px-3.5 py-1.5 text-[14px] font-semibold text-[#20659e] transition-colors hover:border-[#20659e] hover:bg-[#edf0f1] dark:border-[#596a72] dark:bg-[#2b3236] dark:text-[#8bc8f5]"
-                >
-                  Read more &raquo;
-                </a>
-              </div>
-            </article>
-          ))}
+          <!-- Main Frosted Feed -->
+          <main class="p-6 sm:p-8 lg:p-10">
+            <header class="border-b border-black/[0.08] pb-6 dark:border-white/10">
+              <span class="sr-pill font-mono text-[11px]">UAS_Engineering · Aerial &amp; Autonomy Series</span>
+              <h1 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-4xl">
+                Aerial Robotics &amp; UAS_Engineering Blog
+              </h1>
+              <p class="mt-2.5 max-w-2xl text-[15.5px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                In-depth notes spanning all 5 <code class="font-mono text-[13px]">UAS_Engineering</code> autonomy repositories, multi-rotor VINS/DSMAC/swarm roadmaps, PX4 uXRCE-DDS offboard control, and Gazebo SITL workflows.
+              </p>
+            </header>
+
+            <div class="mt-8 space-y-6">
+              {blogPosts.map((post) => (
+                <article id={`post-${post.id}`} class="mac-glass p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                    <span class="rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                      {post.series}
+                    </span>
+                    <span class="font-mono text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                      <time datetime={post.date}>{post.date}</time> &middot; {post.readTime}
+                    </span>
+                  </div>
+
+                  <h2 class="mt-3 text-[21px] font-bold leading-[1.28] tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <a href={post.href} class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
+                      {post.title}
+                    </a>
+                  </h2>
+
+                  <p class="mt-2.5 text-[15px] leading-[1.6] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
+                    {post.excerpt}
+                  </p>
+                  <p class="mt-2 text-[13.5px] leading-[1.55] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/72">
+                    {post.secondaryNote}
+                  </p>
+
+                  <footer class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4 dark:border-white/10">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      {post.tags.map((tag) => (
+                        <a href={tag.href} class="sr-pill hover:border-[#007AFF]">
+                          {tag.label}
+                        </a>
+                      ))}
+                    </div>
+                    <a href={post.href} class="sr-btn-primary !min-h-[36px] !px-4 !text-[13px]">
+                      Read more &rarr;
+                    </a>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          </main>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

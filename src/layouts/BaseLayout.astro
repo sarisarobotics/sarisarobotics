@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
+import MacDock from '../components/ui/MacDock.astro';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = 'SARISA Robotics — Practical Aerial Robotics, PX4, ArduPilot, ROS 2 uXRCE-DDS, and UAV engineering guides explained clearly.',
+  description = 'SARISA Robotics — Aerial Robotics, UAVs, and the 5-stack UAS_Engineering ROS 2 autonomy suite in Apple macOS Liquid Glass.',
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
@@ -104,20 +105,27 @@ const mergedJsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="min-h-screen bg-[#FFFFFF] text-[#1C1E21] dark:bg-[#1A1F22] dark:text-[#E3E3E3] font-sans antialiased">
+  <body class="relative min-h-screen flex flex-col selection:bg-[#007AFF] selection:text-white">
+    <!-- Faint 2% Micro-Noise Layer preventing ambient mesh gradient banding -->
+    <div aria-hidden="true" class="macos-noise pointer-events-none fixed inset-0 z-0"></div>
+
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded focus:bg-[#20659E] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#007AFF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
       Skip to content
     </a>
 
-    <Header currentPath={normalizedPath} />
+    <Header currentPath={Astro.url.pathname} />
 
-    <main id="main-content" class="min-h-[calc(100vh-14rem)] pt-[60px]">
+    <main id="main-content" class="relative z-10 flex-1 pt-14">
       <slot />
     </main>
 
-    <Footer />
+    <div class="relative z-10">
+      <Footer />
+    </div>
+
+    <MacDock currentPath={Astro.url.pathname} />
   </body>
 </html>

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SARISA Robotics Platform E2E Verification', () => {
-  test('homepage renders 5-band decision hub layout, interactive 4-era lifecycle, 5 domain links, and 0 console errors', async ({ page }) => {
+  test('homepage renders macOS Liquid Glass UAS_Engineering workspace, 5 stacks, 4 roadmap tracks, Dock, and 0 console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -14,12 +14,12 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /Aerial robotics & UAVs, explained\./i })
+      page.getByRole('heading', { name: /Aerial robotics & UAS_Engineering stacks\./i })
     ).toBeVisible();
-    await expect(page.getByText('LATEST ARTICLE', { exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /PX4 Offboard Control with ROS 2/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Featured aerial tutorials/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /More ways to learn & build/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /5 Local UAS_Engineering Autonomy Stacks/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Multi-Rotor Autonomy Sub-Track Roadmap/i })).toBeVisible();
+    await expect(page.getByText('Vins_Autonomy_Stack/').first()).toBeVisible();
+    await expect(page.locator('nav[aria-label="macOS Workspace Dock"]')).toBeVisible();
 
     await expect(page.getByRole('link', { name: 'Getting Started', exact: true }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Blog', exact: true }).first()).toBeVisible();
@@ -170,6 +170,9 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
       '/paths/', '/changelog/',
       '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
+      '/resources/uas-common-core/', '/resources/uas-multirotor-autonomy-stack/', '/resources/uas-fixed-wing-autonomy-stack/', '/resources/uas-vtol-autonomy-stack/', '/resources/uas-custom-frame-autonomy-stack/',
+      '/collections/uas-engineering-autonomy-suite/', '/architectures/uas-engineering-modular-flight-suite/',
+      '/guides/uas-common-core-ned-enu-bridge-architecture/', '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/', '/guides/uas-vtol-transition-manager-safety-envelope/',
       '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/underwater-and-space-autonomy/', '/collections/',
       '/collections/open-source-uav-software-stack/', '/collections/underwater-and-space-robotics-stacks/', '/guides/px4-offboard-ros2-architecture/',
       '/community/', '/verification/', '/architectures/',

@@ -10,6 +10,24 @@ export interface ChangelogEntry {
 
 export const PLATFORM_CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-26',
+    version: 'v2.5.0',
+    category: 'Stacks',
+    title: 'UAS_Engineering 5-Stack Integration, Multi-Rotor Sub-Tracks & Apple macOS Liquid Glass Desktop UI',
+    summary:
+      'Integrated all 5 local Apache-2.0 UAS_Engineering ROS 2 autonomy repositories alongside 4 planned multi-rotor sub-tracks, deep aerial engineering blogs, and an adaptive macOS Liquid Glass desktop-window + interactive Dock experience.',
+    highlights: [
+      'Added UAS_Common_Core, UAS_Multi_Rotor_Autonomy_Stack, UAS_Fixed_Wing_Autonomy_Stack, UAS_Vtol_Autonomy_Stack, and UAS_Custom_Frame_Autonomy_Stack as pre-release local Apache-2.0 stacks with real ROS 2 colcon & Docker snippets.',
+      'Documented the 4 multi-rotor roadmap tracks (VINS GNSS-Denied, DSMAC Terrain Matching, Decentralized Swarm, High-Speed Terminal Intercept) plus 5 deep technical engineering blogs and ARCH-07.',
+      'Redesigned the platform in Apple macOS Liquid Glass (adaptive Light & Dark vibrancy, continuous window chrome, and floating workspace Dock).'
+    ],
+    links: [
+      { label: 'Explore UAS Stacks', href: '/aerial-robotics/' },
+      { label: 'Aerial Engineering Blog', href: '/blog/' },
+      { label: 'ARCH-07 Flight Architecture', href: '/architectures/uas-engineering-modular-flight-suite/' }
+    ]
+  },
+  {
     date: '2026-12-25',
     version: 'v2.4.0',
     category: 'Workbench',

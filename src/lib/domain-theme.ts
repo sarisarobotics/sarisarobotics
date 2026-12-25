@@ -13,56 +13,60 @@ const DOMAIN_ACCENTS: Record<DomainGroup, DomainAccentStyle> = {
   ground: {
     slug: 'ground',
     label: 'Ground',
-    dotColor: '#20659E',
+    dotColor: '#34C759',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
+    subtleBgClass: 'bg-[#34C759]/10 dark:bg-[#34C759]/15',
+    badgeTextClass: 'text-[#15803D] dark:text-[#6EE7B7]'
   },
   air: {
     slug: 'air',
     label: 'Aerial & UAVs',
-    dotColor: '#20659E',
+    dotColor: '#007AFF',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
+    subtleBgClass: 'bg-[#007AFF]/10 dark:bg-[#0A84FF]/15',
+    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
   },
   water: {
     slug: 'water',
     label: 'Water',
-    dotColor: '#123E65',
+    dotColor: '#14B8A6',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
+    subtleBgClass: 'bg-[#14B8A6]/10 dark:bg-[#2DD4BF]/15',
+    badgeTextClass: 'text-[#0F766E] dark:text-[#5EEAD4]'
   },
   space: {
     slug: 'space',
     label: 'Space',
-    dotColor: '#C46C5A',
+    dotColor: '#5856D6',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#A84F3D] dark:text-[#D7998D]'
+    subtleBgClass: 'bg-[#5856D6]/10 dark:bg-[#818CF8]/15',
+    badgeTextClass: 'text-[#4338CA] dark:text-[#A5B4FC]'
   },
   humanoids: {
     slug: 'humanoids',
     label: 'Humanoids',
-    dotColor: '#C46C5A',
+    dotColor: '#FF9500',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#A84F3D] dark:text-[#D7998D]'
+    subtleBgClass: 'bg-[#FF9500]/12 dark:bg-[#FF9F0A]/15',
+    badgeTextClass: 'text-[#B45309] dark:text-[#FBBF24]'
   },
   'core-stack': {
     slug: 'core-stack',
-    label: 'Aerial Core Stack',
-    dotColor: '#20659E',
+    label: 'Core Stack',
+    dotColor: '#007AFF',
     leftBorderClass: '',
-    subtleBgClass: 'bg-[#EDF0F1] dark:bg-[#2B3236]',
-    badgeTextClass: 'text-[#20659E] dark:text-[#8BC8F5]'
+    subtleBgClass: 'bg-black/[0.04] dark:bg-white/[0.08]',
+    badgeTextClass: 'text-[#005BBF] dark:text-[#5CB0FF]'
   }
 };
 
 export function inferDomainGroup(primaryDomain: RoboticsDomain, explicit?: DomainGroup): DomainGroup {
   if (explicit) return explicit;
-  if (primaryDomain === 'mobile_robotics' || primaryDomain === 'autonomous_ground_vehicles' || primaryDomain === 'agricultural_robotics') {
+  if (
+    primaryDomain === 'mobile_robotics' ||
+    primaryDomain === 'autonomous_ground_vehicles' ||
+    primaryDomain === 'agricultural_robotics'
+  ) {
     return 'ground';
   }
   if (primaryDomain === 'aerial_robotics' || primaryDomain === 'swarm_robotics') {

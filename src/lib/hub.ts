@@ -200,6 +200,33 @@ export function buildUseSnippets(resource: RoboticsResource): UseSnippetTab[] {
     });
   }
 
+  const isLocalUasStack = !resource.github_url && resource.tags.includes('uas-engineering');
+  if (isLocalUasStack) {
+    const pkgSlug = resource.slug.replace(/-/g, '_');
+    const bringupMap: Record<string, string> = {
+      'uas-common-core': 'uas_common_bringup',
+      'uas-multirotor-autonomy-stack': 'uas_multirotor_bringup',
+      'uas-fixed-wing-autonomy-stack': 'uas_fixed_wing_bringup',
+      'uas-vtol-autonomy-stack': 'uas_vtol_bringup',
+      'uas-custom-frame-autonomy-stack': 'uas_custom_frame_bringup'
+    };
+    const bringupPkg = bringupMap[resource.slug] || pkgSlug;
+    tabs.push({
+      id: 'ros2-local',
+      label: 'ROS 2 Colcon Build',
+      language: 'bash',
+      code: `# Pre-release local workspace stack (${hubId})\nsource /opt/ros/humble/setup.bash\nrosdep install --from-paths src --ignore-src -r -y\ncolcon build --symlink-install --packages-up-to ${bringupPkg}\nsource install/setup.bash`,
+      note: resource.installation_notes || 'Remote GitHub URL pending publication; build from your local UAS_Engineering colcon workspace.'
+    });
+    tabs.push({
+      id: 'docker-local',
+      label: 'Docker & vcstool',
+      language: 'bash',
+      code: `# Build reproducible Humble or Jazzy dev container\ndocker build --build-arg ROS_DISTRO=humble -t ${pkgSlug} -f docker/Dockerfile .\n# Or import once remote org URLs are configured in manifests/uas.repos:\n# vcstool import src < manifests/uas.repos`,
+      note: 'Tested across ROS 2 Humble (Ubuntu 22.04) and Jazzy via --build-arg ROS_DISTRO=jazzy.'
+    });
+  }
+
   if (tabs.length === 0) {
     tabs.push({
       id: 'source',

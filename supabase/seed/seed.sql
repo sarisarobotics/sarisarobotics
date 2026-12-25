@@ -64,12 +64,14 @@ INSERT INTO public.tags (slug, name) VALUES ('cfs', 'cfs') ON CONFLICT (slug) DO
 INSERT INTO public.tags (slug, name) VALUES ('colcon', 'colcon') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('computer-vision', 'computer-vision') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('control', 'control') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('control-allocation', 'control-allocation') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('controllers', 'controllers') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('coppeliasim', 'coppeliasim') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('costmap', 'costmap') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('course', 'course') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('cpp', 'cpp') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('cuda', 'cuda') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('custom-frame', 'custom-frame') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('cuvslam', 'cuvslam') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('cyclonedds', 'cyclonedds') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('dataset', 'dataset') ON CONFLICT (slug) DO NOTHING;
@@ -88,6 +90,7 @@ INSERT INTO public.tags (slug, name) VALUES ('docker', 'docker') ON CONFLICT (sl
 INSERT INTO public.tags (slug, name) VALUES ('documentation', 'documentation') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('drake', 'drake') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('drone-sdk', 'drone-sdk') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('dubins', 'dubins') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('dvl', 'dvl') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('dynamics', 'dynamics') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('dynamixel', 'dynamixel') ON CONFLICT (slug) DO NOTHING;
@@ -107,6 +110,7 @@ INSERT INTO public.tags (slug, name) VALUES ('extrinsics', 'extrinsics') ON CONF
 INSERT INTO public.tags (slug, name) VALUES ('factor-graph', 'factor-graph') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('fast-lio', 'fast-lio') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('field-robotics', 'field-robotics') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('fixed-wing', 'fixed-wing') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('fleet-robotics', 'fleet-robotics') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('flight-controller', 'flight-controller') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('flight-software', 'flight-software') ON CONFLICT (slug) DO NOTHING;
@@ -156,6 +160,7 @@ INSERT INTO public.tags (slug, name) VALUES ('lidar-sim', 'lidar-sim') ON CONFLI
 INSERT INTO public.tags (slug, name) VALUES ('linorobot2', 'linorobot2') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('lio', 'lio') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('livox', 'livox') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('local-prerelease', 'local-prerelease') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('localization', 'localization') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('locomotion', 'locomotion') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('loop-closure', 'loop-closure') ON CONFLICT (slug) DO NOTHING;
@@ -183,6 +188,7 @@ INSERT INTO public.tags (slug, name) VALUES ('moveit2', 'moveit2') ON CONFLICT (
 INSERT INTO public.tags (slug, name) VALUES ('mpc', 'mpc') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('msckf', 'msckf') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('mujoco', 'mujoco') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('multirotor', 'multirotor') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('nasa', 'nasa') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('nasa-jpl', 'nasa-jpl') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('nav2', 'nav2') ON CONFLICT (slug) DO NOTHING;
@@ -229,6 +235,7 @@ INSERT INTO public.tags (slug, name) VALUES ('px4-sitl', 'px4-sitl') ON CONFLICT
 INSERT INTO public.tags (slug, name) VALUES ('pybullet', 'pybullet') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('python', 'python') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('pytorch', 'pytorch') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('quadplane', 'quadplane') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('quadruped', 'quadruped') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('quadrupeds', 'quadrupeds') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('quaternion', 'quaternion') ON CONFLICT (slug) DO NOTHING;
@@ -284,6 +291,7 @@ INSERT INTO public.tags (slug, name) VALUES ('stereo-vision', 'stereo-vision') O
 INSERT INTO public.tags (slug, name) VALUES ('stm32', 'stm32') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('swarm', 'swarm') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('synthetic-data', 'synthetic-data') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('sysid', 'sysid') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('task-planning', 'task-planning') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('telemetry', 'telemetry') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('teleoperation', 'teleoperation') ON CONFLICT (slug) DO NOTHING;
@@ -297,6 +305,12 @@ INSERT INTO public.tags (slug, name) VALUES ('tum-rgbd', 'tum-rgbd') ON CONFLICT
 INSERT INTO public.tags (slug, name) VALUES ('tuning', 'tuning') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('turtlebot4', 'turtlebot4') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('tutorials', 'tutorials') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-common-core', 'uas-common-core') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-custom-frame', 'uas-custom-frame') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-engineering', 'uas-engineering') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-fixed-wing', 'uas-fixed-wing') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-multirotor', 'uas-multirotor') ON CONFLICT (slug) DO NOTHING;
+INSERT INTO public.tags (slug, name) VALUES ('uas-vtol', 'uas-vtol') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('uav', 'uav') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('uav-dataset', 'uav-dataset') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.tags (slug, name) VALUES ('uav-hardware', 'uav-hardware') ON CONFLICT (slug) DO NOTHING;
@@ -6204,6 +6218,316 @@ INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM pu
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'g1' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'go2' ON CONFLICT DO NOTHING;
 INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'unitree-sdk2' AND t.slug = 'cpp' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'UAS_Common_Core', 'uas-common-core', 'Shared flight autonomy core providing PX4 (Micro XRCE-DDS / MAVSDK) & ArduPilot (MAVROS) bridges, strict NED-ENU transforms, geofences, and mission state machines.', 'UAS_Common_Core isolates all autopilot-specific NED/FRD to ROS 2 REP-105 ENU/FLU frame transforms strictly inside uas_flight_bridge, enforces geofence/battery RTL failsafe policies in uas_safety_manager, and exports reusable corridor mission state machines for vehicle autonomy stacks.', 'Serves as the shared dependency base layer under all UAS_Engineering airframe autonomy stacks so planners and missions stay autopilot-agnostic and REP-103 SI-unit compliant.', '{"Strict NED/FRD to ENU/FLU boundary conversion isolated in uas_flight_bridge","Dual PX4 (Micro XRCE-DDS / px4_msgs, MAVSDK) and ArduPilot (MAVROS / DDS) adapter patterns","Geofence altitude/radius clamps, telemetry timeout monitor, and battery RTL/Land failsafe arbitration","ROS 2 Humble/Jazzy colcon workspace packaging with Dockerfiles and XML/YAML CI workflows"}'::TEXT[],
+  'framework'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
+  'https://sarisarobotics.pages.dev/resources/uas-common-core/', NULL, NULL, NULL,
+  'Dinesh25s · UAS_Engineering Workspace', 'https://sarisarobotics.pages.dev/aerial-robotics/#uas-engineering',
+  'https://sarisarobotics.pages.dev/guides/uas-common-core-ned-enu-bridge-architecture/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","MAVSDK"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","px4_msgs"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
+  '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Pixhawk FMUv5/FMUv6X","NVIDIA Jetson Orin","x86_64 Docker Dev"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Pixhawk FMU flight controller","UART / Ethernet companion computer"}'::TEXT[], 'Local workspace pre-release stack (UAS_Engineering/UAS_Common_Core); build inside colcon with `colcon build --symlink-install --packages-up-to uas_common_bringup`.', 'intermediate'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', NULL,
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Apache-2.0 declared in local package.xml (<maintainer>Dinesh25s</maintainer>); remote GitHub repo pending publication.',
+  NULL, NULL, NULL,
+  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
+  'human_verified', '2026-12-26T00:00:00Z',
+  'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-common-core' AND c.slug = 'aerial-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-common-core' AND c.slug = 'software' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'uas-engineering' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'local-prerelease' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'px4' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'ardupilot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'uxrce-dds' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'mavros' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-common-core' AND t.slug = 'uas-common-core' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'UAS_Multi_Rotor_Autonomy_Stack', 'uas-multirotor-autonomy-stack', 'Autonomous quad/hex/octo rotorcraft ROS 2 stack for offboard flight, obstacle avoidance, VIO/GNSS-denied nav, precision landing & 4 specialized sub-tracks.', 'Built on UAS_Common_Core, UAS_Multi_Rotor_Autonomy_Stack provides modular perception, VIO/LIO localization, 3D ESDF/B-spline planning, offboard control, and precision landing modules, alongside 4 planned research tracks for VINS, DSMAC, decentralized swarms, and high-speed pursuit.', 'Drives quad_x, hex_x, and octo_x multirotors through GNSS-denied obstacle avoidance, inspection, and precision landing with explicit envelope limits (8 m/s cruise, 1.5 m clearance).', '{"Modular perception, localization, planning, control, and mission slots in uas_multirotor_bringup","Safe default kinematic ceilings and 1.5m minimum obstacle clearance parameters","Includes 4 roadmap sub-tracks: VINS, DSMAC terrain matching, Decentralized Swarm & Terminal Intercept","Gazebo SITL and Docker CI targets supporting ROS 2 Humble and Jazzy"}'::TEXT[],
+  'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"swarm_robotics","ai_perception"}'::public.robotics_domain_enum[],
+  'https://sarisarobotics.pages.dev/resources/uas-multirotor-autonomy-stack/', NULL, NULL, NULL,
+  'Dinesh25s · UAS_Engineering Workspace', 'https://sarisarobotics.pages.dev/aerial-robotics/#uas-engineering',
+  'https://sarisarobotics.pages.dev/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
+  '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Quadrotor","Hexacopter","Octocopter","Pixhawk + Jetson Companion"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Stereo/depth camera or 3D LiDAR","Pixhawk FCU","Companion SBC"}'::TEXT[], 'Local workspace pre-release stack (UAS_Engineering/UAS_Multi_Rotor_Autonomy_Stack); build with `colcon build --symlink-install --packages-up-to uas_multirotor_bringup`.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', NULL,
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Apache-2.0 declared in local package.xml (<maintainer>Dinesh25s</maintainer>); remote GitHub repo pending publication.',
+  NULL, NULL, NULL,
+  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
+  'human_verified', '2026-12-26T00:00:00Z',
+  'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-multirotor-autonomy-stack' AND c.slug = 'aerial-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-multirotor-autonomy-stack' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'uas-engineering' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'local-prerelease' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'multirotor' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'px4' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'vins' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'swarm' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-multirotor-autonomy-stack' AND t.slug = 'uas-multirotor' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'UAS_Fixed_Wing_Autonomy_Stack', 'uas-fixed-wing-autonomy-stack', 'Fixed-wing ROS 2 autonomy stack with stall-envelope safety, pitot airspeed + wind vector fusion, 45m Dubins corridor planning, and L1/TECS control.', 'UAS_Fixed_Wing_Autonomy_Stack bridges companion perception and Dubins corridor routing onto inner L1/TECS flight-controller loops via ArduPilot MAVROS or PX4 uXRCE-DDS, enforcing 11 m/s stall floors, 18 m/s cruise targets, and 6-degree landing approaches.', 'Enables fixed-wing UAVs to plan curvature-bounded Dubins paths, reject crosswinds via pitot+GNSS estimation, and execute catapult/runway missions safely.', '{"Airspeed envelope constraints (11 m/s stall, 18 m/s cruise, 28 m/s max, 35 deg bank limit)","Dubins minimum-turn-radius (45m) and loiter-orbit path planners respecting wind drift","EO/IR target tracking and ADS-B detect-and-avoid perception interfaces","Crosswind SITL regression targeting PX4 gz_advanced_plane and ArduPilot Plane"}'::TEXT[],
+  'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"simulation"}'::public.robotics_domain_enum[],
+  'https://sarisarobotics.pages.dev/resources/uas-fixed-wing-autonomy-stack/', NULL, NULL, NULL,
+  'Dinesh25s · UAS_Engineering Workspace', 'https://sarisarobotics.pages.dev/aerial-robotics/#uas-engineering',
+  'https://sarisarobotics.pages.dev/guides/uas-fixed-wing-dubins-tecs-corridor-autonomy/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","ArduPilot MAVROS","PX4 uXRCE-DDS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
+  '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Fixed-Wing Airframes","ArduPilot Plane","PX4 Fixed-Wing"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Pitot airspeed tube","GNSS + IMU","Pixhawk / Cube FCU"}'::TEXT[], 'Local workspace pre-release stack (UAS_Engineering/UAS_Fixed_Wing_Autonomy_Stack); build with `colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup`.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', NULL,
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Apache-2.0 declared in local package.xml (<maintainer>Dinesh25s</maintainer>); remote GitHub repo pending publication.',
+  NULL, NULL, NULL,
+  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
+  'human_verified', '2026-12-26T00:00:00Z',
+  'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND c.slug = 'aerial-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'uas-engineering' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'local-prerelease' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'fixed-wing' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'dubins' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'ardupilot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'px4' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-fixed-wing-autonomy-stack' AND t.slug = 'uas-fixed-wing' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'UAS_Vtol_Autonomy_Stack', 'uas-vtol-autonomy-stack', 'Autonomous hybrid VTOL (quadplane, tiltrotor, tailsitter) ROS 2 stack featuring abort-safe transition state machines and hover-to-cruise fusion.', 'UAS_Vtol_Autonomy_Stack governs vertical takeoff cylinders, 15 m/s transition airspeed interlocks, 12-second timeout aborts back to hover, dual optical-flow/pitot sensor fusion, and wind-aligned VTOL landing approaches.', 'Manages the full MC -> TRANSITION_FW -> FW -> TRANSITION_MC -> LAND envelope across PX4 gz_standard_vtol and ArduPilot QuadPlane airframes.', '{"Explicit transition_manager state machine with abort_to_hover_on_timeout interlock","Enforces 20m minimum transition altitude and 15.0 m/s target transition airspeed","Mode-aware setpoint router switching cleanly between hover motors and cruise wing loops","Optical-flow/rangefinder hover localization paired with GNSS + pitot cruise estimation"}'::TEXT[],
+  'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"middleware","simulation"}'::public.robotics_domain_enum[],
+  'https://sarisarobotics.pages.dev/resources/uas-vtol-autonomy-stack/', NULL, NULL, NULL,
+  'Dinesh25s · UAS_Engineering Workspace', 'https://sarisarobotics.pages.dev/aerial-robotics/#uas-engineering',
+  'https://sarisarobotics.pages.dev/guides/uas-vtol-transition-manager-safety-envelope/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
+  '{"Gazebo","PX4 SITL"}'::TEXT[], '{"QuadPlane VTOL","Tiltrotor","Tailsitter","Pixhawk FCU"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Downward rangefinder + optical flow","Pitot airspeed","Lift + pusher ESCs"}'::TEXT[], 'Local workspace pre-release stack (UAS_Engineering/UAS_Vtol_Autonomy_Stack); build with `colcon build --symlink-install --packages-up-to uas_vtol_bringup`.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', NULL,
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Apache-2.0 declared in local package.xml (<maintainer>Dinesh25s</maintainer>); remote GitHub repo pending publication.',
+  NULL, NULL, NULL,
+  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
+  'human_verified', '2026-12-26T00:00:00Z',
+  'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-vtol-autonomy-stack' AND c.slug = 'aerial-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-vtol-autonomy-stack' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'uas-engineering' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'local-prerelease' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'vtol' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'quadplane' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'px4' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'ardupilot' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-vtol-autonomy-stack' AND t.slug = 'uas-vtol' ON CONFLICT DO NOTHING;
+INSERT INTO public.resources (
+  title, slug, short_description, full_description, what_it_does, main_features,
+  resource_type, primary_domain, secondary_domains, source_url, github_url, github_owner, github_repo,
+  publisher_name, publisher_url, documentation_url, demo_url, programming_languages, frameworks, dependencies,
+  supported_ros_distributions, ros_support_tier, ros_evidence_url, simulators, supported_platforms, supported_operating_systems,
+  hardware_requirements, installation_notes, difficulty_level, license_name, license_spdx,
+  license_url, license_verification_status, license_scope, license_breakdown, license_notes,
+  repository_stars, repository_forks, repository_open_issues, latest_repository_update,
+  maintenance_status, metadata_checked_at, last_verified_at, verification_method, human_verified_at,
+  publication_status, featured
+) VALUES (
+  'UAS_Custom_Frame_Autonomy_Stack', 'uas-custom-frame-autonomy-stack', 'Experimental UAS autonomy stack for coaxial, tri-rotor, morphing & tethered rigs with parametric URDF/SDF inertia, custom effectiveness matrices & sys-ID.', 'UAS_Custom_Frame_Autonomy_Stack gives airframe engineers parametric URDF/Xacro descriptions, control-allocation effectiveness mixers, skewed IMU estimator templates, and tethered flight-test profiles (10m altitude / 20 deg tilt clamps) for non-standard multi-actuator rigs.', 'Bridges CAD inertia tensors and thrust-stand curves into PX4 Control Allocation or ArduPilot scripting for safe tethered and sys-ID flight campaigns.', '{"Parametric URDF/Xacro & Gazebo SDF inertia and rotor arm definitions in description/","Custom mixer effectiveness matrices and saturation handling in control_allocation/","Tethered test_mode safety limits (10m max alt, 20 deg max tilt, chirp/doublet sys-ID logging)","Estimator templates supporting non-orthogonal sensor and IMU mounting orientations"}'::TEXT[],
+  'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"simulation","hardware_sensors"}'::public.robotics_domain_enum[],
+  'https://sarisarobotics.pages.dev/resources/uas-custom-frame-autonomy-stack/', NULL, NULL, NULL,
+  'Dinesh25s · UAS_Engineering Workspace', 'https://sarisarobotics.pages.dev/aerial-robotics/#uas-engineering',
+  'https://sarisarobotics.pages.dev/guides/uas-custom-frame-control-allocation-sysid/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 Control Allocation","ArduPilot Scripting","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
+  '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
+  '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Coaxial UAVs","Tri-Rotors","Morphing Rigs","Tethered Testbeds"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
+  '{"Custom airframe + ESC thrust stand","Tether rig / Pixhawk FCU"}'::TEXT[], 'Local workspace pre-release stack (UAS_Engineering/UAS_Custom_Frame_Autonomy_Stack); build with `colcon build --symlink-install --packages-up-to uas_custom_frame_bringup`.', 'advanced'::public.difficulty_level_enum,
+  'Apache License 2.0', 'Apache-2.0', NULL,
+  'verified_osi'::public.license_verification_enum, 'single',
+  NULL, 'Apache-2.0 declared in local package.xml (<maintainer>Dinesh25s</maintainer>); remote GitHub repo pending publication.',
+  NULL, NULL, NULL,
+  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
+  'human_verified', '2026-12-26T00:00:00Z',
+  'published'::public.publication_status_enum, TRUE
+) ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  short_description = EXCLUDED.short_description,
+  full_description = EXCLUDED.full_description,
+  what_it_does = EXCLUDED.what_it_does,
+  publisher_name = EXCLUDED.publisher_name,
+  publisher_url = EXCLUDED.publisher_url,
+  supported_ros_distributions = EXCLUDED.supported_ros_distributions,
+  ros_support_tier = EXCLUDED.ros_support_tier,
+  ros_evidence_url = EXCLUDED.ros_evidence_url,
+  license_name = EXCLUDED.license_name,
+  license_spdx = EXCLUDED.license_spdx,
+  license_url = EXCLUDED.license_url,
+  license_verification_status = EXCLUDED.license_verification_status,
+  license_scope = EXCLUDED.license_scope,
+  license_breakdown = EXCLUDED.license_breakdown,
+  license_notes = EXCLUDED.license_notes,
+  repository_stars = EXCLUDED.repository_stars,
+  repository_forks = EXCLUDED.repository_forks,
+  repository_open_issues = EXCLUDED.repository_open_issues,
+  latest_repository_update = EXCLUDED.latest_repository_update,
+  metadata_checked_at = EXCLUDED.metadata_checked_at,
+  last_verified_at = EXCLUDED.last_verified_at,
+  verification_method = EXCLUDED.verification_method,
+  human_verified_at = EXCLUDED.human_verified_at;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND c.slug = 'aerial-robotics' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_categories (resource_id, category_id) SELECT r.id, c.id FROM public.resources r, public.categories c WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND c.slug = 'projects' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'uas-engineering' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'local-prerelease' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'ros2' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'custom-frame' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'control-allocation' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'urdf' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'sysid' ON CONFLICT DO NOTHING;
+INSERT INTO public.resource_tags (resource_id, tag_id) SELECT r.id, t.id FROM public.resources r, public.tags t WHERE r.slug = 'uas-custom-frame-autonomy-stack' AND t.slug = 'uas-custom-frame' ON CONFLICT DO NOTHING;
 
 -- Curated Collections
 INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('essential-ros2-autonomy-stack', 'Essential ROS 2 Autonomy Stack', 'Production middleware, navigation, manipulation, SLAM, and real-time control packages.', 'Building a modern autonomous robot in ROS 2 requires coordinating deterministic hardware interfaces, localization, path planning, and fault-tolerant task execution. This collection brings together the verified foundational repositories that power production ground robots and mobile manipulators.', 'Robotics software engineers and graduate researchers deploying ROS 2 Humble/Jazzy systems.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
@@ -6295,6 +6619,17 @@ INSERT INTO public.collection_resources (collection_id, resource_id, position, c
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 6, NULL FROM public.collections c, public.resources r WHERE c.slug = 'underwater-and-space-robotics-stacks' AND r.slug = 'nasa-astrobee' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 7, NULL FROM public.collections c, public.resources r WHERE c.slug = 'underwater-and-space-robotics-stacks' AND r.slug = 'space-ros' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 8, NULL FROM public.collections c, public.resources r WHERE c.slug = 'underwater-and-space-robotics-stacks' AND r.slug = 'nasa-jpl-open-source-rover' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collections (slug, title, subtitle, editorial_intro, target_audience, featured, publication_status) VALUES ('uas-engineering-autonomy-suite', 'UAS_Engineering 5-Stack ROS 2 Autonomy Suite', 'Modular Apache-2.0 pre-release aerial autonomy workspace spanning Common Core, Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame stacks.', 'Designed around strict downward dependency separation: Robotics_Common_Interfaces feeds UAS_Common_Core (flight bridge, geofence, mission base), which in turn powers dedicated vehicle stacks across quadrotors, fixed-wing corridors, transition VTOLs, and experimental custom airframes.', 'UAV flight software engineers, ROS 2 GNC researchers, and multirotor/VTOL system builders.', TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, editorial_intro = EXCLUDED.editorial_intro, target_audience = EXCLUDED.target_audience, featured = EXCLUDED.featured;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 0, 'Houses uas_flight_bridge so NED/ENU frame conversions stay strictly outside vehicle planners.' FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'uas-common-core' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 1, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'uas-multirotor-autonomy-stack' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 2, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'uas-fixed-wing-autonomy-stack' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 3, 'Includes transition_manager state machine enforcing timeout aborts back to hover.' FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'uas-vtol-autonomy-stack' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 4, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'uas-custom-frame-autonomy-stack' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 5, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'px4-autopilot' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 6, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'ardupilot' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 7, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'px4-ros-com' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 8, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'mavsdk' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
+INSERT INTO public.collection_resources (collection_id, resource_id, position, curator_note) SELECT c.id, r.id, 9, NULL FROM public.collections c, public.resources r WHERE c.slug = 'uas-engineering-autonomy-suite' AND r.slug = 'gazebo-sim' ON CONFLICT (collection_id, resource_id) DO UPDATE SET position = EXCLUDED.position, curator_note = EXCLUDED.curator_note;
 
 -- Learning Paths
 INSERT INTO public.learning_paths (slug, title, description, target_audience, difficulty_level, estimated_hours, outcomes, featured, publication_status) VALUES ('getting-started-with-ros2', 'Getting Started with ROS 2', 'Master nodes, topics, services, actions, DDS middleware, URDF robot modeling, and tf2 coordinate transforms using modern ROS 2 Jazzy/Humble conventions.', 'Students, C++/Python software engineers entering robotics', 'beginner'::public.difficulty_level_enum, 18, '{"Structure modular ROS 2 workspaces using colcon and ament_cmake/ament_python","Design coordinate frames compliant with REP-103 and REP-105","Author URDF/Xacro robot models and inspect transforms with tf2","Interface real sensors and differential-drive actuators cleanly"}'::TEXT[], TRUE, 'published'::public.publication_status_enum) ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
@@ -6453,5 +6788,67 @@ Policies trained purely inside an uncalibrated simulator fail on physical hardwa
 1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **Workbench URDF Inertia** rather than accepting CAD default `1e-6` diagonals.
 2. **Control Period Locking**: Match simulated rollout step intervals (`dt = 0.02s` / 50 Hz) to real actuator servo bus polling rates (`DynamixelSDK` SyncRead/Write).
 3. **Cross-Engine Verification**: Export MJCF assets from **MuJoCo Menagerie** to compare Isaac Lab training runs against MuJoCo CPU ground-truth physics before bench deployment.', 'simulation'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 26, (SELECT id FROM public.learning_paths WHERE slug = 'embodied-ai-and-vla-policies'), 2, '{"Python 3.10+","MuJoCo or Isaac Lab environment"}'::TEXT[], '{"mujoco","isaac-lab","brax","lerobot","so-arm100"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-25T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-common-core-ned-enu-bridge-architecture', 'UAS_Common_Core: Isolating PX4/ArduPilot NED Frames Behind uas_flight_bridge', 'How the shared UAS_Engineering core repository enforces strict NED/FRD to ENU/FLU conversions, 120m geofences, 25% battery RTL triggers, and 2.0s link-loss timeouts.', '## Why Every Vehicle Stack Starts From UAS_Common_Core
+
+Mixing aerospace **NED / FRD** coordinates from PX4 or ArduPilot directly into ROS 2 planners (**ENU / FLU** per REP-105) is one of the fastest ways to cause inverted-axis takeoffs on field hardware. **`UAS_Common_Core`** fixes this at the architecture boundary.
+
+### Strictly Separated Core Modules
+1. **`uas_flight_bridge/`**: The single authorized adapter translating PX4 (`Micro XRCE-DDS` / `px4_msgs` / `MAVSDK`) and ArduPilot (`MAVROS` / native DDS) topics cleanly into `map -> odom -> base_link` ENU/FLU frames with REP-103 SI units.
+2. **`uas_safety_manager/`**: Enforces geofence ceilings (`max_altitude_m: 120.0`, `max_radius_m: 500.0`), monitors companion heartbeat deadlines (`telemetry_timeout_s: 2.0`), and arbitrates automatic RTL (`25.0%`) and Land (`15.0%`) battery triggers.
+3. **`uas_mission_core/`**: Reusable waypoint and corridor state machine shared downwards across multi-rotor, fixed-wing, VTOL, and custom airframes.
+
+### Reproducible Colcon Build & Validation
+```bash
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install --packages-up-to uas_common_bringup
+source install/setup.bash
+```
+
+Verify every yaw/pitch/roll transformation matrix first inside **SARISA Workbench NED ↔ ENU Converter** before testing against PX4 SITL or ArduPilot `sim_vehicle.py`.', 'aerial_robotics'::public.robotics_domain_enum, 'intermediate'::public.difficulty_level_enum, 18, (SELECT id FROM public.learning_paths WHERE slug = 'building-an-autonomous-uav-with-px4'), 4, '{"ROS 2 Humble or Jazzy","PX4 Micro XRCE-DDS or ArduPilot MAVROS fundamentals"}'::TEXT[], '{"uas-common-core","px4-autopilot","ardupilot","px4-ros-com","mavsdk","mavros"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-multirotor-gnss-denied-and-swarm-roadmap', 'UAS_Multi_Rotor Autonomy: From Offboard Hover to VINS, DSMAC & Swarms', 'Deep breakdown of uas_multirotor_bringup, obstacle-clearance defaults, and the 4 planned multi-rotor autonomy tracks (VINS, DSMAC, Decentralized Swarm, and High-Speed Intercept).', '## Core Multi-Rotor Stack (`uas_multirotor_bringup`)
+
+Built on top of `UAS_Common_Core`, **`UAS_Multi_Rotor_Autonomy_Stack`** targets `quad_x`, `hex_x`, and `octo_x` rotorcraft running conservative operational envelope limits (`8.0 m/s` cruise, `3.0 m/s` ascent, `1.5 m` minimum obstacle clearance).
+
+### Core Package Slots
+- **`perception/`**: Depth, stereo, and 3D LiDAR obstacle fields plus AprilTag landing-pad detection.
+- **`localization/`**: EKF, visual-inertial odometry, and LIO fusion nodes feeding `/fmu/in/vehicle_visual_odometry`.
+- **`planning/`**: Real-time 3D B-spline / ESDF / RRT* corridor replanners.
+- **`control/` & `mission/`**: Offboard trajectory setpoints, precision landing, and failsafe RTL logic.
+
+### 4 Planned Multi-Rotor Autonomy Sub-Tracks
+1. **`Vins_Autonomy_Stack`**: Hardware-triggered stereo-IMU visual-inertial odometry tuned against Kalibr extrinsics for indoor and under-canopy GNSS denial.
+2. **`Dsmac_Autonomy_Stack`**: Digital Scene Matching Area Correlator aligning nadir optical frames with satellite/DEM priors to arrest long-range dead-reckoning drift.
+3. **`Decentralized_Swarm_Autonomy_Stack`**: Leaderless swarm deconfliction exchanging compact trajectory polynomials over `rmw_zenoh_cpp` without DDS multicast floods.
+4. **`Kamikazi_Autonomy_Stack`**: High-rate agile intercept guidance and SE(3) body-rate envelope stress tests inside SITL simulation.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 24, (SELECT id FROM public.learning_paths WHERE slug = 'building-an-autonomous-uav-with-px4'), 5, '{"UAS_Common_Core fundamentals","PX4 SITL or EKF2 external vision basics"}'::TEXT[], '{"uas-multirotor-autonomy-stack","uas-common-core","open-vins","vins-fusion","ego-planner-v2","mrs-uav-system"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-fixed-wing-dubins-tecs-corridor-autonomy', 'UAS_Fixed_Wing Autonomy: Stall Envelopes, Wind Estimation & Dubins L1/TECS Control', 'Architecting ROS 2 fixed-wing autonomy with 11 m/s stall floors, pitot airspeed + wind vector fusion, 45m minimum-turn Dubins paths, and L1/TECS tracking.', '## Respecting Fixed-Wing Non-Holonomic Flight Envelopes
+
+Unlike multirotors, fixed-wing aircraft cannot hover or brake in zero distance. Every companion planner inside **`UAS_Fixed_Wing_Autonomy_Stack`** binds waypoint generation directly to stall airspeed, turn radius, and wind drift.
+
+### Default Envelope & Mission Parameters
+- **Airspeed bounds**: Stall floor `11.0 m/s`, nominal cruise `18.0 m/s`, structural max `28.0 m/s`.
+- **Dubins constraints**: `min_turn_radius_m: 45.0`, `max_bank_angle_deg: 35.0`, nominal `loiter_radius_m: 60.0`.
+- **Approach sequencing**: `6.0 deg` glide slope aligned against online wind-vector estimates from GNSS + pitot static fusion.
+
+### Simulation Verification
+Validate crosswind and gust step responses first in **ArduPilot Plane SITL** (`ardupilot_mavros`) or **PX4 `gz_advanced_plane`** before catapult/runway bench launches.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 22, (SELECT id FROM public.learning_paths WHERE slug = NULL), 1, '{"Fixed-wing aerodynamics & TECS basics","ArduPilot Plane or PX4 fixed-wing SITL"}'::TEXT[], '{"uas-fixed-wing-autonomy-stack","uas-common-core","ardupilot","px4-autopilot","mavros"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-vtol-transition-manager-safety-envelope', 'UAS_Vtol Autonomy: Abort-Safe MC-to-Fixed-Wing Transition State Machines', 'Implementing the transition_manager FSM (MC -> TRANSITION_FW -> FW -> TRANSITION_MC -> LAND), 15 m/s airspeed gates, 20m floor checks, and back-transition aborts.', '## Engineering Safe Quadplane / Tiltrotor Transitions
+
+The highest-risk phase of any hybrid VTOL flight is switching lift authority between hover rotors and aerodynamic wing surfaces. **`UAS_Vtol_Autonomy_Stack`** isolates that state logic inside `transition_manager/`.
+
+### Safe Transition Interlocks (`config/platform.params.yaml`)
+1. **Minimum altitude gate**: Block forward transition until climb clears `min_transition_altitude_m: 20.0`.
+2. **Airspeed authority handover**: Target `15.0 m/s` pitot-confirmed airspeed before unloading lift motors into fixed-wing cruise (`20.0 m/s`).
+3. **Timeout abort recovery**: If transition stalls past `max_transition_duration_s: 12.0`, `abort_to_hover_on_timeout: true` immediately commands safe recovery back to multirotor hover.
+
+Test front and back transitions across headwind, tailwind, and crosswind shear profiles in PX4 SITL (`gz_standard_vtol`) or ArduPilot QuadPlane SITL.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 20, (SELECT id FROM public.learning_paths WHERE slug = NULL), 2, '{"Fixed-wing L1/TECS + Multirotor hover control basics"}'::TEXT[], '{"uas-vtol-autonomy-stack","uas-common-core","px4-autopilot","ardupilot","gazebo-sim"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-custom-frame-control-allocation-sysid', 'UAS_Custom_Frame Autonomy: Effectiveness Matrices, URDF Inertia & Tethered Sys-ID', 'Deploying coaxial, tri-rotor, morphing, or custom 6-actuator UAV airframes using parametric URDF/SDF inertia tensors, PX4 control allocation, and tethered flight safety clamps.', '## Bringing Unconventional UAS Airframes to First Hover
+
+Experimental coaxial, tri-rotor, morphing, and skewed-rotor frames fail early when CAD mass properties or motor thrust curves do not match flight-controller effectiveness matrices.
+
+### Three-Step Bringing-Up Sequence
+1. **Parametric Description (`description/`)**: Check CAD-exported inertia diagonals in **SARISA Workbench URDF Inertia** and confirm symmetry before running Gazebo SDF tests.
+2. **Control Allocation (`control_allocation/`)**: Derive thrust-stand calibrated effectiveness matrices for custom mixers and test actuator saturation margins.
+3. **Tethered Sys-ID (`test_mode`)**: Lock conservative experimental guards (`max_altitude_m: 10.0`, `max_tilt_deg: 20.0`, `tethered_safety_limits: true`) while running step-response, doublet, and frequency-sweep chirp logging.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 21, (SELECT id FROM public.learning_paths WHERE slug = NULL), 3, '{"URDF/Xacro modeling & PID tuning fundamentals"}'::TEXT[], '{"uas-custom-frame-autonomy-stack","uas-common-core","px4-autopilot","gazebo-sim"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
 
 COMMIT;

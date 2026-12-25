@@ -406,6 +406,11 @@ export const PHYSICAL_DOMAINS: PhysicalDomainSpec[] = [
       }
     ],
     nativeResourceSlugs: [
+      'uas-common-core',
+      'uas-multirotor-autonomy-stack',
+      'uas-fixed-wing-autonomy-stack',
+      'uas-vtol-autonomy-stack',
+      'uas-custom-frame-autonomy-stack',
       'px4-autopilot',
       'ardupilot',
       'mavsdk',

@@ -74,8 +74,8 @@ export const LEARNING_PATHS: LearningPath[] = [
     ],
     featured: true,
     publication_status: 'published',
-    guide_slugs: ['px4-offboard-ros2-architecture', 'px4-ros2-gazebo-sitl-reproducible-workflow', 'uav-gps-denied-vio-workflow'],
-    recommended_resource_slugs: ['px4-autopilot', 'px4-ros-com', 'mavsdk', 'mavros', 'ego-planner-v2', 'gazebo-sim'],
+    guide_slugs: ['px4-offboard-ros2-architecture', 'px4-ros2-gazebo-sitl-reproducible-workflow', 'uav-gps-denied-vio-workflow', 'uas-common-core-ned-enu-bridge-architecture'],
+    recommended_resource_slugs: ['uas-common-core', 'uas-multirotor-autonomy-stack', 'px4-autopilot', 'px4-ros-com', 'mavsdk', 'mavros', 'ego-planner-v2', 'gazebo-sim'],
     capstone: {
       title: 'Project: PX4 uXRCE-DDS Gazebo Offboard Box Trajectory & Failsafe',
       deliverable: 'Python/C++ ROS 2 offboard node commanding 5m square hover and clean auto-land via MicroXRCEAgent.',
@@ -589,5 +589,152 @@ Policies trained purely inside an uncalibrated simulator fail on physical hardwa
 1. **Inertial Sanity**: Compute solid primitive tensors cleanly in **Workbench URDF Inertia** rather than accepting CAD default \`1e-6\` diagonals.
 2. **Control Period Locking**: Match simulated rollout step intervals (\`dt = 0.02s\` / 50 Hz) to real actuator servo bus polling rates (\`DynamixelSDK\` SyncRead/Write).
 3. **Cross-Engine Verification**: Export MJCF assets from **MuJoCo Menagerie** to compare Isaac Lab training runs against MuJoCo CPU ground-truth physics before bench deployment.`
+  },
+  {
+    id: 'guide-uas-common-core',
+    slug: 'uas-common-core-ned-enu-bridge-architecture',
+    title: 'UAS_Common_Core: Isolating PX4/ArduPilot NED Frames Behind uas_flight_bridge',
+    summary:
+      'How the shared UAS_Engineering core repository enforces strict NED/FRD to ENU/FLU conversions, 120m geofences, 25% battery RTL triggers, and 2.0s link-loss timeouts.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'intermediate',
+    estimated_minutes: 18,
+    learning_path_slug: 'building-an-autonomous-uav-with-px4',
+    step_order: 4,
+    prerequisites: ['ROS 2 Humble or Jazzy', 'PX4 Micro XRCE-DDS or ArduPilot MAVROS fundamentals'],
+    related_resource_slugs: ['uas-common-core', 'px4-autopilot', 'ardupilot', 'px4-ros-com', 'mavsdk', 'mavros'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z',
+    content_markdown: `## Why Every Vehicle Stack Starts From UAS_Common_Core
+
+Mixing aerospace **NED / FRD** coordinates from PX4 or ArduPilot directly into ROS 2 planners (**ENU / FLU** per REP-105) is one of the fastest ways to cause inverted-axis takeoffs on field hardware. **\`UAS_Common_Core\`** fixes this at the architecture boundary.
+
+### Strictly Separated Core Modules
+1. **\`uas_flight_bridge/\`**: The single authorized adapter translating PX4 (\`Micro XRCE-DDS\` / \`px4_msgs\` / \`MAVSDK\`) and ArduPilot (\`MAVROS\` / native DDS) topics cleanly into \`map -> odom -> base_link\` ENU/FLU frames with REP-103 SI units.
+2. **\`uas_safety_manager/\`**: Enforces geofence ceilings (\`max_altitude_m: 120.0\`, \`max_radius_m: 500.0\`), monitors companion heartbeat deadlines (\`telemetry_timeout_s: 2.0\`), and arbitrates automatic RTL (\`25.0%\`) and Land (\`15.0%\`) battery triggers.
+3. **\`uas_mission_core/\`**: Reusable waypoint and corridor state machine shared downwards across multi-rotor, fixed-wing, VTOL, and custom airframes.
+
+### Reproducible Colcon Build & Validation
+\`\`\`bash
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install --packages-up-to uas_common_bringup
+source install/setup.bash
+\`\`\`
+
+Verify every yaw/pitch/roll transformation matrix first inside **SARISA Workbench NED ↔ ENU Converter** before testing against PX4 SITL or ArduPilot \`sim_vehicle.py\`.`
+  },
+  {
+    id: 'guide-uas-multirotor-roadmap',
+    slug: 'uas-multirotor-gnss-denied-and-swarm-roadmap',
+    title: 'UAS_Multi_Rotor Autonomy: From Offboard Hover to VINS, DSMAC & Swarms',
+    summary:
+      'Deep breakdown of uas_multirotor_bringup, obstacle-clearance defaults, and the 4 planned multi-rotor autonomy tracks (VINS, DSMAC, Decentralized Swarm, and High-Speed Intercept).',
+    domain: 'aerial_robotics',
+    difficulty_level: 'advanced',
+    estimated_minutes: 24,
+    learning_path_slug: 'building-an-autonomous-uav-with-px4',
+    step_order: 5,
+    prerequisites: ['UAS_Common_Core fundamentals', 'PX4 SITL or EKF2 external vision basics'],
+    related_resource_slugs: ['uas-multirotor-autonomy-stack', 'uas-common-core', 'open-vins', 'vins-fusion', 'ego-planner-v2', 'mrs-uav-system'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z',
+    content_markdown: `## Core Multi-Rotor Stack (\`uas_multirotor_bringup\`)
+
+Built on top of \`UAS_Common_Core\`, **\`UAS_Multi_Rotor_Autonomy_Stack\`** targets \`quad_x\`, \`hex_x\`, and \`octo_x\` rotorcraft running conservative operational envelope limits (\`8.0 m/s\` cruise, \`3.0 m/s\` ascent, \`1.5 m\` minimum obstacle clearance).
+
+### Core Package Slots
+- **\`perception/\`**: Depth, stereo, and 3D LiDAR obstacle fields plus AprilTag landing-pad detection.
+- **\`localization/\`**: EKF, visual-inertial odometry, and LIO fusion nodes feeding \`/fmu/in/vehicle_visual_odometry\`.
+- **\`planning/\`**: Real-time 3D B-spline / ESDF / RRT* corridor replanners.
+- **\`control/\` & \`mission/\`**: Offboard trajectory setpoints, precision landing, and failsafe RTL logic.
+
+### 4 Planned Multi-Rotor Autonomy Sub-Tracks
+1. **\`Vins_Autonomy_Stack\`**: Hardware-triggered stereo-IMU visual-inertial odometry tuned against Kalibr extrinsics for indoor and under-canopy GNSS denial.
+2. **\`Dsmac_Autonomy_Stack\`**: Digital Scene Matching Area Correlator aligning nadir optical frames with satellite/DEM priors to arrest long-range dead-reckoning drift.
+3. **\`Decentralized_Swarm_Autonomy_Stack\`**: Leaderless swarm deconfliction exchanging compact trajectory polynomials over \`rmw_zenoh_cpp\` without DDS multicast floods.
+4. **\`Kamikazi_Autonomy_Stack\`**: High-rate agile intercept guidance and SE(3) body-rate envelope stress tests inside SITL simulation.`
+  },
+  {
+    id: 'guide-uas-fixed-wing',
+    slug: 'uas-fixed-wing-dubins-tecs-corridor-autonomy',
+    title: 'UAS_Fixed_Wing Autonomy: Stall Envelopes, Wind Estimation & Dubins L1/TECS Control',
+    summary:
+      'Architecting ROS 2 fixed-wing autonomy with 11 m/s stall floors, pitot airspeed + wind vector fusion, 45m minimum-turn Dubins paths, and L1/TECS tracking.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'advanced',
+    estimated_minutes: 22,
+    learning_path_slug: null,
+    step_order: 1,
+    prerequisites: ['Fixed-wing aerodynamics & TECS basics', 'ArduPilot Plane or PX4 fixed-wing SITL'],
+    related_resource_slugs: ['uas-fixed-wing-autonomy-stack', 'uas-common-core', 'ardupilot', 'px4-autopilot', 'mavros'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z',
+    content_markdown: `## Respecting Fixed-Wing Non-Holonomic Flight Envelopes
+
+Unlike multirotors, fixed-wing aircraft cannot hover or brake in zero distance. Every companion planner inside **\`UAS_Fixed_Wing_Autonomy_Stack\`** binds waypoint generation directly to stall airspeed, turn radius, and wind drift.
+
+### Default Envelope & Mission Parameters
+- **Airspeed bounds**: Stall floor \`11.0 m/s\`, nominal cruise \`18.0 m/s\`, structural max \`28.0 m/s\`.
+- **Dubins constraints**: \`min_turn_radius_m: 45.0\`, \`max_bank_angle_deg: 35.0\`, nominal \`loiter_radius_m: 60.0\`.
+- **Approach sequencing**: \`6.0 deg\` glide slope aligned against online wind-vector estimates from GNSS + pitot static fusion.
+
+### Simulation Verification
+Validate crosswind and gust step responses first in **ArduPilot Plane SITL** (\`ardupilot_mavros\`) or **PX4 \`gz_advanced_plane\`** before catapult/runway bench launches.`
+  },
+  {
+    id: 'guide-uas-vtol',
+    slug: 'uas-vtol-transition-manager-safety-envelope',
+    title: 'UAS_Vtol Autonomy: Abort-Safe MC-to-Fixed-Wing Transition State Machines',
+    summary:
+      'Implementing the transition_manager FSM (MC -> TRANSITION_FW -> FW -> TRANSITION_MC -> LAND), 15 m/s airspeed gates, 20m floor checks, and back-transition aborts.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'advanced',
+    estimated_minutes: 20,
+    learning_path_slug: null,
+    step_order: 2,
+    prerequisites: ['Fixed-wing L1/TECS + Multirotor hover control basics'],
+    related_resource_slugs: ['uas-vtol-autonomy-stack', 'uas-common-core', 'px4-autopilot', 'ardupilot', 'gazebo-sim'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z',
+    content_markdown: `## Engineering Safe Quadplane / Tiltrotor Transitions
+
+The highest-risk phase of any hybrid VTOL flight is switching lift authority between hover rotors and aerodynamic wing surfaces. **\`UAS_Vtol_Autonomy_Stack\`** isolates that state logic inside \`transition_manager/\`.
+
+### Safe Transition Interlocks (\`config/platform.params.yaml\`)
+1. **Minimum altitude gate**: Block forward transition until climb clears \`min_transition_altitude_m: 20.0\`.
+2. **Airspeed authority handover**: Target \`15.0 m/s\` pitot-confirmed airspeed before unloading lift motors into fixed-wing cruise (\`20.0 m/s\`).
+3. **Timeout abort recovery**: If transition stalls past \`max_transition_duration_s: 12.0\`, \`abort_to_hover_on_timeout: true\` immediately commands safe recovery back to multirotor hover.
+
+Test front and back transitions across headwind, tailwind, and crosswind shear profiles in PX4 SITL (\`gz_standard_vtol\`) or ArduPilot QuadPlane SITL.`
+  },
+  {
+    id: 'guide-uas-custom-frame',
+    slug: 'uas-custom-frame-control-allocation-sysid',
+    title: 'UAS_Custom_Frame Autonomy: Effectiveness Matrices, URDF Inertia & Tethered Sys-ID',
+    summary:
+      'Deploying coaxial, tri-rotor, morphing, or custom 6-actuator UAV airframes using parametric URDF/SDF inertia tensors, PX4 control allocation, and tethered flight safety clamps.',
+    domain: 'aerial_robotics',
+    difficulty_level: 'advanced',
+    estimated_minutes: 21,
+    learning_path_slug: null,
+    step_order: 3,
+    prerequisites: ['URDF/Xacro modeling & PID tuning fundamentals'],
+    related_resource_slugs: ['uas-custom-frame-autonomy-stack', 'uas-common-core', 'px4-autopilot', 'gazebo-sim'],
+    publication_status: 'published',
+    last_verified_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z',
+    content_markdown: `## Bringing Unconventional UAS Airframes to First Hover
+
+Experimental coaxial, tri-rotor, morphing, and skewed-rotor frames fail early when CAD mass properties or motor thrust curves do not match flight-controller effectiveness matrices.
+
+### Three-Step Bringing-Up Sequence
+1. **Parametric Description (\`description/\`)**: Check CAD-exported inertia diagonals in **SARISA Workbench URDF Inertia** and confirm symmetry before running Gazebo SDF tests.
+2. **Control Allocation (\`control_allocation/\`)**: Derive thrust-stand calibrated effectiveness matrices for custom mixers and test actuator saturation margins.
+3. **Tethered Sys-ID (\`test_mode\`)**: Lock conservative experimental guards (\`max_altitude_m: 10.0\`, \`max_tilt_deg: 20.0\`, \`tethered_safety_limits: true\`) while running step-response, doublet, and frequency-sweep chirp logging.`
   }
 ];

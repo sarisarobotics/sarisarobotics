@@ -1,0 +1,153 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const dockApps = [
+  {
+    id: 'desktop',
+    label: 'Desktop',
+    href: '/',
+    gradient: 'from-[#2B95FF] to-[#0055D4]',
+    mobileShow: true,
+    iconPath: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z'
+  },
+  {
+    id: 'stacks',
+    label: 'UAS Stacks',
+    href: '/aerial-robotics/',
+    gradient: 'from-[#38BDF8] to-[#0369A1]',
+    mobileShow: true,
+    iconPath: 'M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5'
+  },
+  {
+    id: 'blog',
+    label: 'Blog',
+    href: '/blog/',
+    gradient: 'from-[#FB7185] to-[#BE123C]',
+    mobileShow: true,
+    iconPath: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v15.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18V5.5Zm4 3h8M8 12h8M8 15.5h5'
+  },
+  {
+    id: 'docs',
+    label: 'Docs',
+    href: '/getting-started/',
+    gradient: 'from-[#818CF8] to-[#4338CA]',
+    mobileShow: true,
+    iconPath: 'M4 19.5V5a2 2 0 0 1 2-2h12a1 1 0 0 1 1 1v15.5l-4-2-4 2-4-2-3 2Z'
+  },
+  {
+    id: 'air-ref',
+    label: 'Air Ref',
+    href: '/domains/air/',
+    gradient: 'from-[#34D399] to-[#059669]',
+    mobileShow: false,
+    iconPath: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z'
+  },
+  {
+    id: 'workbench',
+    label: 'Workbench',
+    href: '/workbench/?tool=uav',
+    gradient: 'from-[#F59E0B] to-[#D97706]',
+    mobileShow: true,
+    iconPath: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z'
+  },
+  {
+    id: 'compare',
+    label: 'Compare',
+    href: '/compare/',
+    gradient: 'from-[#64748B] to-[#334155]',
+    mobileShow: false,
+    iconPath: 'M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4m6-18h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M12 3v18'
+  }
+];
+
+const isAppActive = (href: string) => {
+  const cleanHref = href.split('?')[0];
+  if (cleanHref === '/') return currentPath === '/';
+  return currentPath.startsWith(cleanHref);
+};
+---
+
+<div class="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex justify-center px-3">
+  <nav
+    aria-label="macOS Workspace Dock"
+    class="mac-dock pointer-events-auto flex max-w-full items-center gap-2 px-3 py-2 sm:gap-2.5 sm:px-3.5"
+  >
+    {dockApps.map((app) => {
+      const active = isAppActive(app.href);
+      return (
+        <a
+          href={app.href}
+          aria-label={app.label}
+          aria-current={active ? 'page' : undefined}
+          title={app.label}
+          class:list={[
+            'mac-dock-item group relative flex flex-col items-center justify-center rounded-[14px] p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]',
+            app.mobileShow ? 'flex' : 'hidden sm:flex'
+          ]}
+        >
+          <span
+            class:list={[
+              'inline-flex h-11 w-11 items-center justify-center rounded-[13px] bg-gradient-to-b text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_14px_-4px_rgba(15,23,42,0.35)]',
+              app.gradient
+            ]}
+          >
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={app.iconPath} />
+            </svg>
+          </span>
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-9 hidden rounded-full border border-black/10 bg-white/95 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-[#1D1D1F] shadow-sm backdrop-blur-md group-hover:block dark:border-white/20 dark:bg-[#1C1C22]/95 dark:text-[#F5F5F7]"
+          >
+            {app.label}
+          </span>
+          <span
+            aria-hidden="true"
+            class:list={[
+              'mt-1 h-1 w-1 rounded-full transition-opacity',
+              active ? 'bg-[#005BBF] opacity-100 dark:bg-[#5CB0FF]' : 'opacity-0'
+            ]}
+          ></span>
+        </a>
+      );
+    })}
+
+    <div class="mx-0.5 h-8 w-px bg-black/10 dark:bg-white/15" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      data-dock-search-trigger
+      aria-label="Open Spotlight Search"
+      title="Spotlight (⌘K)"
+      class="mac-dock-item group relative flex flex-col items-center justify-center rounded-[14px] p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
+    >
+      <span class="inline-flex h-11 w-11 items-center justify-center rounded-[13px] border border-black/[0.08] bg-white/80 text-[#1D1D1F] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(15,23,42,0.18)] dark:border-white/20 dark:bg-[#2C2C32]/85 dark:text-[#F5F5F7]">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-9 hidden rounded-full border border-black/10 bg-white/95 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-[#1D1D1F] shadow-sm backdrop-blur-md group-hover:block dark:border-white/20 dark:bg-[#1C1C22]/95 dark:text-[#F5F5F7]"
+      >
+        Spotlight ⌘K
+      </span>
+      <span aria-hidden="true" class="mt-1 h-1 w-1 rounded-full opacity-0"></span>
+    </button>
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    const dockSearch = document.querySelector('[data-dock-search-trigger]');
+    const headerTrigger = document.getElementById('header-search-trigger');
+    if (dockSearch && headerTrigger) {
+      dockSearch.addEventListener('click', () => headerTrigger.click());
+    }
+  })();
+</script>

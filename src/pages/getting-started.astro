@@ -1,234 +1,234 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPublishedResources } from '../services/catalog';
+import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
 
 const all = await getPublishedResources();
 const aerialCore = all.filter((r) =>
-  ['px4-autopilot', 'ardupilot', 'px4-ros-com', 'mavsdk', 'mavros', 'open-vins', 'ego-planner-v2', 'mrs-uav-system'].includes(r.slug)
+  ['uas-common-core', 'px4-autopilot', 'ardupilot', 'px4-ros-com', 'mavsdk', 'mavros', 'open-vins', 'ego-planner-v2'].includes(r.slug)
 );
 
 const steps = [
   {
     step: 'STEP 1',
-    title: 'Launch PX4 + Gazebo X500 SITL',
-    before: 'Ubuntu 24.04 or 22.04 with Docker or native ROS 2 Jazzy/Humble.',
-    outcome: 'A deterministic Gazebo Harmonic quadrotor responding to simulated RC & MAVLink.',
-    href: '/guides/px4-ros2-gazebo-sitl-reproducible-workflow/',
-    linkText: 'Open PX4 SITL Guide →'
+    title: 'Build UAS_Common_Core First',
+    before: 'Local UAS_Engineering workspace with ROS 2 Humble or Jazzy.',
+    outcome: 'Isolated NED ↔ ENU bridge (uas_flight_bridge), geofence limits, and mission state base.',
+    href: '/resources/uas-common-core/',
+    linkText: 'Inspect UAS_Common_Core →'
   },
   {
     step: 'STEP 2',
-    title: 'Connect ROS 2 over uXRCE-DDS',
-    before: 'Running PX4 SITL or Pixhawk flight controller wired over USB/UART.',
-    outcome: 'Publish /fmu/in/trajectory_setpoint directly from ROS 2 companion nodes.',
-    href: '/guides/px4-offboard-ros2-architecture/',
-    linkText: 'Read PX4 Offboard ROS 2 →'
+    title: 'Select Airframe Autonomy Stack',
+    before: 'Built UAS_Common_Core inside your colcon workspace.',
+    outcome: 'Launch Multi-Rotor, Fixed-Wing (L1/TECS), VTOL (Transition FSM), or Custom Frame.',
+    href: '/aerial-robotics/#uas-engineering',
+    linkText: 'Choose Vehicle Stack →'
   },
   {
     step: 'STEP 3',
-    title: 'Add GPS-Denied VIO & Obstacle Avoidance',
-    before: 'Global-shutter stereo + synchronized IMU pipeline verified with Kalibr/OpenVINS.',
-    outcome: 'Stable indoor corridor autonomy with EGO-Planner-v2 trajectory optimization.',
-    href: '/guides/uav-gps-denied-vio-workflow/',
-    linkText: 'Follow GPS-Denied VIO Workflow →'
+    title: 'Validate in PX4 / ArduPilot SITL',
+    before: 'Docker dev container or Ubuntu 22.04/24.04 Gazebo Harmonic SITL.',
+    outcome: 'Green XML/YAML static lint + SIL mission verification before props-off HIL testing.',
+    href: '/guides/px4-ros2-gazebo-sitl-reproducible-workflow/',
+    linkText: 'Run PX4 SITL Workflow →'
   },
   {
     step: 'STEP 4',
-    title: 'Validate Frames & Hover Power Envelope',
-    before: 'Proposed quadrotor mass, KV/propeller curve, and LiPo cell series.',
-    outcome: 'Verified NED-ENU quaternion mapping and safe 30–40% hover throttle margin.',
+    title: 'Verify Transforms & Hover Power',
+    before: 'Target airframe mass, KV/propeller curve, and LiPo pack specs.',
+    outcome: 'Checked NED/ENU quaternion signs and safe >= 2.0:1 thrust-to-weight envelope.',
     href: '/workbench/?tool=uav',
-    linkText: 'Run UAV Thrust & Frame Tools →'
+    linkText: 'Open UAV Workbench →'
   }
 ];
 ---
 
 <BaseLayout
-  title="Getting Started with Aerial Robotics & UAVs"
-  description="Step-by-step aerial robotics documentation: set up PX4 SITL, uXRCE-DDS ROS 2 offboard flight, GPS-denied VIO, and verify hover margins safely."
+  title="Getting Started with UAS_Engineering & Aerial Autonomy"
+  description="Documentation for bootstrapping all 5 Apache-2.0 UAS_Engineering ROS 2 stacks, PX4/ArduPilot SITL targets, and NED-ENU safety boundaries."
   canonicalPath="/getting-started/"
 >
-  <div class="bg-[#ffffff] dark:bg-[#22282c]">
-    <div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_220px]">
-      <!-- Left Collapsible Docusaurus Doc Sidebar -->
-      <aside
-        aria-label="Documentation Navigation"
-        class="border-b border-[#c3cacc] bg-[#ffffff] p-4 dark:border-[#596a72] dark:bg-[#22282c] lg:border-r lg:border-b-0"
-      >
-        <div class="lg:sticky lg:top-[84px]">
-          <p class="rounded-[6px] bg-[#edf0f1] px-3 py-2 text-[14px] font-bold text-[#20659e] dark:bg-[#2b3236] dark:text-[#8bc8f5]">
-            Getting Started with Aerial Robotics
-          </p>
-          <ul class="mt-3 space-y-1 text-[14px]">
-            <li>
-              <a href="#choose-starting-point" class="block rounded px-3 py-1.5 font-medium text-[#1c1e21] hover:bg-[#edf0f1] hover:text-[#20659e] dark:text-[#e3e3e3] dark:hover:bg-[#2b3236]">
-                1. Choose your starting point
-              </a>
-            </li>
-            <li>
-              <a href="#uav-stack-library" class="block rounded px-3 py-1.5 font-medium text-[#1c1e21] hover:bg-[#edf0f1] hover:text-[#20659e] dark:text-[#e3e3e3] dark:hover:bg-[#2b3236]">
-                2. Core UAV Stack Library
-              </a>
-            </li>
-            <li>
-              <a href="#sitl-commands" class="block rounded px-3 py-1.5 font-medium text-[#1c1e21] hover:bg-[#edf0f1] hover:text-[#20659e] dark:text-[#e3e3e3] dark:hover:bg-[#2b3236]">
-                3. Quickstart SITL Commands
-              </a>
-            </li>
-            <li>
-              <a href="#flight-safety" class="block rounded px-3 py-1.5 font-medium text-[#1c1e21] hover:bg-[#edf0f1] hover:text-[#20659e] dark:text-[#e3e3e3] dark:hover:bg-[#2b3236]">
-                4. NED / ENU Safety Checklist
-              </a>
-            </li>
-            <li class="pt-3 border-t border-[#c3cacc]/70 dark:border-[#596a72]/70">
-              <a href="/domains/air/" class="block rounded px-3 py-1.5 font-medium text-[#20659e] hover:bg-[#edf0f1] dark:text-[#8bc8f5] dark:hover:bg-[#2b3236]">
-                Air Reference Blueprints &rarr;
-              </a>
-            </li>
-            <li>
-              <a href="/learning-paths/building-an-autonomous-uav-with-px4/" class="block rounded px-3 py-1.5 font-medium text-[#20659e] hover:bg-[#edf0f1] dark:text-[#8bc8f5] dark:hover:bg-[#2b3236]">
-                Full PX4 Learning Track &rarr;
-              </a>
-            </li>
-          </ul>
-        </div>
-      </aside>
-
-      <!-- Center Docusaurus Doc Content Column -->
-      <article class="min-w-0 px-4 py-8 sm:px-8 lg:px-12">
-        <!-- Breadcrumb Pill matching Docusaurus DocBreadcrumbs -->
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[13px]">
-          <a href="/" aria-label="Home" class="text-[#525860] hover:text-[#20659e] dark:text-[#b0b8c0] dark:hover:text-[#8bc8f5]">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" />
-            </svg>
+  <section class="sr-section !pt-8">
+    <div class="sr-container">
+      <div class="mac-window overflow-hidden">
+        <!-- macOS Docs Titlebar -->
+        <div class="mac-titlebar">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+            </div>
+            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
+              ~/UAS_Engineering/Docs — Getting Started &amp; Colcon Workspace Bringup
+            </p>
+          </div>
+          <a href="/blog/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Engineering Blog &rarr;
           </a>
-          <span class="text-[#525860] dark:text-[#b0b8c0]">&rsaquo;</span>
-          <span class="rounded-full bg-[#edf0f1] px-3 py-1 font-medium text-[#20659e] dark:bg-[#2b3236] dark:text-[#8bc8f5]">
-            Getting Started with Aerial Robotics
-          </span>
-        </nav>
-
-        <h1 class="mt-5 text-[2.25rem] font-bold leading-[1.15] text-[#1c1e21] dark:text-[#ffffff] sm:text-[2.75rem]">
-          Getting Started with Aerial Robotics
-        </h1>
-        <p class="mt-4 text-[1.05rem] leading-[1.65] text-[#1c1e21] dark:text-[#e3e3e3]">
-          Build an autonomous UAV stack you can simulate, bridge into ROS 2 with deterministic QoS, and verify safely on physical airframes. These steps combine written architecture guides, verified repositories, and browser calculators.
-        </p>
-
-        <!-- Section 1: 2-Column Numbered Step Cards -->
-        <section id="choose-starting-point" class="mt-10 scroll-mt-20">
-          <h2 class="text-[1.75rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-            Choose your starting point
-          </h2>
-          <p class="mt-2 text-[1rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-            The UAV autonomy track below is sequential: start with headless PX4 SITL before wiring physical Pixhawk avionics and companion boards.
-          </p>
-
-          <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {steps.map((s) => (
-              <div class="flex flex-col justify-between rounded-[10px] border border-[#c3cacc] border-t-[3px] border-t-[#20659e] bg-[#ffffff] p-5 dark:border-[#596a72] dark:border-t-[#6cb6ed] dark:bg-[#2b3236]">
-                <div>
-                  <span class="inline-block rounded-full border border-[#c3cacc] bg-[#edf0f1] px-3 py-0.5 text-[11px] font-bold tracking-[0.06em] text-[#20659e] dark:border-[#596a72] dark:bg-[#22282c] dark:text-[#8bc8f5]">
-                    {s.step}
-                  </span>
-                  <h3 class="mt-3 text-[1.2rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-                    {s.title}
-                  </h3>
-                  <p class="mt-2.5 text-[0.94rem] leading-[1.55] text-[#1c1e21] dark:text-[#e3e3e3]">
-                    <strong>Before:</strong> {s.before}
-                  </p>
-                  <p class="mt-2 text-[0.94rem] leading-[1.55] text-[#1c1e21] dark:text-[#e3e3e3]">
-                    <strong>Outcome:</strong> {s.outcome}
-                  </p>
-                </div>
-                <p class="mt-4">
-                  <a href={s.href} class="text-[14px] font-semibold text-[#20659e] underline dark:text-[#8bc8f5]">
-                    {s.linkText}
-                  </a>
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- Section 2: Core UAV Stack Library -->
-        <section id="uav-stack-library" class="mt-12 scroll-mt-20">
-          <h2 class="text-[1.75rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-            Core UAV stack library
-          </h2>
-          <p class="mt-2 text-[1rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-            Every repository below is license-audited against upstream LICENSE files so commercial drone teams and university labs avoid incompatible dependencies.
-          </p>
-
-          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {aerialCore.map((item) => (
-              <a
-                href={`/resources/${item.slug}/`}
-                class="sr-card flex flex-col justify-between p-4"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2 text-[12px]">
-                    <span class="font-bold text-[#20659e] dark:text-[#8bc8f5]">{item.title}</span>
-                    <span class="font-mono text-[#525860] dark:text-[#b0b8c0]">{item.license_spdx || 'Audit'}</span>
-                  </div>
-                  <p class="mt-1.5 line-clamp-2 text-[13px] text-[#525860] dark:text-[#b0b8c0]">
-                    {item.short_description}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <!-- Section 3: Quickstart SITL Commands -->
-        <section id="sitl-commands" class="mt-12 scroll-mt-20 prose-technical">
-          <h2>SITL &amp; uXRCE-DDS launch checklist</h2>
-          <p>Launch PX4 Gazebo Harmonic X500 simulation alongside the companion uXRCE-DDS agent before running ROS 2 offboard setpoints:</p>
-          <pre class="overflow-x-auto rounded-[8px] border border-[#c3cacc] bg-[#1c1e21] p-4 font-mono text-[13px] text-[#e3e3e3] dark:border-[#596a72]"><code>{`# Terminal 1: Launch Gazebo X500 PX4 SITL\ncd ~/PX4-Autopilot && make px4_sitl gz_x500\n\n# Terminal 2: Start uXRCE-DDS agent for ROS 2 /fmu/* topics\nMicroXRCEAgent udp4 -p 8888`}</code></pre>
-        </section>
-
-        <!-- Section 4: Safety Checklist -->
-        <section id="flight-safety" class="mt-12 scroll-mt-20">
-          <h2 class="text-[1.75rem] font-bold text-[#1c1e21] dark:text-[#ffffff]">
-            NED / ENU coordinate safety check
-          </h2>
-          <p class="mt-2 text-[1rem] leading-[1.6] text-[#1c1e21] dark:text-[#e3e3e3]">
-            PX4 operates internally in North-East-Down (NED), whereas ROS 2 standardizes East-North-Up (ENU). Never bridge raw quaternions or `/fmu/in/trajectory_setpoint` velocity vectors without validating transforms in our local <a href="/workbench/?tool=quaternion" class="font-semibold text-[#20659e] underline dark:text-[#8bc8f5]">Quaternion NED&harr;ENU Converter</a> or reading the <a href="/case-studies/px4-offboard-ned-enu-attitude-hazard/" class="font-semibold text-[#20659e] underline dark:text-[#8bc8f5]">PX4 Offboard Safety Case Study</a>.
-          </p>
-        </section>
-      </article>
-
-      <!-- Right Sticky Table of Contents -->
-      <aside aria-label="On this page" class="hidden border-l border-[#c3cacc] p-6 dark:border-[#596a72] lg:block">
-        <div class="sticky top-[84px] space-y-2.5 text-[13px]">
-          <p class="font-bold uppercase tracking-wide text-[#525860] dark:text-[#b0b8c0]">
-            On this page
-          </p>
-          <ul class="space-y-2">
-            <li>
-              <a href="#choose-starting-point" class="text-[#20659e] hover:underline dark:text-[#8bc8f5]">
-                Choose your starting point
-              </a>
-            </li>
-            <li>
-              <a href="#uav-stack-library" class="text-[#525860] hover:text-[#20659e] dark:text-[#b0b8c0] dark:hover:text-[#8bc8f5]">
-                Core UAV stack library
-              </a>
-            </li>
-            <li>
-              <a href="#sitl-commands" class="text-[#525860] hover:text-[#20659e] dark:text-[#b0b8c0] dark:hover:text-[#8bc8f5]">
-                SITL &amp; uXRCE-DDS commands
-              </a>
-            </li>
-            <li>
-              <a href="#flight-safety" class="text-[#525860] hover:text-[#20659e] dark:text-[#b0b8c0] dark:hover:text-[#8bc8f5]">
-                NED / ENU safety check
-              </a>
-            </li>
-          </ul>
         </div>
-      </aside>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_210px]">
+          <!-- Left Frosted Docs Navigation Sidebar -->
+          <aside aria-label="Documentation Navigation" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
+            <div class="lg:sticky lg:top-20">
+              <p class="rounded-[10px] bg-[#007AFF]/12 px-3 py-2 text-[13px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                UAS_Engineering Docs
+              </p>
+              <ul class="mt-3 space-y-1 text-[13.5px]">
+                <li>
+                  <a href="#uas-engineering-suite" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                    1. 5-Stack Workspace Order
+                  </a>
+                </li>
+                <li>
+                  <a href="#colcon-bringup" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                    2. Colcon &amp; Docker Bringup
+                  </a>
+                </li>
+                <li>
+                  <a href="#uav-stack-library" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                    3. Aerial Stack Library
+                  </a>
+                </li>
+                <li>
+                  <a href="#flight-safety" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                    4. NED / ENU Safety Gates
+                  </a>
+                </li>
+              </ul>
+
+              <div class="mt-6 border-t border-black/[0.08] pt-4 dark:border-white/10 space-y-1.5 text-[13px]">
+                <a href="/domains/air/" class="block font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                  Air Reference Blueprint &rarr;
+                </a>
+                <a href="/learning-paths/building-an-autonomous-uav-with-px4/" class="block font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                  PX4 Autonomy Track &rarr;
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center Docs Workspace -->
+          <article class="min-w-0 p-6 sm:p-8 lg:p-10">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12.5px]">
+              <a href="/" class="sr-pill hover:border-[#007AFF]">Desktop</a>
+              <span class="text-[#1D1D1F]/50 dark:text-[#F5F5F7]/50" aria-hidden="true">/</span>
+              <span class="rounded-full bg-[#007AFF]/12 px-3 py-1 text-[12px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                Getting Started
+              </span>
+            </nav>
+
+            <h1 class="mt-5 text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-4xl">
+              Getting Started with UAS_Engineering
+            </h1>
+            <p class="mt-3 text-[16px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+              How dependencies flow strictly downward from <code class="font-mono text-[13px]">UAS_Common_Core</code> into your Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame workspaces — verified locally across ROS 2 Humble &amp; Jazzy before field flight.
+            </p>
+
+            <section id="uas-engineering-suite" class="mt-8 scroll-mt-24">
+              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                1. Four-Stage Onboarding Workflow
+              </h2>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                {steps.map((s) => (
+                  <div class="mac-glass flex flex-col justify-between p-5 border-t-[3px] border-t-[#007AFF] dark:border-t-[#5CB0FF]">
+                    <div>
+                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#005BBF] dark:text-[#5CB0FF]">
+                        {s.step}
+                      </p>
+                      <h3 class="mt-1.5 text-[16.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        {s.title}
+                      </h3>
+                      <p class="mt-2.5 text-[13px] leading-[1.5] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                        <strong>Prerequisite:</strong> {s.before}
+                      </p>
+                      <p class="mt-1.5 text-[13px] leading-[1.5] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                        <strong>Result:</strong> {s.outcome}
+                      </p>
+                    </div>
+                    <a href={s.href} class="mt-4 text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                      {s.linkText}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="colcon-bringup" class="mt-10 scroll-mt-24">
+              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                2. Colcon &amp; Docker Quickstart Commands
+              </h2>
+              <p class="mt-2 text-[14.5px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                Each <code class="font-mono text-[13px]">UAS_Engineering</code> repository is pre-release on local disk (<code class="font-mono text-[13px]">Apache-2.0</code>, ROS 2 Humble default with <code class="font-mono text-[13px]">--build-arg ROS_DISTRO=jazzy</code> override in <code class="font-mono text-[13px]">docker/Dockerfile</code>):
+              </p>
+              <div class="mt-4 space-y-3">
+                {UAS_ENGINEERING_STACKS.map((stack) => (
+                  <div class="mac-glass p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <a href={`/resources/${stack.slug}/`} class="font-mono text-[14px] font-bold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                        {stack.repoName}
+                      </a>
+                      <span class="sr-pill font-mono text-[11px]">{stack.bringupPackage}</span>
+                    </div>
+                    <pre tabindex="0" class="mt-2.5 overflow-x-auto rounded-[12px] border border-black/[0.08] bg-white/80 p-3 font-mono text-[12px] leading-relaxed text-[#1D1D1F] dark:border-white/15 dark:bg-[#11151E] dark:text-[#E5E7EB]"><code>{stack.quickstartCmd}</code></pre>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="uav-stack-library" class="mt-10 scroll-mt-24">
+              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                3. Core Aerial Stack Library
+              </h2>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                {aerialCore.map((item) => (
+                  <a href={`/resources/${item.slug}/`} class="mac-glass block p-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[14.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">{item.title}</span>
+                      <span class="font-mono text-[11px] font-medium text-[#15803D] dark:text-[#6EE7B7]">
+                        {item.license_spdx}
+                      </span>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-[12.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
+                      {item.short_description}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            <section id="flight-safety" class="mt-10 scroll-mt-24">
+              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                4. Mandatory NED / ENU Safety Gates
+              </h2>
+              <div class="mt-3 mac-glass p-5 border-l-4 border-l-[#FF9500]">
+                <ul class="space-y-2 text-[14px] leading-[1.55] text-[#1D1D1F]/82 dark:text-[#F5F5F7]/82">
+                  <li><strong>1. Strictly Isolate Frames:</strong> Keep all NED/FRD ↔ ENU/FLU conversions inside <code class="font-mono text-[12.5px]">UAS_Common_Core/src/uas_flight_bridge</code>.</li>
+                  <li><strong>2. Keep-Alive Heartbeat:</strong> Stream <code class="font-mono text-[12.5px]">OffboardControlMode</code> &ge; 5 Hz before arming offboard mode.</li>
+                  <li><strong>3. Four-Stage Verification Progression:</strong> Static XML/YAML lint &rarr; Gazebo/ArduPilot SIL &rarr; Props-Off HIL Bench &rarr; Tethered Geofence Field Flight.</li>
+                </ul>
+              </div>
+            </section>
+          </article>
+
+          <!-- Right Sticky On This Page Card -->
+          <aside aria-label="On this page" class="hidden border-l border-black/[0.06] p-5 dark:border-white/10 lg:block">
+            <div class="sticky top-20 mac-glass p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
+                On this page
+              </p>
+              <ul class="mt-3 space-y-2 text-[12.5px]">
+                <li><a href="#uas-engineering-suite" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Four-Stage Onboarding</a></li>
+                <li><a href="#colcon-bringup" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Colcon &amp; Docker Bringup</a></li>
+                <li><a href="#uav-stack-library" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Core Aerial Library</a></li>
+                <li><a href="#flight-safety" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">NED / ENU Safety Gates</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

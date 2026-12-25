@@ -216,5 +216,34 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     created_at: '2026-12-25T11:30:00Z',
     updated_at: '2026-12-25T11:30:00Z'
+  },
+  {
+    id: 'col-uas-engineering-suite',
+    slug: 'uas-engineering-autonomy-suite',
+    title: 'UAS_Engineering 5-Stack ROS 2 Autonomy Suite',
+    subtitle: 'Modular Apache-2.0 pre-release aerial autonomy workspace spanning Common Core, Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame stacks.',
+    editorial_intro:
+      'Designed around strict downward dependency separation: Robotics_Common_Interfaces feeds UAS_Common_Core (flight bridge, geofence, mission base), which in turn powers dedicated vehicle stacks across quadrotors, fixed-wing corridors, transition VTOLs, and experimental custom airframes.',
+    target_audience: 'UAV flight software engineers, ROS 2 GNC researchers, and multirotor/VTOL system builders.',
+    featured: true,
+    publication_status: 'published',
+    resource_slugs: [
+      'uas-common-core',
+      'uas-multirotor-autonomy-stack',
+      'uas-fixed-wing-autonomy-stack',
+      'uas-vtol-autonomy-stack',
+      'uas-custom-frame-autonomy-stack',
+      'px4-autopilot',
+      'ardupilot',
+      'px4-ros-com',
+      'mavsdk',
+      'gazebo-sim'
+    ],
+    curator_notes: {
+      'uas-common-core': 'Houses uas_flight_bridge so NED/ENU frame conversions stay strictly outside vehicle planners.',
+      'uas-vtol-autonomy-stack': 'Includes transition_manager state machine enforcing timeout aborts back to hover.'
+    },
+    created_at: '2026-12-26T00:00:00Z',
+    updated_at: '2026-12-26T00:00:00Z'
   }
 ];

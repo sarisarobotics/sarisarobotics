@@ -106,6 +106,11 @@ function evaluateResourceFit(
     score += 3;
   }
 
+  if (!r.github_url && r.tags.includes('uas-engineering')) {
+    score -= 7;
+    caveats.push('Local pre-release workspace stack — pair alongside upstream PX4 / ArduPilot firmware');
+  }
+
   return { score, fitReasons, caveats };
 }
 

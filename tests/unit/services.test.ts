@@ -16,7 +16,7 @@ import { computeFacetCounts } from '../../src/lib/search';
 import { formatRosSupportSummary, formatUpstreamPushAge } from '../../src/lib/verification';
 
 describe('Catalog Service Layer', () => {
-  it('loads all 98 verified published resources and taxonomy cleanly', async () => {
+  it('loads all 103 verified published resources and taxonomy cleanly', async () => {
     const [resources, categories, collections, guides, paths] = await Promise.all([
       getPublishedResources(),
       getCategories(),
@@ -25,20 +25,20 @@ describe('Catalog Service Layer', () => {
       getLearningPaths()
     ]);
 
-    expect(resources.length).toBe(98);
+    expect(resources.length).toBe(103);
     expect(categories.length).toBe(9);
-    expect(collections.length).toBe(8);
-    expect(guides.length).toBe(13);
+    expect(collections.length).toBe(9);
+    expect(guides.length).toBe(18);
     expect(paths.length).toBe(8);
 
     const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);
-    expect(metrics.totalResources).toBe(98);
+    expect(metrics.totalResources).toBe(103);
     expect(
       metrics.verifiedOpenSourceCount +
         metrics.openContentCount +
         metrics.restrictedCount +
         metrics.notVerifiedCount
-    ).toBe(98);
+    ).toBe(103);
     expect(filterResourcesByCategorySlug(resources, 'projects').length).toBeGreaterThan(0);
     expect(filterResourcesByCategorySlug(resources, 'simulators').length).toBeGreaterThan(0);
 

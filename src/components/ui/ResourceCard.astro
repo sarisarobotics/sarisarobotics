@@ -59,6 +59,11 @@ const repoId =
           licenseScope={resource.license_scope}
           compact={true}
         />
+        {!resource.github_url && resource.tags.includes('uas-engineering') && (
+          <span class="inline-flex items-center rounded-[5px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#005BBF] dark:border-[#5CB0FF]/35 dark:bg-[#0A84FF]/15 dark:text-[#5CB0FF]">
+            Local Pre-Release
+          </span>
+        )}
       </div>
       <span class={`inline-flex items-center gap-1.5 font-mono text-[12px] font-medium ${accent.badgeTextClass}`}>
         <span class="h-1.5 w-1.5 rounded-full shrink-0" style={`background-color:${accent.dotColor}`} aria-hidden="true"></span>
