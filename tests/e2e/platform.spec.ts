@@ -14,12 +14,20 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /Robotics Stacks Engineered/i })
+      page.getByRole('heading', { name: /Find robotics stacks you can trust without version hell/i })
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: /The Operating System for Robotics Teams/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Designed for real engineering hours/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Everything your robot needs, in one quiet place/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /How robotics evolved from fixed cells to Physical AI/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Choose your physical domain/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Browser-Local Engineering Workbench/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Field notes from robot builds/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Questions teams ask first/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Start your next robot build calmly/i })).toBeVisible();
+
+    const firstFaqBtn = page.locator('[data-faq-toggle]').first();
+    await expect(firstFaqBtn).toHaveAttribute('aria-expanded', 'false');
+    await firstFaqBtn.click();
+    await expect(firstFaqBtn).toHaveAttribute('aria-expanded', 'true');
 
     // Interactive 4-era selector switches inline panel state
     await page.getByRole('tab', { name: /Era 1.*Industrial/i }).click();
@@ -203,11 +211,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     expect(overflow).toBe(false);
 
     const themeBtn = page.locator('#theme-toggle');
-    await expect(page.locator('html')).toHaveClass(/dark/);
-    await themeBtn.click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
     await themeBtn.click();
     await expect(page.locator('html')).toHaveClass(/dark/);
+    await themeBtn.click();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
 
     const menuBtn = page.getByRole('button', { name: 'Toggle navigation menu' });
     await menuBtn.click();

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DomainSchematic from '../components/ui/DomainSchematic.astro';
-import { getDomainAccent } from '../lib/domain-theme';
 import { getPublishedResources } from '../services/catalog';
 import { PHYSICAL_DOMAINS } from '../content/domains';
 import type { RoboticsResource } from '../types/robotics';
@@ -14,7 +13,7 @@ const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pag
 const homeJsonLd = [
   {
     '@type': 'CollectionPage',
-    name: 'SARISA Robotics — Robotics Engineering Decision Hub & Workbench',
+    name: 'SARISA Robotics — Open Robotics Engineering Decision Hub & Workbench',
     url: `${siteBase}/`,
     description: `Pick verified robotics stacks, size hardware, and run 13 browser-local ROS 2 tools across ${allResources.length} curated packages and 5 physical domains.`
   },
@@ -44,6 +43,39 @@ const domainCards = PHYSICAL_DOMAINS.map((domain) => {
     nativeCount
   };
 });
+
+const scenarioCards = [
+  {
+    time: '09:00 · ROS 2 Matrix',
+    title: 'Match Gazebo Sim & Ubuntu to Lyrical 26.04',
+    href: '/workbench/?tool=compat'
+  },
+  {
+    time: '11:30 · URDF Audit',
+    title: 'Catch mm-vs-m inertia bugs before sim launch',
+    href: '/workbench/?tool=urdf'
+  },
+  {
+    time: '14:15 · Middleware',
+    title: 'Generate CycloneDDS & Zenoh configs for Wi-Fi',
+    href: '/workbench/?tool=dds'
+  },
+  {
+    time: '16:00 · Power & Drive',
+    title: 'Size wheel torque & 85% DoD LiFePO4 packs',
+    href: '/workbench/?tool=power'
+  },
+  {
+    time: '18:30 · Stack Diff',
+    title: 'Compare PX4, ArduPilot & Nav2 side by side',
+    href: '/compare/'
+  },
+  {
+    time: '20:00 · Study Track',
+    title: 'Follow a structured Ground or Humanoid roadmap',
+    href: '/paths/'
+  }
+];
 
 const lifecycleEras = [
   {
@@ -92,14 +124,59 @@ const lifecycleEras = [
   }
 ];
 
-const ecosystemLogos = [
-  'ROS 2 Lyrical',
-  'Nav2',
-  'PX4 Autopilot',
-  'MuJoCo',
-  'Isaac Lab',
-  'ArduPilot',
-  'Foxglove MCAP'
+const diaryNotes = [
+  {
+    quote:
+      'Switched our warehouse AMR fleet from default FastDDS multicast to rmw_zenoh_cpp over campus Wi-Fi. Discovery storms stopped in one afternoon.',
+    author: 'Sarisa Sai Dinesh, Autonomy Maintainer',
+    tiltClass: 'md:-rotate-1'
+  },
+  {
+    quote:
+      'Dropped a CAD-exported URDF into the browser inertia auditor before opening Gazebo Sim and caught a 1000x millimeter mass scaling bug without uploading IP.',
+    author: 'Ground Navigation Field Log',
+    tiltClass: 'md:rotate-1'
+  },
+  {
+    quote:
+      'Seeing ROS 1 Noetic and Gazebo Classic 11 EOL warnings right next to upstream SPDX licenses saved our research lab from building on dead Debian feeds.',
+    author: 'Physical AI Lab Notes',
+    tiltClass: 'md:rotate-1'
+  },
+  {
+    quote:
+      'Calculated wheel stall torque, gearhead efficiency, and an 85% DoD LiFePO4 battery envelope in ninety seconds before ordering motor controllers.',
+    author: 'Hardware Sizing Bench',
+    tiltClass: 'md:-rotate-1'
+  }
+];
+
+const faqItems = [
+  {
+    q: 'How does SARISA Robotics verify licenses and ROS 2 versions?',
+    a: 'Every card pairs its upstream SPDX license tag directly with its verification tier (L1 Doc-Checked, L2 Sim/CI-Verified, or L3 Hardware-Tested) and an explicit check timestamp. Creative Commons datasets are labeled separately from OSI-approved code licenses.'
+  },
+  {
+    q: 'Do Workbench tools upload my URDF meshes, rosbag sizing, or XML configs?',
+    a: 'No. All 13 engineering calculators — including the URDF/Xacro inertia auditor, CycloneDDS/Zenoh XML generator, REP-103 quaternion converter, and LiDAR bandwidth estimator — execute 100% locally in your browser with zero network uploads.'
+  },
+  {
+    q: 'Which ROS 2 LTS distributions and simulators are tracked for 2026?',
+    a: 'The matrix tracks ROS 2 Lyrical Luth (Ubuntu 26.04 Noble/Resolute), Jazzy Jalisco (24.04), Humble Hawksbill (22.04), and deprecated/EOL stacks like Foxy, Kilted Kaiju, and Gazebo Classic 11 so you avoid broken dependencies.'
+  },
+  {
+    q: 'How can our robotics team submit or update a stack card?',
+    a: 'Open the Submit page to propose an open-source robot, simulator, middleware library, or hardware driver. Submissions undergo upstream SPDX license verification and maintainer review before entering the catalog.'
+  }
+];
+
+const workbenchQuickLinks = [
+  { label: '2026 ROS 2 Matrix & Docker', href: '/workbench/?tool=compat', tag: 'LTS' },
+  { label: 'URDF & Inertia Auditor', href: '/workbench/?tool=urdf', tag: 'XML' },
+  { label: 'CycloneDDS / Zenoh Tuner', href: '/workbench/?tool=dds', tag: 'QoS' },
+  { label: 'Drive Motor & Battery Sizing', href: '/workbench/?tool=power', tag: '85% DoD' },
+  { label: 'Quaternion REP-103 Math', href: '/workbench/?tool=quat', tag: 'TF2' },
+  { label: 'LiDAR & Camera Bag Sizer', href: '/workbench/?tool=bag', tag: 'MCAP' }
 ];
 ---
 
@@ -109,70 +186,48 @@ const ecosystemLogos = [
   canonicalPath="/"
   jsonLd={homeJsonLd}
 >
-  <!-- BAND 1: RED NOIR HERO + SEARCH + SHINY CTA + ECOSYSTEM STRIP -->
-  <section class="relative flex flex-col items-center justify-center pt-10 pb-16 sm:pt-16 sm:pb-24">
+  <!-- 1. HERO SECTION (Centered, Spacious Softly Living Room, Immediate LCP Paint) -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24">
     <div class="sr-container text-center">
-      <!-- Live Beacon Pill -->
+      <!-- Whisper-Soft Coral Trust Pill -->
       <a
         href="/changelog/"
-        class="inline-flex items-center gap-2.5 rounded-full border border-zinc-200 bg-zinc-50/90 px-4 py-1.5 backdrop-blur-md transition-colors hover:border-[#B91C1C]/40 dark:border-white/15 dark:bg-white/5 dark:hover:border-[#EF233C]/50 animate-fade-up"
+        class="inline-flex items-center gap-2.5 rounded-full border border-stone-200 bg-white/85 px-4 py-1.5 text-[13px] font-medium text-[#57534E] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors hover:border-[#FFB7B2] hover:text-[#292524] dark:border-stone-800 dark:bg-[#1C1917]/85 dark:text-stone-300 dark:hover:border-[#FFB7B2]/60 dark:hover:text-white"
       >
-        <span class="relative flex h-2 w-2" aria-hidden="true">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ef233c] opacity-75"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-[#ef233c]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#FFB7B2]" aria-hidden="true"></span>
+        <span>
+          {allResources.length} Verified Stacks &middot; {osiCount} OSI Audited &middot; 13 Browser Tools
         </span>
-        <span class="font-mono text-[12px] font-medium tracking-wide text-zinc-900 dark:text-red-100/90">
-          {allResources.length} Verified Stacks &middot; L1–L3 Audited &middot; Matrix Sync 2026-12
-        </span>
-        <span aria-hidden="true" class="text-[12px] text-[#B91C1C] dark:text-[#FF5A6E]">&rarr;</span>
+        <span aria-hidden="true" class="text-[#9F1239] dark:text-[#FFB7B2]">&rarr;</span>
       </a>
 
-      <!-- Monumental Red Noir Headline -->
-      <h1
-        class="mx-auto mt-7 max-w-5xl font-manrope text-[42px] font-bold leading-[1.05] tracking-tighter sm:text-[64px] lg:text-[78px] animate-fade-up"
-        style="animation-delay: 0.08s;"
-      >
-        <span class="block bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:via-white dark:to-white/45">
-          Robotics Stacks Engineered
-        </span>
-        <span class="block bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:via-white dark:to-white/45">
-          without{' '}
-          <span class="relative inline-block text-[#B91C1C] dark:text-[#ef233c]">
-            Version Hell
-            <svg
-              class="absolute -bottom-2 left-0 h-3 w-full text-[#ef233c] opacity-75"
-              viewBox="0 0 100 10"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="2.2" fill="none" />
-            </svg>
-          </span>
-        </span>
+      <!-- Sentence-Case Outfit Display Headline + Reenie Beanie Cursive Emphasis -->
+      <h1 class="mx-auto mt-8 max-w-4xl font-outfit text-[46px] font-semibold leading-[1.06] tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[64px] lg:text-[74px]">
+        Find robotics stacks you can{' '}
+        <span class="font-cursive inline-block px-1 text-[1.22em] font-normal leading-[0.8] text-[#9F1239] dark:text-[#FFB7B2]">
+          trust
+        </span>{' '}
+        without version hell.
       </h1>
 
-      <p
-        class="mx-auto mt-7 max-w-2xl text-[17px] leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:text-[20px] animate-fade-up"
-        style="animation-delay: 0.14s;"
-      >
-        Pinned ROS 2 &amp; Ubuntu matrices, upstream SPDX license audits, concrete field gotchas, and 13 zero-upload browser tools — pick verified stacks, size hardware, and deploy sim-to-real faster.
+      <p class="mx-auto mt-6 max-w-[520px] text-[17px] leading-[1.6] text-[#57534E] dark:text-stone-300 sm:text-[18px]">
+        Pinned ROS 2 &amp; Ubuntu compatibility matrices, upstream SPDX license audits, and zero-upload browser instruments — organized calmly for robotics engineers.
       </p>
 
-      <!-- Inline Engineering Search Form -->
+      <!-- Rounded Search Pill -->
       <form
         id="home-hero-form"
         action="/explore/"
         method="get"
         role="search"
-        class="mx-auto mt-9 max-w-2xl animate-fade-up"
-        style="animation-delay: 0.2s;"
+        class="mx-auto mt-9 max-w-xl"
       >
-        <div class="relative flex items-center rounded-full border border-zinc-300 bg-zinc-50 p-1.5 shadow-lg transition-colors focus-within:border-[#B91C1C] dark:border-white/15 dark:bg-zinc-950/90 dark:focus-within:border-[#ef233c]">
+        <div class="flex items-center rounded-full border border-stone-200 bg-white/95 p-1.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] transition-colors focus-within:border-[#FFB7B2] dark:border-stone-700 dark:bg-[#1C1917] dark:focus-within:border-[#FFB7B2]">
           <label for="home-hero-search" class="sr-only">
             Search robotics software, domains, ROS 2 versions, and tools
           </label>
           <svg
-            class="ml-4 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400"
+            class="ml-4 h-4 w-4 shrink-0 text-[#57534E] dark:text-stone-400"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -186,393 +241,383 @@ const ecosystemLogos = [
             id="home-hero-search"
             name="q"
             type="search"
-            placeholder="Search Nav2, Lyrical, PX4, MuJoCo, NASA cFS, Livox..."
-            class="w-full bg-transparent px-3.5 py-2.5 text-[15px] text-zinc-900 placeholder:text-zinc-500 focus:outline-none dark:text-white dark:placeholder:text-zinc-400"
+            placeholder="Search Nav2, Lyrical, PX4, MuJoCo, NASA cFS..."
+            class="w-full bg-transparent px-3.5 py-2.5 text-[15px] text-[#292524] placeholder:text-[#57534E] focus:outline-none dark:text-[#F5F5F4] dark:placeholder:text-stone-400"
           />
-          <button type="submit" class="sr-btn-primary min-h-[42px] shrink-0 px-6 text-[14px]">
+          <button type="submit" class="sr-btn-primary shrink-0 px-6">
             Search
           </button>
         </div>
       </form>
 
-      <!-- Signature Red Noir Action Row -->
-      <div
-        class="mt-7 flex flex-wrap items-center justify-center gap-4 animate-fade-up"
-        style="animation-delay: 0.26s;"
-      >
-        <a href="/workbench/" class="shiny-cta group">
-          <span class="relative z-10 flex items-center gap-2 font-manrope text-[15px] font-semibold text-white">
-            Open Workbench (13)
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-          </span>
+      <!-- Dual Softly CTA Buttons (Coral Primary Pill + White Bordered Secondary Pill) -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="/workbench/" class="sr-btn-primary min-h-[48px] px-7 text-[15px]">
+          Open Workbench (13) &rarr;
         </a>
-
-        <a href="/workbench/?tool=compat" class="sr-btn-secondary min-h-[48px] px-6 text-[14px]">
+        <a href="/workbench/?tool=compat" class="sr-btn-secondary min-h-[48px] px-7 text-[15px]">
           Check Stack Compatibility
         </a>
+      </div>
 
-        <a href="/paths/" class="sr-btn-secondary min-h-[48px] px-6 text-[14px]">
-          Start Learning Paths
+      <p class="mt-5 text-[14px] text-[#57534E] dark:text-stone-400">
+        Or browse{' '}
+        <a href="/paths/" class="font-medium text-[#9F1239] underline decoration-[#FFB7B2] underline-offset-4 hover:text-[#292524] dark:text-[#FFB7B2] dark:hover:text-white">
+          interactive learning roadmaps
+        </a>{' '}
+        &amp;{' '}
+        <a href="/compare/#hardware-matrix" class="font-medium text-[#9F1239] underline decoration-[#FFB7B2] underline-offset-4 hover:text-[#292524] dark:text-[#FFB7B2] dark:hover:text-white">
+          2026 hardware matrix
         </a>
-      </div>
-    </div>
-
-    <!-- Verified Ecosystem Strip -->
-    <div class="mt-20 w-full border-y border-zinc-200 bg-zinc-50/70 py-7 dark:border-white/5 dark:bg-white/[0.02] backdrop-blur-sm">
-      <div class="sr-container flex flex-col items-center justify-between gap-6 md:flex-row">
-        <p class="shrink-0 font-mono text-[12px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-          Verified Across:
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-end">
-          {ecosystemLogos.map((item) => (
-            <span class="flex items-center gap-2 font-manrope text-[14px] font-semibold text-zinc-800 dark:text-zinc-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#ef233c]" aria-hidden="true"></span>
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
+      </p>
     </div>
   </section>
 
-  <!-- BAND 2: ASYMMETRIC BENTO GRID (BROWSER-LOCAL WORKBENCH & DECISION TOOLS) -->
-  <section class="py-20 sm:py-28">
+  <!-- 2. HORIZONTAL SCENARIO SCROLL (288px x 160px rounded-3xl tactile cards) -->
+  <section class="sr-section reveal-on-scroll py-10 sm:py-14">
     <div class="sr-container">
-      <div class="mx-auto mb-14 max-w-3xl text-center">
-        <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#B91C1C] dark:text-[#FF5A6E]">
-          100% Local &middot; No Login &middot; Zero Upload
-        </p>
-        <h2 class="mt-3 font-manrope text-[34px] font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-white sm:text-[50px]">
-          The Operating System for{' '}
-          <span class="text-[#B91C1C] dark:text-[#ef233c]">Robotics Teams</span>
-        </h2>
-        <p class="mt-4 text-[17px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-          Verify OS compatibility, catch URDF contact explosions locally, tune Zenoh/DDS over Wi-Fi, and size drive actuators without leaking proprietary robot models.
-        </p>
-      </div>
-
-      <!-- 4-Column Red Noir Bento Grid -->
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <!-- Flagship 2x2 Workbench Card -->
-        <a
-          href="/workbench/"
-          class="sr-card group relative flex flex-col justify-between overflow-hidden p-8 lg:col-span-2 lg:row-span-2 min-h-[340px]"
-        >
-          <div class="relative z-10 flex h-full flex-col justify-between">
-            <div>
-              <span class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[12px] font-semibold text-[#B91C1C] dark:border-white/10 dark:bg-white/5 dark:text-[#FF5A6E]">
-                WORKBENCH // 13 INSTRUMENTS
-              </span>
-              <h3 class="mt-6 font-manrope text-[28px] font-bold tracking-tight text-zinc-950 dark:text-white sm:text-[32px]">
-                Browser-Local Engineering Workbench
-              </h3>
-              <p class="mt-3 text-[16px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Drop URDF/Xacro files for instant inertia &amp; STL scale audits, generate CycloneDDS/Zenoh QoS configs, size drive motors + 85% DoD batteries, convert REP-103 quaternions, and inspect 3D TF transforms client-side.
-              </p>
-            </div>
-
-            <div class="mt-8 flex items-center justify-between border-t border-zinc-200 pt-5 dark:border-white/10">
-              <span class="font-mono text-[12px] font-semibold tracking-wider text-[#B91C1C] dark:text-[#FF5A6E]">
-                LAUNCH ALL 13 TOOLS
-              </span>
-              <span aria-hidden="true" class="text-[16px] font-semibold text-[#B91C1C] transition-transform group-hover:translate-x-1 dark:text-[#FF5A6E]">
-                &rarr;
-              </span>
-            </div>
-          </div>
-          <div
-            class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-            style="background: radial-gradient(circle at top right, rgba(239, 35, 60, 0.12), transparent 65%);"
-            aria-hidden="true"
-          ></div>
-        </a>
-
-        <!-- Wide 2x1 Compat Card -->
-        <a
-          href="/workbench/?tool=compat"
-          class="sr-card group relative flex flex-col justify-between overflow-hidden p-7 lg:col-span-2"
-        >
-          <div class="relative z-10">
-            <span class="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[12px] font-semibold text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
-              LYRICAL 26.04 &middot; JAZZY 24.04 &middot; JETPACK 6/7
-            </span>
-            <h3 class="mt-4 font-manrope text-[22px] font-bold tracking-tight text-zinc-950 dark:text-white">
-              2026 ROS 2 Matrix &amp; Dockerfile Builder
-            </h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Generate pinned ROS 2 + Gazebo + CUDA containers in 2 clicks — with explicit EOL guards for Noetic, Gazebo Classic 11, Kilted, and Humble.
-            </p>
-          </div>
-          <span class="mt-5 inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
-            OPEN MATRIX &amp; DOCKERFILE &rarr;
-          </span>
-        </a>
-
-        <!-- Square 1x1 URDF Validator -->
-        <a
-          href="/workbench/?tool=urdfcheck"
-          class="sr-card group relative flex flex-col justify-between overflow-hidden p-7"
-        >
-          <div class="relative z-10">
-            <span class="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#047857] dark:border-white/10 dark:bg-white/5 dark:text-[#6EE7B7]">
-              ZERO UPLOAD
-            </span>
-            <h3 class="mt-4 font-manrope text-[20px] font-bold tracking-tight text-zinc-950 dark:text-white">
-              URDF / Xacro Sanity Validator
-            </h3>
-            <p class="mt-2 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Catch missing inertia, zero mass, and mm-vs-m STL scale traps locally.
-            </p>
-          </div>
-          <span class="mt-5 inline-flex items-center gap-1 font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
-            VALIDATE XML &rarr;
-          </span>
-        </a>
-
-        <!-- Square 1x1 Hardware Comparator -->
-        <a
-          href="/compare/#hardware-matrix"
-          class="sr-card group relative flex flex-col justify-between overflow-hidden p-7"
-        >
-          <div class="relative z-10">
-            <span class="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#B91C1C] dark:border-white/10 dark:bg-white/5 dark:text-[#FF5A6E]">
-              DATASHEET DIFF
-            </span>
-            <h3 class="mt-4 font-manrope text-[20px] font-bold tracking-tight text-zinc-950 dark:text-white">
-              IMU, LiDAR &amp; Orin Matrix
-            </h3>
-            <p class="mt-2 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Compare BMI088, Livox Mid-360, D455 &amp; Jetson Orin bus rates side-by-side.
-            </p>
-          </div>
-          <span class="mt-5 inline-flex items-center gap-1 font-mono text-[12px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
-            COMPARE HARDWARE &rarr;
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 3: INTERACTIVE 4-ERA VISUAL ROBOTICS LIFECYCLE -->
-  <section class="sr-section sr-surface">
-    <div class="sr-container">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-2xl">
-          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-[#B91C1C] dark:text-[#FF5A6E]">
-            Interactive Visual Robotics Lifecycle
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+            A calmer engineering day
           </p>
-          <h2 class="mt-2 font-manrope text-[28px] font-bold leading-[1.14] tracking-tight text-zinc-950 dark:text-white sm:text-[40px]">
-            How robotics evolved from fixed cells to Physical AI
+          <h2 class="mt-1 font-outfit text-[30px] font-semibold tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[38px]">
+            Designed for real engineering hours
           </h2>
         </div>
-        <p class="font-mono text-[12px] text-zinc-600 dark:text-zinc-400">
-          Select any era to trace hardware, middleware &amp; bottlenecks
+        <a href="/workbench/" class="text-[14px] font-medium text-[#57534E] hover:text-[#9F1239] dark:text-stone-300 dark:hover:text-[#FFB7B2]">
+          All 13 instruments &rarr;
+        </a>
+      </div>
+
+      <div
+        class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
+        role="region"
+        aria-label="Daily robotics engineering scenarios"
+      >
+        {scenarioCards.map((item) => (
+          <a
+            href={item.href}
+            class="group flex h-[160px] w-[288px] min-w-[288px] shrink-0 snap-start flex-col justify-between rounded-3xl border border-stone-200/80 bg-white p-6 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FFB7B2] dark:border-stone-800 dark:bg-[#1C1917] dark:hover:border-[#FFB7B2]/60"
+          >
+            <span class="text-[14px] font-medium text-[#57534E] dark:text-stone-400">
+              {item.time}
+            </span>
+            <span class="text-[20px] font-medium leading-[1.3] text-[#292524] transition-colors duration-300 group-hover:text-[#9F1239] dark:text-[#F5F5F4] dark:group-hover:text-[#FFB7B2]">
+              {item.title}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CASCADING 3-MOCKUP APP EXPERIENCE PREVIEW + INTERACTIVE LIFECYCLE -->
+  <section class="sr-section reveal-on-scroll">
+    <div class="sr-container">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+          Inside the robotics workbench
+        </p>
+        <h2 class="mt-2 font-outfit text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[48px]">
+          Everything your robot needs, in one quiet place.
+        </h2>
+        <p class="mt-4 text-[16px] leading-[1.6] text-[#57534E] dark:text-stone-300">
+          Switch between physical domains, inspect historical architecture eras, and open zero-upload calculators from one unified surface.
         </p>
       </div>
 
-      <div
-        role="tablist"
-        aria-label="Robotics Engineering Eras"
-        class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {lifecycleEras.map((era, idx) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${era.id}`}
-            aria-selected={idx === 2 ? 'true' : 'false'}
-            aria-controls="era-inspector-panel"
-            data-era-tab={era.id}
-            data-era-title={`${era.shortLabel}: ${era.title} (${era.years})`}
-            data-era-hardware={era.hardware}
-            data-era-stack={era.stack}
-            data-era-breakthrough={era.breakthrough}
-            data-era-bottleneck={era.bottleneck}
-            data-era-href={era.href}
-            class:list={[
-              'era-tab-btn flex flex-col justify-between rounded-[14px] border p-4 text-left transition-all',
-              idx === 2
-                ? 'border-[#B91C1C] bg-white shadow-md dark:border-[#ef233c] dark:bg-zinc-900/90'
-                : 'border-zinc-200 bg-white hover:border-[#B91C1C]/50 dark:border-white/10 dark:bg-black dark:hover:border-[#ef233c]/40'
-            ]}
-          >
-            <div class="flex w-full items-center justify-between gap-2 font-mono text-[12px]">
-              <span class="font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">{era.shortLabel}</span>
-              <span class="text-zinc-600 dark:text-zinc-400">{era.years}</span>
+      <!-- Cascading Three-Phone Experience Stack -->
+      <div class="mt-14 flex flex-col items-center justify-center gap-8 lg:flex-row lg:items-start lg:gap-7 lg:pb-24">
+        <!-- Left Frame (280x580, 80% opacity, +48px Y on desktop, Sage #E8EFE8) -->
+        <div class="flex h-[580px] w-[280px] shrink-0 flex-col justify-between rounded-[2.75rem] border border-stone-200/90 bg-[#E8EFE8] p-5 opacity-80 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] dark:border-stone-800 dark:bg-[#1E261E] lg:translate-y-12">
+          <div>
+            <div class="flex items-center justify-between text-[12px] font-medium text-[#57534E] dark:text-stone-300">
+              <span>5 Domains</span>
+              <span>Field Atlas</span>
             </div>
-            <span class="mt-2 font-manrope text-[16px] font-bold leading-[1.3] text-zinc-950 dark:text-white">
-              {era.title}
-            </span>
-          </button>
-        ))}
-      </div>
+            <h3 class="mt-3 font-outfit text-[22px] font-semibold tracking-tight text-[#292524] dark:text-[#F5F5F4]">
+              Pick an operating environment
+            </h3>
+            <div class="mt-4 space-y-2.5">
+              {domainCards.map((d) => (
+                <a
+                  href={`/domains/${d.slug}/`}
+                  class="flex items-center justify-between rounded-2xl border border-stone-200/80 bg-white/85 px-3.5 py-2.5 text-[13px] transition-colors hover:border-[#FFB7B2] dark:border-stone-700 dark:bg-[#1C1917]/90"
+                >
+                  <div class="min-w-0">
+                    <p class="font-semibold text-[#292524] dark:text-[#F5F5F4]">{d.shortLabel}</p>
+                    <p class="truncate text-[11px] text-[#57534E] dark:text-stone-400">{d.flagshipMiddleware}</p>
+                  </div>
+                  <span class="shrink-0 rounded-full bg-[#E8EFE8] px-2 py-0.5 font-mono text-[11px] font-medium text-[#292524] dark:bg-[#292524] dark:text-stone-200">
+                    {d.nativeCount}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
 
-      <div
-        id="era-inspector-panel"
-        role="tabpanel"
-        aria-live="polite"
-        class="sr-card mt-4 p-5 sm:p-6"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-3.5 dark:border-white/10">
-          <h3 id="era-panel-title" class="font-manrope text-[18px] font-bold text-zinc-950 dark:text-white">
-            {lifecycleEras[2].shortLabel}: {lifecycleEras[2].title} ({lifecycleEras[2].years})
-          </h3>
           <a
-            id="era-panel-link"
-            href={lifecycleEras[2].href}
-            class="font-mono text-[13px] font-semibold text-[#B91C1C] hover:underline dark:text-[#FF5A6E]"
+            href="/domains/"
+            class="block rounded-2xl bg-white/90 py-2.5 text-center text-[13px] font-semibold text-[#292524] transition-colors hover:bg-white dark:bg-[#1C1917] dark:text-[#F5F5F4]"
           >
-            Inspect era stacks &rarr;
+            View Domain Matrix &rarr;
           </a>
         </div>
 
-        <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Center Primary Frame (300x620, 100% opaque, pulsing Coral #FFB7B2 action) -->
+        <div class="flex h-[620px] w-[300px] shrink-0 flex-col justify-between rounded-[3rem] border-2 border-stone-200 bg-white p-6 shadow-[0_18px_45px_-12px_rgba(41,37,36,0.14)] dark:border-stone-700 dark:bg-[#1C1917]">
           <div>
-            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-zinc-600 dark:text-zinc-400">
-              Defining Hardware
-            </dt>
-            <dd id="era-panel-hardware" class="mt-1 text-[14px] leading-[1.5] text-zinc-900 dark:text-zinc-100">
-              {lifecycleEras[2].hardware}
-            </dd>
+            <div class="mx-auto mb-5 h-1.5 w-14 rounded-full bg-stone-200 dark:bg-stone-700" aria-hidden="true"></div>
+            <p class="text-[12px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+              Decision Engine &middot; Ready Local
+            </p>
+            <h3 class="mt-2 font-outfit text-[25px] font-semibold leading-[1.15] tracking-tight text-[#292524] dark:text-[#F5F5F4]">
+              Sim-to-real checks before lab burn
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.55] text-[#57534E] dark:text-stone-300">
+              Audit licenses against upstream code, verify Ubuntu &amp; CUDA bindings, and catch URDF inertia traps in seconds.
+            </p>
           </div>
+
+          <!-- Softly Pulsing Coral Focal Action -->
+          <div class="my-4 flex flex-col items-center justify-center rounded-[2rem] bg-[#FDFCF8] p-5 text-center border border-stone-200/80 dark:bg-[#141210] dark:border-stone-800">
+            <a
+              href="/workbench/"
+              class="softly-breathe inline-flex min-h-[54px] w-full items-center justify-center rounded-full bg-[#FFB7B2] px-6 font-outfit text-[16px] font-semibold text-[#292524] shadow-md transition-colors hover:bg-[#ffa39c]"
+            >
+              Launch Workbench
+            </a>
+            <p class="mt-3 text-[12px] text-[#57534E] dark:text-stone-400">
+              100% browser-local &middot; Zero uploads
+            </p>
+          </div>
+
+          <div class="space-y-2 border-t border-stone-200/80 pt-4 text-[13px] dark:border-stone-800">
+            <div class="flex items-center justify-between text-[#57534E] dark:text-stone-300">
+              <span>Catalog coverage</span>
+              <span class="font-semibold text-[#292524] dark:text-white">{allResources.length} stacks</span>
+            </div>
+            <div class="flex items-center justify-between text-[#57534E] dark:text-stone-300">
+              <span>OSI license verified</span>
+              <span class="font-semibold text-[#292524] dark:text-white">{osiCount} checked</span>
+            </div>
+            <div class="flex items-center justify-between text-[#57534E] dark:text-stone-300">
+              <span>Learning tracks</span>
+              <a href="/paths/" class="font-semibold text-[#9F1239] hover:underline dark:text-[#FFB7B2]">
+                4 roadmaps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Frame (280x580, 80% opacity, +96px Y on desktop, Lavender #EFEDF4) -->
+        <div class="flex h-[580px] w-[280px] shrink-0 flex-col justify-between rounded-[2.75rem] border border-stone-200/90 bg-[#EFEDF4] p-5 opacity-80 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] dark:border-stone-800 dark:bg-[#23202A] lg:translate-y-24">
           <div>
-            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-zinc-600 dark:text-zinc-400">
-              Software Stack
-            </dt>
-            <dd id="era-panel-stack" class="mt-1 text-[14px] leading-[1.5] text-zinc-900 dark:text-zinc-100">
-              {lifecycleEras[2].stack}
-            </dd>
+            <div class="flex items-center justify-between text-[12px] font-medium text-[#57534E] dark:text-stone-300">
+              <span>13 Tools</span>
+              <span>Client-Side</span>
+            </div>
+            <h3 class="mt-3 font-outfit text-[22px] font-semibold tracking-tight text-[#292524] dark:text-[#F5F5F4]">
+              Zero-upload toolkit
+            </h3>
+            <div class="mt-4 space-y-2">
+              {workbenchQuickLinks.map((tool) => (
+                <a
+                  href={tool.href}
+                  class="flex items-center justify-between rounded-2xl border border-stone-200/80 bg-white/85 px-3.5 py-2.5 text-[13px] transition-colors hover:border-[#FFB7B2] dark:border-stone-700 dark:bg-[#1C1917]/90"
+                >
+                  <span class="truncate pr-2 font-medium text-[#292524] dark:text-[#F5F5F4]">{tool.label}</span>
+                  <span class="shrink-0 rounded-full bg-[#EFEDF4] px-2 py-0.5 font-mono text-[11px] font-medium text-[#292524] dark:bg-[#292524] dark:text-stone-200">
+                    {tool.tag}
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
+
+          <a
+            href="/compare/"
+            class="block rounded-2xl bg-white/90 py-2.5 text-center text-[13px] font-semibold text-[#292524] transition-colors hover:bg-white dark:bg-[#1C1917] dark:text-[#F5F5F4]"
+          >
+            Compare Stacks &amp; HW &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive 4-Era Visual Robotics Lifecycle Panel (Preserved cleanly under Showcase) -->
+      <div class="mt-10 rounded-[2rem] border border-stone-200/80 bg-white/80 p-6 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] dark:border-stone-800 dark:bg-[#1C1917]/90 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5">
           <div>
-            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#047857] dark:text-[#6EE7B7]">
-              Breakthrough
-            </dt>
-            <dd id="era-panel-breakthrough" class="mt-1 text-[14px] leading-[1.5] text-zinc-900 dark:text-zinc-100">
-              {lifecycleEras[2].breakthrough}
-            </dd>
+            <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+              Interactive Engineering Timeline
+            </p>
+            <h3 class="mt-1 font-outfit text-[24px] font-semibold tracking-tight text-[#292524] dark:text-[#F5F5F4]">
+              How robotics evolved from fixed cells to Physical AI
+            </h3>
           </div>
-          <div>
-            <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#B91C1C] dark:text-[#FF5A6E]">
-              Engineering Bottleneck
-            </dt>
-            <dd id="era-panel-bottleneck" class="mt-1 text-[14px] leading-[1.5] text-zinc-900 dark:text-zinc-100">
-              {lifecycleEras[2].bottleneck}
-            </dd>
+          <span class="text-[13px] text-[#57534E] dark:text-stone-400">
+            Select an era to inspect hardware &amp; software bottlenecks
+          </span>
+        </div>
+
+        <div role="tablist" aria-label="Robotics Architecture Eras" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {lifecycleEras.map((era, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${era.id}`}
+              aria-selected={idx === 2 ? 'true' : 'false'}
+              aria-controls="era-inspector-panel"
+              data-era-tab={era.id}
+              data-era-title={`${era.shortLabel}: ${era.title} (${era.years})`}
+              data-era-hardware={era.hardware}
+              data-era-stack={era.stack}
+              data-era-breakthrough={era.breakthrough}
+              data-era-bottleneck={era.bottleneck}
+              data-era-href={era.href}
+              class:list={[
+                'era-tab-btn flex flex-col justify-between rounded-2xl border p-4 text-left transition-all',
+                idx === 2
+                  ? 'border-[#FFB7B2] bg-[#FFB7B2]/20 shadow-sm dark:border-[#FFB7B2] dark:bg-[#FFB7B2]/15'
+                  : 'border-stone-200 bg-white hover:border-[#FFB7B2] dark:border-stone-700 dark:bg-[#141210] dark:hover:border-[#FFB7B2]/60'
+              ]}
+            >
+              <div class="flex w-full items-center justify-between gap-2 font-mono text-[12px]">
+                <span class="font-semibold text-[#9F1239] dark:text-[#FFB7B2]">{era.shortLabel}</span>
+                <span class="text-[#57534E] dark:text-stone-400">{era.years}</span>
+              </div>
+              <span class="mt-2 font-outfit text-[16px] font-semibold leading-[1.3] text-[#292524] dark:text-[#F5F5F4]">
+                {era.title}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div
+          id="era-inspector-panel"
+          role="tabpanel"
+          aria-live="polite"
+          class="mt-4 rounded-2xl border border-stone-200/80 bg-[#FDFCF8] p-5 dark:border-stone-800 dark:bg-[#141210] sm:p-6"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3.5 dark:border-stone-800">
+            <h4 id="era-panel-title" class="font-outfit text-[18px] font-semibold text-[#292524] dark:text-[#F5F5F4]">
+              {lifecycleEras[2].shortLabel}: {lifecycleEras[2].title} ({lifecycleEras[2].years})
+            </h4>
+            <a
+              id="era-panel-link"
+              href={lifecycleEras[2].href}
+              class="text-[13px] font-semibold text-[#9F1239] hover:underline dark:text-[#FFB7B2]"
+            >
+              Inspect era stacks &rarr;
+            </a>
           </div>
-        </dl>
+
+          <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#57534E] dark:text-stone-400">
+                Defining Hardware
+              </dt>
+              <dd id="era-panel-hardware" class="mt-1 text-[14px] leading-[1.55] text-[#292524] dark:text-stone-100">
+                {lifecycleEras[2].hardware}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#57534E] dark:text-stone-400">
+                Software Stack
+              </dt>
+              <dd id="era-panel-stack" class="mt-1 text-[14px] leading-[1.55] text-[#292524] dark:text-stone-100">
+                {lifecycleEras[2].stack}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#047857] dark:text-[#6EE7B7]">
+                Breakthrough
+              </dt>
+              <dd id="era-panel-breakthrough" class="mt-1 text-[14px] leading-[1.55] text-[#292524] dark:text-stone-100">
+                {lifecycleEras[2].breakthrough}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#9F1239] dark:text-[#FFB7B2]">
+                Engineering Bottleneck
+              </dt>
+              <dd id="era-panel-bottleneck" class="mt-1 text-[14px] leading-[1.55] text-[#292524] dark:text-stone-100">
+                {lifecycleEras[2].bottleneck}
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 4: SIGNATURE CRIMSON ENGINEERING STATEMENT BANNER (#ef233c + High-Contrast Black Ink) -->
-  <section class="w-full bg-[#ef233c] py-16 text-black sm:py-20">
-    <div class="sr-container text-center">
-      <p class="font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-black">
-        ANTI-FLUFF VERIFICATION DOCTRINE
-      </p>
-      <h2 class="mx-auto mt-4 max-w-4xl font-manrope text-[28px] font-extrabold leading-[1.15] tracking-tight text-black sm:text-[44px]">
-        “Every license checked against upstream files. Every ROS distro pinned against real EOL calendars.”
-      </h2>
-
-      <div class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-        <div class="rounded-[12px] border border-black/30 bg-[#09090B] p-4 text-white shadow-lg">
-          <div class="font-manrope text-[30px] font-extrabold text-white">{allResources.length}</div>
-          <div class="font-mono text-[12px] font-semibold text-zinc-200">Curated Stacks</div>
-        </div>
-        <div class="rounded-[12px] border border-black/30 bg-[#09090B] p-4 text-white shadow-lg">
-          <div class="font-manrope text-[30px] font-extrabold text-white">{osiCount}</div>
-          <div class="font-mono text-[12px] font-semibold text-zinc-200">OSI Audited</div>
-        </div>
-        <div class="rounded-[12px] border border-black/30 bg-[#09090B] p-4 text-white shadow-lg">
-          <div class="font-manrope text-[30px] font-extrabold text-white">5</div>
-          <div class="font-mono text-[12px] font-semibold text-zinc-200">Physical Domains</div>
-        </div>
-        <div class="rounded-[12px] border border-black/30 bg-[#09090B] p-4 text-white shadow-lg">
-          <div class="font-manrope text-[30px] font-extrabold text-white">13</div>
-          <div class="font-mono text-[12px] font-semibold text-zinc-200">Zero-Upload Tools</div>
-        </div>
-      </div>
-
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="/verification/"
-          class="inline-flex min-h-[46px] items-center rounded-full bg-black px-7 py-3 font-manrope text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5"
-        >
-          Inspect L1–L3 Audit Protocol &rarr;
-        </a>
-        <a
-          href="/explore/"
-          class="inline-flex min-h-[46px] items-center rounded-full border-2 border-black px-7 py-3 font-manrope text-[14px] font-bold text-black transition-colors hover:bg-black hover:text-white"
-        >
-          Explore {allResources.length} Verified Cards
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 5: THE 5 DOMAIN ATLAS (GROUND, AIR, WATER, SPACE, HUMANOIDS) -->
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
+  <!-- 4. THE 5 PHYSICAL DOMAIN ATLAS -->
+  <section class="sr-section reveal-on-scroll sr-surface">
     <div class="sr-container">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-[#B91C1C] dark:text-[#FF5A6E]">
-            5 + 1 Physical Taxonomy
+          <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+            5 Physical Environments
           </p>
-          <h2 class="mt-1.5 font-manrope text-[28px] font-bold leading-[1.14] tracking-tight text-zinc-950 dark:text-white sm:text-[40px]">
+          <h2 class="mt-1 font-outfit text-[30px] font-semibold tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[40px]">
             Choose your physical domain
           </h2>
+          <p class="mt-2 max-w-xl text-[16px] leading-[1.6] text-[#57534E] dark:text-stone-300">
+            Flagship depth on Ground and Humanoids, paired with clear reference blueprints across Air, Water, and Space.
+          </p>
         </div>
-        <a href="/domains/" class="font-mono text-[14px] font-semibold text-[#B91C1C] hover:underline dark:text-[#FF5A6E]">
-          Full 5 + 1 architecture map &rarr;
+        <a href="/domains/" class="sr-btn-secondary">
+          Open Domain Atlas &rarr;
         </a>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {domainCards.map((domain) => {
-          const accent = getDomainAccent(domain.slug);
           const isFlagship = domain.depthTier === 'flagship_deep';
           return (
-            <a href={`/domains/${domain.slug}/`} class={`sr-card flex flex-col justify-between p-5 ${accent.leftBorderClass}`}>
+            <a
+              href={`/domains/${domain.slug}/`}
+              class="sr-card group flex flex-col justify-between p-5"
+            >
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class={`font-mono text-[12px] font-semibold ${accent.badgeTextClass}`}>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-mono text-[12px] font-semibold text-[#57534E] dark:text-stone-400">
                     {domain.code}
                   </span>
                   <DomainSchematic slug={domain.slug} size="sm" />
                 </div>
 
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-1.5">
-                  <h3 class="font-manrope text-[19px] font-bold tracking-tight text-zinc-950 dark:text-white">
+                  <h3 class="font-outfit text-[19px] font-semibold tracking-tight text-[#292524] dark:text-[#F5F5F4]">
                     {domain.shortLabel}
                   </h3>
                   <span
                     class:list={[
-                      'rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-semibold',
+                      'rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium',
                       isFlagship
-                        ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
-                        : 'border border-[#D97706]/40 text-[#92400E] dark:text-[#FCD34D]'
+                        ? 'bg-[#E8EFE8] text-[#292524] dark:bg-[#1E261E] dark:text-[#6EE7B7]'
+                        : 'bg-[#EFEDF4] text-[#292524] dark:bg-[#23202A] dark:text-stone-200'
                     ]}
                   >
                     {isFlagship ? 'Flagship Deep' : 'Blueprint'}
                   </span>
                 </div>
 
-                <p class="mt-2 font-mono text-[12px] font-medium text-[#B91C1C] dark:text-[#FF5A6E]">
+                <p class="mt-2 font-mono text-[12px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
                   {domain.flagshipMiddleware}
                 </p>
-                <p class="mt-2 text-[14px] leading-[1.48] text-zinc-600 dark:text-zinc-400">
+                <p class="mt-2 text-[14px] leading-[1.5] text-[#57534E] dark:text-stone-300">
                   {domain.tagline}
                 </p>
-                <p class="mt-2.5 text-[12px] text-zinc-600 dark:text-zinc-400">
-                  <strong class="font-semibold text-zinc-950 dark:text-white">Prod:</strong> {domain.productionExample}
-                </p>
               </div>
-              <div class="mt-4 border-t border-zinc-200 pt-3 text-[12px] dark:border-white/10">
-                <span class="block font-mono text-zinc-600 dark:text-zinc-400">
+
+              <div class="mt-5 border-t border-stone-200/80 pt-3 text-[12px] dark:border-stone-800">
+                <span class="block font-mono text-[#57534E] dark:text-stone-400">
                   {domain.nativeCount} verified stacks
                 </span>
-                <span class="mt-1 inline-flex items-center font-mono font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">
-                  Open 6-plate hub &rarr;
+                <span class="mt-1 inline-flex items-center font-semibold text-[#9F1239] transition-transform group-hover:translate-x-0.5 dark:text-[#FFB7B2]">
+                  Open domain hub &rarr;
                 </span>
               </div>
             </a>
@@ -582,23 +627,144 @@ const ecosystemLogos = [
     </div>
   </section>
 
-  <!-- BAND 6: READY TO BUILD CTA -->
-  <section class="sr-section border-t border-zinc-200 bg-zinc-50/70 text-center dark:border-white/10 dark:bg-zinc-950/60">
+  <!-- 5. DIARY ENTRY TESTIMONIALS / FIELD NOTES (2-column desktop, slight +/-1deg paper note rotation) -->
+  <section class="sr-section reveal-on-scroll">
+    <div class="sr-container max-w-5xl">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+          Field Notes
+        </p>
+        <h2 class="mt-1 font-outfit text-[32px] font-semibold tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[42px]">
+          Field notes from robot builds
+        </h2>
+        <p class="mt-3 text-[16px] leading-[1.6] text-[#57534E] dark:text-stone-300">
+          Practical checks gathered from debugging real field deployments, URDF exports, and ROS 2 distros.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {diaryNotes.map((note) => (
+          <article
+            class:list={[
+              'sr-card p-7 sm:p-8 transition-transform duration-300 hover:rotate-0',
+              note.tiltClass
+            ]}
+          >
+            <p class="text-[16px] leading-[1.65] text-[#292524] dark:text-[#F5F5F4]">
+              “{note.quote}”
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <span class="h-[1px] w-8 shrink-0 bg-stone-400 dark:bg-stone-500" aria-hidden="true"></span>
+              <span class="font-cursive text-[24px] leading-none text-[#57534E] dark:text-stone-300">
+                {note.author}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE FAQ ACCORDION (16px rounded white cards, + rotates 45deg, smooth height reveal) -->
+  <section class="sr-section reveal-on-scroll py-10 sm:py-16">
     <div class="sr-container max-w-3xl">
-      <h2 class="font-manrope text-[38px] font-bold tracking-tighter text-zinc-950 dark:text-white sm:text-[56px]">
-        Ready to <span class="text-[#B91C1C] dark:text-[#ef233c]">Ship Robots?</span>
+      <div class="text-center">
+        <p class="text-[13px] font-medium text-[#9F1239] dark:text-[#FFB7B2]">
+          Verification &amp; Architecture FAQ
+        </p>
+        <h2 class="mt-1 font-outfit text-[30px] font-semibold tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[38px]">
+          Questions teams ask first
+        </h2>
+      </div>
+
+      <div class="mt-8 space-y-3" id="faq-accordion">
+        {faqItems.map((item, idx) => (
+          <div class="rounded-2xl border border-stone-200/80 bg-white shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] dark:border-stone-800 dark:bg-[#1C1917]">
+            <button
+              type="button"
+              id={`faq-btn-${idx}`}
+              aria-expanded="false"
+              aria-controls={`faq-panel-${idx}`}
+              data-faq-toggle
+              class="flex w-full items-center justify-between gap-4 p-6 text-left font-outfit text-[17px] font-medium text-[#292524] focus-visible:rounded-2xl dark:text-[#F5F5F4]"
+            >
+              <span>{item.q}</span>
+              <svg
+                class="faq-plus h-5 w-5 shrink-0 text-[#57534E] transition-transform duration-300 dark:text-[#FFB7B2]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div
+              id={`faq-panel-${idx}`}
+              role="region"
+              aria-labelledby={`faq-btn-${idx}`}
+              class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-in-out"
+            >
+              <div class="overflow-hidden">
+                <p class="px-6 pb-6 text-[15px] leading-[1.65] text-[#57534E] dark:text-stone-300">
+                  {item.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WAITLIST / STACK SEARCH & SUBMISSION CONVERSION SECTION -->
+  <section class="sr-section reveal-on-scroll relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center" aria-hidden="true">
+      <div class="softly-blob h-[340px] w-[520px] rounded-full bg-gradient-to-r from-[#FFE4E1]/70 via-[#EFEDF4]/70 to-[#E8EFE8]/70 blur-[90px] dark:from-[#FFB7B2]/10 dark:to-[#EFEDF4]/5"></div>
+    </div>
+
+    <div class="sr-container max-w-2xl text-center">
+      <!-- Dark Stone #292524 Rounded-Square Mark with Coral Dot -->
+      <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#292524] shadow-md dark:bg-[#F5F5F4]" aria-hidden="true">
+        <span class="h-3.5 w-3.5 rounded-full bg-[#FFB7B2]"></span>
+      </div>
+
+      <h2 class="mt-6 font-outfit text-[36px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#292524] dark:text-[#F5F5F4] sm:text-[48px]">
+        Start your next robot build calmly.
       </h2>
-      <p class="mt-4 text-[17px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-        Follow an interactive hardware or sim-only roadmap, or submit an open-source robotics repository to the L1–L3 verification queue.
+      <p class="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-[#57534E] dark:text-stone-300">
+        Jump straight into the curated registry or propose an open-source robotics repository for L1–L3 license verification.
       </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a href="/paths/" class="shiny-cta group">
-          <span class="relative z-10 flex items-center gap-2 font-manrope text-[15px] font-semibold text-white">
-            Open Interactive Paths &rarr;
-          </span>
+
+      <form
+        action="/explore/"
+        method="get"
+        class="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row sm:items-center"
+      >
+        <label for="footer-convert-q" class="sr-only">Search catalog or package</label>
+        <input
+          id="footer-convert-q"
+          name="q"
+          type="text"
+          placeholder="Try nav2, px4, ros2_control..."
+          class="min-h-[48px] flex-1 rounded-full border border-stone-200 bg-stone-50 px-5 text-[15px] text-[#292524] placeholder:text-[#57534E] focus:outline-none focus:ring-2 focus:ring-[#9F1239] dark:border-stone-700 dark:bg-[#1C1917] dark:text-[#F5F5F4] dark:placeholder:text-stone-400 dark:focus:ring-[#FFB7B2]"
+        />
+        <button
+          type="submit"
+          class="min-h-[48px] shrink-0 rounded-full bg-[#292524] px-7 font-outfit text-[15px] font-medium text-white shadow-md transition-transform duration-200 hover:scale-105 hover:bg-stone-800 dark:bg-[#FFB7B2] dark:text-[#292524] dark:hover:bg-[#ffa39c]"
+        >
+          Find Stacks
+        </button>
+      </form>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-[14px]">
+        <a href="/submit/" class="font-medium text-[#9F1239] hover:underline dark:text-[#FFB7B2]">
+          Submit a Repository &rarr;
         </a>
-        <a href="/submit/" class="sr-btn-secondary min-h-[48px] px-7 text-[15px]">
-          Submit a Stack
+        <span class="text-stone-400 dark:text-stone-600">&middot;</span>
+        <a href="/changelog/" class="font-medium text-[#57534E] hover:text-[#292524] dark:text-stone-300 dark:hover:text-white">
+          Read Verification Changelog
         </a>
       </div>
     </div>
@@ -606,6 +772,7 @@ const ecosystemLogos = [
 
   <script is:inline>
     (() => {
+      // Interactive 4-Era Timeline Switcher
       const tabs = Array.from(document.querySelectorAll('[data-era-tab]'));
       const titleEl = document.getElementById('era-panel-title');
       const hwEl = document.getElementById('era-panel-hardware');
@@ -614,24 +781,40 @@ const ecosystemLogos = [
       const bottleEl = document.getElementById('era-panel-bottleneck');
       const linkEl = document.getElementById('era-panel-link');
 
-      if (!tabs.length || !titleEl || !hwEl || !stackEl || !breakEl || !bottleEl || !linkEl) return;
-
-      tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          tabs.forEach((other) => {
-            const active = other === btn;
-            other.setAttribute('aria-selected', active ? 'true' : 'false');
-            other.className = active
-              ? 'era-tab-btn flex flex-col justify-between rounded-[14px] border p-4 text-left transition-all border-[#B91C1C] bg-white shadow-md dark:border-[#ef233c] dark:bg-zinc-900/90'
-              : 'era-tab-btn flex flex-col justify-between rounded-[14px] border p-4 text-left transition-all border-zinc-200 bg-white hover:border-[#B91C1C]/50 dark:border-white/10 dark:bg-black dark:hover:border-[#ef233c]/40';
+      if (tabs.length && titleEl && hwEl && stackEl && breakEl && bottleEl && linkEl) {
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tabs.forEach((other) => {
+              const active = other === btn;
+              other.setAttribute('aria-selected', active ? 'true' : 'false');
+              other.className = active
+                ? 'era-tab-btn flex flex-col justify-between rounded-2xl border p-4 text-left transition-all border-[#FFB7B2] bg-[#FFB7B2]/20 shadow-sm dark:border-[#FFB7B2] dark:bg-[#FFB7B2]/15'
+                : 'era-tab-btn flex flex-col justify-between rounded-2xl border p-4 text-left transition-all border-stone-200 bg-white hover:border-[#FFB7B2] dark:border-stone-700 dark:bg-[#141210] dark:hover:border-[#FFB7B2]/60';
+            });
+            titleEl.textContent = btn.getAttribute('data-era-title') || '';
+            hwEl.textContent = btn.getAttribute('data-era-hardware') || '';
+            stackEl.textContent = btn.getAttribute('data-era-stack') || '';
+            breakEl.textContent = btn.getAttribute('data-era-breakthrough') || '';
+            bottleEl.textContent = btn.getAttribute('data-era-bottleneck') || '';
+            const href = btn.getAttribute('data-era-href');
+            if (href) linkEl.setAttribute('href', href);
           });
-          titleEl.textContent = btn.getAttribute('data-era-title') || '';
-          hwEl.textContent = btn.getAttribute('data-era-hardware') || '';
-          stackEl.textContent = btn.getAttribute('data-era-stack') || '';
-          breakEl.textContent = btn.getAttribute('data-era-breakthrough') || '';
-          bottleEl.textContent = btn.getAttribute('data-era-bottleneck') || '';
-          const href = btn.getAttribute('data-era-href');
-          if (href) linkEl.setAttribute('href', href);
+        });
+      }
+
+      // Interactive Softly FAQ Accordion
+      const faqButtons = Array.from(document.querySelectorAll('[data-faq-toggle]'));
+      faqButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (!panel) return;
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          const plus = btn.querySelector('.faq-plus');
+          if (plus) plus.classList.toggle('rotate-45', !isOpen);
+          panel.classList.toggle('grid-rows-[1fr]', !isOpen);
+          panel.classList.toggle('grid-rows-[0fr]', isOpen);
         });
       });
     })();

@@ -256,6 +256,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
         </div>
       ) : (
         <div className="space-y-5">
+          <h2 className="sr-only">Stack Comparison Breakdown</h2>
           {peerSuggestions.length > 0 && (
             <div className="sr-card flex flex-wrap items-center gap-2 bg-[#E6F2FF]/70 px-5 py-3.5 text-[13px] dark:bg-[#0A2540]/70 border-transparent">
               <span className="font-semibold text-[#004488] dark:text-[#7DD3FC]">Compare with:</span>

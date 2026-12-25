@@ -305,7 +305,15 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
   return (
     <div className="space-y-8">
       {/* Track Picker + Sim-Only vs Hardware Mode Toggle */}
-      <div className="flex flex-col gap-4 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-[#1D2433] dark:bg-[#11151E]">
+      <div className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] dark:border-stone-800 dark:bg-[#1C1917]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-outfit text-[20px] font-semibold tracking-tight text-[#292524] dark:text-[#F5F5F4]">
+            {activeTrack.shortName} Curriculum
+          </h2>
+          <span className="font-mono text-[12px] text-[#57534E] dark:text-stone-400">
+            {activeTrack.tag}
+          </span>
+        </div>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Select roadmap track">
             {tracks.map((tr) => {

@@ -5,100 +5,93 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 
-function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href.replace(/\/$/, '')}/`);
-}
-
-const navLinks = [
-  { href: '/domains/', label: 'Domains', title: '5 physical domain blueprints: Ground, Air, Water, Space, Humanoids' },
-  { href: '/explore/', label: 'Stacks', title: '98 audited open-source stacks, sims, datasets & sensors' },
-  { href: '/workbench/', label: 'Workbench', title: 'Browser-local ROS 2 compat, URDF validator, DDS & drive sizing tools' },
-  { href: '/compare/', label: 'Compare', title: 'Hardware, IMU/LiDAR/Compute specs & side-by-side stack diff' },
-  { href: '/paths/', label: 'Paths', title: 'Interactive roadmap.sh-style robotics learning graphs' },
-  { href: '/changelog/', label: 'Changelog', title: 'Newly verified stacks, EOL updates & tool releases' }
+const navItems = [
+  { label: 'Domains', href: '/domains/' },
+  { label: 'Stacks', href: '/explore/' },
+  { label: 'Workbench', href: '/workbench/' },
+  { label: 'Compare', href: '/compare/' },
+  { label: 'Paths', href: '/paths/' },
+  { label: 'Changelog', href: '/changelog/' }
 ];
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
 
-<header class="fixed top-0 left-0 z-50 w-full px-3 pt-3 sm:px-4 sm:pt-4 pointer-events-none">
-  <div class="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-zinc-200/90 bg-white/85 px-4 py-2 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-black/70 sm:px-6">
-    <!-- Red Noir Brand Mark -->
+<header class="pointer-events-none fixed top-0 left-0 z-50 w-full pt-4">
+  <div class="pointer-events-auto mx-auto flex w-[calc(100%-32px)] max-w-6xl items-center justify-between gap-2 rounded-full border border-stone-200/80 bg-white/70 px-4 py-2 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] backdrop-blur-[20px] dark:border-stone-800 dark:bg-[#1C1917]/80 sm:w-[calc(100%-48px)] sm:px-6">
+    <!-- Brand Mark: Circular Coral #FFB7B2 with inner white dot -->
     <a
       href="/"
-      class="inline-flex min-h-[40px] items-center gap-2.5 text-[#09090B] hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E] transition-colors shrink-0"
+      class="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F1239] dark:focus-visible:ring-[#FFB7B2]"
     >
       <span
-        class="inline-block h-4 w-4 shrink-0 rotate-45 rounded-[3px] bg-[#EF233C] shadow-[0_0_12px_rgba(239,35,60,0.65)]"
+        class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFB7B2] shadow-sm"
         aria-hidden="true"
-      ></span>
-      <span class="font-manrope text-[15px] font-bold tracking-tight whitespace-nowrap">
-        SARISA <span class="font-mono text-[13px] font-semibold text-[#B91C1C] dark:text-[#FF5A6E]">ROBOTICS</span>
+      >
+        <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+      </span>
+      <span class="font-outfit text-[16px] font-semibold tracking-tight whitespace-nowrap text-[#292524] dark:text-[#F5F5F4]">
+        SARISA <span class="font-medium text-[#9F1239] dark:text-[#FFB7B2]">Robotics</span>
       </span>
     </a>
 
-    <!-- Centered Floating Links -->
-    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
-      {navLinks.map((link) => {
-        const active =
-          link.href === '/domains/'
-            ? isActive('/domains')
-            : link.href === '/explore/'
-            ? isActive('/explore') || isActive('/projects') || isActive('/software') || isActive('/simulators') || isActive('/ai-robotics') || isActive('/aerial-robotics') || isActive('/underwater-robotics') || isActive('/space-robotics') || isActive('/hardware') || isActive('/datasets') || isActive('/research') || isActive('/resources')
-            : link.href === '/workbench/'
-            ? isActive('/workbench') || isActive('/discover') || isActive('/architectures') || isActive('/case-studies')
-            : link.href === '/compare/'
-            ? isActive('/compare')
-            : link.href === '/paths/'
-            ? isActive('/paths') || isActive('/learning-paths') || isActive('/tutorials') || isActive('/guides') || isActive('/collections')
-            : isActive('/changelog');
+    <!-- Desktop Navigation Links (14px Outfit Medium) -->
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
         return (
           <a
-            href={link.href}
-            title={link.title}
+            href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[13.5px] font-medium transition-colors whitespace-nowrap',
+              'rounded-full px-3.5 py-2 font-outfit text-[14px] font-medium transition-colors whitespace-nowrap',
               active
-                ? 'bg-zinc-900 text-white dark:bg-white/12 dark:text-white'
-                : 'text-zinc-700 hover:bg-zinc-100 hover:text-black dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white'
+                ? 'bg-[#FFB7B2]/30 text-[#292524] dark:bg-[#FFB7B2]/20 dark:text-[#FFB7B2]'
+                : 'text-[#57534E] hover:bg-stone-100/80 hover:text-[#292524] dark:text-stone-300 dark:hover:bg-stone-800/80 dark:hover:text-[#F5F5F4]'
             ]}
           >
-            {link.label}
+            {item.label}
           </a>
         );
       })}
     </nav>
 
-    <!-- Actions: Search Icon, Theme Switch, GitHub, Spinning Crimson Submit Pill, Mobile Menu -->
-    <div class="flex items-center gap-1.5">
+    <!-- Utility Controls + Primary Pill CTA -->
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
       <button
         id="header-search-trigger"
         type="button"
-        aria-label="Search robotics index"
-        aria-controls="header-search-dialog"
-        title="Search (⌘K)"
-        class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors shrink-0"
+        aria-label="Search stacks and workbench tools"
+        class="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-stone-200 bg-white/80 px-3 text-[13px] font-medium text-[#57534E] transition-colors hover:border-[#FFB7B2] hover:text-[#292524] dark:border-stone-700 dark:bg-[#292524]/80 dark:text-stone-300 dark:hover:border-[#FFB7B2]/60 dark:hover:text-white"
       >
-        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-          <circle cx="11" cy="11" r="7.5" />
-          <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
         </svg>
-        <span class="sr-only">Search robotics index</span>
+        <span class="hidden sm:inline">Search</span>
+        <kbd
+          data-shortcut="⌘K"
+          aria-hidden="true"
+          class="hidden xl:inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[11px] text-[#57534E] before:content-[attr(data-shortcut)] dark:border-stone-700 dark:bg-[#1C1917] dark:text-stone-300"
+        ></kbd>
       </button>
 
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle Light and Dark Mode"
-        title="Switch Light / Dark mode"
-        class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors shrink-0"
+        aria-label="Toggle Light and Dark theme"
+        aria-pressed="false"
+        class="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border border-stone-200 bg-white/80 text-[#57534E] transition-colors hover:border-[#FFB7B2] hover:text-[#292524] dark:border-stone-700 dark:bg-[#292524]/80 dark:text-stone-300 dark:hover:border-[#FFB7B2]/60 dark:hover:text-white"
       >
-        <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-        <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <!-- Sun icon rendered when Dark Mode active -->
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+        </svg>
+        <!-- Moon icon rendered when Light Mode active -->
+        <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
 
@@ -106,113 +99,120 @@ const navLinks = [
         href="https://github.com/sarisarobotics/sarisarobotics"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="SARISA Robotics on GitHub"
-        title="GitHub Repository"
-        class="hidden sm:inline-flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors shrink-0"
+        aria-label="SARISA Robotics GitHub repository"
+        class="hidden sm:inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border border-stone-200 bg-white/80 text-[#57534E] transition-colors hover:border-[#FFB7B2] hover:text-[#292524] dark:border-stone-700 dark:bg-[#292524]/80 dark:text-stone-300 dark:hover:border-[#FFB7B2]/60 dark:hover:text-white"
       >
-        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
         </svg>
       </a>
 
+      <!-- Softly Dark Stone Pill CTA -->
       <a
         href="/submit/"
-        class="group relative hidden sm:inline-flex min-h-[38px] items-center justify-center overflow-hidden rounded-full bg-zinc-950 px-5 py-2 text-white transition-transform active:scale-95 shrink-0"
+        class="hidden sm:inline-flex min-h-[38px] items-center rounded-full bg-[#292524] px-4 font-outfit text-[13px] font-medium text-white shadow-sm transition-all hover:scale-[1.03] hover:bg-stone-800 dark:bg-[#FFB7B2] dark:text-[#292524] dark:hover:bg-[#ffa39c]"
       >
-        <span class="absolute inset-0 rounded-full border border-white/15"></span>
-        <span class="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_72%,#ef233c_100%)] opacity-85 group-hover:opacity-100 transition-opacity"></span>
-        <span class="absolute inset-[1.5px] rounded-full bg-[#09090B]"></span>
-        <span class="relative z-10 flex items-center gap-1.5 font-mono text-[12px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
-          Submit <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </span>
+        Submit
       </a>
 
       <button
         id="mobile-menu-toggle"
         type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
         aria-label="Toggle navigation menu"
-        class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-900 hover:bg-zinc-100 dark:text-white dark:hover:bg-white/10 lg:hidden"
+        aria-controls="mobile-nav-drawer"
+        aria-expanded="false"
+        class="inline-flex lg:hidden min-h-[38px] min-w-[38px] items-center justify-center rounded-full border border-stone-200 bg-white/80 text-[#292524] dark:border-stone-700 dark:bg-[#292524]/80 dark:text-[#F5F5F4]"
       >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Full-Screen Navigation Overlay -->
+  <!-- Mobile Pill Navigation Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="pointer-events-auto hidden fixed inset-x-0 top-[76px] z-50 h-[calc(100dvh-76px)] overflow-y-auto bg-white/95 backdrop-blur-xl px-5 py-6 dark:bg-black/95 lg:hidden"
+    class="pointer-events-auto mx-auto mt-3 hidden w-[calc(100%-32px)] max-w-6xl rounded-[2rem] border border-stone-200/80 bg-white/95 p-5 shadow-xl backdrop-blur-[20px] dark:border-stone-800 dark:bg-[#1C1917]/95 lg:hidden"
   >
-    <nav aria-label="Mobile navigation" class="sr-container flex min-h-full flex-col justify-between gap-6 px-0">
-      <div class="divide-y divide-zinc-200 dark:divide-white/10">
-        <a href="/domains/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Domains (5) <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
+    <nav aria-label="Mobile Navigation" class="flex flex-col gap-1.5">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'flex min-h-[46px] items-center justify-between rounded-2xl px-4 font-outfit text-[15px] font-medium transition-colors',
+              active
+                ? 'bg-[#FFB7B2]/30 text-[#292524] dark:bg-[#FFB7B2]/20 dark:text-[#FFB7B2]'
+                : 'text-[#292524] hover:bg-[#F7F5EE] dark:text-[#F5F5F4] dark:hover:bg-[#292524]'
+            ]}
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true" class="text-[#57534E] dark:text-stone-400">&rarr;</span>
+          </a>
+        );
+      })}
+      <div class="mt-3 flex flex-wrap gap-2 border-t border-stone-200 pt-3 dark:border-stone-800">
+        <a href="/submit/" class="sr-btn-primary flex-1">
+          Submit Stack
         </a>
-        <a href="/explore/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Stacks (98) <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-        <a href="/workbench/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Workbench Tools (13) <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-        <a href="/compare/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Compare &amp; Hardware Matrix <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-        <a href="/paths/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Interactive Paths <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-        <a href="/changelog/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Changelog <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-        <a href="/account/" class="flex min-h-[52px] items-center justify-between px-2 text-[18px] font-semibold text-zinc-900 hover:text-[#B91C1C] dark:text-white dark:hover:text-[#FF5A6E]">
-          Saved Bookmarks <span class="text-zinc-500 dark:text-zinc-400">&rarr;</span>
-        </a>
-      </div>
-
-      <div class="pt-4 border-t border-zinc-200 dark:border-white/10">
-        <a href="/submit/" class="sr-btn-primary w-full text-center min-h-[48px] text-[15px]">
-          Submit a Resource
+        <a
+          href="https://github.com/sarisarobotics/sarisarobotics"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sr-btn-secondary flex-1"
+        >
+          GitHub
         </a>
       </div>
     </nav>
   </div>
 </header>
 
-<!-- Instant Spotlight Search Dialog (⌘K / Ctrl+K) -->
+<!-- Global Command-Palette Search Dialog (Cmd+K / /) -->
 <dialog
   id="header-search-dialog"
-  aria-label="Quick robotics search"
-  class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-[18px] border border-black/[0.08] bg-white p-0 text-[#1D1D1F] shadow-2xl backdrop:bg-black/55 backdrop:backdrop-blur-sm dark:border-white/[0.12] dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
+  aria-label="Global Robotics Hub Search"
+  class="m-auto w-[calc(100%-24px)] max-w-2xl rounded-[2rem] border border-stone-200 bg-[#FDFCF8] p-6 text-[#292524] shadow-2xl backdrop:bg-stone-950/50 backdrop:backdrop-blur-md dark:border-stone-800 dark:bg-[#1C1917] dark:text-[#F5F5F4]"
 >
-  <form action="/explore/" method="get" role="search" class="p-5 sm:p-6">
-    <div class="flex items-center justify-between gap-2 pb-3">
-      <label for="header-search-input" class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-        Search SARISA Robotics
-      </label>
+  <form action="/explore/" method="get" class="flex flex-col">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="h-3 w-3 rounded-full bg-[#FFB7B2]" aria-hidden="true"></span>
+        <span class="font-outfit text-[15px] font-semibold">Search SARISA Robotics</span>
+      </div>
       <button
-        type="button"
         id="header-search-close"
-        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[13px] font-medium text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-black dark:hover:text-[#F5F5F7]"
+        type="button"
+        aria-label="Close search modal"
+        class="inline-flex min-h-[36px] items-center rounded-full border border-stone-200 px-3 text-[13px] font-medium text-[#57534E] hover:bg-[#F7F5EE] dark:border-stone-700 dark:text-stone-300 dark:hover:bg-[#292524]"
       >
         Esc
       </button>
     </div>
 
-    <div class="relative flex gap-2">
-      <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6E73] dark:text-[#A1A1A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-        <circle cx="11" cy="11" r="7.5" />
-        <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+    <div class="relative flex items-center gap-2">
+      <label for="header-search-input" class="sr-only">Search robotics stacks, ROS 2 versions, and tools</label>
+      <svg
+        class="pointer-events-none absolute left-4 h-4 w-4 text-[#57534E] dark:text-stone-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
       </svg>
       <input
         id="header-search-input"
         name="q"
         type="search"
-        placeholder="Search ROS 2 packages, PX4, MuJoCo, URDF..."
+        placeholder="Search ROS 2 Lyrical, PX4, MuJoCo, URDF inertia, LeRobot..."
         autocomplete="off"
-        class="min-h-[46px] flex-1 rounded-full bg-[#F5F5F7] pl-11 pr-4 text-[15px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder-[#A1A1A6] dark:focus:ring-[#2997FF]"
+        class="min-h-[46px] flex-1 rounded-full border border-stone-200 bg-white pl-11 pr-4 text-[15px] text-[#292524] placeholder-[#57534E] focus:outline-none focus:ring-2 focus:ring-[#9F1239] dark:border-stone-700 dark:bg-[#141210] dark:text-[#F5F5F4] dark:placeholder-stone-400 dark:focus:ring-[#FFB7B2]"
       />
       <button type="submit" class="sr-btn-primary shrink-0">
         Search
@@ -220,7 +220,7 @@ const navLinks = [
     </div>
 
     <div class="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
-      <span class="text-[#6E6E73] dark:text-[#A1A1A6]">Try:</span>
+      <span class="text-[#57534E] dark:text-stone-400">Try:</span>
       {[
         { label: 'Nav2', q: 'nav2' },
         { label: 'PX4', q: 'px4' },
@@ -229,14 +229,14 @@ const navLinks = [
       ].map((chip) => (
         <a
           href={`/explore/?q=${encodeURIComponent(chip.q)}`}
-          class="inline-flex min-h-[32px] items-center rounded-full bg-[#F5F5F7] px-3 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:hover:text-[#2997FF]"
+          class="inline-flex min-h-[32px] items-center rounded-full border border-stone-200 bg-white px-3 text-[13px] font-medium text-[#292524] hover:border-[#FFB7B2] hover:text-[#9F1239] dark:border-stone-700 dark:bg-[#292524] dark:text-[#F5F5F4] dark:hover:text-[#FFB7B2]"
         >
           {chip.label}
         </a>
       ))}
     </div>
 
-    <div id="header-search-results" class="mt-4 max-h-72 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/[0.1] hidden" aria-live="polite"></div>
+    <div id="header-search-results" class="mt-4 hidden max-h-72 divide-y divide-stone-200/80 overflow-y-auto dark:divide-stone-800" aria-live="polite"></div>
   </form>
 </dialog>
 
@@ -335,16 +335,16 @@ const navLinks = [
       const top = hits.slice(0, 7);
       resultsBox.classList.remove('hidden');
       if (top.length === 0) {
-        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">No instant matches. Press Search to run a full filter query.</p>`;
+        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#57534E] dark:text-stone-400">No instant matches. Press Search to run a full filter query.</p>`;
         return;
       }
       resultsBox.innerHTML = top
         .map(
           (item) =>
-            `<a href="${escapeHtml(item.href)}" class="flex min-h-[44px] items-center justify-between gap-3 py-2.5 px-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">` +
-            `<div class="min-w-0"><p class="truncate text-[14px] font-semibold">${escapeHtml(item.title)}</p>` +
-            `<p class="truncate text-[12px] text-zinc-600 dark:text-zinc-400">${escapeHtml(item.sub)}</p></div>` +
-            `<span class="shrink-0 rounded-full bg-zinc-100 dark:bg-zinc-900 px-2.5 py-1 text-[12px] font-medium text-[#B91C1C] dark:text-[#FF5A6E]">${escapeHtml(item.badge)}</span>` +
+            `<a href="${escapeHtml(item.href)}" class="flex min-h-[44px] items-center justify-between gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-[#F7F5EE] dark:hover:bg-[#292524]">` +
+            `<div class="min-w-0"><p class="truncate text-[14px] font-semibold text-[#292524] dark:text-[#F5F5F4]">${escapeHtml(item.title)}</p>` +
+            `<p class="truncate text-[12px] text-[#57534E] dark:text-stone-400">${escapeHtml(item.sub)}</p></div>` +
+            `<span class="shrink-0 rounded-full bg-[#FFB7B2]/35 px-2.5 py-1 text-[12px] font-semibold text-[#292524] dark:bg-[#FFB7B2]/20 dark:text-[#FFB7B2]">${escapeHtml(item.badge)}</span>` +
             `</a>`
         )
         .join('');
