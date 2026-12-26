@@ -1,483 +1,565 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LicenseBadge from '../components/ui/LicenseBadge.astro';
-import { getEngineeringGuides, getPublishedResources } from '../services/catalog';
-import { UAS_ENGINEERING_STACKS, UAS_MULTI_ROTOR_ROADMAP } from '../content/uas-engineering';
+import ThrowableStackDeck from '../components/portal/ThrowableStackDeck';
+import {
+  CAREER_EXPERIENCE,
+  FOUNDER_PROFILE,
+  GITHUB_PERSONAL_REPOS,
+  PORTAL_DECK_CARDS,
+  SAAS_AND_FREELANCE_OFFERINGS,
+  TECHNICAL_SKILL_GROUPS
+} from '../content/founder';
+import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
+import { getPublishedResources } from '../services/catalog';
 
-const [allResources, allGuides] = await Promise.all([
-  getPublishedResources(),
-  getEngineeringGuides()
-]);
+const allResources = await getPublishedResources();
+const saasCount = allResources.filter((r) => r.tags.includes('sarisa-uas-stack')).length;
+const prereqCount = allResources.filter((r) => !r.tags.includes('sarisa-uas-stack')).length;
 
-const guideBySlug = new Map(allGuides.map((g) => [g.slug, g]));
-
-const prereqResources = allResources.filter((r) => !r.tags.includes('sarisa-uas-stack'));
-
-const projectBlogs = [
-  'uas-common-core-ned-enu-bridge-architecture',
-  'uas-multirotor-gnss-denied-and-swarm-roadmap',
-  'uas-fixed-wing-dubins-tecs-corridor-autonomy',
-  'uas-vtol-transition-manager-safety-envelope',
-  'uas-custom-frame-control-allocation-sysid',
-  'px4-offboard-ros2-architecture'
-]
-  .map((slug) => guideBySlug.get(slug))
-  .filter((g): g is NonNullable<typeof g> => Boolean(g));
-
-const workbenchTools = [
+const rosterRows: Array<{
+  code: string;
+  title: string;
+  href: string;
+  external?: boolean;
+  metric: string;
+}> = [
+  ...UAS_ENGINEERING_STACKS.map((stack, i) => ({
+    code: `UAS-0${i + 1} · ${stack.categoryLabel}`,
+    title: stack.repoName,
+    href: `/resources/${stack.slug}/`,
+    metric: `${stack.modules.length} MODULES · SAAS SDK`
+  })),
+  ...SAAS_AND_FREELANCE_OFFERINGS.slice(1).map((srv) => ({
+    code: `${srv.code} · FREELANCE`,
+    title: srv.title,
+    href: srv.href,
+    metric: srv.engagement.toUpperCase()
+  })),
   {
-    title: 'UAV Thrust & Hover Estimator',
-    badge: 'Propulsion',
-    description: 'Check thrust-to-weight >= 2.0:1, hover throttle %, and LiPo endurance before flight.',
-    href: '/workbench/?tool=uav'
-  },
-  {
-    title: 'NED ↔ ENU Pose Converter',
-    badge: 'Frames',
-    description: 'Verify PX4/ArduPilot aerospace NED quaternions against ROS 2 ENU frames cleanly.',
-    href: '/workbench/?tool=quaternion&preset=ned-enu'
-  },
-  {
-    title: 'Payload & Rosbag Sizer',
-    badge: 'Telemetry',
-    description: 'Size stereo VIO, EO/IR, and LiDAR bus throughput before embedded capture.',
-    href: '/workbench/?tool=bandwidth'
-  },
-  {
-    title: 'SARISA Stack Comparator',
-    badge: 'Compare',
-    description: 'Compare Common Core, Multi-Rotor, VTOL, PX4, and ArduPilot architectures.',
-    href: '/compare/?items=uas-common-core,uas-multirotor-autonomy-stack,uas-vtol-autonomy-stack'
+    code: 'GIT-01 · PERSONAL HUB',
+    title: `github.com/${FOUNDER_PROFILE.githubHandle} — Worked Repos & RoboAtlas`,
+    href: FOUNDER_PROFILE.githubPersonalUrl,
+    external: true,
+    metric: `${GITHUB_PERSONAL_REPOS.length} HIGHLIGHTED REPOS`
   }
 ];
 ---
 
 <BaseLayout
-  title="SARISA Robotics — Commercial Aerial Autonomy & UAS Stacks"
-  description="Commercial aerial robotics software company delivering modular UAS flight stacks, GitHub Pages documentation, how-to blogs, and browser-local UAV workbench tools."
+  title="Sarisa Sai Dinesh — SARISA Robotics | UAV Autonomy SaaS & Engineering"
+  description="Sarisa Sai Dinesh: Robotics Software Engineer & Founder of SARISA Robotics. Counter-UAS, autonomous delivery, swarm flight stacks, ROS 2 SaaS SDKs, and contract robotics engineering."
   canonicalPath="/"
+  flushTop={true}
+  preloadImage={FOUNDER_PROFILE.heroImage}
 >
-  <!-- 1. Primary macOS Liquid Glass Desktop App Window -->
-  <section class="sr-section !pt-8 sm:!pt-10 !pb-8">
-    <div class="sr-container">
-      <div class="mac-window overflow-hidden">
-        <!-- macOS Window Titlebar (GitHub Pages Wiki Style) -->
-        <div class="mac-titlebar">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="flex items-center gap-1.5" aria-hidden="true">
-              <span class="h-3 w-3 rounded-full bg-[#FF5F57] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#FEBC2E] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#28C840] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
-            </div>
-            <p class="truncate font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              github.com/sarisarobotics &mdash; Aerial Autonomy SaaS · Project Docs &amp; Blogs
-            </p>
-          </div>
+  <!-- SECTION 1: PORTAL HERO (~235vh height, sticky 100vh stage, starts CLOSED, opens reversibly on scroll) -->
+  <section
+    id="portal-hero"
+    data-portal-hero
+    class="relative h-[235vh] w-full bg-[#0A0C0E]"
+    aria-label="Sarisa Sai Dinesh Aerial Autonomy Portal"
+  >
+    <div class="sticky top-0 h-screen w-full overflow-hidden [isolation:isolate] bg-[#0A0C0E]">
+      <!-- Layer 1: Overscaled Full-Bleed UAV Photography -->
+      <img
+        id="portal-hero-img"
+        src={FOUNDER_PROFILE.heroImage}
+        alt="Autonomous hexacopter UAV with electro-optical gimbal in studio obsidian, teal, and amber lighting"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+        style="transform: scale(1.18);"
+      />
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <a href="#uas-stacks" class="sr-pill hover:border-[#007AFF]">UAS Stack (5)</a>
-            <a href="#multirotor-modules" class="sr-pill hover:border-[#007AFF]">Multi-Rotor Modules (4)</a>
-            <a href="/blog/" class="sr-pill hover:border-[#007AFF]">How-To Blogs</a>
-            <a href="/getting-started/" class="sr-pill hover:border-[#007AFF]">Wiki Docs</a>
-          </div>
+      <!-- Layer 2: Duotone Overlay (Amber #E8913C + Teal #2E6B72), opacity starts 0 -> rises on scroll -->
+      <div
+        id="portal-duotone"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 will-change-[opacity]"
+        style="background: linear-gradient(135deg, rgba(232,145,60,0.85), rgba(46,107,114,0.88)); mix-blend-mode: overlay; opacity: 0;"
+      ></div>
+
+      <!-- Layer 3: Radial Edge Veil Darkening Perimeter -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(circle at center, rgba(10,12,14,0.12) 22%, rgba(10,12,14,0.86) 100%);"
+      ></div>
+
+      <!-- Layer 4: Two Solid #0A0C0E Portal Panels Meeting at Center (Starts CLOSED) -->
+      <div
+        id="portal-panel-left"
+        data-portal-door="left"
+        aria-hidden="true"
+        class="pointer-events-none absolute top-0 left-0 z-10 h-full w-[51.5%] border-r border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] will-change-transform"
+        style="transform: translate3d(0, 0, 0);"
+      ></div>
+      <div
+        id="portal-panel-right"
+        data-portal-door="right"
+        aria-hidden="true"
+        class="pointer-events-none absolute top-0 right-0 z-10 h-full w-[51.5%] border-l border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] will-change-transform"
+        style="transform: translate3d(0, 0, 0);"
+      ></div>
+
+      <!-- Layer 5: Two Small Accent Dots Starting at Center & Travelling Outward on Scroll -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+      >
+        <span
+          id="portal-dot-amber"
+          class="portal-dot block h-2 w-2 rounded-full bg-[#E8913C] will-change-transform"
+          style="box-shadow: 0 0 10px rgba(232,145,60,0.85); transform: translate3d(-10px, 0, 0);"
+        ></span>
+        <span
+          id="portal-dot-teal"
+          class="portal-dot block h-2 w-2 rounded-full bg-[#2E6B72] will-change-transform"
+          style="box-shadow: 0 0 10px rgba(46,107,114,0.85); transform: translate3d(10px, 0, 0);"
+        ></span>
+      </div>
+
+      <!-- Layer 6: Split Display Wordmark (grows UP while letter-spacing tightens & halves travel outward) -->
+      <div class="relative z-30 flex h-full w-full flex-col items-center justify-center px-4 text-center">
+        <h1
+          id="portal-title-wrap"
+          class="font-display inline-flex items-baseline justify-center gap-[0.3em] whitespace-nowrap font-extrabold uppercase text-[#EDE7DC] will-change-transform"
+          style="font-size: clamp(24px, 5.4vw, 76px); letter-spacing: 0.04em; transform: scale(1);"
+        >
+          <span id="portal-word-left" class="inline-block will-change-transform" style="transform: translate3d(0, 0, 0);">
+            SARISA
+          </span>
+          <span id="portal-word-right" class="inline-block text-[#E8913C] will-change-transform" style="transform: translate3d(0, 0, 0);">
+            DINESH
+          </span>
+        </h1>
+
+        <p
+          id="portal-subtitle"
+          class="mt-5 max-w-xl text-[11px] font-medium uppercase tracking-[0.15em] text-[#9EA5A8] transition-opacity duration-200"
+        >
+          Sarisa Sai Dinesh &middot; UAV Autonomy SaaS &amp; Contract Robotics Engineer
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+          <a href="#releases" class="sr-btn-secondary">
+            View Worked Stack &darr;
+          </a>
+          <a href="/contact/" class="sr-btn-primary">
+            Hire / License SaaS &rarr;
+          </a>
         </div>
+      </div>
 
-        <!-- Two-Pane macOS Finder + Documentation Workspace -->
-        <div class="grid grid-cols-1 lg:grid-cols-[275px_minmax(0,1fr)]">
-          <!-- Left Recessed Finder Sidebar -->
-          <aside aria-label="SARISA UAS Project Index" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              SARISA UAS Stack (5)
-            </p>
-            <ul class="mt-2.5 space-y-1 text-[13px]">
-              {UAS_ENGINEERING_STACKS.map((stack) => (
-                <li>
-                  <a
-                    href={`/resources/${stack.slug}/`}
-                    class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
-                  >
-                    <span class="truncate font-mono text-[12px]">{stack.repoName}</span>
-                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" aria-hidden="true"></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <!-- Layer 7: Corner Metadata Pinned Top & Bottom -->
+      <div class="pointer-events-none absolute inset-x-0 top-[74px] z-30">
+        <div class="sr-container flex flex-wrap items-center justify-between gap-2 eyebrow-label text-[#9EA5A8]">
+          <span>Arka Aerospace &middot; Ex-Skye Air Mobility</span>
+          <span>github.com/{FOUNDER_PROFILE.githubHandle} &middot; sarisarobotics</span>
+        </div>
+      </div>
 
-            <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              Multi-Rotor R&amp;D Tracks (4)
-            </p>
-            <ul class="mt-2.5 space-y-1 text-[12.5px]">
-              {UAS_MULTI_ROTOR_ROADMAP.map((track) => (
-                <li>
-                  <a
-                    href="#multirotor-modules"
-                    class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-1.5 text-[#1D1D1F]/80 transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
-                  >
-                    <span class="truncate font-mono text-[11.5px]">{track.folderName}</span>
-                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9500]" aria-hidden="true"></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div class="mt-6 rounded-[14px] border border-black/[0.07] bg-white/60 p-3.5 text-[12px] dark:border-white/12 dark:bg-white/[0.06]">
-              <p class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Company &amp; SDK Access</p>
-              <dl class="mt-2 space-y-1 text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-                <div class="flex justify-between gap-2">
-                  <dt>Focus</dt>
-                  <dd class="font-mono font-medium">Aerial Autonomy</dd>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <dt>Model</dt>
-                  <dd class="font-mono font-medium text-[#005BBF] dark:text-[#5CB0FF]">Commercial SaaS</dd>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <dt>GitHub</dt>
-                  <dd class="font-mono">sarisarobotics</dd>
-                </div>
-                <div class="flex justify-between gap-2">
-                  <dt>Founder</dt>
-                  <dd class="font-mono">Sarisa Sai Dinesh</dd>
-                </div>
-              </dl>
-            </div>
-          </aside>
-
-          <!-- Right Main SaaS Overview & 5 UAS Projects -->
-          <div class="p-6 sm:p-8 lg:p-10">
-            <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_220px] xl:items-center">
-              <div>
-                <div class="inline-flex flex-wrap items-center gap-2">
-                  <span class="sr-pill border-[#007AFF]/25 bg-[#007AFF]/10 text-[#005BBF] dark:border-[#5CB0FF]/30 dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
-                    Commercial Aerial Autonomy SaaS
-                  </span>
-                  <span class="sr-pill font-mono">ROS 2 · PX4 · ArduPilot Targets</span>
-                </div>
-
-                <h1 class="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-5xl">
-                  Aerial autonomy stacks, built for <span class="text-[#005BBF] dark:text-[#5CB0FF]">production UAVs.</span>
-                </h1>
-
-                <p class="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                  SARISA Robotics develops production flight autonomy software across Multi-Rotor, Fixed-Wing, VTOL, and Custom airframes — documented with GitHub Pages project wikis, build blogs, and local UAV workbench calculators.
-                </p>
-
-                <div class="mt-6 flex flex-wrap items-center gap-3">
-                  <a href="/aerial-robotics/" class="sr-btn-primary">
-                    Explore UAS Stacks
-                  </a>
-                  <a href="/blog/" class="sr-btn-secondary">
-                    How-To Blogs
-                  </a>
-                  <a href="/workbench/?tool=uav" class="sr-btn-secondary">
-                    UAV Workbench &rarr;
-                  </a>
-                </div>
-              </div>
-
-              <!-- Clean Aerial Quadrotor Telemetry Tile -->
-              <div class="mac-glass p-4 text-center hidden sm:block">
-                <svg viewBox="0 0 128 128" class="mx-auto h-24 w-24" role="img" aria-label="SARISA quadrotor frame schematic">
-                  <g fill="none" stroke="currentColor" stroke-width="3" class="text-[#005BBF] dark:text-[#5CB0FF]">
-                    <line x1="28" y1="28" x2="100" y2="100" stroke-linecap="round" />
-                    <line x1="100" y1="28" x2="28" y2="100" stroke-linecap="round" />
-                    <circle cx="28" cy="28" r="15" />
-                    <circle cx="100" cy="28" r="15" />
-                    <circle cx="28" cy="100" r="15" />
-                    <circle cx="100" cy="100" r="15" />
-                    <rect x="46" y="46" width="36" height="36" rx="10" fill="rgba(0,122,255,0.12)" />
-                  </g>
-                  <circle cx="64" cy="64" r="5" fill="#007AFF" />
-                </svg>
-                <p class="mt-2 font-mono text-[11px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  uas_flight_bridge
-                </p>
-                <p class="mt-0.5 text-[11px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-                  NED ↔ ENU Isolation
-                </p>
-              </div>
-            </div>
-
-            <!-- All 5 SARISA UAS Stacks with Clear "What It Does" -->
-            <div id="uas-stacks" class="mt-8 border-t border-black/[0.06] pt-7 dark:border-white/10">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    SARISA UAS Autonomy Suite (5 Stacks)
-                  </h2>
-                  <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-                    Clear functional documentation, ROS 2 modules, and GitHub integration specs for every airframe platform we maintain.
-                  </p>
-                </div>
-                <a href="/getting-started/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                  Getting Started Wiki &rarr;
-                </a>
-              </div>
-
-              <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {UAS_ENGINEERING_STACKS.map((stack) => (
-                  <article class="mac-glass flex flex-col justify-between p-5">
-                    <div>
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="whitespace-nowrap rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
-                          {stack.categoryLabel}
-                        </span>
-                        <span class="font-mono text-[11px] font-medium whitespace-nowrap text-[#1D1D1F]/72 dark:text-[#F5F5F7]/75">
-                          SaaS SDK
-                        </span>
-                      </div>
-
-                      <h3 class="mt-3 text-[15px] font-bold leading-[1.3] tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                        <a href={`/resources/${stack.slug}/`} class="break-words hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
-                          {stack.repoName.replace(/_/g, '_\u200B')}
-                        </a>
-                      </h3>
-
-                      <p class="mt-1 font-mono text-[11.5px] text-[#1D1D1F]/68 dark:text-[#F5F5F7]/70">
-                        pkg: {stack.bringupPackage}
-                      </p>
-
-                      <p class="mt-2.5 text-[13.5px] leading-[1.52] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
-                        <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does:</strong> {stack.whatItDoes}
-                      </p>
-
-                      <div class="mt-3 flex flex-wrap gap-1.5">
-                        {stack.modules.slice(0, 3).map((m) => (
-                          <span class="rounded-[7px] border border-black/[0.08] bg-white/65 px-2 py-0.5 font-mono text-[11px] text-[#1D1D1F] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]">
-                            {m.name}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12.5px] dark:border-white/10">
-                      <a href={`/resources/${stack.slug}/`} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                        Project Docs &rarr;
-                      </a>
-                      <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#1D1D1F]/78 hover:text-[#005BBF] dark:text-[#F5F5F7]/78 dark:hover:text-[#5CB0FF]">
-                        How-To Blog
-                      </a>
-                      <a
-                        href={stack.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono text-[11.5px] text-[#1D1D1F]/72 hover:text-[#005BBF] dark:text-[#F5F5F7]/72 dark:hover:text-[#5CB0FF]"
-                      >
-                        GitHub &nearr;
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-6 z-30">
+        <div class="sr-container flex flex-wrap items-center justify-between gap-2 eyebrow-label">
+          <span class="text-[#9EA5A8]">
+            {saasCount} SaaS Stacks &middot; {prereqCount} Flight Prereqs &middot; 3+ Yrs UAV Autonomy
+          </span>
+          <span class="text-[#E8913C]">Scroll to open portal &darr;</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Multi-Rotor Specialized Autonomy Sub-Tracks Window -->
-  <section id="multirotor-modules" class="sr-section !pt-4 !pb-8">
-    <div class="sr-container">
-      <div class="mac-window overflow-hidden">
-        <div class="mac-titlebar">
-          <div class="flex items-center gap-3">
-            <div class="flex items-center gap-1.5" aria-hidden="true">
-              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+  <!-- SECTION 2: STATEMENT FOLD (Full-height, Statement + Amber phrase + Outlined Numeral + Circular GitHub Portrait) -->
+  <section
+    id="statement"
+    class="relative flex min-h-screen items-center overflow-hidden border-t border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] py-20"
+  >
+    <!-- Circular GitHub Portrait Floating Off Right Edge (drifts & rotates slightly on scroll) -->
+    <div
+      id="statement-portrait"
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-24 top-1/2 hidden h-[420px] w-[420px] -translate-y-1/2 overflow-hidden rounded-full border border-[rgba(237,231,220,0.18)] opacity-45 md:block lg:-right-12 lg:h-[500px] lg:w-[500px] will-change-transform"
+    >
+      <img
+        src={FOUNDER_PROFILE.avatarImage}
+        alt="Sarisa Sai Dinesh"
+        loading="lazy"
+        class="h-full w-full object-cover object-top"
+      />
+    </div>
+
+    <div class="sr-container relative z-10">
+      <div class="flex flex-col gap-10 lg:grid lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-9" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-6">
+            <span class="eyebrow-label text-[#E8913C]">
+              01 / Practice, SaaS &amp; Contract Engineering
+            </span>
+            <span class="index-stroke-numeral text-[72px] sm:text-[108px]" aria-hidden="true">
+              01
+            </span>
+          </div>
+
+          <!-- Inline Portrait Chip on Mobile (<768px) -->
+          <div class="mt-4 flex items-center gap-4 md:hidden">
+            <img
+              src={FOUNDER_PROFILE.avatarImage}
+              alt="Sarisa Sai Dinesh portrait from GitHub profile"
+              width="64"
+              height="64"
+              class="h-16 w-16 rounded-full border border-[rgba(237,231,220,0.25)] object-cover object-top"
+            />
+            <div>
+              <p class="font-display text-[15px] font-bold text-[#EDE7DC]">{FOUNDER_PROFILE.name}</p>
+              <p class="text-[11px] uppercase tracking-[0.12em] text-[#9EA5A8]">
+                {FOUNDER_PROFILE.education.degree}
+              </p>
             </div>
-            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack — 4 Specialized Modules
-            </p>
-          </div>
-          <a href="/resources/uas-multirotor-autonomy-stack/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Parent Stack Docs &rarr;
-          </a>
-        </div>
-
-        <div class="p-6 sm:p-8">
-          <div class="max-w-2xl">
-            <h2 class="text-[22px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Multi-Rotor Autonomy Sub-Tracks
-            </h2>
-            <p class="mt-2 text-[14.5px] leading-[1.55] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-              Specialized GNSS-denied estimation, visual terrain correlation, decentralized swarm coordination, and high-rate intercept modules engineered inside <code class="font-mono text-[13px]">UAS_Multi_Rotor_Autonomy_Stack</code>.
-            </p>
           </div>
 
-          <div class="mt-6 grid gap-4 md:grid-cols-2">
-            {UAS_MULTI_ROTOR_ROADMAP.map((track) => (
-              <article class="mac-glass flex flex-col justify-between p-5">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="rounded-full border border-[#FF9500]/35 bg-[#FF9500]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:border-[#FF9F0A]/40 dark:bg-[#FF9F0A]/15 dark:text-[#FDE68A]">
-                      {track.status}
-                    </span>
-                    <span class="font-mono text-[11.5px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-                      {track.folderName}/
-                    </span>
-                  </div>
+          <h2
+            class="mt-6 font-display font-bold leading-[1.06] tracking-[-0.03em] text-[#EDE7DC]"
+            style="font-size: clamp(24px, 3.6vw, 52px); max-width: 22ch;"
+          >
+            Autonomous flight stacks for <span class="text-[#E8913C]">counter-UAS, delivery &amp; swarms.</span>
+          </h2>
 
-                  <h3 class="mt-3 text-[17px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    {track.title}
-                  </h3>
-                  <p class="mt-1 text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
-                    {track.focusArea}
-                  </p>
-                  <p class="mt-2 text-[13.5px] leading-[1.55] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
-                    <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does:</strong> {track.whatItDoes}
-                  </p>
+          <p class="mt-6 max-w-[54ch] text-[15.5px] leading-[1.7] text-[#9EA5A8]">
+            {FOUNDER_PROFILE.summary}
+          </p>
 
-                  <ul class="mt-3 space-y-1.5 text-[12.5px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                    {track.pipelineNotes.map((note) => (
-                      <li class="flex items-start gap-2">
-                        <span class="text-[#005BBF] dark:text-[#5CB0FF]" aria-hidden="true">&bull;</span>
-                        <span>{note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12px] dark:border-white/10">
-                  <div class="flex flex-wrap gap-1.5">
-                    {track.relatedCatalogSlugs.slice(0, 3).map((slug) => (
-                      <a href={`/resources/${slug}/`} class="sr-pill hover:border-[#007AFF]">
-                        {slug}
-                      </a>
-                    ))}
-                  </div>
-                  <a href={track.workbenchHref} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                    Workbench &rarr;
-                  </a>
-                </div>
-              </article>
+          <!-- Hairline Technical Stack Ledger -->
+          <div class="mt-10 grid gap-6 border-t border-[rgba(237,231,220,0.13)] pt-7 sm:grid-cols-2 lg:grid-cols-4">
+            {TECHNICAL_SKILL_GROUPS.map((group) => (
+              <div class="space-y-2 border-l border-[rgba(46,107,114,0.85)] pl-3.5">
+                <h3 class="eyebrow-label text-[#E8913C]">{group.label}</h3>
+                <p class="text-[13px] leading-[1.55] text-[#EDE7DC]/90">
+                  {group.items.join(' · ')}
+                </p>
+              </div>
             ))}
           </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="/about/" class="sr-btn-secondary">
+              Read Full Resume &amp; Skills &rarr;
+            </a>
+            <a
+              href={FOUNDER_PROFILE.githubPersonalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#EDE7DC] hover:text-[#E8913C]"
+            >
+              GitHub / Dinesh25s &nearr;
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. How-To Project Blogs Window -->
-  <section id="project-blogs" class="sr-section !pt-4 !pb-8">
+  <!-- SECTION 3: RELEASES / CATALOGUE (Two Columns + Physical Throwable Stack Deck) -->
+  <section
+    id="releases"
+    class="border-t border-[rgba(237,231,220,0.13)] bg-[#101317] py-20 sm:py-28"
+  >
+    <div class="sr-container grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-6" data-reveal>
+        <p class="eyebrow-label text-[#E8913C]">
+          02 / SaaS Catalogue &amp; Field Systems
+        </p>
+        <h2
+          class="font-display font-bold leading-[1.06] tracking-[-0.025em] text-[#EDE7DC]"
+          style="font-size: clamp(28px, 3.4vw, 44px);"
+        >
+          Production stacks &amp; mission builds.
+        </h2>
+        <p class="text-[15px] leading-[1.65] text-[#9EA5A8]">
+          Flip through the physical stack deck to inspect all five modular SARISA UAS autonomy packages alongside field-proven IDEX counter-UAS interception, Indian Navy precision landing, multi-UAV swarm trajectories, and delivery autonomy.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/aerial-robotics/" class="sr-btn-primary">
+            Explore UAS Stack &rarr;
+          </a>
+          <a href="/workbench/?tool=uav" class="sr-btn-secondary">
+            UAV Workbench
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <ThrowableStackDeck client:idle cards={PORTAL_DECK_CARDS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ROSTER (Hairline-Ruled Rows: Eyebrow Label, Display Name, Right Count) -->
+  <section
+    id="roster"
+    class="border-t border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] py-20 sm:py-24"
+  >
     <div class="sr-container">
-      <div class="mac-window overflow-hidden">
-        <div class="mac-titlebar">
-          <div class="flex items-center gap-3">
-            <div class="flex items-center gap-1.5" aria-hidden="true">
-              <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
-            </div>
-            <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              ~/sarisarobotics/blog — How-To Implementation Walkthroughs
-            </p>
-          </div>
-          <a href="/blog/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            All Project Blogs &rarr;
-          </a>
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-8" data-reveal>
+        <div>
+          <p class="eyebrow-label text-[#E8913C]">
+            03 / Roster · Worked Stack &amp; Commercial Services
+          </p>
+          <h2
+            class="mt-2 font-display font-bold tracking-[-0.025em] text-[#EDE7DC]"
+            style="font-size: clamp(26px, 3vw, 40px);"
+          >
+            Stacks, contracts &amp; repositories.
+          </h2>
         </div>
+        <a href="/explore/" class="eyebrow-label text-[#EDE7DC] hover:text-[#E8913C]">
+          Open Stack Index ({allResources.length}) &rarr;
+        </a>
+      </div>
 
-        <div class="p-6 sm:p-8">
-          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {projectBlogs.map((guide) => (
-              <article class="mac-glass flex flex-col justify-between p-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-                    <span>{guide.estimated_minutes} min read</span>
-                    <span class="capitalize">{guide.difficulty_level}</span>
-                  </div>
-                  <h3 class="mt-2.5 text-[16px] font-bold leading-[1.35] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    <a href={`/guides/${guide.slug}/`} class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
-                      {guide.title}
-                    </a>
-                  </h3>
-                  <p class="mt-2 line-clamp-3 text-[13.5px] leading-[1.55] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                    {guide.summary}
-                  </p>
-                </div>
-                <div class="mt-4 border-t border-black/[0.06] pt-3 dark:border-white/10">
-                  <a href={`/guides/${guide.slug}/`} class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                    Read walkthrough &rarr;
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+      <ul class="divide-y divide-[rgba(237,231,220,0.13)] border-y border-[rgba(237,231,220,0.13)]">
+        {rosterRows.map((row) => (
+          <li data-reveal>
+            <a
+              href={row.href}
+              target={row.external ? '_blank' : undefined}
+              rel={row.external ? 'noopener noreferrer' : undefined}
+              class="group grid grid-cols-1 items-baseline gap-2 py-5 transition-colors md:grid-cols-12 md:gap-4"
+            >
+              <span class="md:col-span-3 eyebrow-label text-[#E8913C]">
+                {row.code}
+              </span>
+              <span class="md:col-span-6 font-display text-[19px] font-bold tracking-[-0.02em] text-[#EDE7DC] transition-colors group-hover:text-[#E8913C] sm:text-[22px]">
+                {row.title.replace(/_/g, '_\u200B')}
+              </span>
+              <span class="md:col-span-3 eyebrow-label text-[#9EA5A8] md:text-right">
+                {row.metric}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXPERIENCE & FIELD MILESTONES TABLE (Desktop Hairline Table / Mobile 2-Col Grid) -->
+  <section
+    id="experience"
+    class="border-t border-[rgba(237,231,220,0.13)] bg-[#101317] py-20 sm:py-24"
+  >
+    <div class="sr-container">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-8" data-reveal>
+        <div>
+          <p class="eyebrow-label text-[#E8913C]">
+            04 / Experience, Programs &amp; Education Dates
+          </p>
+          <h2
+            class="mt-2 font-display font-bold tracking-[-0.025em] text-[#EDE7DC]"
+            style="font-size: clamp(26px, 3vw, 40px);"
+          >
+            Engineering track record.
+          </h2>
         </div>
+        <a href="/about/" class="eyebrow-label text-[#EDE7DC] hover:text-[#E8913C]">
+          Detailed Resume &rarr;
+        </a>
+      </div>
+
+      <table class="w-full border-collapse text-left">
+        <thead class="hidden md:table-header-group">
+          <tr class="border-b border-[rgba(237,231,220,0.2)] eyebrow-label text-[#9EA5A8]">
+            <th scope="col" class="py-3.5 pr-4">Role / Degree</th>
+            <th scope="col" class="py-3.5 pr-4">Organization</th>
+            <th scope="col" class="py-3.5 pr-4">Delivered Programs &amp; Stack</th>
+            <th scope="col" class="py-3.5 text-right">Timeline</th>
+          </tr>
+        </thead>
+        <tbody class="block divide-y divide-[rgba(237,231,220,0.13)] border-t border-b border-[rgba(237,231,220,0.13)] md:table-row-group md:border-t-0">
+          {CAREER_EXPERIENCE.map((exp) => (
+            <tr
+              data-reveal
+              class="grid grid-cols-2 gap-x-4 gap-y-2 py-5 md:table-row"
+            >
+              <td class="col-span-2 font-display text-[18px] font-bold tracking-[-0.02em] text-[#EDE7DC] md:py-5 md:pr-4 md:align-top">
+                {exp.role}
+              </td>
+              <td class="text-[13.5px] font-medium text-[#EDE7DC] md:py-5 md:pr-4 md:align-top">
+                {exp.organization}
+                <span class="block text-[11px] uppercase tracking-[0.12em] text-[#9EA5A8]">{exp.location} &middot; {exp.mode}</span>
+              </td>
+              <td class="col-span-2 order-4 text-[13.5px] leading-[1.6] text-[#9EA5A8] md:order-none md:py-5 md:pr-4 md:align-top">
+                {exp.programs.map((prog) => prog.name).join(' · ')}
+                <span class="mt-1 block text-[11px] uppercase tracking-[0.1em] text-[#E8913C]">
+                  {exp.stack.slice(0, 5).join(' · ')}
+                </span>
+              </td>
+              <td class="eyebrow-label text-right text-[#EDE7DC] md:py-5 md:align-top">
+                {exp.period}
+              </td>
+            </tr>
+          ))}
+          <tr data-reveal class="grid grid-cols-2 gap-x-4 gap-y-2 py-5 md:table-row">
+            <td class="col-span-2 font-display text-[18px] font-bold tracking-[-0.02em] text-[#EDE7DC] md:py-5 md:pr-4 md:align-top">
+              {FOUNDER_PROFILE.education.degree}
+            </td>
+            <td class="text-[13.5px] font-medium text-[#EDE7DC] md:py-5 md:pr-4 md:align-top">
+              GNA University
+              <span class="block text-[11px] uppercase tracking-[0.12em] text-[#9EA5A8]">Phagwara, Punjab</span>
+            </td>
+            <td class="col-span-2 order-4 text-[13.5px] leading-[1.6] text-[#9EA5A8] md:order-none md:py-5 md:pr-4 md:align-top">
+              Mechatronics systems, autonomous vehicle sensor fusion, embedded hardware &amp; ROS 2 robotics.
+            </td>
+            <td class="eyebrow-label text-right text-[#EDE7DC] md:py-5 md:align-top">
+              {FOUNDER_PROFILE.education.period}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CLOSE CTA BAND (Flows directly into Hairline Footer & Cropped Wordmark) -->
+  <section
+    id="close"
+    class="border-t border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] py-20 sm:py-24"
+  >
+    <div class="sr-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end" data-reveal>
+      <div class="space-y-4">
+        <p class="eyebrow-label text-[#E8913C]">
+          05 / Available for Contract &amp; SaaS Evaluation
+        </p>
+        <h2
+          class="font-display font-bold leading-[1.06] tracking-[-0.025em] text-[#EDE7DC]"
+          style="font-size: clamp(28px, 4vw, 52px); max-width: 18ch;"
+        >
+          Ship autonomous flight stacks faster.
+        </h2>
+        <p class="text-[13px] tracking-[0.06em] text-[#9EA5A8]">
+          {FOUNDER_PROFILE.name} &middot; {FOUNDER_PROFILE.location} &middot; {FOUNDER_PROFILE.email}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/contact/" class="sr-btn-primary">
+          Request SaaS / Hire Dinesh &rarr;
+        </a>
+        <a
+          href={FOUNDER_PROFILE.githubPersonalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sr-btn-secondary"
+        >
+          GitHub ({FOUNDER_PROFILE.githubHandle}) &nearr;
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Flight Runtime Prerequisites + Aerial Workbench -->
-  <section class="sr-section !pt-4">
-    <div class="sr-container grid gap-6 lg:grid-cols-12">
-      <!-- Supported Flight & Sim Runtimes -->
-      <div class="lg:col-span-7 mac-window p-6 sm:p-7">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Supported Flight &amp; Sim Runtimes
-            </h2>
-            <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-              Required autopilot firmware, DDS middleware, and SITL simulators integrated by SARISA stacks.
-            </p>
-          </div>
-          <a href="/explore/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Explore all &rarr;
-          </a>
-        </div>
+  <!-- Pure Scroll-Bound Portal & Statement Portrait Motion Driver (Zero Timers, Fully Reversible) -->
+  <script is:inline>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hero = document.getElementById('portal-hero');
+      const heroImg = document.getElementById('portal-hero-img');
+      const duotone = document.getElementById('portal-duotone');
+      const panelL = document.getElementById('portal-panel-left');
+      const panelR = document.getElementById('portal-panel-right');
+      const dotAmber = document.getElementById('portal-dot-amber');
+      const dotTeal = document.getElementById('portal-dot-teal');
+      const titleWrap = document.getElementById('portal-title-wrap');
+      const wordL = document.getElementById('portal-word-left');
+      const wordR = document.getElementById('portal-word-right');
+      const subtitle = document.getElementById('portal-subtitle');
+      const statementSec = document.getElementById('statement');
+      const portrait = document.getElementById('statement-portrait');
 
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
-          {prereqResources.slice(0, 6).map((res) => (
-            <a href={`/resources/${res.slug}/`} class="mac-glass block p-4">
-              <div class="flex flex-col items-start gap-2">
-                <LicenseBadge
-                  status={res.license_verification_status}
-                  spdx={res.license_spdx}
-                  compact={true}
-                />
-                <span class="font-semibold text-[15px] leading-snug text-[#1D1D1F] dark:text-[#F5F5F7]">{res.title}</span>
-              </div>
-              <p class="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.45] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
-                {res.what_it_does || res.short_description}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
+      if (!hero || !panelL || !panelR || !titleWrap || !wordL || !wordR || !heroImg) return;
 
-      <!-- Zero-Upload UAV Workbench -->
-      <div class="lg:col-span-5 mac-window p-6 sm:p-7">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              UAV Browser Workbench
-            </h2>
-            <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-              100% browser-local calculators &middot; Zero uploads.
-            </p>
-          </div>
-          <a href="/workbench/?tool=uav" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Launch &rarr;
-          </a>
-        </div>
+      const applyReducedStatic = () => {
+        panelL.style.transform = 'translate3d(-108%, 0, 0)';
+        panelR.style.transform = 'translate3d(108%, 0, 0)';
+        heroImg.style.transform = 'scale(1)';
+        if (duotone) duotone.style.opacity = '0.32';
+        if (dotAmber) dotAmber.style.opacity = '0';
+        if (dotTeal) dotTeal.style.opacity = '0';
+      };
 
-        <div class="mt-5 space-y-3">
-          {workbenchTools.map((tool) => (
-            <a href={tool.href} class="mac-glass block p-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[14.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{tool.title}</span>
-                <span class="sr-pill font-mono text-[11px]">{tool.badge}</span>
-              </div>
-              <p class="mt-1 text-[12.5px] leading-[1.45] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
-                {tool.description}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
+      if (reduced) {
+        applyReducedStatic();
+        return;
+      }
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      let rafPending = false;
+
+      const updateOnScroll = () => {
+        rafPending = false;
+        const rect = hero.getBoundingClientRect();
+        const travelSpan = Math.max(hero.offsetHeight - window.innerHeight, 1);
+        const rawProgress = -rect.top / travelSpan;
+        const p = clamp(rawProgress, 0, 1);
+
+        // 1. Two opaque portal doors part outward past their own width (reversible with scroll)
+        const doorShift = p * 108;
+        panelL.style.transform = `translate3d(-${doorShift}%, 0, 0)`;
+        panelR.style.transform = `translate3d(${doorShift}%, 0, 0)`;
+
+        // 2. Hero image settles from 1.18 -> 1.00; duotone amber/teal overlay rises 0 -> 0.42
+        const imgScale = 1.18 - 0.18 * p;
+        heroImg.style.transform = `scale(${imgScale.toFixed(4)})`;
+        if (duotone) {
+          duotone.style.opacity = (0.42 * p).toFixed(3);
+        }
+
+        // 3. Center accent dots travel cleanly toward opposite diagonals
+        const vwShift = p * (window.innerWidth * 0.42);
+        const vhShift = p * (window.innerHeight * 0.36);
+        if (dotAmber) {
+          dotAmber.style.transform = `translate3d(${(-10 - vwShift).toFixed(1)}px, ${(-vhShift).toFixed(1)}px, 0)`;
+        }
+        if (dotTeal) {
+          dotTeal.style.transform = `translate3d(${(10 + vwShift).toFixed(1)}px, ${(vhShift).toFixed(1)}px, 0)`;
+        }
+
+        // 4. Signature portal title: scale UP while letter-spacing tightens & halves travel outward
+        const titleScale = 1 + 0.28 * p;
+        const trackingEm = 0.045 - 0.075 * p; // +0.045em -> -0.030em
+        titleWrap.style.transform = `scale(${titleScale.toFixed(4)})`;
+        titleWrap.style.letterSpacing = `${trackingEm.toFixed(4)}em`;
+
+        // Measure roughly half of each span's width while capping within safe horizontal margin
+        const leftHalfW = wordL.offsetWidth * 0.56;
+        const rightHalfW = wordR.offsetWidth * 0.56;
+        const maxSafe = Math.max(window.innerWidth * 0.34 - wordL.offsetWidth * 0.45, 36);
+        const splitL = Math.min(Math.max(leftHalfW, 130), maxSafe) * p;
+        const splitR = Math.min(Math.max(rightHalfW, 130), maxSafe) * p;
+        wordL.style.transform = `translate3d(-${splitL.toFixed(1)}px, 0, 0)`;
+        wordR.style.transform = `translate3d(${splitR.toFixed(1)}px, 0, 0)`;
+
+        if (subtitle) {
+          subtitle.style.opacity = String(clamp(0.45 + p * 0.55, 0.45, 1));
+        }
+
+        // 5. Statement circular GitHub portrait vertical drift + subtle rotation
+        if (statementSec && portrait) {
+          const sRect = statementSec.getBoundingClientRect();
+          const rel = clamp((window.innerHeight - sRect.top) / (window.innerHeight + sRect.height), 0, 1);
+          const driftY = (rel - 0.5) * 90;
+          const rotDeg = (rel - 0.5) * 14;
+          portrait.style.transform = `translate3d(0, calc(-50% + ${driftY.toFixed(1)}px), 0) rotate(${rotDeg.toFixed(2)}deg)`;
+        }
+      };
+
+      const scheduleUpdate = () => {
+        if (rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(updateOnScroll);
+      };
+
+      updateOnScroll();
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
+    })();
+  </script>
 </BaseLayout>

@@ -1,90 +1,84 @@
 ---
+import { FOUNDER_PROFILE } from '../../content/founder';
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-black/[0.08] bg-white/55 pb-24 backdrop-blur-[28px] saturate-[180%] dark:border-white/15 dark:bg-[rgba(20,20,26,0.72)]">
-  <div class="sr-container py-14">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <!-- Brand Identity + Quick Aerial Lookup -->
-      <div class="lg:col-span-4">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <span
-            class="inline-flex h-7 w-7 items-center justify-center rounded-[9px] bg-gradient-to-b from-[#2B95FF] to-[#0058CC] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_10px_-2px_rgba(0,122,255,0.4)]"
-            aria-hidden="true"
-          >
-            <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
-          </span>
-          <span class="text-[15px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-            SARISA <span class="text-[#005BBF] dark:text-[#5CB0FF]">Robotics</span>
-          </span>
+<footer class="border-t border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] text-[#EDE7DC] overflow-hidden">
+  <div class="sr-container pt-14 pb-8">
+    <!-- Hairline Footer Strip -->
+    <div class="grid gap-8 border-b border-[rgba(237,231,220,0.13)] pb-10 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-3">
+        <a
+          href="/"
+          class="font-display inline-flex items-center text-[15px] font-bold tracking-[-0.02em] text-[#EDE7DC]"
+        >
+          <span>SARISA ROBOTICS</span><span class="text-[#E8913C]" aria-hidden="true">.</span>
         </a>
-
-        <p class="mt-4 max-w-xs text-[13.5px] leading-relaxed text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-          Commercial aerial autonomy software company building multirotor, fixed-wing, VTOL, and custom-airframe UAV flight stacks with clear GitHub Pages project docs and local tools.
+        <p class="max-w-sm text-[13.5px] leading-relaxed text-[#9EA5A8]">
+          {FOUNDER_PROFILE.name} — Robotics Software Engineer &amp; UAS Autonomy SaaS Founder. Counter-UAS, delivery, swarm flight stacks, and contract ROS 2 engineering.
         </p>
-
-        <form action="/explore/" method="get" class="mt-5 flex max-w-xs items-center gap-2">
-          <label for="footer-search-query" class="sr-only">Search SARISA UAS stacks and prerequisites</label>
-          <input
-            id="footer-search-query"
-            name="q"
-            type="text"
-            placeholder="Lookup: UAS_Vtol, Common Core, PX4..."
-            class="h-10 min-w-0 flex-1 rounded-[12px] border border-black/[0.08] bg-white/75 px-3.5 text-[13px] text-[#1D1D1F] placeholder-[#1D1D1F]/45 focus:border-[#007AFF] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:placeholder-[#F5F5F7]/50 dark:focus:border-[#5CB0FF]"
-          />
-          <button type="submit" class="sr-btn-primary !min-h-[40px] !px-4 !text-[13px]">
-            Go
-          </button>
-        </form>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-[#E8913C]">
+          {FOUNDER_PROFILE.email}
+        </p>
       </div>
 
-      <!-- Navigation Columns -->
-      <div class="lg:col-span-3">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          SARISA UAS Stacks
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/75 dark:text-[#F5F5F7]/75">
-          <li><a href="/resources/uas-common-core/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAS_Common_Core</a></li>
-          <li><a href="/resources/uas-multirotor-autonomy-stack/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAS_Multi_Rotor Stack</a></li>
-          <li><a href="/resources/uas-fixed-wing-autonomy-stack/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAS_Fixed_Wing Stack</a></li>
-          <li><a href="/resources/uas-vtol-autonomy-stack/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAS_Vtol Stack</a></li>
-          <li><a href="/resources/uas-custom-frame-autonomy-stack/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAS_Custom_Frame Stack</a></li>
-          <li><a href="/aerial-robotics/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">All UAS Stack Docs</a></li>
-        </ul>
-      </div>
+      <div class="md:col-span-7 grid grid-cols-2 gap-6 sm:grid-cols-3">
+        <div>
+          <h2 class="eyebrow-label text-[#9EA5A8]">UAS Stacks</h2>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-[#EDE7DC]/85">
+            <li><a href="/resources/uas-common-core/" class="hover:text-[#E8913C]">UAS_Common_Core</a></li>
+            <li><a href="/resources/uas-multirotor-autonomy-stack/" class="hover:text-[#E8913C]">Multi-Rotor Stack</a></li>
+            <li><a href="/resources/uas-fixed-wing-autonomy-stack/" class="hover:text-[#E8913C]">Fixed-Wing Stack</a></li>
+            <li><a href="/resources/uas-vtol-autonomy-stack/" class="hover:text-[#E8913C]">Hybrid VTOL Stack</a></li>
+            <li><a href="/resources/uas-custom-frame-autonomy-stack/" class="hover:text-[#E8913C]">Custom Frame Stack</a></li>
+          </ul>
+        </div>
 
-      <div class="lg:col-span-3">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          Blogs, Wiki &amp; Workbench
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/75 dark:text-[#F5F5F7]/75">
-          <li><a href="/blog/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Project How-To Blogs</a></li>
-          <li><a href="/getting-started/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">GitHub Pages Getting Started</a></li>
-          <li><a href="/workbench/?tool=uav" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">UAV Thrust &amp; Hover Tool</a></li>
-          <li><a href="/workbench/?tool=quaternion&preset=ned-enu" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">NED &harr; ENU Converter</a></li>
-          <li><a href="/compare/?items=uas-common-core,uas-multirotor-autonomy-stack,uas-vtol-autonomy-stack" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Stack Comparator</a></li>
-          <li><a href="/explore/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Explore Aerial Suite</a></li>
-        </ul>
-      </div>
+        <div>
+          <h2 class="eyebrow-label text-[#9EA5A8]">Engineering</h2>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-[#EDE7DC]/85">
+            <li><a href="/aerial-robotics/" class="hover:text-[#E8913C]">All Stack Docs</a></li>
+            <li><a href="/blog/" class="hover:text-[#E8913C]">How-To Blogs</a></li>
+            <li><a href="/workbench/?tool=uav" class="hover:text-[#E8913C]">UAV Workbench</a></li>
+            <li><a href="/explore/" class="hover:text-[#E8913C]">Stack Explorer</a></li>
+            <li><a href="/compare/?items=uas-common-core,uas-multirotor-autonomy-stack" class="hover:text-[#E8913C]">Compare Stacks</a></li>
+          </ul>
+        </div>
 
-      <div class="lg:col-span-2">
-        <h2 class="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-          Company
-        </h2>
-        <ul class="mt-4 space-y-2.5 text-[13px] text-[#1D1D1F]/75 dark:text-[#F5F5F7]/75">
-          <li><a href="/about/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">About SARISA</a></li>
-          <li><a href="/contact/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Request SaaS Access</a></li>
-          <li><a href="/verification/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">SIL/HIL Verification</a></li>
-          <li><a href="/architectures/uas-engineering-modular-flight-suite/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Flight Architecture</a></li>
-          <li><a href="/changelog/" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">Changelog</a></li>
-          <li><a href="https://github.com/sarisarobotics" target="_blank" rel="noopener noreferrer" class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">GitHub &nearr;</a></li>
-        </ul>
+        <div>
+          <h2 class="eyebrow-label text-[#9EA5A8]">Practice &amp; Links</h2>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-[#EDE7DC]/85">
+            <li><a href="/about/" class="hover:text-[#E8913C]">Resume &amp; Skills</a></li>
+            <li><a href="/contact/" class="hover:text-[#E8913C]">Hire / SaaS Inquiry</a></li>
+            <li>
+              <a href={FOUNDER_PROFILE.githubPersonalUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#E8913C]">
+                GitHub (Dinesh25s) &nearr;
+              </a>
+            </li>
+            <li>
+              <a href={FOUNDER_PROFILE.githubOrgUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#E8913C]">
+                SARISA Org &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-6 text-[12px] text-[#1D1D1F]/72 dark:border-white/10 dark:text-[#F5F5F7]/72 sm:flex-row sm:items-center">
-      <p>&copy; {year} SARISA Robotics &middot; Commercial Aerial Autonomy Software &middot; Founded by Sarisa Sai Dinesh</p>
-      <p>Evaluation SDK &amp; GitHub Pages Wiki &middot; Apple macOS Liquid Glass</p>
+    <div class="mt-6 flex flex-col justify-between gap-2 text-[11px] uppercase tracking-[0.13em] text-[#9EA5A8] sm:flex-row sm:items-center">
+      <p>&copy; {year} {FOUNDER_PROFILE.name} &middot; SARISA Robotics</p>
+      <p>{FOUNDER_PROFILE.location}</p>
     </div>
+  </div>
+
+  <!-- Full-Width Edge-Cropped Display Wordmark (Per Close Spec) -->
+  <div aria-hidden="true" class="pointer-events-none w-full overflow-hidden pt-4 select-none">
+    <p
+      class="font-display w-full text-center font-extrabold leading-[0.82] tracking-[-0.04em] text-[#EDE7DC] whitespace-nowrap translate-y-[22%]"
+      style="font-size: clamp(44px, 11.2vw, 178px);"
+    >
+      SARISA DINESH
+    </p>
   </div>
 </footer>

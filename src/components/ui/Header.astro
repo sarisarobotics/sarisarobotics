@@ -6,11 +6,11 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { label: 'Home', href: '/' },
   { label: 'UAS Stack', href: '/aerial-robotics/' },
-  { label: 'Blogs', href: '/blog/' },
   { label: 'Workbench', href: '/workbench/?tool=uav' },
-  { label: 'Explore', href: '/explore/' }
+  { label: 'Explore', href: '/explore/' },
+  { label: 'Blogs', href: '/blog/' },
+  { label: 'Resume & CV', href: '/about/' }
 ];
 
 const isActive = (href: string) => {
@@ -19,32 +19,20 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="fixed top-0 left-0 z-30 w-full border-b border-black/[0.08] bg-white/70 backdrop-blur-[36px] saturate-[200%] dark:border-white/15 dark:bg-[rgba(28,28,32,0.78)]">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 md:px-8">
-    <!-- SARISA Robotics Aerial SaaS Brand Mark -->
+<header
+  class="fixed top-0 left-0 z-40 h-[58px] w-full border-b border-[rgba(237,231,220,0.13)] bg-[rgba(10,12,14,0.78)] backdrop-blur-[14px]"
+>
+  <div class="sr-container flex h-full items-center justify-between gap-4">
+    <!-- Display Wordmark (15px Syne with Amber trailing period) -->
     <a
       href="/"
-      class="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
+      class="font-display inline-flex items-center whitespace-nowrap text-[15px] font-bold tracking-[-0.02em] text-[#EDE7DC] transition-colors hover:text-[#E8913C]"
     >
-      <span
-        class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-b from-[#2B95FF] to-[#0058CC] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_10px_-2px_rgba(0,122,255,0.45)]"
-        aria-hidden="true"
-      >
-        <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M5 5l14 14M19 5L5 19" stroke-linecap="round" />
-          <circle cx="5" cy="5" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="19" cy="5" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="5" cy="19" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="19" cy="19" r="2.2" fill="currentColor" stroke="none" />
-        </svg>
-      </span>
-      <span class="text-[15px] font-semibold tracking-[-0.02em] whitespace-nowrap text-[#1D1D1F] dark:text-[#F5F5F7]">
-        SARISA <span class="text-[#005BBF] dark:text-[#5CB0FF]">Robotics</span>
-      </span>
+      <span>DINESH SARISA</span><span class="text-[#E8913C]" aria-hidden="true">.</span>
     </a>
 
-    <!-- Clean macOS Menu Bar Links -->
-    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+    <!-- Uppercase Tracked Navigation Links -->
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
@@ -52,10 +40,8 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap',
-              active
-                ? 'bg-[#007AFF]/12 text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
-                : 'text-[#1D1D1F]/80 hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#F5F5F7]/80 dark:hover:bg-white/10 dark:hover:text-white'
+              'inline-flex min-h-[44px] items-center whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#E8913C]',
+              active ? 'text-[#E8913C]' : 'text-[#EDE7DC]/80'
             ]}
           >
             {item.label}
@@ -64,59 +50,13 @@ const isActive = (href: string) => {
       })}
     </nav>
 
-    <!-- Spotlight Trigger, Light/Dark Switcher, GitHub & Request Access CTA -->
-    <div class="flex shrink-0 items-center gap-1.5">
-      <button
-        id="header-search-trigger"
-        type="button"
-        aria-label="Search UAS stacks, blogs, and workbench tools"
-        class="inline-flex h-10 md:h-9 items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.04] px-3 text-[13px] font-medium text-[#1D1D1F] backdrop-blur-md transition-colors hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
-      >
-        <svg class="h-3.5 w-3.5 shrink-0 text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-        </svg>
-        <span class="hidden sm:inline">Search</span>
-        <kbd
-          data-shortcut="⌘K"
-          aria-hidden="true"
-          class="hidden md:inline-flex items-center rounded-[6px] border border-black/[0.08] bg-white/75 px-1.5 py-0.5 font-mono text-[10px] text-[#1D1D1F]/75 before:content-[attr(data-shortcut)] dark:border-white/15 dark:bg-white/10 dark:text-[#F5F5F7]/80"
-        ></kbd>
-      </button>
-
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Toggle Light and Dark Glass theme"
-        aria-pressed="false"
-        class="inline-flex h-10 w-10 md:h-9 md:w-9 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.04] text-[#1D1D1F] backdrop-blur-md transition-colors hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
-      >
-        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
-        </svg>
-        <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-
-      <a
-        href="https://github.com/sarisarobotics"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="SARISA Robotics GitHub organization"
-        class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.04] text-[#1D1D1F] backdrop-blur-md transition-colors hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
-      >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-        </svg>
-      </a>
-
+    <!-- Single Pill CTA + Mobile Drawer Trigger -->
+    <div class="flex shrink-0 items-center gap-3">
       <a
         href="/contact/"
-        class="hidden sm:inline-flex sr-btn-primary !min-h-[36px] !px-4 !text-[13px]"
+        class="inline-flex h-[34px] items-center rounded-full border border-[rgba(237,231,220,0.3)] px-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#EDE7DC] whitespace-nowrap transition-colors hover:border-[#E8913C] hover:text-[#E8913C]"
       >
-        Contact
+        Book / License
       </a>
 
       <button
@@ -125,21 +65,21 @@ const isActive = (href: string) => {
         aria-label="Toggle navigation menu"
         aria-controls="mobile-nav-drawer"
         aria-expanded="false"
-        class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.04] text-[#1D1D1F] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]"
+        class="inline-flex md:hidden h-10 w-10 items-center justify-center border border-[rgba(237,231,220,0.2)] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C]"
       >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Frosted Glass Sheet Drawer -->
+  <!-- Minimalist Dark Hairline Mobile Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-black/[0.08] bg-white/88 px-4 py-4 backdrop-blur-[36px] saturate-[200%] dark:border-white/15 dark:bg-[rgba(28,28,32,0.94)] lg:hidden"
+    class="hidden border-b border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] px-5 py-4 md:hidden"
   >
-    <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+    <nav aria-label="Mobile Navigation" class="flex flex-col divide-y divide-[rgba(237,231,220,0.13)]">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
@@ -147,26 +87,27 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'flex h-11 items-center justify-between rounded-[12px] px-4 text-[14px] font-medium transition-colors',
-              active
-                ? 'bg-[#007AFF]/12 text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
-                : 'text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/10'
+              'flex min-h-[44px] items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#E8913C]',
+              active ? 'text-[#E8913C]' : 'text-[#EDE7DC]'
             ]}
           >
             <span>{item.label}</span>
-            <span aria-hidden="true" class="text-[#1D1D1F]/50 dark:text-[#F5F5F7]/50">&rsaquo;</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         );
       })}
-      <div class="mt-3 flex flex-wrap gap-2 border-t border-black/[0.08] pt-3 dark:border-white/15">
-        <a href="/contact/" class="sr-btn-primary flex-1">
-          Request Access
+      <div class="pt-4 flex flex-wrap gap-3">
+        <a
+          href="/contact/"
+          class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-full border border-[rgba(237,231,220,0.3)] px-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C]"
+        >
+          Book / License
         </a>
         <a
-          href="https://github.com/sarisarobotics"
+          href="https://github.com/Dinesh25s"
           target="_blank"
           rel="noopener noreferrer"
-          class="sr-btn-secondary flex-1"
+          class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-full border border-[rgba(237,231,220,0.18)] px-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#9EA5A8] hover:border-[#E8913C] hover:text-[#E8913C]"
         >
           GitHub &nearr;
         </a>
@@ -175,199 +116,21 @@ const isActive = (href: string) => {
   </div>
 </header>
 
-<!-- macOS Spotlight Search Dialog -->
-<dialog
-  id="header-search-dialog"
-  aria-label="Spotlight search"
-  class="mac-window m-auto w-[min(94vw,660px)] p-0 text-[#1D1D1F] backdrop:bg-slate-950/35 backdrop:backdrop-blur-md dark:text-[#F5F5F7]"
->
-  <form id="header-search-form" action="/explore/" method="get" class="border-b border-black/[0.08] p-4 dark:border-white/15">
-    <div class="flex items-center gap-3">
-      <svg class="h-5 w-5 shrink-0 text-[#005BBF] dark:text-[#5CB0FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-      </svg>
-      <label for="header-search-input" class="sr-only">Search SARISA UAS stacks, blogs, and workbench tools</label>
-      <input
-        id="header-search-input"
-        name="q"
-        type="text"
-        autocomplete="off"
-        placeholder="Search UAS_Common_Core, VTOL, Fixed-Wing, Custom Frame, or PX4..."
-        class="h-11 w-full rounded-[12px] border border-black/[0.08] bg-white/75 px-3 text-[15px] text-[#1D1D1F] placeholder-[#1D1D1F]/50 focus:border-[#007AFF] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:placeholder-[#F5F5F7]/50 dark:focus:border-[#5CB0FF]"
-      />
-      <button type="submit" class="sr-btn-primary shrink-0 !min-h-[40px] !px-4 !text-[13px]">
-        Search
-      </button>
-      <button
-        id="header-search-close"
-        type="button"
-        aria-label="Close Spotlight search"
-        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.04] text-sm font-medium text-[#1D1D1F] hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/10 dark:text-[#F5F5F7]"
-      >
-        Esc
-      </button>
-    </div>
-  </form>
-  <div class="p-4">
-    <div id="header-search-results" class="max-h-72 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/10">
-      <p class="py-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-        Type to search SARISA UAS autonomy stacks, how-to blogs, and UAV workbench calculators.
-      </p>
-    </div>
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12px] text-[#1D1D1F]/70 dark:border-white/10 dark:text-[#F5F5F7]/70">
-      <div class="flex flex-wrap gap-2">
-        <a href="/resources/uas-common-core/" class="sr-pill hover:border-[#007AFF]">UAS_Common_Core</a>
-        <a href="/resources/uas-vtol-autonomy-stack/" class="sr-pill hover:border-[#007AFF]">UAS_Vtol</a>
-        <a href="/blog/" class="sr-pill hover:border-[#007AFF]">Project Blogs</a>
-        <a href="/workbench/?tool=uav" class="sr-pill hover:border-[#007AFF]">UAV Thrust Tool</a>
-      </div>
-      <span class="hidden sm:inline font-mono">⌘K / &middot; ESC close</span>
-    </div>
-  </div>
-</dialog>
-
 <script is:inline>
   (() => {
-    const toggleTheme = document.getElementById('theme-toggle');
-    const syncPressed = () => {
-      if (!toggleTheme) return;
-      toggleTheme.setAttribute(
-        'aria-pressed',
-        document.documentElement.classList.contains('dark') ? 'true' : 'false'
-      );
-    };
-    syncPressed();
-    if (toggleTheme) {
-      toggleTheme.addEventListener('click', () => {
-        const nextDark = !document.documentElement.classList.contains('dark');
-        document.documentElement.classList.toggle('dark', nextDark);
-        try {
-          localStorage.setItem('sarisa_theme', nextDark ? 'dark' : 'light');
-        } catch {}
-        syncPressed();
-      });
-    }
-
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     if (menuBtn && drawer) {
       menuBtn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('hidden');
-        menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        const hidden = drawer.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
       });
-    }
-
-    const dialog = document.getElementById('header-search-dialog');
-    const trigger = document.getElementById('header-search-trigger');
-    const closeBtn = document.getElementById('header-search-close');
-    const input = document.getElementById('header-search-input');
-    const resultsBox = document.getElementById('header-search-results');
-
-    let indexItems = null;
-    const escapeHtml = (val) =>
-      String(val || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
-
-    const loadHubIndex = async () => {
-      if (indexItems) return indexItems;
-      try {
-        const res = await fetch('/hub-index.json');
-        if (!res.ok) return [];
-        const data = await res.json();
-        const stackItems = (data.resources || []).map((r) => ({
-          title: r.title,
-          sub: `${r.hub_id} · ${(r.supported_ros_distributions || []).slice(0, 2).join('/') || r.resource_type}`,
-          href: r.url,
-          badge: r.license_spdx || 'Stack'
-        }));
-        const domainItems = (data.domains || []).map((d) => ({
-          title: d.name,
-          sub: `${d.code} Reference Architecture`,
-          href: d.url,
-          badge: 'Blueprint'
-        }));
-        const toolItems = (data.workbench_tools || []).map((t) => ({
-          title: t.name,
-          sub: t.description,
-          href: t.url,
-          badge: 'Workbench'
-        }));
-        indexItems = [...stackItems, ...toolItems, ...domainItems];
-        return indexItems;
-      } catch {
-        return [];
-      }
-    };
-
-    const renderLiveHits = async (rawQuery) => {
-      if (!resultsBox) return;
-      const q = String(rawQuery || '').trim().toLowerCase();
-      const items = await loadHubIndex();
-      if (!q) {
-        resultsBox.innerHTML =
-          `<p class="py-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">Showing SARISA UAS stacks &amp; engineering tools across ${items.length} indexed items.</p>`;
-        return;
-      }
-      const hits = [];
-      for (const item of items) {
-        const hay = `${item.title} ${item.sub} ${item.badge}`.toLowerCase();
-        if (hay.includes(q)) hits.push(item);
-      }
-      const top = hits.slice(0, 7);
-      if (top.length === 0) {
-        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">No instant matches. Press Search to open Explore.</p>`;
-        return;
-      }
-      resultsBox.innerHTML = top
-        .map(
-          (item) =>
-            `<a href="${escapeHtml(item.href)}" class="flex min-h-[44px] items-center justify-between gap-3 rounded-[12px] px-3 py-2.5 transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.08]">` +
-            `<div class="min-w-0"><p class="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">${escapeHtml(item.title)}</p>` +
-            `<p class="truncate text-[12px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">${escapeHtml(item.sub)}</p></div>` +
-            `<span class="shrink-0 rounded-full bg-[#007AFF]/12 px-2.5 py-1 text-[11px] font-medium text-[#005BBF] dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">${escapeHtml(item.badge)}</span>` +
-            `</a>`
-        )
-        .join('');
-    };
-
-    const openDialog = () => {
-      if (dialog && typeof dialog.showModal === 'function') {
-        if (!dialog.open) dialog.showModal();
-        loadHubIndex();
-        setTimeout(() => input && input.focus(), 20);
-      } else {
-        window.location.href = '/explore/';
-      }
-    };
-
-    if (input) input.addEventListener('input', (e) => renderLiveHits(e.target.value));
-    if (trigger) trigger.addEventListener('click', openDialog);
-    if (closeBtn && dialog) closeBtn.addEventListener('click', () => dialog.close());
-    if (dialog) {
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openDialog();
-      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const el = e.target;
-        const tag = el && el.tagName ? el.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable)) return;
-        if (!document.getElementById('explorer-search-query')) {
-          e.preventDefault();
-          openDialog();
-        }
-      } else if (e.key === 'Escape') {
-        if (dialog && dialog.open) dialog.close();
-        if (drawer && !drawer.classList.contains('hidden')) {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
           drawer.classList.add('hidden');
-          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-expanded', 'false');
         }
-      }
-    });
+      });
+    }
   })();
 </script>

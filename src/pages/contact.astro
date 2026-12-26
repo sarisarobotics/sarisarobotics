@@ -1,54 +1,97 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { FOUNDER_PROFILE, SAAS_AND_FREELANCE_OFFERINGS } from '../content/founder';
 ---
 
 <BaseLayout
-  title="Contact & Attribution"
-  description="Contact SARISA Robotics maintainers, report incorrect resource metadata, or request source attribution updates."
+  title="Contact & SaaS / Freelance Inquiry — Sarisa Sai Dinesh"
+  description="Hire Sarisa Sai Dinesh for UAV autonomy software consulting or request commercial evaluation access to the SARISA UAS Stack Suite."
   canonicalPath="/contact/"
 >
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
-    <div class="sr-container max-w-3xl">
-      <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
-        Contact &amp; Commercial SaaS
+  <section class="sr-section border-b border-[rgba(237,231,220,0.13)] bg-[#0A0C0E]">
+    <div class="sr-container max-w-4xl space-y-4">
+      <p class="eyebrow-label text-[#E8913C]">
+        Commercial SaaS Licensing &amp; Contract Autonomy Engineering
+      </p>
+      <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#EDE7DC] sm:text-5xl">
+        Work with {FOUNDER_PROFILE.name}
       </h1>
-      <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        SARISA Robotics engineers proprietary aerial autonomy stacks and UAS integration toolchains for commercial UAV programs.
+      <p class="max-w-2xl text-[16px] leading-[1.65] text-[#9EA5A8]">
+        Direct contact for SARISA UAS autonomy stack SDK evaluation, custom PX4/ArduPilot ROS 2 integration, B-spline interception planning, vision pipelines, and Gazebo/Isaac Sim SITL bring-up.
       </p>
     </div>
   </section>
 
-  <section class="sr-section sr-surface">
-    <div class="sr-container max-w-3xl grid gap-6 sm:grid-cols-2">
-      <div class="sr-card flex flex-col justify-between p-6 sm:p-7 space-y-4">
-        <div class="space-y-2.5">
-          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Engineering &amp; Founder</h2>
-          <p class="text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Founded by <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Sarisa Sai Dinesh</strong> under SARISA Robotics. Stack releases, architecture notes, and SDK issues live under our GitHub organization.
-          </p>
+  <section class="sr-section bg-[#101317]">
+    <div class="sr-container grid gap-6 md:grid-cols-2">
+      <!-- Direct Personal & Freelance Coordinates -->
+      <div class="border border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] p-7 space-y-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <p class="eyebrow-label text-[#E8913C]">Direct Engineering Contact</p>
+          <h2 class="font-display text-2xl font-bold text-[#EDE7DC]">{FOUNDER_PROFILE.name}</h2>
+          <dl class="space-y-3 text-[14px]">
+            <div class="border-b border-[rgba(237,231,220,0.1)] pb-2.5">
+              <dt class="eyebrow-label text-[#9EA5A8]">Email</dt>
+              <dd class="mt-1 font-mono text-[#EDE7DC]">
+                <a href={`mailto:${FOUNDER_PROFILE.email}`} class="hover:text-[#E8913C]">
+                  {FOUNDER_PROFILE.email}
+                </a>
+              </dd>
+            </div>
+            <div class="border-b border-[rgba(237,231,220,0.1)] pb-2.5">
+              <dt class="eyebrow-label text-[#9EA5A8]">Phone</dt>
+              <dd class="mt-1 font-mono text-[#EDE7DC]">
+                {FOUNDER_PROFILE.phones.join(' · ')}
+              </dd>
+            </div>
+            <div>
+              <dt class="eyebrow-label text-[#9EA5A8]">Location</dt>
+              <dd class="mt-1 text-[#9EA5A8]">{FOUNDER_PROFILE.location}</dd>
+            </div>
+          </dl>
         </div>
-        <a
-          href="https://github.com/sarisarobotics"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sr-btn-primary w-full justify-between"
-        >
-          <span>github.com/sarisarobotics</span>
-          <span aria-hidden="true">&nearr;</span>
-        </a>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href={FOUNDER_PROFILE.githubPersonalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sr-btn-primary"
+          >
+            GitHub / Dinesh25s &nearr;
+          </a>
+          <a
+            href={FOUNDER_PROFILE.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sr-btn-secondary"
+          >
+            SARISA Org &nearr;
+          </a>
+        </div>
       </div>
 
-      <div class="sr-card flex flex-col justify-between p-6 sm:p-7 space-y-4">
-        <div class="space-y-2.5">
-          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Request Evaluation or Stack Onboarding</h2>
-          <p class="mt-2.5 text-[14px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Need airframe tuning, commercial SDK access, or PX4/ArduPilot integration support? Submit your airframe parameters below.
+      <!-- Airframe Intake / Request Access -->
+      <div class="border border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] p-7 space-y-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <p class="eyebrow-label text-[#E8913C]">Airframe &amp; Stack Onboarding</p>
+          <h2 class="font-display text-2xl font-bold text-[#EDE7DC]">
+            Scope an Autonomy Sprint or UAS Stack License
+          </h2>
+          <p class="text-[14.5px] leading-[1.6] text-[#9EA5A8]">
+            Submit target airframe constraints (Multi-Rotor, Fixed-Wing, VTOL, Custom Frame), companion compute (Jetson / ARM64 / x86), and PX4 or ArduPilot autopilot configuration for scoping.
           </p>
+          <ul class="space-y-2 border-t border-[rgba(237,231,220,0.1)] pt-4 text-[13px] text-[#EDE7DC]/85">
+            {SAAS_AND_FREELANCE_OFFERINGS.map((s) => (
+              <li>&rarr; <span class="text-[#E8913C] font-mono">{s.code}</span> {s.title}</li>
+            ))}
+          </ul>
         </div>
-        <a href="/submit/" class="sr-btn-secondary w-full justify-between">
-          <span>Request Stack Onboarding</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/submit/" class="sr-btn-primary">Open Airframe Request Form &rarr;</a>
+          <a href="/aerial-robotics/" class="sr-btn-secondary">Inspect UAS Stacks</a>
+        </div>
       </div>
     </div>
   </section>

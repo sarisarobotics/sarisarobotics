@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
-import MacDock from '../components/ui/MacDock.astro';
+import { FOUNDER_PROFILE } from '../content/founder';
 
 interface Props {
   title: string;
@@ -11,16 +11,20 @@ interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
+  flushTop?: boolean;
+  preloadImage?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
-  description = 'SARISA Robotics — Aerial Robotics, UAVs, and the 5-stack UAS_Engineering ROS 2 autonomy suite in Apple macOS Liquid Glass.',
+  description = `${FOUNDER_PROFILE.name} — Robotics Software Engineer & Founder of SARISA Robotics. Commercial UAV autonomy SaaS stacks (PX4, ArduPilot, ROS 2) and freelance autonomy engineering.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
   noindex = false,
+  flushTop = false,
+  preloadImage,
   jsonLd
 } = Astro.props;
 
@@ -29,25 +33,36 @@ const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPat
 const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
-const fullTitle = title.includes('SARISA Robotics') ? title : `${title} — SARISA Robotics`;
+const fullTitle = title.includes('SARISA') || title.includes('Sarisa Sai Dinesh')
+  ? title
+  : `${title} — Sarisa Sai Dinesh · SARISA Robotics`;
 
 const baseNodes: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Person',
+    '@id': `${siteBase}/#dinesh`,
+    name: FOUNDER_PROFILE.name,
+    jobTitle: 'Robotics Software Engineer & UAS Autonomy SaaS Founder',
+    email: FOUNDER_PROFILE.email,
+    image: `${siteBase}${FOUNDER_PROFILE.avatarImage}`,
+    url: `${siteBase}/`,
+    sameAs: [FOUNDER_PROFILE.githubPersonalUrl, FOUNDER_PROFILE.githubOrgUrl],
+    worksFor: { '@type': 'Organization', name: 'Arka Aerospace' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: FOUNDER_PROFILE.education.institution }
+  },
   {
     '@type': 'Organization',
     '@id': `${siteBase}/#organization`,
     name: 'SARISA Robotics',
     url: `${siteBase}/`,
     logo: `${siteBase}/favicon.svg`,
-    sameAs: ['https://github.com/sarisarobotics'],
-    founder: {
-      '@type': 'Person',
-      name: 'Sarisa Sai Dinesh'
-    }
+    sameAs: [FOUNDER_PROFILE.githubOrgUrl, FOUNDER_PROFILE.githubPersonalUrl],
+    founder: { '@id': `${siteBase}/#dinesh` }
   },
   {
     '@type': 'WebSite',
     '@id': `${siteBase}/#website`,
-    name: 'SARISA Robotics',
+    name: 'Sarisa Sai Dinesh — SARISA Robotics',
     url: `${siteBase}/`,
     publisher: { '@id': `${siteBase}/#organization` },
     potentialAction: {
@@ -67,7 +82,7 @@ const mergedJsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -76,20 +91,10 @@ const mergedJsonLd = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem('sarisa_theme');
-          const useDark = saved ? saved === 'dark' : false;
-          document.documentElement.classList.toggle('dark', useDark);
-        } catch {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
-    </script>
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 
-    <meta property="og:site_name" content="SARISA Robotics" />
+    <meta property="og:site_name" content="SARISA Robotics — Sarisa Sai Dinesh" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -103,29 +108,56 @@ const mergedJsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
 
+    <script is:inline>
+      (() => {
+        try {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduced) {
+            document.documentElement.classList.add('sr-anim');
+          }
+        } catch {}
+      })();
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="relative min-h-screen flex flex-col selection:bg-[#007AFF] selection:text-white">
-    <!-- Faint 2% Micro-Noise Layer preventing ambient mesh gradient banding -->
-    <div aria-hidden="true" class="macos-noise pointer-events-none fixed inset-0 z-0"></div>
-
+  <body class="relative min-h-screen flex flex-col bg-[#0A0C0E] text-[#EDE7DC]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#007AFF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#EDE7DC] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0A0C0E]"
     >
       Skip to content
     </a>
 
     <Header currentPath={Astro.url.pathname} />
 
-    <main id="main-content" class="relative z-10 flex-1 pt-14">
+    <main id="main-content" class:list={['relative flex-1', flushTop ? 'pt-0' : 'pt-[58px]']}>
       <slot />
     </main>
 
-    <div class="relative z-10">
-      <Footer />
-    </div>
+    <Footer />
 
-    <MacDock currentPath={Astro.url.pathname} />
+    <script is:inline>
+      (() => {
+        if (!document.documentElement.classList.contains('sr-anim')) return;
+        const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+        if (nodes.length === 0) return;
+        if (!('IntersectionObserver' in window)) {
+          nodes.forEach((n) => n.classList.add('is-revealed'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        nodes.forEach((n) => io.observe(n));
+      })();
+    </script>
   </body>
 </html>

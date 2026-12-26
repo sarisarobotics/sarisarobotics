@@ -946,10 +946,10 @@ export default function ResourceExplorer({
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center rounded-[5px] px-2 py-0.5 font-mono text-[12px] font-semibold ${
+                              className={`inline-flex items-center rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                                 tier.level === 'L3' || tier.level === 'L2'
-                                  ? 'border border-[#10B981]/40 bg-[#10B981]/15 text-[#065F46] dark:text-[#6EE7B7]'
-                                  : 'border border-[#CBD5E1] text-[#475569] dark:border-[#2C364D] dark:text-[#94A3B8]'
+                                  ? 'border-[#2E6B72] bg-transparent text-[#EDE7DC]'
+                                  : 'border-[rgba(237,231,220,0.18)] bg-transparent text-[#9EA5A8]'
                               }`}
                               title={tier.detail}
                             >
@@ -957,12 +957,12 @@ export default function ResourceExplorer({
                             </span>
 
                             {r.license_spdx === 'Commercial SaaS' || r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-[#007AFF]/35 bg-[#007AFF]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#005BBF] dark:border-[#5CB0FF]/35 dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#E8913C]/60 bg-transparent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#E8913C]">
                                 <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/[0.04] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1D1D1F]/80 dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]/85">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(237,231,220,0.2)] bg-transparent px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#EDE7DC]/85">
                                 <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
                               </span>
                             )}

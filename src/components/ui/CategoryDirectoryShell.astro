@@ -24,15 +24,15 @@ const {
 const categoryKey = initialFilters?.category || 'explore';
 
 const CATEGORY_WORKBENCH_LINKS: Record<string, { href: string; label: string }> = {
-  explore: { href: '/workbench/', label: 'Open Workbench' },
-  projects: { href: '/workbench/?tool=diffdrive', label: 'Diff-Drive Calculator' },
-  software: { href: '/workbench/?tool=quaternion', label: 'Pose Frame Converter' },
+  explore: { href: '/workbench/?tool=uav', label: 'Open UAV Workbench' },
+  projects: { href: '/workbench/?tool=uav', label: 'UAV Thrust Estimator' },
+  software: { href: '/workbench/?tool=quaternion&preset=ned-enu', label: 'NED ↔ ENU Converter' },
   simulators: { href: '/workbench/?tool=inertia', label: 'URDF Inertia Generator' },
   'ai-robotics': { href: '/workbench/?tool=bandwidth', label: 'Sensor Bandwidth Sizer' },
   'aerial-robotics': { href: '/workbench/?tool=uav', label: 'UAV Thrust & Hover Estimator' },
   hardware: { href: '/workbench/?tool=bandwidth', label: 'Sensor Bandwidth Sizer' },
   datasets: { href: '/workbench/?tool=bandwidth', label: 'Rosbag Storage Planner' },
-  research: { href: '/workbench/?tool=yaml', label: 'Robotics Card YAML Builder' }
+  research: { href: '/workbench/?tool=yaml', label: 'UAS Config YAML Builder' }
 };
 
 const wbLink = CATEGORY_WORKBENCH_LINKS[categoryKey] || CATEGORY_WORKBENCH_LINKS.explore;
