@@ -3,14 +3,15 @@ export interface UasStackSpec {
   slug: string;
   repoName: string;
   bringupPackage: string;
-  workspacePath: string;
+  githubUrl: string;
+  githubDocsUrl: string;
   vehicleClass: string;
   categoryLabel: 'Common Core' | 'Multi-Rotor' | 'Fixed-Wing' | 'VTOL Hybrid' | 'Custom Frame';
   middleware: string;
   rosDistros: string[];
-  license: 'Apache-2.0';
+  accessModel: 'Commercial SaaS · SDK Docs';
   maintainer: string;
-  statusBadge: 'Local Workspace · Pre-Release (GitHub pending)';
+  whatItDoes: string;
   summary: string;
   frameChain: string;
   sitlTargets: string[];
@@ -30,7 +31,8 @@ export interface MultiRotorRoadmapTrack {
   folderName: string;
   title: string;
   focusArea: string;
-  status: 'Roadmap · Planned Sub-Track';
+  status: 'Active R&D · Multi-Rotor Module';
+  whatItDoes: string;
   summary: string;
   pipelineNotes: string[];
   relatedCatalogSlugs: string[];
@@ -43,14 +45,16 @@ export const UAS_ENGINEERING_STACKS: UasStackSpec[] = [
     slug: 'uas-common-core',
     repoName: 'UAS_Common_Core',
     bringupPackage: 'uas_common_bringup',
-    workspacePath: 'UAS_Engineering/UAS_Common_Core',
+    githubUrl: 'https://github.com/sarisarobotics/UAS_Common_Core',
+    githubDocsUrl: '/guides/uas-common-core-ned-enu-bridge-architecture/',
     vehicleClass: 'Shared Flight Bridge, Safety & Mission Core',
     categoryLabel: 'Common Core',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / px4_msgs, MAVSDK) & ArduPilot (MAVROS / DDS)',
     rosDistros: ['Humble', 'Jazzy'],
-    license: 'Apache-2.0',
-    maintainer: 'Dinesh25s',
-    statusBadge: 'Local Workspace · Pre-Release (GitHub pending)',
+    accessModel: 'Commercial SaaS · SDK Docs',
+    maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
+    whatItDoes:
+      'Isolates autopilot NED/FRD transforms inside a single uas_flight_bridge boundary, enforces geofence/battery failsafe arbitration, and drives reusable mission state machines across every SARISA UAV stack.',
     summary:
       'Shared flight autonomy core enforcing strict NED/FRD ↔ ENU/FLU frame conversion boundaries, geofence/battery failsafe arbitration, and reusable mission state machines.',
     frameChain: 'PX4/ArduPilot (NED/FRD) <-> uas_flight_bridge <-> ROS 2 ENU/FLU (map -> odom -> base_link)',
@@ -84,13 +88,13 @@ export const UAS_ENGINEERING_STACKS: UasStackSpec[] = [
     telemetry_timeout_s: 2.0
     geofence: { enabled: true, max_altitude_m: 120.0, max_radius_m: 500.0 }
     battery: { rtl_voltage_pct: 25.0, land_voltage_pct: 15.0 }`,
-    quickstartCmd: `source /opt/ros/humble/setup.bash
+    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Common_Core.git
+source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install --packages-up-to uas_common_bringup
-source install/setup.bash`,
-    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t uas_common_core -f docker/Dockerfile .`,
+colcon build --symlink-install --packages-up-to uas_common_bringup`,
+    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t sarisa/uas_common_core -f docker/Dockerfile .`,
     blogSlug: 'uas-common-core-ned-enu-bridge-architecture',
-    blogTitle: 'UAS_Common_Core: Isolating PX4/ArduPilot NED Frames Behind uas_flight_bridge',
+    blogTitle: 'How to Run UAS_Common_Core: Isolating NED/ENU Frames & Safety Arbitration',
     workbenchHref: '/workbench/?tool=quaternion&preset=ned-enu',
     workbenchLabel: 'Inspect NED ↔ ENU Math'
   },
@@ -99,16 +103,18 @@ source install/setup.bash`,
     slug: 'uas-multirotor-autonomy-stack',
     repoName: 'UAS_Multi_Rotor_Autonomy_Stack',
     bringupPackage: 'uas_multirotor_bringup',
-    workspacePath: 'UAS_Engineering/UAS_Multi_Rotor_Autonomy_Stack',
+    githubUrl: 'https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack',
+    githubDocsUrl: '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/',
     vehicleClass: 'Multirotor (quad_x | hex_x | octo_x)',
     categoryLabel: 'Multi-Rotor',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    license: 'Apache-2.0',
-    maintainer: 'Dinesh25s',
-    statusBadge: 'Local Workspace · Pre-Release (GitHub pending)',
+    accessModel: 'Commercial SaaS · SDK Docs',
+    maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
+    whatItDoes:
+      'Executes offboard multirotor flight, depth/LiDAR obstacle avoidance, GNSS-denied visual/inertial localization, and precision AprilTag landing — plus 4 specialized autonomy sub-tracks.',
     summary:
-      'Autonomous quad/hex/octo software stack for offboard flight, obstacle avoidance, VIO/GNSS-denied navigation, and precision AprilTag landing — plus 4 planned sub-tracks.',
+      'Commercial multirotor stack for offboard flight, obstacle avoidance, VIO/GNSS-denied navigation, and precision landing — housing 4 specialized autonomy tracks.',
     frameChain: 'map (ENU) -> odom -> base_link (FLU) -> camera_link / lidar_link / rangefinder_link',
     sitlTargets: ['PX4 SITL (gz_x500)', 'ArduPilot Copter SITL'],
     modules: [
@@ -152,13 +158,13 @@ source install/setup.bash`,
     safety:
       enable_obstacle_avoidance: true
       min_obstacle_distance_m: 1.5`,
-    quickstartCmd: `source /opt/ros/humble/setup.bash
+    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack.git
+source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install --packages-up-to uas_multirotor_bringup
-source install/setup.bash`,
-    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t uas_multirotor_stack -f docker/Dockerfile .`,
+colcon build --symlink-install --packages-up-to uas_multirotor_bringup`,
+    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t sarisa/uas_multirotor -f docker/Dockerfile .`,
     blogSlug: 'uas-multirotor-gnss-denied-and-swarm-roadmap',
-    blogTitle: 'UAS_Multi_Rotor Autonomy: From Offboard Hover to VINS, DSMAC & Swarms',
+    blogTitle: 'How to Build Multi-Rotor Autonomy: Offboard Hover, VINS, DSMAC & Swarms',
     workbenchHref: '/workbench/?tool=uav',
     workbenchLabel: 'UAV Thrust & Hover Tool'
   },
@@ -167,16 +173,18 @@ source install/setup.bash`,
     slug: 'uas-fixed-wing-autonomy-stack',
     repoName: 'UAS_Fixed_Wing_Autonomy_Stack',
     bringupPackage: 'uas_fixed_wing_bringup',
-    workspacePath: 'UAS_Engineering/UAS_Fixed_Wing_Autonomy_Stack',
+    githubUrl: 'https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack',
+    githubDocsUrl: '/guides/uas-fixed-wing-dubins-tecs-corridor-autonomy/',
     vehicleClass: 'Fixed-Wing Aircraft',
     categoryLabel: 'Fixed-Wing',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    license: 'Apache-2.0',
-    maintainer: 'Dinesh25s',
-    statusBadge: 'Local Workspace · Pre-Release (GitHub pending)',
+    accessModel: 'Commercial SaaS · SDK Docs',
+    maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
+    whatItDoes:
+      'Plans curvature-bounded Dubins flight corridors, rejects crosswind drift via pitot airspeed + GNSS fusion, and commands L1/TECS loops with strict 11 m/s stall protection and 6-deg glide landings.',
     summary:
-      'Airspeed-aware fixed-wing stack integrating stall-margin protection, Dubins minimum-turn corridor planning, wind estimation, L1/TECS loops, and belly-landing sequencing.',
+      'Airspeed-aware fixed-wing autonomy stack integrating stall protection, Dubins minimum-turn planning, wind estimation, and L1/TECS corridor tracking.',
     frameChain: 'map (ENU) -> odom -> base_link (FLU) -> pitot_link / payload_gimbal_link',
     sitlTargets: ['PX4 SITL (gz_advanced_plane / plane)', 'ArduPilot Plane SITL'],
     modules: [
@@ -205,7 +213,7 @@ source install/setup.bash`,
       { key: 'airspeed_envelope', value: 'Stall 11.0 · Cruise 18.0 · Max 28.0 m/s' },
       { key: 'min_turn_radius_m', value: '45.0 m (max bank 35 deg)' },
       { key: 'loiter_radius_m', value: '60.0 m' },
-      { key: 'approach_glide_slope', value: '6.0 deg (default ardupilot_mavros)' }
+      { key: 'approach_glide_slope', value: '6.0 deg (ardupilot_mavros / px4)' }
     ],
     yamlSnippet: `uas_fixed_wing:
   ros__parameters:
@@ -219,13 +227,13 @@ source install/setup.bash`,
       min_turn_radius_m: 45.0
       max_bank_angle_deg: 35.0
     mission: { loiter_radius_m: 60.0, approach_glide_slope_deg: 6.0 }`,
-    quickstartCmd: `source /opt/ros/humble/setup.bash
+    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack.git
+source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup
-source install/setup.bash`,
-    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t uas_fixed_wing_stack -f docker/Dockerfile .`,
+colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup`,
+    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t sarisa/uas_fixed_wing -f docker/Dockerfile .`,
     blogSlug: 'uas-fixed-wing-dubins-tecs-corridor-autonomy',
-    blogTitle: 'UAS_Fixed_Wing Autonomy: Stall Envelopes, Wind Estimation & Dubins L1/TECS Control',
+    blogTitle: 'How to Configure UAS_Fixed_Wing: Stall Envelopes, Wind & Dubins L1/TECS',
     workbenchHref: '/workbench/?tool=bandwidth',
     workbenchLabel: 'EO/IR Payload Bandwidth Tool'
   },
@@ -234,16 +242,18 @@ source install/setup.bash`,
     slug: 'uas-vtol-autonomy-stack',
     repoName: 'UAS_Vtol_Autonomy_Stack',
     bringupPackage: 'uas_vtol_bringup',
-    workspacePath: 'UAS_Engineering/UAS_Vtol_Autonomy_Stack',
+    githubUrl: 'https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack',
+    githubDocsUrl: '/guides/uas-vtol-transition-manager-safety-envelope/',
     vehicleClass: 'Hybrid VTOL (quadplane | tiltrotor | tailsitter)',
     categoryLabel: 'VTOL Hybrid',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    license: 'Apache-2.0',
-    maintainer: 'Dinesh25s',
-    statusBadge: 'Local Workspace · Pre-Release (GitHub pending)',
+    accessModel: 'Commercial SaaS · SDK Docs',
+    maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
+    whatItDoes:
+      'Governs vertical takeoff, 15 m/s airspeed-gated forward transition, back-transition abort recovery back to hover if timeouts fire, and wind-aligned VTOL landing corridors.',
     summary:
-      'Autonomous VTOL stack orchestrating MC-to-FW forward transitions, back-transition abort timeouts, optical-flow hover + pitot cruise fusion, and wind-aligned landing cylinders.',
+      'Hybrid VTOL stack managing vertical hover, fixed-wing cruise, abort-safe transition state machines, and dual optical-flow/pitot sensor fusion.',
     frameChain: 'map (ENU) -> odom -> base_link (FLU) -> tilt_rotor_* / pitot_link / downward_rangefinder_link',
     sitlTargets: ['PX4 SITL (gz_standard_vtol)', 'ArduPilot QuadPlane SITL'],
     modules: [
@@ -288,13 +298,13 @@ source install/setup.bash`,
       min_transition_altitude_m: 20.0
       max_transition_duration_s: 12.0
       abort_to_hover_on_timeout: true`,
-    quickstartCmd: `source /opt/ros/humble/setup.bash
+    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack.git
+source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install --packages-up-to uas_vtol_bringup
-source install/setup.bash`,
-    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t uas_vtol_stack -f docker/Dockerfile .`,
+colcon build --symlink-install --packages-up-to uas_vtol_bringup`,
+    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t sarisa/uas_vtol -f docker/Dockerfile .`,
     blogSlug: 'uas-vtol-transition-manager-safety-envelope',
-    blogTitle: 'UAS_Vtol Autonomy: Abort-Safe MC-to-Fixed-Wing Transition State Machines',
+    blogTitle: 'How to Implement UAS_Vtol: Abort-Safe MC-to-FW Transition State Machines',
     workbenchHref: '/workbench/?tool=uav',
     workbenchLabel: 'Size VTOL Hover Motors'
   },
@@ -303,16 +313,18 @@ source install/setup.bash`,
     slug: 'uas-custom-frame-autonomy-stack',
     repoName: 'UAS_Custom_Frame_Autonomy_Stack',
     bringupPackage: 'uas_custom_frame_bringup',
-    workspacePath: 'UAS_Engineering/UAS_Custom_Frame_Autonomy_Stack',
+    githubUrl: 'https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack',
+    githubDocsUrl: '/guides/uas-custom-frame-control-allocation-sysid/',
     vehicleClass: 'Experimental Airframes (coaxial | tri-rotor | morphing | tethered)',
     categoryLabel: 'Custom Frame',
     middleware: 'ROS 2 + PX4 (Control Allocation / Micro XRCE-DDS) or ArduPilot (custom scripting / MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    license: 'Apache-2.0',
-    maintainer: 'Dinesh25s',
-    statusBadge: 'Local Workspace · Pre-Release (GitHub pending)',
+    accessModel: 'Commercial SaaS · SDK Docs',
+    maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
+    whatItDoes:
+      'Turns parametric CAD URDF/SDF inertia tensors and ESC thrust curves into calibrated PX4/ArduPilot effectiveness matrices, protected by 10m tethered clamps during chirp/doublet sys-ID flights.',
     summary:
-      'Experimental airframe stack featuring parametric URDF/Xacro + SDF inertia models, custom mixer effectiveness matrices, tethered safety clamps, and doublet/chirp sys-ID profiles.',
+      'Experimental airframe stack featuring parametric URDF/SDF inertia models, custom mixer effectiveness matrices, tethered safety clamps, and sys-ID flight profiles.',
     frameChain: 'map (ENU) -> odom -> base_link (FLU) -> custom actuator & skewed IMU mounts',
     sitlTargets: ['PX4 Control Allocation Gazebo SITL', 'Bench Thrust-Stand & Tethered Rig'],
     modules: [
@@ -354,13 +366,13 @@ source install/setup.bash`,
       max_altitude_m: 10.0
       max_tilt_deg: 20.0
       enable_sysid_logging: true`,
-    quickstartCmd: `source /opt/ros/humble/setup.bash
+    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack.git
+source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install --packages-up-to uas_custom_frame_bringup
-source install/setup.bash`,
-    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t uas_custom_frame_stack -f docker/Dockerfile .`,
+colcon build --symlink-install --packages-up-to uas_custom_frame_bringup`,
+    dockerCmd: `docker build --build-arg ROS_DISTRO=humble -t sarisa/uas_custom_frame -f docker/Dockerfile .`,
     blogSlug: 'uas-custom-frame-control-allocation-sysid',
-    blogTitle: 'UAS_Custom_Frame Autonomy: Effectiveness Matrices, URDF Inertia & Tethered Sys-ID',
+    blogTitle: 'How to Calibrate UAS_Custom_Frame: Mixers, URDF Inertia & Tethered Sys-ID',
     workbenchHref: '/workbench/?tool=inertia',
     workbenchLabel: 'Validate Custom URDF Inertia'
   }
@@ -372,14 +384,15 @@ export const UAS_MULTI_ROTOR_ROADMAP: MultiRotorRoadmapTrack[] = [
     folderName: 'Vins_Autonomy_Stack',
     title: 'VINS GNSS-Denied Autonomy Track',
     focusArea: 'Visual-Inertial Odometry · Indoor & Canopy Flight',
-    status: 'Roadmap · Planned Sub-Track',
+    status: 'Active R&D · Multi-Rotor Module',
+    whatItDoes: 'Maintains drift-bounded metric position lock without GPS satellites using synchronized global-shutter stereo vision and high-rate IMU pre-integration.',
     summary:
       'Tightly coupled global-shutter stereo-inertial estimator integration piping hardware-triggered IMU + camera frames through uas_flight_bridge into PX4 EKF2 EV fusion.',
     pipelineNotes: [
-      'Hardware time-sync IMU + stereo camera extrinsics calibrated via Kalibr before bench hover.',
+      'Hardware time-sync IMU + stereo camera extrinsics calibrated before bench hover tests.',
       'Publishes /fmu/in/vehicle_visual_odometry in FRD/NED with innovation gate fallback to optical flow.'
     ],
-    relatedCatalogSlugs: ['open-vins', 'vins-fusion', 'euroc-mav-dataset', 'kalibr'],
+    relatedCatalogSlugs: ['uas-multirotor-autonomy-stack', 'uas-common-core', 'px4-ros-com'],
     workbenchHref: '/workbench/?tool=bandwidth'
   },
   {
@@ -387,14 +400,15 @@ export const UAS_MULTI_ROTOR_ROADMAP: MultiRotorRoadmapTrack[] = [
     folderName: 'Dsmac_Autonomy_Stack',
     title: 'DSMAC Terrain-Relative Navigation Track',
     focusArea: 'Nadir Scene Matching · Denied GNSS Drift Reset',
-    status: 'Roadmap · Planned Sub-Track',
+    status: 'Active R&D · Multi-Rotor Module',
+    whatItDoes: 'Correlates downward onboard camera tiles against pre-stored georeferenced ortho-imagery to eliminate long-corridor INS drift during RF/GNSS jamming.',
     summary:
-      'Digital Scene Matching Area Correlator pipeline aligning nadir onboard ortho-imagery against georeferenced satellite/DEM tiles to bound VIO/INS cumulative drift on long BVLOS corridors.',
+      'Digital Scene Matching Area Correlator pipeline aligning nadir onboard ortho-imagery against georeferenced terrain priors to bound cumulative drift on long BVLOS corridors.',
     pipelineNotes: [
       'Rotates nadir camera crops to match predicted heading and baro/laser-altimeter ground scale.',
       'Injects bounded position covariance updates cleanly via uas_common_core fusion adapters.'
     ],
-    relatedCatalogSlugs: ['opencv', 'gtsam', 'ardupilot', 'px4-autopilot'],
+    relatedCatalogSlugs: ['uas-multirotor-autonomy-stack', 'ardupilot', 'px4-autopilot'],
     workbenchHref: '/workbench/?tool=quaternion&preset=ned-enu'
   },
   {
@@ -402,29 +416,31 @@ export const UAS_MULTI_ROTOR_ROADMAP: MultiRotorRoadmapTrack[] = [
     folderName: 'Decentralized_Swarm_Autonomy_Stack',
     title: 'Decentralized Multi-UAV Swarm Track',
     focusArea: 'Formation Consensus · Reciprocal Obstacle Avoidance',
-    status: 'Roadmap · Planned Sub-Track',
+    status: 'Active R&D · Multi-Rotor Module',
+    whatItDoes: 'Coordinates collision-free formation flying and dynamic airspace deconfliction across multiple UAVs without a ground station single point of failure.',
     summary:
-      'Zero-SPOF multi-agent planning architecture exchanging compressed B-spline/MINCO trajectories and peer velocity intents over lossy tactical radios or Zenoh bridges.',
+      'Zero-SPOF multi-agent planning architecture exchanging compact trajectory polynomials and peer velocity intents over lossy tactical tactical radios or Zenoh bridges.',
     pipelineNotes: [
-      'Applies rmw_zenoh_cpp or throttled UDP gossip in place of noisy multicast DDS discovery storms.',
-      'Runs pairwise trajectory conflict checks inside planning/ with deterministic altitude-layer fallbacks.'
+      'Uses throttled trajectory broadcast and Zenoh session routing to prevent DDS multicast storms on Wi-Fi.',
+      'Runs pairwise conflict checks inside planning/ with deterministic altitude-layer fallbacks.'
     ],
-    relatedCatalogSlugs: ['ego-planner-v2', 'mrs-uav-system', 'rmw-zenoh', 'px4-ros-com'],
-    workbenchHref: '/workbench/?tool=qos'
+    relatedCatalogSlugs: ['uas-multirotor-autonomy-stack', 'ros2', 'px4-ros-com'],
+    workbenchHref: '/workbench/?tool=dds'
   },
   {
     id: 'terminal-intercept-track',
     folderName: 'Kamikazi_Autonomy_Stack',
     title: 'High-Speed Terminal Intercept Guidance Track',
     focusArea: 'Agile Pursuit Control · SE(3) Body-Rate Setpoints',
-    status: 'Roadmap · Planned Sub-Track',
+    status: 'Active R&D · Multi-Rotor Module',
+    whatItDoes: 'Computes high-rate proportional-navigation pursuit vectors and body-rate setpoints inside SITL under tight gimbal FOV and thrust saturation bounds.',
     summary:
-      'High-rate reactive pursuit benchmark investigating true proportional navigation (PN / ZEM), field-of-view camera gimbal constraints, and high-thrust tilt envelope saturation limits.',
+      'High-rate reactive pursuit stack investigating proportional navigation (PN / ZEM), optical field-of-view constraints, and high-thrust tilt envelope saturation limits.',
     pipelineNotes: [
       'Bypasses slow outer position loops to test damped velocity/body-rate references inside SITL worlds.',
-      'Pairs aerodynamics drag compensation with motor thrust-margin checks from Workbench UAV Sizing.'
+      'Pairs aerodynamic drag compensation with motor thrust-margin checks from Workbench UAV Sizing.'
     ],
-    relatedCatalogSlugs: ['px4-autopilot', 'px4-ros-com', 'mavsdk', 'gazebo-sim'],
+    relatedCatalogSlugs: ['uas-multirotor-autonomy-stack', 'px4-autopilot', 'mavsdk'],
     workbenchHref: '/workbench/?tool=uav'
   }
 ];

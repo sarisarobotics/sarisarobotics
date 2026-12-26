@@ -17,6 +17,8 @@ interface DbResourceRow extends Omit<RoboticsResource, 'categories' | 'tags'> {
 }
 
 const VERIFIED_BY_SLUG = new Map(VERIFIED_RESOURCES.map((r) => [r.slug, r]));
+const CURATED_COLLECTION_BY_SLUG = new Map(CURATED_COLLECTIONS.map((c) => [c.slug, c]));
+const CURATED_CATEGORY_SLUGS = new Set(CATEGORIES.map((c) => c.slug));
 
 function mapDbResource(row: DbResourceRow): RoboticsResource {
   const categories = (row.resource_categories || [])
@@ -28,31 +30,17 @@ function mapDbResource(row: DbResourceRow): RoboticsResource {
 
   const curated = VERIFIED_BY_SLUG.get(row.slug);
 
+  if (curated) {
+    return {
+      ...row,
+      ...curated,
+      categories: curated.categories.length > 0 ? curated.categories : categories,
+      tags: curated.tags.length > 0 ? curated.tags : tags
+    };
+  }
+
   return {
     ...row,
-    ...(curated
-      ? {
-          publisher_name: curated.publisher_name ?? row.publisher_name,
-          publisher_url: curated.publisher_url ?? row.publisher_url,
-          license_spdx: curated.license_spdx,
-          license_name: curated.license_name,
-          license_url: curated.license_url,
-          license_verification_status: curated.license_verification_status,
-          license_scope: curated.license_scope ?? row.license_scope,
-          license_breakdown: curated.license_breakdown ?? row.license_breakdown,
-          license_notes: curated.license_notes,
-          supported_ros_distributions: curated.supported_ros_distributions,
-          ros_support_tier: curated.ros_support_tier ?? row.ros_support_tier,
-          ros_evidence_url: curated.ros_evidence_url ?? row.ros_evidence_url,
-          verification_method: curated.verification_method ?? row.verification_method,
-          human_verified_at: curated.human_verified_at ?? row.human_verified_at,
-          metadata_checked_at: curated.metadata_checked_at ?? row.metadata_checked_at,
-          last_verified_at: curated.last_verified_at ?? row.last_verified_at,
-          domain_group: curated.domain_group ?? row.domain_group,
-          audience_mode: curated.audience_mode ?? row.audience_mode,
-          verification_tier: curated.verification_tier ?? row.verification_tier
-        }
-      : {}),
     categories,
     tags,
     secondary_domains: row.secondary_domains || [],
@@ -60,8 +48,7 @@ function mapDbResource(row: DbResourceRow): RoboticsResource {
     programming_languages: row.programming_languages || [],
     frameworks: row.frameworks || [],
     dependencies: row.dependencies || [],
-    supported_ros_distributions:
-      curated?.supported_ros_distributions ?? (row.supported_ros_distributions || []),
+    supported_ros_distributions: row.supported_ros_distributions || [],
     simulators: row.simulators || [],
     supported_platforms: row.supported_platforms || [],
     supported_operating_systems: row.supported_operating_systems || [],
@@ -164,7 +151,10 @@ export async function getPublishedResources(): Promise<RoboticsResource[]> {
       return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
     }
 
-    const mapped = (data as DbResourceRow[]).map(mapDbResource);
+    // Enforce purified Aerial UAS SaaS + Core Prereq scope even if Supabase holds legacy rows
+    const mapped = (data as DbResourceRow[])
+      .filter((row) => VERIFIED_BY_SLUG.has(row.slug))
+      .map(mapDbResource);
     const seen = new Set(mapped.map((r) => r.slug));
     for (const curated of VERIFIED_RESOURCES) {
       if (curated.publication_status === 'published' && !seen.has(curated.slug)) {
@@ -193,7 +183,8 @@ export async function getCategories(): Promise<CategoryRecord[]> {
       .order('sort_order', { ascending: true });
 
     if (error || !data || data.length === 0) return CATEGORIES;
-    return data as CategoryRecord[];
+    const filtered = (data as CategoryRecord[]).filter((c) => CURATED_CATEGORY_SLUGS.has(c.slug));
+    return filtered.length > 0 ? filtered : CATEGORIES;
   } catch {
     return CATEGORIES;
   }
@@ -217,38 +208,16 @@ export async function getCollections(): Promise<CuratedCollection[]> {
 
     if (error || !data || data.length === 0) return CURATED_COLLECTIONS;
 
-    const mapped: CuratedCollection[] = data.map((row: Record<string, unknown>) => {
-      const items = ((row.collection_resources as Array<{
-        position: number;
-        curator_note?: string | null;
-        resources?: { slug?: string } | null;
-      }>) || []).sort((a, b) => a.position - b.position);
-
-      const curator_notes: Record<string, string> = {};
-      const resource_slugs: string[] = [];
-      for (const item of items) {
-        const s = item.resources?.slug;
-        if (s) {
-          resource_slugs.push(s);
-          if (item.curator_note) curator_notes[s] = item.curator_note;
-        }
-      }
-
-      return {
-        id: row.id as string,
-        slug: row.slug as string,
-        title: row.title as string,
-        subtitle: row.subtitle as string,
-        editorial_intro: row.editorial_intro as string,
-        target_audience: row.target_audience as string,
-        featured: Boolean(row.featured),
-        publication_status: row.publication_status as CuratedCollection['publication_status'],
-        resource_slugs,
-        curator_notes,
-        created_at: row.created_at as string,
-        updated_at: row.updated_at as string
-      };
-    });
+    const mapped: CuratedCollection[] = data
+      .filter((row: Record<string, unknown>) =>
+        CURATED_COLLECTION_BY_SLUG.has(String(row.slug || ''))
+      )
+      .map((row: Record<string, unknown>) => {
+        const slug = String(row.slug || '');
+        const curated = CURATED_COLLECTION_BY_SLUG.get(slug);
+        if (curated) return curated;
+        return row as unknown as CuratedCollection;
+      });
 
     const seen = new Set(mapped.map((c) => c.slug));
     for (const curated of CURATED_COLLECTIONS) {

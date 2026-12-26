@@ -1,21 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
-import { filterResourcesByCategorySlug, getEngineeringGuides, getLearningPaths, getPublishedResources } from '../services/catalog';
+import { filterResourcesByCategorySlug, getEngineeringGuides, getPublishedResources } from '../services/catalog';
 import { DOMAIN_LABELS } from '../types/robotics';
 
-const [allResources, guides, paths] = await Promise.all([
+const [allResources, guides] = await Promise.all([
   getPublishedResources(),
-  getEngineeringGuides(),
-  getLearningPaths()
+  getEngineeringGuides()
 ]);
 
 const learningResources = filterResourcesByCategorySlug(allResources, 'tutorials');
 ---
 
 <BaseLayout
-  title="Engineering Guides & Tutorials"
-  description="Practical engineering guides covering ROS 2 architecture, coordinate transforms, Nav2, PX4 offboard autonomy, VIO calibration, and simulation."
+  title="Aerial Autonomy Engineering Guides"
+  description="Practical aerial robotics guides covering NED/ENU flight bridges, PX4 v1.15 uXRCE-DDS, Fixed-Wing, Tilt-Rotor VTOL, Multi-Rotor VIO/DSMAC/Swarm, and Gazebo SITL."
   canonicalPath="/tutorials/"
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
@@ -23,14 +22,14 @@ const learningResources = filterResourcesByCategorySlug(allResources, 'tutorials
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
-            Engineering Guides
+            Aerial Engineering Guides
           </h1>
           <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Practical implementation notes on ROS 2 architecture, transforms, Nav2 navigation, PX4 offboard flight, and 3D perception.
+            Practical implementation walkthroughs across SARISA UAS stacks: NED/ENU flight bridges, multi-rotor VIO/DSMAC/swarm modules, TECS/L1 fixed-wing guidance, VTOL transitions, and Gazebo Harmonic SITL.
           </p>
         </div>
-        <a href="/learning-paths/" class="sr-btn-primary shrink-0">
-          {paths.length} Learning Paths &rarr;
+        <a href="/blog/" class="sr-btn-primary shrink-0">
+          All How-To Blogs &rarr;
         </a>
       </div>
 

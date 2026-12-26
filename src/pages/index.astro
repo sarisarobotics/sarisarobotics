@@ -3,35 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LicenseBadge from '../components/ui/LicenseBadge.astro';
 import { getEngineeringGuides, getPublishedResources } from '../services/catalog';
 import { UAS_ENGINEERING_STACKS, UAS_MULTI_ROTOR_ROADMAP } from '../content/uas-engineering';
-import type { RoboticsResource } from '../types/robotics';
 
 const [allResources, allGuides] = await Promise.all([
   getPublishedResources(),
   getEngineeringGuides()
 ]);
 
-const bySlug = new Map<string, RoboticsResource>(allResources.map((r) => [r.slug, r]));
 const guideBySlug = new Map(allGuides.map((g) => [g.slug, g]));
 
-const upstreamAerial = [
-  'px4-autopilot',
-  'ardupilot',
-  'px4-ros-com',
-  'mavsdk',
-  'open-vins',
-  'ego-planner-v2'
-]
-  .map((slug) => bySlug.get(slug))
-  .filter((r): r is RoboticsResource => Boolean(r));
+const prereqResources = allResources.filter((r) => !r.tags.includes('sarisa-uas-stack'));
 
-const aerialResourcesCount = allResources.filter(
-  (r) =>
-    r.primary_domain === 'aerial_robotics' ||
-    r.secondary_domains.includes('aerial_robotics') ||
-    r.categories.includes('aerial-robotics')
-).length;
-
-const uasBlogCards = [
+const projectBlogs = [
   'uas-common-core-ned-enu-bridge-architecture',
   'uas-multirotor-gnss-denied-and-swarm-roadmap',
   'uas-fixed-wing-dubins-tecs-corridor-autonomy',
@@ -44,42 +26,42 @@ const uasBlogCards = [
 
 const workbenchTools = [
   {
-    title: 'UAV Thrust & Flight Time',
+    title: 'UAV Thrust & Hover Estimator',
     badge: 'Propulsion',
-    description: 'Check thrust-to-weight >= 2.0:1, hover throttle %, and LiPo endurance before bench tests.',
+    description: 'Check thrust-to-weight >= 2.0:1, hover throttle %, and LiPo endurance before flight.',
     href: '/workbench/?tool=uav'
   },
   {
     title: 'NED ↔ ENU Pose Converter',
     badge: 'Frames',
-    description: 'Verify PX4/ArduPilot aerospace NED quaternions against ROS 2 ENU before takeoff.',
+    description: 'Verify PX4/ArduPilot aerospace NED quaternions against ROS 2 ENU frames cleanly.',
     href: '/workbench/?tool=quaternion&preset=ned-enu'
   },
   {
-    title: 'Sensor & Rosbag Sizer',
-    badge: 'Payload',
-    description: 'Calculate stereo VIO, EO/IR, and 3D LiDAR bandwidth + compressed MCAP budgets.',
+    title: 'Payload & Rosbag Sizer',
+    badge: 'Telemetry',
+    description: 'Size stereo VIO, EO/IR, and LiDAR bus throughput before embedded capture.',
     href: '/workbench/?tool=bandwidth'
   },
   {
-    title: 'Stack Diff & Hardware Matrix',
+    title: 'SARISA Stack Comparator',
     badge: 'Compare',
-    description: 'Compare UAS_Common_Core, PX4 BSD-3, ArduPilot GPL-3, and IMU/autopilot specs.',
-    href: '/compare/?items=px4-autopilot,ardupilot,uas-common-core'
+    description: 'Compare Common Core, Multi-Rotor, VTOL, PX4, and ArduPilot architectures.',
+    href: '/compare/?items=uas-common-core,uas-multirotor-autonomy-stack,uas-vtol-autonomy-stack'
   }
 ];
 ---
 
 <BaseLayout
-  title="SARISA Robotics — UAS_Engineering & Aerial Autonomy Desktop"
-  description="Explore all 5 Apache-2.0 UAS_Engineering ROS 2 autonomy stacks, 4 multi-rotor roadmap tracks, aerial engineering blogs, and local UAV workbench tools in Apple macOS Liquid Glass."
+  title="SARISA Robotics — Commercial Aerial Autonomy & UAS Stacks"
+  description="Commercial aerial robotics software company delivering modular UAS flight stacks, GitHub Pages documentation, how-to blogs, and browser-local UAV workbench tools."
   canonicalPath="/"
 >
   <!-- 1. Primary macOS Liquid Glass Desktop App Window -->
   <section class="sr-section !pt-8 sm:!pt-10 !pb-8">
     <div class="sr-container">
       <div class="mac-window overflow-hidden">
-        <!-- macOS Window Titlebar -->
+        <!-- macOS Window Titlebar (GitHub Pages Wiki Style) -->
         <div class="mac-titlebar">
           <div class="flex items-center gap-3 min-w-0">
             <div class="flex items-center gap-1.5" aria-hidden="true">
@@ -88,24 +70,24 @@ const workbenchTools = [
               <span class="h-3 w-3 rounded-full bg-[#28C840] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"></span>
             </div>
             <p class="truncate font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              ~/UAS_Engineering/Showcase &mdash; ROS 2 Humble / Jazzy &middot; Apache-2.0
+              github.com/sarisarobotics &mdash; Aerial Autonomy SaaS · Project Docs &amp; Blogs
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <a href="#uas-stacks" class="sr-pill hover:border-[#007AFF]">5 UAS Stacks</a>
-            <a href="#multirotor-roadmap" class="sr-pill hover:border-[#007AFF]">4 Roadmap Tracks</a>
-            <a href="/blog/" class="sr-pill hover:border-[#007AFF]">Aerial Blogs</a>
-            <a href="/getting-started/" class="sr-pill hover:border-[#007AFF]">Getting Started</a>
+            <a href="#uas-stacks" class="sr-pill hover:border-[#007AFF]">UAS Stack (5)</a>
+            <a href="#multirotor-modules" class="sr-pill hover:border-[#007AFF]">Multi-Rotor Modules (4)</a>
+            <a href="/blog/" class="sr-pill hover:border-[#007AFF]">How-To Blogs</a>
+            <a href="/getting-started/" class="sr-pill hover:border-[#007AFF]">Wiki Docs</a>
           </div>
         </div>
 
-        <!-- Two-Pane macOS Finder + Workspace Body -->
-        <div class="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)]">
+        <!-- Two-Pane macOS Finder + Documentation Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-[275px_minmax(0,1fr)]">
           <!-- Left Recessed Finder Sidebar -->
-          <aside aria-label="UAS Workspace Explorer" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
+          <aside aria-label="SARISA UAS Project Index" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
             <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              UAS_Engineering (5)
+              SARISA UAS Stack (5)
             </p>
             <ul class="mt-2.5 space-y-1 text-[13px]">
               {UAS_ENGINEERING_STACKS.map((stack) => (
@@ -115,20 +97,20 @@ const workbenchTools = [
                     class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
                   >
                     <span class="truncate font-mono text-[12px]">{stack.repoName}</span>
-                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759]" aria-hidden="true"></span>
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" aria-hidden="true"></span>
                   </a>
                 </li>
               ))}
             </ul>
 
             <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-              Multi-Rotor Roadmap (4)
+              Multi-Rotor R&amp;D Tracks (4)
             </p>
             <ul class="mt-2.5 space-y-1 text-[12.5px]">
               {UAS_MULTI_ROTOR_ROADMAP.map((track) => (
                 <li>
                   <a
-                    href="#multirotor-roadmap"
+                    href="#multirotor-modules"
                     class="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-1.5 text-[#1D1D1F]/80 transition-colors hover:bg-black/[0.05] hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:bg-white/[0.08] dark:hover:text-[#5CB0FF]"
                   >
                     <span class="truncate font-mono text-[11.5px]">{track.folderName}</span>
@@ -139,61 +121,61 @@ const workbenchTools = [
             </ul>
 
             <div class="mt-6 rounded-[14px] border border-black/[0.07] bg-white/60 p-3.5 text-[12px] dark:border-white/12 dark:bg-white/[0.06]">
-              <p class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Workspace Identity</p>
+              <p class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Company &amp; SDK Access</p>
               <dl class="mt-2 space-y-1 text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
                 <div class="flex justify-between gap-2">
-                  <dt>Maintainer</dt>
-                  <dd class="font-mono font-medium">Dinesh25s</dd>
+                  <dt>Focus</dt>
+                  <dd class="font-mono font-medium">Aerial Autonomy</dd>
                 </div>
                 <div class="flex justify-between gap-2">
-                  <dt>License</dt>
-                  <dd class="font-mono font-medium text-[#15803D] dark:text-[#6EE7B7]">Apache-2.0</dd>
+                  <dt>Model</dt>
+                  <dd class="font-mono font-medium text-[#005BBF] dark:text-[#5CB0FF]">Commercial SaaS</dd>
                 </div>
                 <div class="flex justify-between gap-2">
                   <dt>GitHub</dt>
-                  <dd class="font-mono text-[#005BBF] dark:text-[#5CB0FF]">Local Pre-Release</dd>
+                  <dd class="font-mono">sarisarobotics</dd>
                 </div>
                 <div class="flex justify-between gap-2">
-                  <dt>Aerial Catalog</dt>
-                  <dd class="font-mono font-medium">{aerialResourcesCount} verified</dd>
+                  <dt>Founder</dt>
+                  <dd class="font-mono">Sarisa Sai Dinesh</dd>
                 </div>
               </dl>
             </div>
           </aside>
 
-          <!-- Right Main Hero & 5-Stack Desktop Grid -->
+          <!-- Right Main SaaS Overview & 5 UAS Projects -->
           <div class="p-6 sm:p-8 lg:p-10">
             <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_220px] xl:items-center">
               <div>
                 <div class="inline-flex flex-wrap items-center gap-2">
                   <span class="sr-pill border-[#007AFF]/25 bg-[#007AFF]/10 text-[#005BBF] dark:border-[#5CB0FF]/30 dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
-                    UAS_Engineering Workspace · Pre-Release
+                    Commercial Aerial Autonomy SaaS
                   </span>
-                  <span class="sr-pill font-mono">PX4 · ArduPilot · ROS 2</span>
+                  <span class="sr-pill font-mono">ROS 2 · PX4 · ArduPilot Targets</span>
                 </div>
 
                 <h1 class="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-5xl">
-                  Aerial robotics &amp; <span class="text-[#005BBF] dark:text-[#5CB0FF]">UAS_Engineering</span> stacks.
+                  Aerial autonomy stacks, built for <span class="text-[#005BBF] dark:text-[#5CB0FF]">production UAVs.</span>
                 </h1>
 
                 <p class="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                  Modular ROS 2 autonomy across Common Core, Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame airframes — paired with verified PX4/ArduPilot catalogs, deep engineering blogs, and zero-upload UAV tools.
+                  SARISA Robotics develops production flight autonomy software across Multi-Rotor, Fixed-Wing, VTOL, and Custom airframes — documented with GitHub Pages project wikis, build blogs, and local UAV workbench calculators.
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
-                  <a href="/getting-started/" class="sr-btn-primary">
-                    Getting Started
-                  </a>
-                  <a href="/aerial-robotics/" class="sr-btn-secondary">
-                    Explore {aerialResourcesCount} Aerial Stacks
+                  <a href="/aerial-robotics/" class="sr-btn-primary">
+                    Explore UAS Stacks
                   </a>
                   <a href="/blog/" class="sr-btn-secondary">
-                    Read Aerial Blog &rarr;
+                    How-To Blogs
+                  </a>
+                  <a href="/workbench/?tool=uav" class="sr-btn-secondary">
+                    UAV Workbench &rarr;
                   </a>
                 </div>
               </div>
 
-              <!-- Crisp Aerial Telemetry / Vector Airframe Tile -->
+              <!-- Clean Aerial Quadrotor Telemetry Tile -->
               <div class="mac-glass p-4 text-center hidden sm:block">
                 <svg viewBox="0 0 128 128" class="mx-auto h-24 w-24" role="img" aria-label="SARISA quadrotor frame schematic">
                   <g fill="none" stroke="currentColor" stroke-width="3" class="text-[#005BBF] dark:text-[#5CB0FF]">
@@ -208,27 +190,27 @@ const workbenchTools = [
                   <circle cx="64" cy="64" r="5" fill="#007AFF" />
                 </svg>
                 <p class="mt-2 font-mono text-[11px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                  NED ↔ ENU Isolation
+                  uas_flight_bridge
                 </p>
                 <p class="mt-0.5 text-[11px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-                  uas_flight_bridge
+                  NED ↔ ENU Isolation
                 </p>
               </div>
             </div>
 
-            <!-- All 5 UAS_Engineering Projects Cards -->
+            <!-- All 5 SARISA UAS Stacks with Clear "What It Does" -->
             <div id="uas-stacks" class="mt-8 border-t border-black/[0.06] pt-7 dark:border-white/10">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    5 Local UAS_Engineering Autonomy Stacks
+                    SARISA UAS Autonomy Suite (5 Stacks)
                   </h2>
                   <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-                    Local pre-release Apache-2.0 workspace repositories (<code class="font-mono text-[12px]">Dinesh25s</code>) awaiting public GitHub push.
+                    Clear functional documentation, ROS 2 modules, and GitHub integration specs for every airframe platform we maintain.
                   </p>
                 </div>
-                <a href="/architectures/uas-engineering-modular-flight-suite/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                  View ARCH-07 Diagram &rarr;
+                <a href="/getting-started/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                  Getting Started Wiki &rarr;
                 </a>
               </div>
 
@@ -237,11 +219,11 @@ const workbenchTools = [
                   <article class="mac-glass flex flex-col justify-between p-5">
                     <div>
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                        <span class="whitespace-nowrap rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
                           {stack.categoryLabel}
                         </span>
-                        <span class="font-mono text-[11px] font-medium text-[#15803D] dark:text-[#6EE7B7]">
-                          {stack.license} · Local
+                        <span class="font-mono text-[11px] font-medium whitespace-nowrap text-[#1D1D1F]/72 dark:text-[#F5F5F7]/75">
+                          SaaS SDK
                         </span>
                       </div>
 
@@ -251,12 +233,12 @@ const workbenchTools = [
                         </a>
                       </h3>
 
-                      <p class="mt-1 font-mono text-[11.5px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                      <p class="mt-1 font-mono text-[11.5px] text-[#1D1D1F]/68 dark:text-[#F5F5F7]/70">
                         pkg: {stack.bringupPackage}
                       </p>
 
-                      <p class="mt-2.5 text-[13.5px] leading-[1.52] text-[#1D1D1F]/78 dark:text-[#F5F5F7]/80">
-                        {stack.summary}
+                      <p class="mt-2.5 text-[13.5px] leading-[1.52] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
+                        <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does:</strong> {stack.whatItDoes}
                       </p>
 
                       <div class="mt-3 flex flex-wrap gap-1.5">
@@ -270,10 +252,18 @@ const workbenchTools = [
 
                     <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12.5px] dark:border-white/10">
                       <a href={`/resources/${stack.slug}/`} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                        Stack Card &rarr;
+                        Project Docs &rarr;
                       </a>
                       <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#1D1D1F]/78 hover:text-[#005BBF] dark:text-[#F5F5F7]/78 dark:hover:text-[#5CB0FF]">
-                        Blog Guide
+                        How-To Blog
+                      </a>
+                      <a
+                        href={stack.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-[11.5px] text-[#1D1D1F]/72 hover:text-[#005BBF] dark:text-[#F5F5F7]/72 dark:hover:text-[#5CB0FF]"
+                      >
+                        GitHub &nearr;
                       </a>
                     </div>
                   </article>
@@ -286,8 +276,8 @@ const workbenchTools = [
     </div>
   </section>
 
-  <!-- 2. Multi-Rotor Planned Roadmap Window (4 Sub-Tracks) -->
-  <section id="multirotor-roadmap" class="sr-section !pt-4 !pb-8">
+  <!-- 2. Multi-Rotor Specialized Autonomy Sub-Tracks Window -->
+  <section id="multirotor-modules" class="sr-section !pt-4 !pb-8">
     <div class="sr-container">
       <div class="mac-window overflow-hidden">
         <div class="mac-titlebar">
@@ -298,21 +288,21 @@ const workbenchTools = [
               <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
             </div>
             <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              ~/UAS_Engineering/UAS_Multi_Rotor_Autonomy_Stack — 4 Planned Sub-Tracks
+              github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack — 4 Specialized Modules
             </p>
           </div>
           <a href="/resources/uas-multirotor-autonomy-stack/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Parent Multi-Rotor Stack &rarr;
+            Parent Stack Docs &rarr;
           </a>
         </div>
 
         <div class="p-6 sm:p-8">
           <div class="max-w-2xl">
             <h2 class="text-[22px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Multi-Rotor Autonomy Sub-Track Roadmap
+              Multi-Rotor Autonomy Sub-Tracks
             </h2>
             <p class="mt-2 text-[14.5px] leading-[1.55] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-              Four specialized research sub-stacks structured inside <code class="font-mono text-[13px]">UAS_Multi_Rotor_Autonomy_Stack</code> covering GPS-denied estimation, visual terrain correlation, decentralized swarms, and high-rate pursuit control.
+              Specialized GNSS-denied estimation, visual terrain correlation, decentralized swarm coordination, and high-rate intercept modules engineered inside <code class="font-mono text-[13px]">UAS_Multi_Rotor_Autonomy_Stack</code>.
             </p>
           </div>
 
@@ -335,8 +325,8 @@ const workbenchTools = [
                   <p class="mt-1 text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
                     {track.focusArea}
                   </p>
-                  <p class="mt-2 text-[13.5px] leading-[1.55] text-[#1D1D1F]/78 dark:text-[#F5F5F7]/80">
-                    {track.summary}
+                  <p class="mt-2 text-[13.5px] leading-[1.55] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
+                    <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does:</strong> {track.whatItDoes}
                   </p>
 
                   <ul class="mt-3 space-y-1.5 text-[12.5px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
@@ -369,8 +359,8 @@ const workbenchTools = [
     </div>
   </section>
 
-  <!-- 3. Aerial Engineering Blog Window -->
-  <section id="aerial-blog-window" class="sr-section !pt-4 !pb-8">
+  <!-- 3. How-To Project Blogs Window -->
+  <section id="project-blogs" class="sr-section !pt-4 !pb-8">
     <div class="sr-container">
       <div class="mac-window overflow-hidden">
         <div class="mac-titlebar">
@@ -381,17 +371,17 @@ const workbenchTools = [
               <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
             </div>
             <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              ~/UAS_Engineering/Blog — Deep Stack Notes &amp; Tutorials
+              ~/sarisarobotics/blog — How-To Implementation Walkthroughs
             </p>
           </div>
           <a href="/blog/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Browse all posts &rarr;
+            All Project Blogs &rarr;
           </a>
         </div>
 
         <div class="p-6 sm:p-8">
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {uasBlogCards.map((guide) => (
+            {projectBlogs.map((guide) => (
               <article class="mac-glass flex flex-col justify-between p-5">
                 <div>
                   <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
@@ -409,7 +399,7 @@ const workbenchTools = [
                 </div>
                 <div class="mt-4 border-t border-black/[0.06] pt-3 dark:border-white/10">
                   <a href={`/guides/${guide.slug}/`} class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-                    Read article &rarr;
+                    Read walkthrough &rarr;
                   </a>
                 </div>
               </article>
@@ -420,27 +410,27 @@ const workbenchTools = [
     </div>
   </section>
 
-  <!-- 4. Verified Upstream Aerial Stacks + Local Workbench -->
+  <!-- 4. Flight Runtime Prerequisites + Aerial Workbench -->
   <section class="sr-section !pt-4">
     <div class="sr-container grid gap-6 lg:grid-cols-12">
-      <!-- Verified Upstream Flight Stacks -->
+      <!-- Supported Flight & Sim Runtimes -->
       <div class="lg:col-span-7 mac-window p-6 sm:p-7">
         <div class="flex items-center justify-between gap-3">
           <div>
             <h2 class="text-[20px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Upstream Aerial Dependencies
+              Supported Flight &amp; Sim Runtimes
             </h2>
             <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-              Audited autopilots, MAVLink bridges, and VIO/planning libraries integrated by <code class="font-mono text-[12px]">UAS_Engineering</code>.
+              Required autopilot firmware, DDS middleware, and SITL simulators integrated by SARISA stacks.
             </p>
           </div>
-          <a href="/explore/?domain=aerial_robotics" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            View catalog &rarr;
+          <a href="/explore/" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+            Explore all &rarr;
           </a>
         </div>
 
         <div class="mt-5 grid gap-3 sm:grid-cols-2">
-          {upstreamAerial.map((res) => (
+          {prereqResources.slice(0, 6).map((res) => (
             <a href={`/resources/${res.slug}/`} class="mac-glass block p-4">
               <div class="flex flex-col items-start gap-2">
                 <LicenseBadge
@@ -451,14 +441,14 @@ const workbenchTools = [
                 <span class="font-semibold text-[15px] leading-snug text-[#1D1D1F] dark:text-[#F5F5F7]">{res.title}</span>
               </div>
               <p class="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.45] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
-                {res.short_description}
+                {res.what_it_does || res.short_description}
               </p>
             </a>
           ))}
         </div>
       </div>
 
-      <!-- Zero-Upload Aerial Engineering Tools -->
+      <!-- Zero-Upload UAV Workbench -->
       <div class="lg:col-span-5 mac-window p-6 sm:p-7">
         <div class="flex items-center justify-between gap-3">
           <div>
@@ -466,7 +456,7 @@ const workbenchTools = [
               UAV Browser Workbench
             </h2>
             <p class="mt-1 text-[13.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
-              100% browser-local utilities &middot; Zero uploads.
+              100% browser-local calculators &middot; Zero uploads.
             </p>
           </div>
           <a href="/workbench/?tool=uav" class="text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">

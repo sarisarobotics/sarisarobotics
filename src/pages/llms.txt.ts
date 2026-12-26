@@ -14,19 +14,19 @@ export const GET: APIRoute = async () => {
     '# SARISA Robotics',
     '',
     '> Robotics Engineering Decision Hub & Browser-Local Workbench created by Sarisa Sai Dinesh.',
-    '> License-audited open robotics software, 5 physical domain encyclopedias, hardware spec comparisons, and 13 zero-upload browser tools.',
+    '> Commercial aerial autonomy software, UAS_Engineering stacks, implementation blogs, and zero-upload browser flight tools by SARISA Robotics.',
     '',
     '## Key Platform Endpoints',
     `- Hub Index JSON: ${baseUrl}/hub-index.json`,
     `- Explore Catalogue (${resources.length} verified stacks): ${baseUrl}/explore/`,
-    `- 5 Physical Domains Atlas: ${baseUrl}/domains/`,
+    `- SARISA Aerial UAS Stacks: ${baseUrl}/aerial-robotics/`,
     `- Browser-Local Workbench (13 tools): ${baseUrl}/workbench/`,
     `- Stack & Hardware Spec Comparator (${HARDWARE_SPEC_MATRIX.length} sensors/compute): ${baseUrl}/compare/`,
     `- Interactive Visual Learning Paths: ${baseUrl}/paths/`,
     `- Verification Methodology & L1–L3 Tiers: ${baseUrl}/verification/`,
     `- Platform Changelog: ${baseUrl}/changelog/`,
     '',
-    '## 5 Physical Domains (Flagship Deep vs Reference Blueprints)',
+    '## Aerial Autonomy Architecture (SARISA UAS Suite)',
     ...PHYSICAL_DOMAINS.map(
       (d) =>
         `- ${d.name} (${d.code}, ${d.depthTier === 'flagship_deep' ? 'Flagship Deep' : 'Reference Blueprint'}): ${baseUrl}/domains/${d.slug}/ — ${d.flagshipMiddleware}`

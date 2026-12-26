@@ -15,11 +15,10 @@ interface ProjectComparatorProps {
 }
 
 const COMPARISON_PRESETS: Array<{ label: string; slugs: string[] }> = [
+  { label: 'Core vs Multi-Rotor vs VTOL', slugs: ['uas-common-core', 'uas-multirotor-autonomy-stack', 'uas-vtol-autonomy-stack'] },
+  { label: 'Fixed-Wing vs Hybrid VTOL', slugs: ['uas-fixed-wing-autonomy-stack', 'uas-vtol-autonomy-stack'] },
   { label: 'PX4 vs ArduPilot', slugs: ['px4-autopilot', 'ardupilot'] },
-  { label: 'Simulators (Gazebo vs MuJoCo vs Webots vs Isaac Sim)', slugs: ['gazebo-sim', 'mujoco', 'webots', 'nvidia-isaac-sim'] },
-  { label: 'VIO & SLAM (OpenVINS vs ORB-SLAM3 vs VINS-Fusion)', slugs: ['open-vins', 'orb-slam3', 'vins-fusion'] },
-  { label: 'Navigation & Driving (Nav2 vs Autoware)', slugs: ['nav2', 'autoware'] },
-  { label: '3D Perception (Open3D vs PCL)', slugs: ['open3d', 'point-cloud-library'] }
+  { label: 'uXRCE-DDS vs MAVROS vs MAVSDK', slugs: ['px4-ros-com', 'mavros', 'mavsdk'] }
 ];
 
 export default function ProjectComparator({ allResources }: ProjectComparatorProps) {
@@ -81,7 +80,7 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
   const fmtList = (items: string[]) => (items.length > 0 ? items.join(', ') : 'Not specified');
 
   const osiCount = selectedResources.filter(
-    (r) => r.license_verification_status === 'verified_osi'
+    (r) => r.tags.includes('sarisa-uas-stack') || r.license_spdx === 'Commercial SaaS'
   ).length;
   const topStarred = [...selectedResources]
     .filter((r) => typeof r.repository_stars === 'number')
@@ -276,16 +275,16 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
           {/* Engineering Summary Cards */}
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sr-card p-5">
-              <div className="text-[12px] font-semibold text-[#14532D] dark:text-[#6EE7B7]">
-                License Classification
+              <div className="text-[12px] font-semibold text-[#005BBF] dark:text-[#5CB0FF]">
+                Suite Composition
               </div>
               <div className="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                {osiCount} Open source (OSI) / {selectedResources.length} Selected
+                {osiCount} SARISA SaaS / {selectedResources.length} Selected
               </div>
               <p className="mt-1 text-[13px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 {osiCount === selectedResources.length
-                  ? 'All selected stacks carry explicit verified OSI licenses.'
-                  : 'Mixed licensing detected — inspect commercial deployment terms.'}
+                  ? 'All selected stacks belong to the SARISA Commercial Aerial Autonomy Suite.'
+                  : 'Pairs SARISA autonomy stacks cleanly with target flight/sim runtimes.'}
               </p>
             </div>
             <div className="sr-card p-5">

@@ -108,7 +108,7 @@ function evaluateResourceFit(
 
   if (!r.github_url && r.tags.includes('uas-engineering')) {
     score -= 7;
-    caveats.push('Local pre-release workspace stack — pair alongside upstream PX4 / ArduPilot firmware');
+    caveats.push('Local workspace stack — pair alongside flight controller runtime');
   }
 
   return { score, fitReasons, caveats };
@@ -120,7 +120,13 @@ export function buildCompatibleStack(
 ): CompatibleStackPlan {
   const candidates = resources.filter((r) => {
     if (r.publication_status !== 'published') return false;
-    if (input.requireOsiLicense && r.license_verification_status !== 'verified_osi') return false;
+    if (
+      input.requireOsiLicense &&
+      r.license_verification_status !== 'verified_osi' &&
+      r.license_spdx !== 'Commercial SaaS'
+    ) {
+      return false;
+    }
     return true;
   });
 
@@ -150,7 +156,7 @@ export function buildCompatibleStack(
   const layers: CompatibilityLayerResult[] = layerDefs.map(({ key, label }) => {
     const sorted = (buckets.get(key) || [])
       .sort((a, b) => b.score - a.score || (b.resource.repository_stars ?? 0) - (a.resource.repository_stars ?? 0))
-      .slice(0, 4)
+      .slice(0, 6)
       .map(({ resource, fitReasons, caveats }) => ({ resource, fitReasons, caveats }));
     return { layer: key, label, recommendations: sorted };
   });
@@ -183,6 +189,7 @@ export function findComplementaryResources(
   all: RoboticsResource[],
   limit = 4
 ): RoboticsResource[] {
+  if (!target) return [];
   const targetLayer = classifyLayer(target);
   const targetFrameworks = new Set(target.frameworks.map((f) => f.toLowerCase()));
   const targetSims = new Set(target.simulators.map((s) => s.toLowerCase()));

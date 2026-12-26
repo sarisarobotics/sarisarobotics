@@ -119,22 +119,22 @@ const aboutJsonLd = {
           </span>
         </div>
         <p class="text-[15px] leading-[1.5] text-[#6E6E73] dark:text-[#A1A1A6]">
-          Public repositories are classified explicitly against upstream LICENSE files—never assumed open source by default.
+          SARISA Robotics builds proprietary commercial UAS autonomy software while indexing compatibility with verified flight-control and Gazebo SITL prerequisites.
         </p>
 
         <!-- Proportional Stacked Visual Bar -->
-        <div class="flex h-3 w-full overflow-hidden rounded-full bg-[#F5F5F7] dark:bg-black" role="img" aria-label={`License proportions: ${osiCount} OSI open source, ${openContentCount} Creative Commons content, ${customCount} restricted, ${unverifiedCount} unverified`}>
-          <div style={`width: ${osiPct}%`} class="bg-[#15803D] dark:bg-[#34D399]" title={`Open source (OSI): ${osiCount}`} />
-          <div style={`width: ${ccPct}%`} class="bg-[#0066CC] dark:bg-[#2997FF]" title={`Open content (CC): ${openContentCount}`} />
-          <div style={`width: ${customPct}%`} class="bg-[#D97706] dark:bg-[#FBBF24]" title={`Restricted: ${customCount}`} />
-          <div style={`width: ${unverifiedPct}%`} class="bg-[#8E8E93] dark:bg-[#636366]" title={`Not verified: ${unverifiedCount}`} />
+        <div class="flex h-3 w-full overflow-hidden rounded-full bg-[#F5F5F7] dark:bg-black" role="img" aria-label={`Portfolio breakdown: ${osiCount} flight/sim prerequisites, ${customCount} SARISA commercial UAS stacks`}>
+          <div style={`width: ${osiPct}%`} class="bg-[#15803D] dark:bg-[#34D399]" title={`Flight & Sim Prereqs: ${osiCount}`} />
+          <div style={`width: ${ccPct}%`} class="bg-[#0066CC] dark:bg-[#2997FF]" title={`Documentation: ${openContentCount}`} />
+          <div style={`width: ${customPct}%`} class="bg-[#D97706] dark:bg-[#FBBF24]" title={`SARISA Commercial SaaS Stacks: ${customCount}`} />
+          <div style={`width: ${unverifiedPct}%`} class="bg-[#8E8E93] dark:bg-[#636366]" title={`Other: ${unverifiedCount}`} />
         </div>
 
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <li class="rounded-2xl bg-[#E8F5E9] p-5 text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7]">
             <p class="font-mono text-[24px] font-semibold">{osiCount} <span class="text-[13px] font-normal">({osiPct}%)</span></p>
-            <p class="mt-1 text-[14px] font-semibold">Open source (OSI)</p>
-            <p class="mt-1 text-[12px] leading-[1.45]">OSI-approved software licenses (Apache-2.0, MIT, BSD-2/3, GPL, LGPL, MPL-2.0).</p>
+            <p class="mt-1 text-[14px] font-semibold">Flight &amp; Sim Prereqs</p>
+            <p class="mt-1 text-[12px] leading-[1.45]">PX4, ArduPilot, ROS 2, uXRCE-DDS, MAVSDK, MAVROS, and Gazebo SITL runtimes.</p>
           </li>
           <li class="rounded-2xl bg-[#E6F2FF] p-5 text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC]">
             <p class="font-mono text-[24px] font-semibold">{openContentCount} <span class="text-[13px] font-normal">({ccPct}%)</span></p>
@@ -166,7 +166,7 @@ const aboutJsonLd = {
               <span class="text-[18px] font-normal text-[#6E6E73] transition-transform group-open:rotate-45 dark:text-[#A1A1A6]" aria-hidden="true">+</span>
             </summary>
             <p class="mt-2.5 leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6]">
-              Follow the 5-stage sequence in <a href="/learning-paths/" class="text-[#0066CC] hover:underline dark:text-[#2997FF]">Learning Paths</a>: build linear algebra and Linux fundamentals, verify physics in Gazebo or MuJoCo, reproduce an open robot stack, and move to field hardware only once simulation works reliably.
+              Start with our <a href="/aerial-robotics/" class="text-[#0066CC] hover:underline dark:text-[#2997FF]">UAS Stack Directory</a> and <a href="/blog/" class="text-[#0066CC] hover:underline dark:text-[#2997FF]">How-To Blogs</a>: configure `UAS_Common_Core`, validate flight-bridge frames in Gazebo SITL, and evaluate airframe stacks using the browser Workbench.
             </p>
           </details>
           <details class="group py-4">

@@ -5,47 +5,35 @@ import { DOMAIN_LABELS } from '../../types/robotics';
 ---
 
 <BaseLayout
-  title="Reference Robotics Architectures"
-  description="Complete system pipelines mapping sensors, state estimation, planners, coordinate frames, and verified packages across autonomous ground, aerial, and manipulation stacks."
+  title="SARISA Aerial Reference Architectures"
+  description="Complete UAV flight stack blueprints pairing uas_flight_bridge, uas_safety_manager, PX4/ArduPilot middleware, TF frames, and Gazebo SITL targets."
   canonicalPath="/architectures/"
 >
   <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
     <div class="sr-container">
       <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
-        Reference Architectures
+        Aerial Reference Architectures
       </h1>
       <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        System blueprints pairing sensors, state estimation, control loops, TF frames, and verified open-source packages.
+        System blueprints pairing sensors, NED/ENU state estimation, PX4/ArduPilot control loops, safety arbitration, and SARISA UAS modules.
       </p>
 
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {[
           {
-            badge: '2026 Mobile Robot Stack',
-            title: 'ROS 2 Jazzy + Nav2 + SLAM',
-            note: 'ros2_control + slam_toolbox + Gazebo Harmonic + Foxglove MCAP.',
-            href: '/architectures/autonomous-mobile-robot-nav2/'
+            badge: 'ARCH-01 · Shared Flight Bridge',
+            title: 'UAS Common Core + PX4 uXRCE-DDS',
+            note: 'Single uas_flight_bridge NED/ENU boundary + uas_safety_manager + Gazebo Harmonic.',
+            href: '/architectures/uas-engineering-modular-flight-suite/'
           },
           {
-            badge: '2026 Aerial SITL Stack',
-            title: 'PX4 v1.15+ + uXRCE-DDS + VIO',
-            note: 'PX4 EKF2 + MicroXRCEAgent + OpenVINS / EGO-Planner-v2.',
+            badge: 'ARCH-02 · GPS-Denied Autonomy',
+            title: 'Multi-Rotor VIO + DSMAC + Swarm Mesh',
+            note: 'PX4 EKF2 + uas_multi_rotor_autonomy + camera-IMU optical odometry & geofence.',
             href: '/architectures/gps-denied-px4-uav-autonomy/'
-          },
-          {
-            badge: '2026 Manipulation & VLA',
-            title: 'MoveIt 2 + LeRobot + OpenVLA',
-            note: 'Dynamixel ros2_control + LeRobot datasets + MuJoCo rollout check.',
-            href: '/architectures/six-dof-manipulator-embodied-vla/'
-          },
-          {
-            badge: '2026 Underwater & Space',
-            title: 'Orca4 BlueROV2 + NASA F Prime',
-            note: 'ArduSub + Gazebo marine hydrodynamics + deterministic flight SW.',
-            href: '/architectures/underwater-auv-and-space-robotics-stack/'
           }
         ].map((rec) => (
-          <a href={rec.href} class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F] flex flex-col justify-between">
+          <a href={rec.href} class="mac-glass sr-card p-5 flex flex-col justify-between">
             <div>
               <span class="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">{rec.badge}</span>
               <h2 class="mt-1.5 text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{rec.title}</h2>

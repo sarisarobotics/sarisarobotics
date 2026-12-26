@@ -28,13 +28,11 @@ const related = allResources.filter((r) => guide.related_resource_slugs.includes
 const workbenchHint =
   guide.domain === 'aerial_robotics'
     ? { href: '/workbench/?tool=uav', label: 'Open UAV Thrust & Endurance Estimator', area: 'Flight Physics' }
-    : guide.domain === 'mobile_robotics'
-      ? { href: '/workbench/?tool=diffdrive', label: 'Open Diff-Drive Kinematics & Nav2 Config', area: 'Diff-Drive' }
-      : guide.domain === 'ai_perception'
-        ? { href: '/workbench/?tool=bandwidth', label: 'Open Sensor & Rosbag Storage Planner', area: 'Telemetry' }
-        : guide.domain === 'simulation'
-          ? { href: '/workbench/?tool=inertia', label: 'Open URDF Inertia Tensor Generator', area: 'URDF' }
-          : { href: '/workbench/?tool=quaternion', label: 'Open ROS REP-103 Pose Frame Converter', area: 'Pose Math' };
+    : guide.domain === 'ai_perception'
+      ? { href: '/workbench/?tool=bandwidth', label: 'Open Sensor & Rosbag Storage Planner', area: 'Telemetry' }
+      : guide.domain === 'simulation'
+        ? { href: '/workbench/?tool=inertia', label: 'Open URDF Inertia Tensor Generator', area: 'URDF' }
+        : { href: '/workbench/?tool=quaternion&preset=ned-enu', label: 'Open NED ↔ ENU Pose Frame Converter', area: 'Pose Math' };
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',

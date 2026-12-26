@@ -15,21 +15,21 @@ import {
 describe('Search & Multi-Filter Engine', () => {
   it('finds ROS2 navigation projects with combined query + ROS filter', () => {
     const results = filterAndSortResources(VERIFIED_RESOURCES, {
-      query: 'navigation',
+      query: 'px4',
       rosDistro: 'Jazzy'
     });
     expect(results.length).toBeGreaterThan(0);
-    expect(results.some((r) => r.slug === 'nav2')).toBe(true);
+    expect(results.some((r) => r.slug === 'px4-autopilot' || r.slug === 'uas-common-core')).toBe(true);
     expect(results.every((r) => r.supported_ros_distributions.includes('Jazzy'))).toBe(true);
   });
 
-  it('finds SLAM implementations in C++', () => {
+  it('finds aerial autonomy implementations in C++', () => {
     const results = filterAndSortResources(VERIFIED_RESOURCES, {
-      query: 'slam',
+      query: 'autonomy',
       language: 'C++'
     });
-    expect(results.some((r) => r.slug === 'orb-slam3')).toBe(true);
-    expect(results.some((r) => r.slug === 'slam-toolbox')).toBe(true);
+    expect(results.some((r) => r.slug === 'uas-common-core')).toBe(true);
+    expect(results.some((r) => r.slug === 'uas-multirotor-autonomy-stack')).toBe(true);
   });
 
   it('finds PX4 projects compatible with Gazebo', () => {
@@ -58,7 +58,7 @@ describe('Search & Multi-Filter Engine', () => {
 
   it('sorts by most_stars and alphabetical accurately', () => {
     const byStars = filterAndSortResources(VERIFIED_RESOURCES, { sort: 'most_stars' });
-    expect(byStars[0].slug).toBe('opencv');
+    expect(byStars[0].slug).toBe('ardupilot');
     const alpha = filterAndSortResources(VERIFIED_RESOURCES, { sort: 'alphabetical' });
     expect(alpha[0].title.localeCompare(alpha[1].title)).toBeLessThanOrEqual(0);
   });

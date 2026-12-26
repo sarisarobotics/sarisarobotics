@@ -30,10 +30,10 @@ interface IntelligentDiscoveryHubProps {
 type DiscoveryTab = 'nl_search' | 'compatibility' | 'roadmap';
 
 const NL_EXAMPLES = [
-  'open source indoor mobile robot with ROS2 Jazzy, LiDAR and Gazebo',
-  'beginner drone flight stack for PX4 simulation in Python',
-  'C++ visual inertial odometry for GPS-denied UAVs',
-  '6-dof robotic arm hardware with imitation learning'
+  'drone flight bridge with PX4 uXRCE-DDS in ROS 2 Jazzy',
+  'VTOL transition autonomy stack for Gazebo SITL',
+  'fixed-wing Dubins corridor flight stack with ArduPilot',
+  'custom multirotor frame control allocation and inertia check'
 ];
 
 export default function IntelligentDiscoveryHub({
@@ -304,11 +304,8 @@ export default function IntelligentDiscoveryHub({
                 onChange={(e) => setStackInput({ ...stackInput, simulator: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               >
-                <option value="Gazebo">Gazebo</option>
-                <option value="MuJoCo">MuJoCo</option>
-                <option value="Webots">Webots</option>
-                <option value="NVIDIA Isaac Sim">NVIDIA Isaac Sim</option>
-                <option value="Any">Any</option>
+                <option value="Gazebo">Gazebo Harmonic / Ignition</option>
+                <option value="Any">Any Aerial SITL</option>
               </select>
             </div>
             <div>
@@ -332,7 +329,7 @@ export default function IntelligentDiscoveryHub({
                   checked={stackInput.requireOsiLicense}
                   onChange={(e) => setStackInput({ ...stackInput, requireOsiLicense: e.target.checked })}
                 />
-                Verified OSI licenses only
+                Verified runtime prereqs only
               </label>
             </div>
           </div>
@@ -439,9 +436,9 @@ export default function IntelligentDiscoveryHub({
                           >
                             {resource.title}
                           </a>
-                          {resource.license_verification_status === 'verified_osi' && (
-                            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#14532D] dark:text-[#6EE7B7]">
-                              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {resource.license_spdx}
+                          {resource.license_spdx === 'Commercial SaaS' && (
+                            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#005BBF] dark:text-[#5CB0FF]">
+                              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Commercial SaaS
                             </span>
                           )}
                         </div>
@@ -488,11 +485,10 @@ export default function IntelligentDiscoveryHub({
                 onChange={(e) => setRoadmapInput({ ...roadmapInput, goal: e.target.value as RoadmapBuilderInput['goal'] })}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               >
-                <option value="mobile_amr">Autonomous Mobile Robot (ROS 2 + Nav2)</option>
-                <option value="autonomous_uav">Autonomous Drone (PX4 + ROS 2 + VIO)</option>
-                <option value="manipulation_ai">Robotic Arms &amp; Imitation Learning</option>
-                <option value="slam_perception">SLAM, VIO &amp; 3D Perception</option>
-                <option value="simulation">Simulation &amp; Digital Twins</option>
+                <option value="autonomous_uav">Autonomous UAV (PX4 + uXRCE-DDS + VIO)</option>
+                <option value="uav_fixed_wing">Fixed-Wing TECS / L1 Cruise</option>
+                <option value="uav_vtol">Tilt-Rotor VTOL Transition</option>
+                <option value="simulation">Gazebo Harmonic Aerial SITL</option>
               </select>
             </div>
             <div>
@@ -557,7 +553,7 @@ export default function IntelligentDiscoveryHub({
                     )}
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase text-slate-500 mb-2">Verified Open-Source Resources</p>
+                    <p className="text-xs font-bold uppercase text-slate-500 mb-2">UAS Stack &amp; Flight Prereqs</p>
                     <div className="flex flex-wrap gap-2">
                       {phase.resources.map((r) => (
                         <a

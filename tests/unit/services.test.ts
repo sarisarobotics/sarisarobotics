@@ -25,20 +25,20 @@ describe('Catalog Service Layer', () => {
       getLearningPaths()
     ]);
 
-    expect(resources.length).toBe(103);
-    expect(categories.length).toBe(9);
-    expect(collections.length).toBe(9);
-    expect(guides.length).toBe(18);
-    expect(paths.length).toBe(8);
+    expect(resources.length).toBe(12);
+    expect(categories.length).toBeGreaterThanOrEqual(4);
+    expect(collections.length).toBe(2);
+    expect(guides.length).toBe(8);
+    expect(paths.length).toBe(2);
 
     const metrics = computePlatformMetrics(resources, categories, collections, guides, paths);
-    expect(metrics.totalResources).toBe(103);
+    expect(metrics.totalResources).toBe(12);
     expect(
       metrics.verifiedOpenSourceCount +
         metrics.openContentCount +
         metrics.restrictedCount +
         metrics.notVerifiedCount
-    ).toBe(103);
+    ).toBe(12);
     expect(filterResourcesByCategorySlug(resources, 'projects').length).toBeGreaterThan(0);
     expect(filterResourcesByCategorySlug(resources, 'simulators').length).toBeGreaterThan(0);
 
@@ -142,7 +142,8 @@ describe('Submission, GitHub Importer & Admin Guard Behavior', () => {
   it('computes real-time facet counts, push age labels, and ROS compatibility strings', async () => {
     const all = await getPublishedResources();
     const counts = computeFacetCounts(all);
-    expect(counts.licenseStatuses.verified_osi).toBeGreaterThanOrEqual(80);
+    expect(counts.licenseStatuses.verified_osi).toBe(7);
+    expect(counts.licenseStatuses.verified_non_commercial_or_custom).toBe(5);
     expect(counts.rosDistributions.Jazzy).toBeGreaterThan(0);
 
     const nowMs = Date.parse('2026-12-25T12:00:00Z');

@@ -8,16 +8,16 @@ const scoped = filterResourcesByCategorySlug(all, 'simulators');
 ---
 
 <BaseLayout
-  title="Robotics Simulation & Digital Twins"
-  description="Compare Gazebo, NVIDIA Isaac Sim, Webots, MuJoCo, CoppeliaSim, Cosys-AirSim, and Drake across physics accuracy, ROS 2 bridges, hardware requirements, and licensing."
+  title="Aerial SITL & Gazebo Digital Twins"
+  description="Validate SARISA Multi-Rotor, Fixed-Wing, Tilt-Rotor VTOL, and Custom Frame flight stacks in Gazebo Harmonic with PX4 and ArduPilot SITL."
   canonicalPath="/simulators"
 >
   <CategoryDirectoryShell
-    eyebrow="Physics Engines & Virtual Worlds"
-    title="Simulation & Digital Twins"
-    description="Verify autonomy stacks safely before hardware testing using Gazebo, MuJoCo, Webots, NVIDIA Isaac Sim, Cosys-AirSim, CoppeliaSim, and Drake."
+    eyebrow="Physics Engines & Aerial SITL"
+    title="Aerial Simulation &amp; SITL"
+    description="Verify uas_flight_bridge safety gates, mixer geometry, and autonomous missions inside Gazebo Harmonic before field flight tests."
     resources={scoped}
     initialFilters={{ category: 'simulators' }}
-    presetScopeLabel="Simulation & Digital Twins"
+    presetScopeLabel="Aerial Simulation & SITL"
   />
 </BaseLayout>

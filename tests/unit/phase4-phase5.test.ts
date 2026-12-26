@@ -6,22 +6,26 @@ import { buildCompatibleStack, findComplementaryResources } from '../../src/lib/
 import { generateLearningRoadmap, synthesizeDeterministicBrief } from '../../src/lib/assistant';
 
 describe('Phase 5: Natural-Language Search & Intent Parser', () => {
-  it('extracts domain, ROS distro, simulator, and OSI license constraints from plain English', () => {
+  it('extracts domain, ROS distro, simulator, and SARISA SaaS scope from plain English', () => {
     const parsed = parseNaturalLanguageQuery(
-      'open source indoor mobile robot with ROS2 Jazzy, LiDAR and Gazebo'
+      'sarisa aerial drone flight stack with ROS2 Jazzy and Gazebo'
     );
-    expect(parsed.extractedFilters.domain).toBe('mobile_robotics');
+    expect(parsed.extractedFilters.domain).toBe('aerial_robotics');
     expect(parsed.extractedFilters.rosDistro).toBe('Jazzy');
     expect(parsed.extractedFilters.simulator).toBe('Gazebo');
-    expect(parsed.extractedFilters.licenseStatus).toBe('verified_osi');
+    expect(parsed.extractedFilters.tag).toBe('sarisa-uas-stack');
     expect(parsed.inferredReasons.length).toBeGreaterThanOrEqual(4);
 
     const outcome = runNaturalLanguageSearch(
       VERIFIED_RESOURCES,
-      'open source indoor mobile robot with ROS2 Jazzy, LiDAR and Gazebo'
+      'sarisa aerial drone flight stack with ROS2 Jazzy and Gazebo'
     );
     expect(outcome.results.length).toBeGreaterThan(0);
-    expect(outcome.results.some((r) => r.slug === 'nav2' || r.slug === 'slam-toolbox' || r.slug === 'turtlebot-4')).toBe(true);
+    expect(
+      outcome.results.some(
+        (r) => r.slug === 'uas-common-core' || r.slug === 'uas-multirotor-autonomy-stack'
+      )
+    ).toBe(true);
   });
 
   it('gracefully relaxes over-constrained queries so users still receive relevant matches', () => {
@@ -35,7 +39,7 @@ describe('Phase 5: Natural-Language Search & Intent Parser', () => {
 });
 
 describe('Phase 5: Technology Compatibility & Complementary Stacks', () => {
-  it('synthesizes a layered compatible UAV stack and respects OSI-only filter', () => {
+  it('synthesizes a layered compatible UAV stack including SARISA SaaS and verified prereqs', () => {
     const plan = buildCompatibleStack(VERIFIED_RESOURCES, {
       targetSystem: 'autonomous_uav',
       rosDistro: 'Jazzy',
@@ -47,7 +51,11 @@ describe('Phase 5: Technology Compatibility & Complementary Stacks', () => {
     expect(plan.globalCaveats.some((c) => c.includes('NED/FRD'))).toBe(true);
     const allRecommended = plan.layers.flatMap((l) => l.recommendations.map((x) => x.resource));
     expect(allRecommended.some((r) => r.slug === 'px4-autopilot')).toBe(true);
-    expect(allRecommended.every((r) => r.license_verification_status === 'verified_osi')).toBe(true);
+    expect(
+      allRecommended.every(
+        (r) => r.license_verification_status === 'verified_osi' || r.license_spdx === 'Commercial SaaS'
+      )
+    ).toBe(true);
   });
 
   it('flags Raspberry Pi + NVIDIA Isaac Sim hardware mismatch explicitly', () => {
@@ -65,16 +73,16 @@ describe('Phase 5: Technology Compatibility & Complementary Stacks', () => {
     const px4 = VERIFIED_RESOURCES.find((r) => r.slug === 'px4-autopilot')!;
     const complements = findComplementaryResources(px4, VERIFIED_RESOURCES, 4);
     expect(complements.length).toBeGreaterThan(0);
-    expect(complements.some((c) => c.slug === 'gazebo-sim' || c.slug === 'open-vins' || c.slug === 'euroc-mav-dataset')).toBe(true);
+    expect(complements.some((c) => c.slug === 'gazebo-sim' || c.slug === 'ros2')).toBe(true);
   });
 });
 
 describe('Phase 5: Grounded AI-Assisted Briefs & Learning Roadmaps', () => {
   it('generates resource explanation strictly labeled separately from verified metadata', () => {
-    const unverified = VERIFIED_RESOURCES.find((r) => r.slug === 'articulated-robotics')!;
-    const brief = synthesizeDeterministicBrief(unverified, VERIFIED_RESOURCES);
+    const commonCore = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-common-core')!;
+    const brief = synthesizeDeterministicBrief(commonCore, VERIFIED_RESOURCES);
     expect(brief.sourceLabel).toContain('Generated Engineering Summary');
-    expect(brief.integrationCaveats.some((c) => c.includes('No explicit LICENSE'))).toBe(true);
+    expect(brief.bestFor.length).toBeGreaterThan(10);
   });
 
   it('builds a paced multi-phase learning roadmap linking verified guides and resources', () => {

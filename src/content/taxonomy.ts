@@ -2,84 +2,48 @@ import type { CategoryRecord } from '../types/robotics';
 
 export const CATEGORIES: CategoryRecord[] = [
   {
+    id: 'cat-aerial',
+    slug: 'aerial-robotics',
+    name: 'SARISA UAS Autonomy Stacks',
+    description:
+      'Commercial UAV flight software spanning Common Core frame bridges, Multi-Rotor offboard/swarm stacks, Fixed-Wing Dubins/TECS, Hybrid VTOL transitions, and Custom Airframes.',
+    icon: 'plane',
+    sort_order: 1
+  },
+  {
     id: 'cat-projects',
     slug: 'projects',
-    name: 'Robotics Projects',
+    name: 'Vehicle Flight Stacks',
     description:
-      'Complete open-source robotic platforms spanning mobile robots, autonomous ground vehicles, manipulators, legged, aerial, underwater, agricultural, and space rovers.',
+      'Complete SARISA aerial vehicle software stacks built atop UAS_Common_Core and verified in Gazebo SITL.',
     icon: 'cpu',
-    sort_order: 1
+    sort_order: 2
   },
   {
     id: 'cat-software',
     slug: 'software',
-    name: 'Software & Frameworks',
+    name: 'Flight Bridges & Middleware Targets',
     description:
-      'Core robotics middleware, navigation stacks, motion planning, flight control firmware, behavior trees, and hardware control frameworks.',
+      'Autopilot firmware targets (PX4, ArduPilot), ROS 2 DDS middleware, and companion MAVLink/uXRCE-DDS integration bridges.',
     icon: 'layers',
-    sort_order: 2
+    sort_order: 3
   },
   {
     id: 'cat-simulators',
     slug: 'simulators',
-    name: 'Simulation & Digital Twins',
+    name: 'Aerial SITL & Simulation',
     description:
-      'Physics engines, sensor-realistic virtual worlds, hardware-in-the-loop UAV simulators, and photorealistic digital-twin platforms.',
+      'Gazebo Harmonic simulation worlds (gz_x500, gz_advanced_plane, gz_standard_vtol) for deterministic SIL verification.',
     icon: 'box',
-    sort_order: 3
-  },
-  {
-    id: 'cat-ai-perception',
-    slug: 'ai-robotics',
-    name: 'AI & Robotic Perception',
-    description:
-      'Computer vision, SLAM, visual-inertial odometry, 3D point-cloud processing, object detection, reinforcement learning, and vision-language-action policies.',
-    icon: 'eye',
     sort_order: 4
-  },
-  {
-    id: 'cat-aerial',
-    slug: 'aerial-robotics',
-    name: 'Aerial Robotics & UAS',
-    description:
-      'Multirotor, fixed-wing, and VTOL autopilots, MAVLink SDKs, trajectory planners, swarm autonomy, GPS-denied navigation, and drone simulation.',
-    icon: 'plane',
-    sort_order: 5
-  },
-  {
-    id: 'cat-hardware',
-    slug: 'hardware',
-    name: 'Hardware & Components',
-    description:
-      'LiDAR sensors, depth and stereo cameras, IMUs, flight controllers, actuators, and edge compute modules with documented ROS 2 drivers.',
-    icon: 'circuit-board',
-    sort_order: 6
-  },
-  {
-    id: 'cat-datasets',
-    slug: 'datasets',
-    name: 'Datasets & Benchmarks',
-    description:
-      'Curated multimodal SLAM, autonomous driving, UAV visual-inertial, and robot manipulation datasets with attribution and licensing metadata.',
-    icon: 'database',
-    sort_order: 7
-  },
-  {
-    id: 'cat-research',
-    slug: 'research',
-    name: 'Research & Implementations',
-    description:
-      'Peer-reviewed robotics algorithms, open research codebases, transformer robot policies, and benchmark frameworks.',
-    icon: 'flask-conical',
-    sort_order: 8
   },
   {
     id: 'cat-tutorials',
     slug: 'tutorials',
-    name: 'Learning & Guides',
+    name: 'Project Guides & How-To Blogs',
     description:
-      'Official documentation, hands-on engineering guides, robotics courses, and structured learning paths from fundamentals to field deployment.',
+      'GitHub Pages-style engineering guides explaining what each SARISA UAS stack does and how to build and simulate it safely.',
     icon: 'book-open',
-    sort_order: 9
+    sort_order: 5
   }
 ];

@@ -29,14 +29,8 @@ const guideBySlug = new Map(guides.map((g) => [g.slug, g]));
 const resourceBySlug = new Map(resources.map((r) => [r.slug, r]));
 
 const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
-  'getting-started-with-ros2': { url: '/workbench/?tool=tftree', label: 'Inspect REP-105 TF Tree' },
-  'autonomous-mobile-robotics-with-nav2': { url: '/workbench/?tool=costmap', label: 'Check Nav2 Costmap Margins' },
   'building-an-autonomous-uav-with-px4': { url: '/workbench/?tool=uav', label: 'Size UAV Thrust & Hover Time' },
-  'learning-slam-and-localization': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
-  'starting-with-robotic-simulation': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
-  'ai-and-computer-vision-for-robotics': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' },
-  'embodied-ai-and-vla-policies': { url: '/workbench/?tool=yaml', label: 'Scaffold Hub Card YAML' },
-  'underwater-and-space-autonomy': { url: '/workbench/?tool=tftree', label: 'Inspect AUV / Flight TF Tree' }
+  'uas-common-core-flight-bridge-path': { url: '/workbench/?tool=quaternion&preset=ned-enu', label: 'Inspect NED ↔ ENU Math' }
 };
 
 const wb = pathWorkbenchMap[path.slug];
@@ -163,17 +157,17 @@ const trackResources = path.recommended_resource_slugs
     </div>
   </section>
 
-  <!-- Verified Open-Source Stack for this Track -->
+  <!-- Verified Aerial Stack for this Track -->
   {trackResources.length > 0 && (
     <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
       <div class="sr-container">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              Verified Stack for this Track
+              UAS Stack &amp; Flight Prereqs
             </h2>
             <p class="mt-2 text-[15px] text-[#6E6E73] dark:text-[#A1A1A6]">
-              Tested open-source frameworks, simulators, and hardware references used across milestones.
+              SARISA proprietary autonomy packages, flight controllers, and Gazebo SITL targets used across this track.
             </p>
           </div>
           <a

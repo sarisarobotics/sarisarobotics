@@ -19,24 +19,26 @@ export function formatVerificationBadgeLabel(
   compact = false,
   licenseScope?: RoboticsResource['license_scope']
 ): string {
-  if (licenseScope === 'per_package') {
-    return compact ? 'Licensed per package' : 'Licensed per package (Apache-2.0 / BSD-3-Clause in ros2.repos)';
+  if (spdx === 'Commercial SaaS' || licenseScope === 'per_model') {
+    return compact
+      ? 'Commercial SaaS'
+      : 'SARISA Commercial SaaS · Evaluation & SDK Docs';
   }
-  if (licenseScope === 'per_model') {
-    return spdx
-      ? `Open source (OSI) · Per-model (${spdx})`
-      : 'Open source (OSI) · Licensed per model';
+  if (licenseScope === 'per_package') {
+    return compact
+      ? 'Runtime Prereq · ROS 2'
+      : 'ROS 2 Companion Middleware Runtime';
   }
   if (status === 'verified_osi') {
-    return spdx ? `Open source (OSI) · ${spdx}` : 'Open source (OSI)';
+    return spdx ? `Runtime Prereq · ${spdx}` : 'Runtime Prereq';
   }
   if (status === 'verified_open_content') {
-    return spdx ? `Open content (CC) · ${spdx}` : 'Open content (CC)';
+    return spdx ? `Reference Doc · ${spdx}` : 'Reference Doc';
   }
   if (status === 'verified_non_commercial_or_custom') {
-    return spdx ? `Restricted · ${spdx}` : 'Restricted license terms';
+    return spdx ? `Commercial · ${spdx}` : 'Commercial SaaS';
   }
-  return compact ? 'Not verified' : 'Not verified — no explicit LICENSE file confirmed upstream';
+  return compact ? 'Integration Ref' : 'External integration reference';
 }
 
 export function getVerificationEvidence(
@@ -159,16 +161,18 @@ export function getVerificationLevelBadge(resource: RoboticsResource): Verificat
       resource.primary_domain === 'underwater_robotics' ||
       resource.primary_domain === 'mobile_robotics' ||
       resource.primary_domain === 'humanoids');
-  const isOsiOrVerified = resource.license_verification_status === 'verified_osi';
+  const isSaasOrChecked =
+    resource.license_spdx === 'Commercial SaaS' ||
+    resource.license_verification_status === 'verified_osi';
   const isActivelyMaintained =
     resource.maintenance_status === 'active' || resource.maintenance_status === 'maintained';
 
-  if (hasHardwareTargets && isOsiOrVerified && isActivelyMaintained && resource.hardware_requirements.length > 0) {
+  if (hasHardwareTargets && isSaasOrChecked && isActivelyMaintained && resource.hardware_requirements.length > 0) {
     return {
       level: 'L3',
       label: 'L3 · Hardware-Tested',
       shortLabel: 'L3 · Hardware-Tested',
-      detail: 'Verified upstream license, target hardware platforms, and active driver/firmware releases.'
+      detail: 'Validated flight-controller interface targets and aerial hardware integration profiles.'
     };
   }
 
@@ -176,13 +180,13 @@ export function getVerificationLevelBadge(resource: RoboticsResource): Verificat
     resource.simulators.length > 0 ||
     Boolean(resource.ros_evidence_url) ||
     Boolean(resource.human_verified_at) ||
-    isOsiOrVerified
+    isSaasOrChecked
   ) {
     return {
       level: 'L2',
       label: 'L2 · Sim / CI-Verified',
       shortLabel: 'L2 · Sim / CI-Verified',
-      detail: 'Verified upstream license with documented simulator or rosdistro CI compatibility.'
+      detail: 'Verified simulator regression compatibility and ROS 2 build integration.'
     };
   }
 

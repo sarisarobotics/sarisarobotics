@@ -82,28 +82,27 @@ describe('Markdown Sanitizer & Curated Data Integrity', () => {
     expect(safe).toBe('<a href="https://docs.ros.org" target="_blank" rel="noopener noreferrer">ROS Docs</a>');
   });
 
-  it('enforces P0 catalog truth: real publishers, CC not OSI, ROS evidence, and verified licenses', () => {
+  it('enforces catalog truth: SARISA SaaS stacks vs real external flight prereqs', () => {
     const slugs = new Set(VERIFIED_RESOURCES.map((r) => r.slug));
-    expect(slugs.size).toBe(VERIFIED_RESOURCES.length);
+    expect(slugs.size).toBe(12);
 
-    const pixhawk = VERIFIED_RESOURCES.find((r) => r.slug === 'pixhawk-hardware');
-    expect(pixhawk?.license_spdx).toBe('CC-BY-SA-3.0');
-    expect(pixhawk?.license_verification_status).toBe('verified_open_content');
+    const commonCore = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-common-core');
+    expect(commonCore?.publisher_name).toContain('SARISA Robotics');
+    expect(commonCore?.license_verification_status).toBe('verified_non_commercial_or_custom');
+    expect(getHubId(commonCore!)).toBe('sarisarobotics/UAS_Common_Core');
 
-    const articulated = VERIFIED_RESOURCES.find((r) => r.slug === 'articulated-robotics');
-    expect(articulated?.license_verification_status).toBe('unverified_no_license');
+    const px4 = VERIFIED_RESOURCES.find((r) => r.slug === 'px4-autopilot');
+    expect(px4?.license_spdx).toBe('BSD-3-Clause');
+    expect(px4?.license_verification_status).toBe('verified_osi');
 
-    const agopengps = VERIFIED_RESOURCES.find((r) => r.slug === 'agopengps');
-    expect(agopengps?.license_spdx).toBe('Apache-2.0');
-
-    const kalibr = VERIFIED_RESOURCES.find((r) => r.slug === 'kalibr');
-    expect(kalibr?.license_spdx).toBe('BSD-4-Clause');
-    expect(kalibr?.ros_support_tier).toBe('ros1_only');
+    const ros2 = VERIFIED_RESOURCES.find((r) => r.slug === 'ros2');
+    expect(ros2?.license_scope).toBe('per_package');
 
     for (const r of VERIFIED_RESOURCES) {
-      expect(getHubId(r).startsWith('sarisarobotics/')).toBe(false);
-      if ((r.license_spdx || '').toUpperCase().includes('CC-BY')) {
-        expect(r.license_verification_status).not.toBe('verified_osi');
+      if (r.tags.includes('sarisa-uas-stack')) {
+        expect(getHubId(r).startsWith('sarisarobotics/')).toBe(true);
+      } else {
+        expect(getHubId(r).startsWith('sarisarobotics/')).toBe(false);
       }
       if (r.supported_ros_distributions.length > 0) {
         expect(r.ros_support_tier).toBeTruthy();

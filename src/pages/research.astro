@@ -8,16 +8,16 @@ const scoped = filterResourcesByCategorySlug(all, 'research');
 ---
 
 <BaseLayout
-  title="Robotics Research & Implementations"
-  description="Peer-reviewed robotics algorithms, open implementations, foundation manipulation policies, VIO/SLAM systems, and academic benchmark repositories."
+  title="Aerial R&D Tracks — VIO, DSMAC & Decentralized Swarm"
+  description="SARISA Robotics aerial autonomy R&D tracks spanning GPS-denied VIO, terrain-matching DSMAC navigation, decentralized UAV swarms, and terminal guidance."
   canonicalPath="/research"
 >
   <CategoryDirectoryShell
-    eyebrow="Academic & Applied R&D"
-    title="Robotics Research & Open Implementations"
-    description="Open-source research implementations, vision-language-action policies, decentralized swarm planners, SLAM benchmarks, and foundational textbooks with original attribution."
+    eyebrow="SARISA Aerial R&D"
+    title="Aerial R&amp;D &amp; Multi-Rotor Modules"
+    description="Active SARISA autonomy tracks for GPS-denied visual-inertial navigation, DSMAC optical localization, and decentralized multi-UAV coordination."
     resources={scoped}
     initialFilters={{ category: 'research' }}
-    presetScopeLabel="Research & Implementations"
+    presetScopeLabel="Aerial R&D"
   />
 </BaseLayout>

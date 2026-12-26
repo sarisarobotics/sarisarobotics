@@ -8,15 +8,15 @@ const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pag
 
 const changelogJsonLd = {
   '@type': 'CollectionPage',
-  name: 'SARISA Robotics Engineering Changelog',
+  name: 'SARISA Robotics Aerial Autonomy Changelog',
   url: `${siteBase}/changelog/`,
-  description: 'Release history for verified open-source stacks, ROS 2 distro EOL matrix updates, domain blueprints, and browser-local workbench instruments.'
+  description: 'Release history for SARISA UAS autonomy stacks, ROS 2 distro lifecycle updates, aerial engineering blogs, and browser-local workbench instruments.'
 };
 ---
 
 <BaseLayout
-  title="Changelog — Verified Stacks, EOL Matrix & Tool Updates"
-  description="Track newly audited open-source robotics stacks, ROS 2 / Gazebo EOL deprecation updates, domain blueprint expansions, and Workbench engineering tools."
+  title="Changelog — SARISA UAS Autonomy Stacks & Platform Updates"
+  description="Track SARISA Robotics commercial aerial autonomy releases, ROS 2 / Gazebo SITL updates, how-to blogs, and Workbench engineering instruments."
   canonicalPath="/changelog/"
   jsonLd={changelogJsonLd}
 >
@@ -36,8 +36,8 @@ const changelogJsonLd = {
         </div>
 
         <div class="flex flex-wrap gap-2.5">
-          <a href="/verification/" class="sr-btn-secondary text-[13px]">Audit Protocol</a>
-          <a href="/submit/" class="sr-btn-primary text-[13px]">Submit / Report Update &rarr;</a>
+          <a href="/aerial-robotics/" class="sr-btn-secondary text-[13px]">UAS Stacks</a>
+          <a href="/contact/?topic=uas-evaluation" class="sr-btn-primary text-[13px]">Request SaaS Access &rarr;</a>
         </div>
       </div>
     </div>

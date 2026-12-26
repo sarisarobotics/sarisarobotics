@@ -1,38 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CategoryDirectoryShell from '../components/ui/CategoryDirectoryShell.astro';
 import { getPublishedResources } from '../services/catalog';
 
-const allResources = await getPublishedResources();
-const spaceResources = allResources.filter(
-  (r) =>
-    r.primary_domain === 'space_robotics' ||
-    r.secondary_domains.includes('space_robotics')
-);
+const aerialCount = (await getPublishedResources()).length;
 ---
 
 <BaseLayout
-  title="Space & Planetary Robotics"
-  description="Verified open-source spaceflight and planetary robotics software: NASA JPL F Prime, Space ROS (Jazzy), NASA Astrobee, and JPL Open Source Rover."
-  canonicalPath="/space-robotics/"
+  title="SARISA Robotics Focus — Aerial Autonomy & UAS Stacks"
+  description="SARISA Robotics focuses exclusively on commercial aerial autonomy and UAS software stacks. Explore our 5 core UAS repositories and flight prerequisites."
+  canonicalPath="/aerial-robotics/"
 >
-  <section class="border-b border-black/[0.06] bg-[#F5F5F7] py-4 dark:border-white/[0.1] dark:bg-[#1D1D1F]">
-    <div class="sr-container flex flex-wrap items-center justify-between gap-3">
-      <p class="text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Looking for NASA cFS / F' manuals, radiation-compute failure modes, or orbital deployments?
-      </p>
-      <a href="/domains/space/" class="sr-btn-secondary min-h-[36px] text-[13px]">
-        Open Space Encyclopedia Hub (6 Plates) &rarr;
-      </a>
+  <section class="sr-section">
+    <div class="sr-container max-w-3xl">
+      <div class="mac-glass sr-card p-8 sm:p-10 space-y-5">
+        <span class="rounded-full bg-[#007AFF]/12 px-3 py-1 font-mono text-[12px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/20 dark:text-[#5CB0FF]">
+          Aerial Autonomy Exclusively
+        </span>
+        <h1 class="text-[32px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[42px]">
+          Focused on Commercial Aerial Autonomy &amp; UAS Stacks
+        </h1>
+        <p class="text-[16px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+          SARISA Robotics develops deterministic UAV autonomy software—covering Common Core flight bridges, Multi-Rotor VIO/Swarm, Fixed-Wing, Tilt-Rotor VTOL, and Custom Frame stacks across {aerialCount} indexed modules and runtime prerequisites.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/aerial-robotics/" class="sr-btn-primary">Open UAS Stacks &rarr;</a>
+          <a href="/blog/" class="sr-btn-secondary">Read How-To Blogs</a>
+        </div>
+      </div>
     </div>
   </section>
-
-  <CategoryDirectoryShell
-    eyebrow="Spaceflight & Orbital Domain Hub"
-    title="Space Robotics"
-    description="Flight-proven embedded spacecraft frameworks, deterministic ROS 2 Space ROS distributions, ISS free-flyers, and planetary rovers."
-    resources={spaceResources}
-    initialFilters={{ domain: 'space_robotics' }}
-    presetScopeLabel="Space"
-  />
 </BaseLayout>

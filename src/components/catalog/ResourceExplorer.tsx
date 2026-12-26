@@ -7,8 +7,7 @@ import {
   Search,
   SlidersHorizontal,
   Star,
-  ShieldCheck,
-  AlertTriangle
+  ShieldCheck
 } from 'lucide-react';
 import {
   DIFFICULTY_LABELS,
@@ -55,12 +54,12 @@ interface SavedViewPreset {
 }
 
 const QUICK_SEARCH_PRESETS = [
-  'ROS2 navigation',
-  'Gazebo PX4',
-  'SLAM C++',
-  'robotic arm',
-  'LiDAR',
-  'VIO'
+  'UAS_Common_Core',
+  'UAS_Vtol',
+  'UAS_Fixed_Wing',
+  'PX4 SITL',
+  'uXRCE-DDS',
+  'MAVROS'
 ];
 
 function computeUpdatedAfterIso(windowKey: string): string | undefined {
@@ -155,53 +154,25 @@ export default function ResourceExplorer({
           .eq('publication_status', 'published');
         if (error || !data || data.length === 0) return;
 
-        const mapped: RoboticsResource[] = data.map((row: Record<string, unknown>) => {
-          const slug = String(row.slug || '');
-          const curated = curatedBySlug.get(slug);
-          return {
-            ...(row as unknown as RoboticsResource),
-            ...(curated
-              ? {
-                  publisher_name: curated.publisher_name,
-                  publisher_url: curated.publisher_url,
-                  license_spdx: curated.license_spdx,
-                  license_name: curated.license_name,
-                  license_url: curated.license_url,
-                  license_verification_status: curated.license_verification_status,
-                  license_scope: curated.license_scope,
-                  license_breakdown: curated.license_breakdown,
-                  license_notes: curated.license_notes,
-                  supported_ros_distributions: curated.supported_ros_distributions,
-                  ros_support_tier: curated.ros_support_tier,
-                  ros_evidence_url: curated.ros_evidence_url,
-                  verification_method: curated.verification_method,
-                  human_verified_at: curated.human_verified_at,
-                  metadata_checked_at: curated.metadata_checked_at,
-                  last_verified_at: curated.last_verified_at
-                }
-              : {}),
-            categories: ((row.resource_categories as Array<{ categories?: { slug?: string } }>) || [])
-              .map((x) => x.categories?.slug)
-              .filter((x): x is string => Boolean(x)),
-            tags: ((row.resource_tags as Array<{ tags?: { slug?: string } }>) || [])
-              .map((x) => x.tags?.slug)
-              .filter((x): x is string => Boolean(x)),
-            secondary_domains: (row.secondary_domains as RoboticsDomain[]) || [],
-            main_features: [],
-            programming_languages: (row.programming_languages as string[]) || [],
-            frameworks: (row.frameworks as string[]) || [],
-            dependencies: [],
-            supported_ros_distributions:
-              curated?.supported_ros_distributions ??
-              ((row.supported_ros_distributions as string[]) || []),
-            simulators: (row.simulators as string[]) || [],
-            supported_platforms: (row.supported_platforms as string[]) || [],
-            supported_operating_systems: (row.supported_operating_systems as string[]) || [],
-            hardware_requirements: (row.hardware_requirements as string[]) || []
-          };
-        });
-        setResources(mapped);
-        setFullCatalogLoaded(true);
+        // Strict Aerial UAS SaaS scope: ignore removed legacy open-source DB rows
+        const mapped: RoboticsResource[] = data
+          .filter((row: Record<string, unknown>) => curatedBySlug.has(String(row.slug || '')))
+          .map((row: Record<string, unknown>) => {
+            const slug = String(row.slug || '');
+            const curated = curatedBySlug.get(slug)!;
+            return {
+              ...(row as unknown as RoboticsResource),
+              ...curated
+            };
+          });
+        if (mapped.length > 0) {
+          const seen = new Set(mapped.map((m) => m.slug));
+          for (const curated of curatedBySlug.values()) {
+            if (!seen.has(curated.slug)) mapped.push(curated);
+          }
+          setResources(mapped);
+          setFullCatalogLoaded(true);
+        }
       } catch {
         // Fallback silently to static catalog
       }
@@ -513,14 +484,12 @@ export default function ResourceExplorer({
 
       {renderFilterSelect(
         'filter-license',
-        'License',
+        'Access Scope',
         filters.licenseStatus,
         (v) => updateFilter('licenseStatus', v as LicenseVerificationStatus | ''),
         [
-          { value: 'verified_osi', label: `Open source (OSI) (${facetCounts.licenseStatuses.verified_osi ?? 0})` },
-          { value: 'verified_open_content', label: `Open content (CC) (${facetCounts.licenseStatuses.verified_open_content ?? 0})` },
-          { value: 'verified_non_commercial_or_custom', label: `Restricted (${facetCounts.licenseStatuses.verified_non_commercial_or_custom ?? 0})` },
-          { value: 'unverified_no_license', label: `Not verified (${facetCounts.licenseStatuses.unverified_no_license ?? 0})` }
+          { value: 'verified_non_commercial_or_custom', label: `SARISA Commercial SaaS (${facetCounts.licenseStatuses.verified_non_commercial_or_custom ?? 0})` },
+          { value: 'verified_osi', label: `Flight & Sim Prereqs (${facetCounts.licenseStatuses.verified_osi ?? 0})` }
         ]
       )}
 
@@ -638,7 +607,7 @@ export default function ResourceExplorer({
               value={filters.query || ''}
               onFocus={() => void ensureFullCatalog()}
               onChange={(e) => updateFilter('query', e.target.value)}
-              placeholder="Search ROS 2 stacks, PX4, MuJoCo, sensors... (press /)"
+              placeholder="Search UAS_Common_Core, VTOL, Fixed-Wing, PX4, Gazebo... (press /)"
               className="min-h-[44px] w-full rounded-full bg-[#F5F5F7] py-2.5 pl-11 pr-4 text-[15px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus:ring-2 focus:ring-[#0066CC] dark:bg-black dark:text-[#F5F5F7] dark:placeholder:text-[#A1A1A6] dark:focus:ring-[#2997FF]"
             />
           </div>
@@ -659,21 +628,21 @@ export default function ResourceExplorer({
 
             <button
               type="button"
-              aria-pressed={filters.licenseStatus === 'verified_osi'}
+              aria-pressed={filters.tag === 'sarisa-uas-stack'}
               onClick={() =>
                 updateFilter(
-                  'licenseStatus',
-                  filters.licenseStatus === 'verified_osi' ? '' : 'verified_osi'
+                  'tag',
+                  filters.tag === 'sarisa-uas-stack' ? '' : 'sarisa-uas-stack'
                 )
               }
               className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
-                filters.licenseStatus === 'verified_osi'
+                filters.tag === 'sarisa-uas-stack'
                   ? 'bg-[#0066D6] text-white dark:bg-[#006AE0] dark:text-white font-medium'
-                  : 'bg-[#34C759]/15 text-[#157830] hover:opacity-90 dark:bg-[#34C759]/18 dark:text-[#4ADE80]'
+                  : 'bg-[#007AFF]/12 text-[#005BBF] hover:opacity-90 dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
               }`}
             >
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Open source (OSI)
+              SARISA UAS Stacks Only
             </button>
 
             <div className="flex w-full sm:w-auto items-center gap-2">
@@ -987,22 +956,13 @@ export default function ResourceExplorer({
                               {tier.shortLabel}
                             </span>
 
-                            {r.license_verification_status === 'verified_osi' ? (
-                              <span className="inline-flex items-center gap-1 rounded-[5px] bg-[#10B981] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#022C22] transition-shadow duration-150 group-hover:shadow-[0_0_12px_rgba(16,185,129,0.35)]">
-                                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                <span>{formatVerificationBadgeLabel('verified_osi', r.license_spdx, true, r.license_scope)}</span>
-                              </span>
-                            ) : r.license_verification_status === 'verified_open_content' ? (
-                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#0891B2] bg-[#ECFEFF] px-2 py-0.5 font-mono text-[12px] font-medium text-[#155E75] dark:border-[#06B6D4] dark:bg-[#11151E] dark:text-[#67E8F9]">
-                                <span>{formatVerificationBadgeLabel('verified_open_content', r.license_spdx, true, r.license_scope)}</span>
-                              </span>
-                            ) : r.license_verification_status === 'verified_non_commercial_or_custom' ? (
-                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#D97706] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]">
-                                <span>{formatVerificationBadgeLabel('verified_non_commercial_or_custom', r.license_spdx, true, r.license_scope)}</span>
+                            {r.license_spdx === 'Commercial SaaS' || r.license_verification_status === 'verified_non_commercial_or_custom' ? (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#007AFF]/35 bg-[#007AFF]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#005BBF] dark:border-[#5CB0FF]/35 dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                                <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#DC2626] bg-transparent px-2 py-0.5 font-mono text-[12px] font-medium text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]">
-                                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/[0.04] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1D1D1F]/80 dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]/85">
                                 <span>{formatVerificationBadgeLabel(r.license_verification_status, r.license_spdx, true, r.license_scope)}</span>
                               </span>
                             )}
@@ -1043,7 +1003,7 @@ export default function ResourceExplorer({
 
                         {/* 3. Description */}
                         <p className="mt-2 line-clamp-2 text-[14px] leading-[1.5] text-[#475569] dark:text-[#94A3B8]">
-                          {r.short_description}
+                          {r.what_it_does || r.short_description}
                         </p>
 
                         {/* 4. Dense Monospace Spec Row */}
@@ -1090,7 +1050,7 @@ export default function ResourceExplorer({
                       <div className="mt-4 border-t border-[#E2E8F0] pt-3 dark:border-[#1D2433]">
                         <div className="flex items-center justify-between gap-2 text-[12px] text-[#475569] dark:text-[#94A3B8]">
                           <span className="truncate font-mono">
-                            Last Verified: {verifiedMonth}
+                            Updated: {verifiedMonth}
                           </span>
                           <a
                             href={evidence.proofUrl}

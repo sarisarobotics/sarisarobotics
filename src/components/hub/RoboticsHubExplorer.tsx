@@ -17,7 +17,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
   const bucketCounts = useMemo(() => {
     const map = new Map<HubBucket, number>();
     for (const r of resources) {
-      if (verifiedOnly && r.license_verification_status !== 'verified_osi') continue;
+      if (verifiedOnly && !r.tags.includes('sarisa-uas-stack')) continue;
       const b = getHubBucket(r);
       map.set(b, (map.get(b) ?? 0) + 1);
     }
@@ -27,7 +27,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
   const totalPoolCount = useMemo(
     () =>
       verifiedOnly
-        ? resources.filter((r) => r.license_verification_status === 'verified_osi').length
+        ? resources.filter((r) => r.tags.includes('sarisa-uas-stack')).length
         : resources.length,
     [resources, verifiedOnly]
   );
@@ -39,7 +39,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
         : resources.filter((r) => getHubBucket(r) === activeBucket);
 
     if (verifiedOnly) {
-      pool = pool.filter((r) => r.license_verification_status === 'verified_osi');
+      pool = pool.filter((r) => r.tags.includes('sarisa-uas-stack'));
     }
 
     return [...pool]
@@ -121,7 +121,7 @@ export default function RoboticsHubExplorer({ resources }: Props) {
           }`}
         >
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Verified OSI Only</span>
+          <span>SARISA UAS Stacks</span>
         </button>
       </div>
 

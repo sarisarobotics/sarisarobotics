@@ -30,10 +30,10 @@ const verificationJsonLd = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How does SARISA Robotics verify open-source licenses?',
+      name: 'How does SARISA Robotics classify UAS stacks and prerequisites?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Each resource is audited against its upstream LICENSE file and categorized into Open source (OSI), Open content (CC), Restricted, or Not verified. Currently ${osiVerified.length} of ${resources.length} entries carry verified OSI licenses.`
+        text: `Each listing distinguishes SARISA Robotics proprietary Commercial UAS Autonomy Stacks from integrated flight-control and simulation runtime prerequisites. Currently ${resources.length} verified entries are indexed.`
       }
     },
     {
@@ -49,7 +49,7 @@ const verificationJsonLd = {
 ---
 
 <BaseLayout
-  title="Verification Protocol & Open-Source License Audit"
+  title="Stack Readiness & Flight Bridge Verification Protocol"
   description="How SARISA Robotics checks upstream repositories, SPDX license files, and ROS 2 distribution compatibility."
   canonicalPath="/verification/"
   jsonLd={verificationJsonLd}
@@ -70,7 +70,7 @@ const verificationJsonLd = {
           <div class="mt-1 font-mono text-[24px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{resources.length}</div>
         </div>
         <div class="sr-card p-4 bg-[#E8F5E9] text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7] border-transparent">
-          <div class="text-[12px] font-medium">Open source (OSI)</div>
+          <div class="text-[12px] font-medium">Flight &amp; Sim Prereqs</div>
           <div class="mt-1 font-mono text-[24px] font-semibold">{osiVerified.length}</div>
         </div>
         <div class="sr-card p-4 bg-[#E6F2FF] text-[#004488] dark:bg-[#0A2540] dark:text-[#7DD3FC] border-transparent">
@@ -189,13 +189,13 @@ const verificationJsonLd = {
         <div class="sr-card p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] pb-4 dark:border-white/[0.1]">
             <div>
-              <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Restricted &amp; Unverified Watchlist</h2>
+              <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">SARISA Proprietary UAS Autonomy Stacks</h2>
               <p class="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                Entries carrying commercial clauses, non-OSI licenses, or missing upstream LICENSE files.
+                Commercial aerial autonomy stacks developed by SARISA Robotics with SDK documentation and how-to guides.
               </p>
             </div>
-            <a href="/explore/?lic=verified_osi" class="sr-btn-primary">
-              Browse {osiVerified.length} OSI entries &rarr;
+            <a href="/explore/" class="sr-btn-primary">
+              Browse {resources.length} Aerial Stacks &rarr;
             </a>
           </div>
 

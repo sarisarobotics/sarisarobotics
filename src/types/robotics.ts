@@ -453,9 +453,9 @@ export const DIFFICULTY_LABELS: Record<DifficultyLevel, string> = {
 };
 
 export const LICENSE_STATUS_LABELS: Record<LicenseVerificationStatus, string> = {
-  verified_osi: 'Open source (OSI)',
-  verified_open_content: 'Open content (CC)',
-  verified_non_commercial_or_custom: 'Restricted',
-  unverified_no_license: 'Not verified',
-  unverified_pending: 'Not verified'
+  verified_osi: 'Runtime Prereq',
+  verified_open_content: 'Reference Doc',
+  verified_non_commercial_or_custom: 'Commercial SaaS',
+  unverified_no_license: 'Custom Terms',
+  unverified_pending: 'Pending Review'
 };

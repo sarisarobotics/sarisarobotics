@@ -19,41 +19,41 @@ import {
 } from '../../src/lib/robotics-math';
 import { formatVerificationBadgeLabel, getVerificationEvidence } from '../../src/lib/verification';
 
-describe('Hugging Face-style Robotics Hub helpers', () => {
-  it('computes canonical namespace/repo hub IDs without fabricating repos', () => {
+describe('SARISA Aerial Hub helpers', () => {
+  it('computes canonical namespace/repo hub IDs for SARISA stacks and prereqs', () => {
     const px4 = VERIFIED_RESOURCES.find((r) => r.slug === 'px4-autopilot')!;
-    const pusht = VERIFIED_RESOURCES.find((r) => r.slug === 'lerobot-pusht')!;
-    const kitti = VERIFIED_RESOURCES.find((r) => r.slug === 'kitti-vision-benchmark')!;
+    const commonCore = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-common-core')!;
+    const gazebo = VERIFIED_RESOURCES.find((r) => r.slug === 'gazebo-sim')!;
 
     expect(getHubId(px4)).toBe('PX4/PX4-Autopilot');
-    expect(getHubId(pusht)).toBe('lerobot/pusht');
-    expect(getHubId(kitti)).toBe('KIT & TTIC');
+    expect(getHubId(commonCore)).toBe('sarisarobotics/UAS_Common_Core');
+    expect(getHubId(gazebo)).toBe('gazebosim/gz-sim');
   });
 
   it('classifies resources deterministically across Hub buckets', () => {
-    const openvla = VERIFIED_RESOURCES.find((r) => r.slug === 'openvla')!;
-    const genesis = VERIFIED_RESOURCES.find((r) => r.slug === 'genesis-world')!;
-    const pusht = VERIFIED_RESOURCES.find((r) => r.slug === 'lerobot-pusht')!;
-    const linorobot = VERIFIED_RESOURCES.find((r) => r.slug === 'linorobot2')!;
+    const uasCore = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-common-core')!;
+    const uasVtol = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-vtol-autonomy-stack')!;
+    const gazebo = VERIFIED_RESOURCES.find((r) => r.slug === 'gazebo-sim')!;
+    const ros2 = VERIFIED_RESOURCES.find((r) => r.slug === 'ros2')!;
 
-    expect(getHubBucket(openvla)).toBe('models');
-    expect(getHubBucket(genesis)).toBe('simulators');
-    expect(getHubBucket(pusht)).toBe('datasets');
-    expect(getHubBucket(linorobot)).toBe('robots');
+    expect(getHubBucket(uasCore)).toBe('robots');
+    expect(getHubBucket(uasVtol)).toBe('robots');
+    expect(getHubBucket(gazebo)).toBe('simulators');
+    expect(getHubBucket(ros2)).toBe('packages');
   });
 
   it('generates valid Use snippets, YAML Card metadata, and consistent verification evidence', () => {
-    const openvla = VERIFIED_RESOURCES.find((r) => r.slug === 'openvla')!;
-    const snippets = buildUseSnippets(openvla);
-    const yaml = buildRoboticsCardYaml(openvla);
-    const evidence = getVerificationEvidence(openvla);
+    const uasCore = VERIFIED_RESOURCES.find((r) => r.slug === 'uas-common-core')!;
+    const snippets = buildUseSnippets(uasCore);
+    const yaml = buildRoboticsCardYaml(uasCore);
+    const evidence = getVerificationEvidence(uasCore);
 
-    expect(snippets.some((s) => s.id === 'hf')).toBe(true);
-    expect(snippets.some((s) => s.code.includes('openvla/openvla-7b'))).toBe(true);
-    expect(yaml).toContain('hub_id: "openvla/openvla"');
-    expect(yaml).toContain('license_spdx: "MIT"');
-    expect(formatVerificationBadgeLabel('verified_osi', 'MIT', true)).toBe('Open source (OSI) · MIT');
-    expect(formatVerificationBadgeLabel('verified_open_content', 'CC-BY-4.0', true)).toBe('Open content (CC) · CC-BY-4.0');
+    expect(snippets.some((s) => s.id === 'ros2-sarisa')).toBe(true);
+    expect(snippets.some((s) => s.code.includes('sarisarobotics/UAS_Common_Core'))).toBe(true);
+    expect(yaml).toContain('hub_id: "sarisarobotics/UAS_Common_Core"');
+    expect(yaml).toContain('access_tier: "Commercial SaaS"');
+    expect(formatVerificationBadgeLabel('verified_non_commercial_or_custom', 'Commercial SaaS', true)).toBe('Commercial SaaS');
+    expect(formatVerificationBadgeLabel('verified_osi', 'BSD-3-Clause', true)).toBe('Runtime Prereq · BSD-3-Clause');
     expect(evidence.sourceMethod).toBe('GitHub API + Upstream LICENSE');
     expect(evidence.checkedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });

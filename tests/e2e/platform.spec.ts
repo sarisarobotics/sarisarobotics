@@ -14,15 +14,20 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
     await expect(
-      page.getByRole('heading', { name: /Aerial robotics & UAS_Engineering stacks\./i })
+      page.getByRole('heading', { name: /Aerial autonomy stacks, built for production UAVs\./i })
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: /5 Local UAS_Engineering Autonomy Stacks/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Multi-Rotor Autonomy Sub-Track Roadmap/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /SARISA UAS Autonomy Suite \(5 Stacks\)/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Multi-Rotor Autonomy Sub-Tracks/i })).toBeVisible();
     await expect(page.getByText('Vins_Autonomy_Stack/').first()).toBeVisible();
     await expect(page.locator('nav[aria-label="macOS Workspace Dock"]')).toBeVisible();
 
-    await expect(page.getByRole('link', { name: 'Getting Started', exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Blog', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Home', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'UAS Stack', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Blogs', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Workbench', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Explore', exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Commercial SaaS').first()).toBeVisible();
+    await expect(page.getByText('Open source (OSI)')).toHaveCount(0);
 
     // Ensure WebGL / Three.js 3D hero is NOT mounted on homepage
     await expect(page.locator('canvas')).toHaveCount(0);
@@ -43,7 +48,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     const dialog = page.locator('#header-search-dialog');
     await expect(dialog).toBeVisible();
     const input = page.locator('#header-search-input');
-    await input.fill('mujoco');
+    await input.fill('px4');
     await expect(page.locator('#header-search-results a').first()).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
@@ -51,11 +56,11 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
   test('Explore supports URL-synced filters, clear all, mobile bottom sheet filters, and Compare tray', async ({ page }) => {
     await page.goto('/explore/', { waitUntil: 'networkidle' });
-    await page.locator('#explorer-search-query').fill('slam');
+    await page.locator('#explorer-search-query').fill('uas');
     await expect(page.getByRole('button', { name: /Save view/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Export JSON/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Clear all \(/i })).toBeVisible();
-    await expect(page).toHaveURL(/q=slam/);
+    await expect(page).toHaveURL(/q=uas/);
 
     const compareBtns = page.getByRole('button', { name: /^Compare$/i });
     await compareBtns.nth(0).click();
@@ -71,9 +76,14 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
   });
 
   test('Resource detail page renders 4 key facts, install card, evidence, bookmarks, and related items', async ({ page }) => {
+    await page.goto('/resources/uas-common-core/', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: 'UAS_Common_Core', exact: true })).toBeVisible();
+    await expect(page.getByText('What This Stack Does').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /How-To Blog/i }).first()).toBeVisible();
+
     await page.goto('/resources/px4-autopilot/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: 'PX4 Autopilot', exact: true })).toBeVisible();
-    await expect(page.getByText('Open source (OSI) · BSD-3-Clause').first()).toBeVisible();
+    await expect(page.getByText('Runtime Prereq · BSD-3-Clause').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Install' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Evidence' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Often paired with' })).toBeVisible();
@@ -95,8 +105,8 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(page.locator('thead').getByText('ArduPilot')).toHaveCount(0);
 
     // Preset comparisons + Show differences only toggle
-    await page.getByRole('button', { name: 'Open3D vs PCL' }).click();
-    await expect(page.locator('thead').getByText('Open3D')).toBeVisible();
+    await page.getByRole('button', { name: 'Core vs Multi-Rotor vs VTOL' }).click();
+    await expect(page.locator('thead').getByText('UAS_Common_Core')).toBeVisible();
     const diffBtn = page.getByRole('button', { name: 'Show differences only' });
     await diffBtn.click();
     await expect(diffBtn).toHaveAttribute('aria-pressed', 'true');
@@ -140,7 +150,7 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await expect(firstDetails).toHaveAttribute('open', '');
 
     await page.goto('/learning-paths/getting-started-with-ros2/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: /Getting Started with ROS 2/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Fixed-Wing, Hybrid VTOL & Custom Airframe Track/i })).toBeVisible();
     await expect(page.getByText('Capstone project', { exact: true })).toBeVisible();
     await expect(page.locator('details').first()).toHaveAttribute('open', '');
 
@@ -166,17 +176,17 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
 
   test('All key public, community, guide, architecture, case-study, and SEO routes return 200', async ({ page }) => {
     const routes = [
-      '/', '/blog/', '/getting-started/', '/domains/', '/domains/ground/', '/domains/air/', '/domains/water/', '/domains/space/', '/domains/humanoids/',
+      '/', '/blog/', '/getting-started/', '/domains/', '/domains/air/',
       '/paths/', '/changelog/',
       '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/underwater-robotics/', '/space-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
       '/resources/uas-common-core/', '/resources/uas-multirotor-autonomy-stack/', '/resources/uas-fixed-wing-autonomy-stack/', '/resources/uas-vtol-autonomy-stack/', '/resources/uas-custom-frame-autonomy-stack/',
-      '/collections/uas-engineering-autonomy-suite/', '/architectures/uas-engineering-modular-flight-suite/',
+      '/collections/uas-engineering-autonomy-suite/', '/collections/open-source-uav-software-stack/', '/architectures/uas-engineering-modular-flight-suite/',
+      '/architectures/gps-denied-px4-uav-autonomy/',
       '/guides/uas-common-core-ned-enu-bridge-architecture/', '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/', '/guides/uas-vtol-transition-manager-safety-envelope/',
-      '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/underwater-and-space-autonomy/', '/collections/',
-      '/collections/open-source-uav-software-stack/', '/collections/underwater-and-space-robotics-stacks/', '/guides/px4-offboard-ros2-architecture/',
-      '/community/', '/verification/', '/architectures/',
-      '/architectures/autonomous-mobile-robot-nav2/', '/architectures/underwater-auv-and-space-robotics-stack/', '/case-studies/',
+      '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/building-an-autonomous-uav-with-px4/', '/collections/',
+      '/guides/px4-offboard-ros2-architecture/',
+      '/community/', '/verification/', '/architectures/', '/case-studies/',
       '/case-studies/px4-offboard-ned-enu-attitude-hazard/', '/account/', '/discover/',
       '/compare/', '/about/', '/submit/', '/docs/', '/contact/',
       '/hub-index.json', '/llms.txt', '/robots.txt', '/sitemap.xml', '/sitemap-index.xml'
@@ -213,9 +223,9 @@ test.describe('SARISA Robotics Platform E2E Verification', () => {
     await menuBtn.click();
     await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
 
-    // Verify 6-plate standardized Domain Hub + Audience toggle + Production Pipeline
+    // Verify Aerial Domain Hub + Audience toggle + Production Pipeline
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/domains/humanoids/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/domains/air/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: /System Physics & Failure Modes/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Where Exactly It Is Used/i })).toBeVisible();
     await expect(page.getByText(/Flagship Deep/i).first()).toBeVisible();

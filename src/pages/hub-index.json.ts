@@ -147,11 +147,6 @@ export const GET: APIRoute = async () => {
         href: '/workbench/?tool=bandwidth'
       },
       {
-        title: 'Differential-Drive AMR Kinematics',
-        summary: 'Compute wheel RPM limits, Twist saturation, and ros2_control diff_drive YAML.',
-        href: '/workbench/?tool=diffdrive'
-      },
-      {
         title: 'UAV Thrust-to-Weight & Flight Sizer',
         summary: 'Evaluate multirotor thrust margin, agile payload headroom, and hover endurance.',
         href: '/workbench/?tool=uav'
@@ -162,18 +157,13 @@ export const GET: APIRoute = async () => {
         href: '/workbench/?tool=tftree'
       },
       {
-        title: 'Nav2 Costmap Parameter Helper',
-        summary: 'Validate robot inscribed/circumscribed radii against Nav2 inflation layers.',
-        href: '/workbench/?tool=costmap'
-      },
-      {
-        title: 'Robotics Card YAML Generator',
-        summary: 'Author compliant SARISA robotics YAML frontmatter.',
+        title: 'UAS Config YAML Generator',
+        summary: 'Author compliant SARISA UAS configuration YAML.',
         href: '/workbench/?tool=yaml'
       },
       {
-        title: 'Interactive 3D Kinematics & TF Frame Viewer',
-        summary: 'On-demand WebGL viewer inspecting UAV attitude, 6-DOF manipulator frames, and AMR wheel odometry.',
+        title: 'Interactive 3D Flight Kinematics Viewer',
+        summary: 'On-demand WebGL viewer inspecting UAV attitude, NED/ENU frames, and multirotor/VTOL axes.',
         href: '/workbench/?tool=inspector'
       }
     ]

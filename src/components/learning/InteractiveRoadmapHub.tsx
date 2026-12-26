@@ -83,59 +83,59 @@ const BLUEPRINTS: Record<string, TrackBlueprint> = {
       }
     ]
   },
-  'autonomous-mobile-robotics-with-nav2': {
-    slug: 'autonomous-mobile-robotics-with-nav2',
-    shortName: 'Nav2 Mobile AMR',
-    tag: 'EKF · slam_toolbox · Costmaps',
+  'uas-common-core-flight-bridge-path': {
+    slug: 'uas-common-core-flight-bridge-path',
+    shortName: 'UAS Common Core Bridge',
+    tag: 'uXRCE-DDS · NED ↔ ENU · Safety',
     nodes: [
       {
-        id: 'amr-drive',
+        id: 'core-bridge',
         step: '01',
-        title: 'Drive Torque & Slip Check',
-        concept: 'Match continuous hill-climb + accel torque, gear ratio, and wheel tire traction margin before tuning PID loops.',
-        simTask: 'Derive safe max velocity/accel bounds in Workbench and populate nav2 velocity_smoother limits.',
-        hardwareTask: 'Wire BLDC / Servo wheel encoders into ros2_control DiffDriveController and run step-response tests.',
-        cliSnippet: 'ros2 control list_controllers && ros2 topic echo /odom --once',
-        workbenchHref: '/workbench/?tool=drivesizing',
-        workbenchLabel: 'Size Drive Motor & Battery',
-        resourceSlugs: ['nav2', 'linorobot2']
+        title: 'Isolate NED / ENU Transforms',
+        concept: 'Keep every NED/FRD ↔ ENU/FLU conversion encapsulated inside uas_flight_bridge so planners never invert axes.',
+        simTask: 'Launch PX4 SITL + MicroXRCEAgent UDP 8888 and inspect uas_common_bringup pose parity.',
+        hardwareTask: 'Verify TELEM2 921600 baud link and confirm IMU / local_position sign alignment before arming.',
+        cliSnippet: 'ros2 launch uas_common_bringup common_core.launch.py autopilot_backend:=px4_xrce_dds',
+        workbenchHref: '/workbench/?tool=quaternion&preset=ned-enu',
+        workbenchLabel: 'Inspect NED ↔ ENU Math',
+        resourceSlugs: ['uas-common-core', 'px4-ros-com']
       },
       {
-        id: 'amr-ekf',
+        id: 'core-safety',
         step: '02',
-        title: 'EKF Odometry & IMU Sync',
-        concept: 'Fuse differential wheel odometry with calibrated gyro rates using robot_localization at >= 50 Hz.',
-        simTask: 'Inject realistic Gaussian IMU noise in Gazebo and check yaw drift over closed-loop figure-8 trajectories.',
-        hardwareTask: 'Mount BMI088 / Xsens MTi-630 near CG and match IMU ENU sign convention against wheel angular velocity.',
-        cliSnippet: 'ros2 run robot_localization ekf_node --ros-args --params-file ekf.yaml',
-        workbenchHref: '/workbench/?tool=quaternion',
-        workbenchLabel: 'Verify ENU Frame Math',
-        resourceSlugs: ['robot-localization', 'kiss-icp']
+        title: 'Safety & Geofence Arbitration',
+        concept: 'Configure 120 m AGL ceiling, 500 m radius bounds, and battery RTL (25%) / Land (15%) rules in platform.params.yaml.',
+        simTask: 'Exceed synthetic geofence radius in Gazebo SITL and confirm autonomous RTL engagement.',
+        hardwareTask: 'Validate RC safety switch override and 2.0 s telemetry watchdog timeout on field pad.',
+        cliSnippet: 'ros2 param get /uas_safety_manager geofence.max_altitude_m',
+        workbenchHref: '/workbench/?tool=tftree',
+        workbenchLabel: 'Inspect TF Tree',
+        resourceSlugs: ['uas-common-core', 'px4-autopilot']
       },
       {
-        id: 'amr-costmap',
+        id: 'core-airframes',
         step: '03',
-        title: 'Costmap Footprint & Inflation',
-        concept: 'Keep inflation_radius strictly above circumscribed corner radius to prevent narrow-doorway planner lockups.',
-        simTask: 'Tune MPPI / Regulated Pure Pursuit controller params inside Gazebo warehouse world.',
-        hardwareTask: 'Validate obstacle stop latency under worst-case floor friction and E-stop relay engagement.',
-        cliSnippet: 'ros2 launch nav2_bringup navigation_launch.py use_sim_time:=False',
-        workbenchHref: '/workbench/?tool=costmap',
-        workbenchLabel: 'Check Nav2 Costmap Margins',
-        resourceSlugs: ['nav2', 'slam-toolbox']
+        title: 'Deploy Across 4 Airframes',
+        concept: 'Reuse uas_mission_core across Multi-Rotor, Fixed-Wing, Tilt-Rotor VTOL, and Custom Frame propulsion mixers.',
+        simTask: 'Swap platform.params.yaml profiles across gz_x500, standard_plane, and tiltrotor SITL models.',
+        hardwareTask: 'Freeze verified calibration YAML per airframe serial number prior to flight readiness review.',
+        cliSnippet: 'ros2 launch uas_custom_frame_bringup custom_frame.launch.py',
+        workbenchHref: '/workbench/?tool=uav',
+        workbenchLabel: 'Size UAV Endurance',
+        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'uas-vtol-autonomy-stack']
       }
     ]
   },
   'building-an-autonomous-uav-with-px4': {
     slug: 'building-an-autonomous-uav-with-px4',
-    shortName: 'Aerial PX4 / MAVLink',
-    tag: 'PX4 v1.15 · uXRCE-DDS · SITL',
+    shortName: 'Multi-Rotor & VTOL Autonomy',
+    tag: 'PX4 v1.15 · VIO · DSMAC · Swarm',
     nodes: [
       {
         id: 'uav-tw',
         step: '01',
         title: 'Thrust-to-Weight & Endurance',
-        concept: 'Target >= 2.2:1 T/W margin and subtract companion Orin + LiDAR watts from usable 85% DoD LiPo Wh.',
+        concept: 'Target >= 2.2:1 T/W margin and subtract companion Orin + camera watts from usable 85% DoD LiPo Wh.',
         simTask: 'Benchmark hover throttle % inside Gazebo PX4 x500 SITL model.',
         hardwareTask: 'Test bench thrust stand current spikes vs 4-in-1 ESC rated continuous amp limit.',
         cliSnippet: 'make px4_sitl gz_x500',
@@ -146,67 +146,26 @@ const BLUEPRINTS: Record<string, TrackBlueprint> = {
       {
         id: 'uav-ned',
         step: '02',
-        title: 'NED <-> ENU Frame Bridge',
-        concept: 'PX4 operates internally in NED/FRD while ROS 2 expects ENU/FLU; uXRCE-DDS bridge handles quaternion parity.',
-        simTask: 'Connect MicroXRCEAgent UDP port 8888 to SITL and verify /fmu/out/vehicle_odometry orientation.',
-        hardwareTask: 'Wire Pixhawk 6X TELEM2 UART at 921600 baud (no flow-control mismatch) to Orin companion computer.',
-        cliSnippet: 'MicroXRCEAgent udp4 -p 8888',
+        title: 'VIO & DSMAC GPS-Denied Flight',
+        concept: 'Feed onboard camera-IMU VIO and optical DSMAC position updates into PX4 EKF2 via uas_flight_bridge.',
+        simTask: 'Disable synthetic GPS lock in Gazebo SITL and validate optical position hold drift < 1.5 m.',
+        hardwareTask: 'Lock hardware shutter sync between global-shutter camera and flight-controller IMU.',
+        cliSnippet: 'ros2 launch uas_multi_rotor_bringup multi_rotor_vio.launch.py',
         workbenchHref: '/workbench/?tool=tftree',
         workbenchLabel: 'Inspect PX4 NED/ENU Tree',
-        resourceSlugs: ['px4-autopilot', 'open-vins']
+        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'uas-common-core']
       },
       {
         id: 'uav-offboard',
         step: '03',
-        title: 'Offboard Setpoints & Failsafes',
-        concept: 'Stream /fmu/in/offboard_control_mode & trajectory_setpoint >= 2 Hz BEFORE requesting Offboard mode.',
-        simTask: 'Kill companion publisher in SITL to prove automatic PX4 RTL/Hold fallback engages cleanly.',
+        title: 'Swarm Mesh & Safety Failsafes',
+        concept: 'Enforce geofence ceilings and decentralized peer separation before autonomous swarm dispatch.',
+        simTask: 'Run 3-UAV multi-instance Gazebo SITL swarm formation and verify zero collision separation.',
         hardwareTask: 'Verify physical RC safety switch + geofence max altitude before outdoor tethered maiden flight.',
         cliSnippet: 'ros2 topic hz /fmu/in/trajectory_setpoint',
         workbenchHref: '/workbench/?tool=dds',
-        workbenchLabel: 'Generate Radio / Bridge QoS',
-        resourceSlugs: ['px4-autopilot', 'mavros']
-      }
-    ]
-  },
-  'embodied-ai-and-vla-policies': {
-    slug: 'embodied-ai-and-vla-policies',
-    shortName: 'Humanoids & Physical AI',
-    tag: 'LeRobot · MuJoCo · OpenVLA',
-    nodes: [
-      {
-        id: 'vla-sim',
-        step: '01',
-        title: 'Contact Sim & Action Chunks',
-        concept: 'Ensure MuJoCo / Isaac Lab actuator PD gains and control frequency match real robot servo update rates.',
-        simTask: 'Run 1,000-env GPU sim-to-real randomization in MuJoCo / Isaac Lab on synthetic tabletop pick-and-place.',
-        hardwareTask: 'Assemble dual-arm follower/leader rig (e.g. SO-ARM100) and verify 1 Mbps Dynamixel sync_read latency.',
-        cliSnippet: 'python lerobot/scripts/control_robot.py --robot.type=so100 --control.type=teleoperate',
-        workbenchHref: '/workbench/?tool=bandwidth',
-        workbenchLabel: 'Size Dual-Camera Telemetry',
-        resourceSlugs: ['lerobot', 'mujoco']
-      },
-      {
-        id: 'vla-data',
-        step: '02',
-        title: 'Synced Episode Datasets',
-        concept: 'Verify camera timestamps and joint encoders skew < 10 ms across all LeRobot Parquet / MP4 episodes.',
-        simTask: 'Download pusht / Open X-Embodiment slice and inspect action-observation alignment.',
-        hardwareTask: 'Log 50 human teleop demonstrations under varying ambient lighting to prevent vision overfitting.',
-        cliSnippet: 'python lerobot/scripts/visualize_dataset.py --repo-id lerobot/pusht --episode-index 0',
-        resourceSlugs: ['lerobot', 'open-x-embodiment']
-      },
-      {
-        id: 'vla-eval',
-        step: '03',
-        title: 'Fine-Tune ACT / π0 & Eval',
-        concept: 'Check model weight vs inference code licenses before deploying checkpoints inside commercial workflows.',
-        simTask: 'Evaluate policy chunk smoothness and out-of-distribution cube poses inside MuJoCo headless runner.',
-        hardwareTask: 'Clamp joint velocity deltas and enforce e-stop torque ceiling during closed-loop real execution.',
-        cliSnippet: 'python lerobot/scripts/train.py --policy.type=act --dataset.repo_id=lerobot/pusht',
-        workbenchHref: '/compare/',
-        workbenchLabel: 'Compare VLA Licenses',
-        resourceSlugs: ['openvla', 'openpi', 'lerobot']
+        workbenchLabel: 'Generate Bridge QoS',
+        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'gazebo-sim']
       }
     ]
   }
@@ -218,9 +177,9 @@ function buildFallbackBlueprint(path: LearningPath): TrackBlueprint {
     step: `0${i + 1}`,
     title: outcome.split(' ').slice(0, 4).join(' '),
     concept: outcome,
-    simTask: `Practice inside Gazebo/MuJoCo simulation targeting ${path.recommended_resource_slugs.slice(0, 2).join(', ')}.`,
-    hardwareTask: `Verify physical bench wiring and live sensor/actuator telemetry against ${path.title}.`,
-    cliSnippet: path.recommended_resource_slugs[0] ? `ros2 pkg list | grep -i ${path.recommended_resource_slugs[0].split('-')[0]}` : 'ros2 doctor',
+    simTask: `Validate inside Gazebo Harmonic SITL targeting ${path.recommended_resource_slugs.slice(0, 2).join(', ')}.`,
+    hardwareTask: `Verify bench PX4/ArduPilot wiring and live flight-bridge telemetry against ${path.title}.`,
+    cliSnippet: path.recommended_resource_slugs[0] ? `ros2 pkg list | grep -i uas` : 'ros2 doctor',
     resourceSlugs: path.recommended_resource_slugs.slice(0, 3)
   }));
   return {
@@ -240,7 +199,7 @@ export default function InteractiveRoadmapHub({ paths }: InteractiveRoadmapHubPr
     return paths.map((p) => BLUEPRINTS[p.slug] ?? buildFallbackBlueprint(p));
   }, [paths]);
 
-  const [activeTrackSlug, setActiveTrackSlug] = useState<string>(tracks[0]?.slug ?? 'getting-started-with-ros2');
+  const [activeTrackSlug, setActiveTrackSlug] = useState<string>(tracks[0]?.slug ?? 'building-an-autonomous-uav-with-px4');
   const [practiceMode, setPracticeMode] = useState<PracticeMode>('sim_only');
   const [statuses, setStatuses] = useState<Record<string, NodeStatus>>({});
 

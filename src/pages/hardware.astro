@@ -8,16 +8,16 @@ const scoped = filterResourcesByCategorySlug(all, 'hardware');
 ---
 
 <BaseLayout
-  title="Hardware, Sensors & Edge Compute"
-  description="Robotics sensors, 2D/3D LiDARs, depth & stereo cameras, Pixhawk flight controllers, open actuators, and Jetson Orin edge compute platforms with ROS 2 drivers."
+  title="Flight Controllers, Companion Compute & Airframes"
+  description="Supported autopilots, companion computers, multi-rotor, fixed-wing, tilt-rotor VTOL, and custom UAV hardware targets integrated with SARISA UAS stacks."
   canonicalPath="/hardware"
 >
   <CategoryDirectoryShell
-    eyebrow="Sensors, Actuators & Compute"
-    title="Hardware & Robotics Components"
-    description="Verified drivers, open-hardware CAD/schematics, interfaces, and compute stacks for LiDARs, RGB-D and stereo cameras, flight controllers, smart servo arms, and NVIDIA Jetson platforms."
+    eyebrow="Flight Hardware & Companion Targets"
+    title="UAS Flight Controllers &amp; Airframes"
+    description="PX4 and ArduPilot autopilot compatibility, Jetson/ARM companion interfaces, and custom airframe propulsion configurations across SARISA aerial platforms."
     resources={scoped}
     initialFilters={{ category: 'hardware' }}
-    presetScopeLabel="Hardware & Components"
+    presetScopeLabel="UAS Hardware & Targets"
   />
 </BaseLayout>

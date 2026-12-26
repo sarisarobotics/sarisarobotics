@@ -18,34 +18,34 @@ const MODE_META: Record<
   }
 > = {
   uav: {
-    label: 'UAV Quadrotor',
-    stack: 'PX4 · ArduPilot · MAVLink',
-    href: '/resources/px4-autopilot/',
-    toolHref: '/workbench/?tool=quaternion',
-    toolLabel: 'Pose Math',
-    frameLabel: 'TF: map → base_link (PX4 SITL)',
+    label: 'Multi-Rotor UAV',
+    stack: 'UAS_Multi_Rotor · PX4 · uXRCE-DDS',
+    href: '/resources/uas-multi-rotor-autonomy-stack/',
+    toolHref: '/workbench/?tool=quaternion&preset=ned-enu',
+    toolLabel: 'NED/ENU Math',
+    frameLabel: 'TF: PX4 (NED) → uas_flight_bridge → ENU',
     fallbackImg: '/images/robotics/drone.jpg',
     fallbackAlt: 'Autonomous multi-rotor UAV 3D render'
   },
   arm: {
-    label: '6-DOF Arm',
-    stack: 'MoveIt 2 · ros2_control',
-    href: '/resources/moveit-2/',
+    label: 'Common Core Bridge',
+    stack: 'UAS_Common_Core · Safety & Missions',
+    href: '/resources/uas-common-core/',
     toolHref: '/workbench/?tool=inertia',
     toolLabel: 'URDF Inertia',
-    frameLabel: 'TF: world → tool0 (6-DOF IK)',
+    frameLabel: 'TF: map → odom → base_link (Flight Bridge)',
     fallbackImg: '/images/robotics/arm.jpg',
-    fallbackAlt: 'Articulated 6-DOF collaborative robotic arm 3D render'
+    fallbackAlt: 'SARISA UAS flight control architecture 3D render'
   },
   rover: {
-    label: 'AMR Rover',
-    stack: 'Nav2 · SLAM Toolbox',
-    href: '/resources/nav2/',
-    toolHref: '/workbench/?tool=diffdrive',
-    toolLabel: 'Diff-Drive',
-    frameLabel: 'TF: odom → lidar_link (360° Scan)',
+    label: 'Custom & VTOL Frame',
+    stack: 'UAS_Vtol · UAS_Custom_Frame',
+    href: '/resources/uas-vtol-autonomy-stack/',
+    toolHref: '/workbench/?tool=uav',
+    toolLabel: 'UAV Sizing',
+    frameLabel: 'TF: odom → propulsion_mixer (Hover / Cruise)',
     fallbackImg: '/images/robotics/rover.jpg',
-    fallbackAlt: 'Autonomous mobile rover with LiDAR perception dome 3D render'
+    fallbackAlt: 'Hybrid VTOL & custom UAV frame kinematics render'
   }
 };
 

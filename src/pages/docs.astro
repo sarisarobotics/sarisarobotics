@@ -23,7 +23,7 @@ const sections = [
         Documentation
       </h1>
       <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Architecture overview, license &amp; ROS verification schema, server-side metadata synchronization, and static build workflow.
+        Architecture overview, UAS stack documentation schema, build-time metadata integrity, and static deployment workflow.
       </p>
     </div>
   </section>
@@ -70,7 +70,7 @@ const sections = [
             All curated entries originate in <code>supabase/seed/verified_catalog.json</code> and undergo automated validation before every build (`npm run verify:catalog`):
           </p>
           <ul class="list-disc pl-5 text-[15px] leading-[1.55] text-[#6E6E73] dark:text-[#A1A1A6] space-y-1.5">
-            <li>Strict separation between `verified_osi`, `verified_open_content` (CC), `verified_non_commercial_or_custom`, and unverified repositories.</li>
+            <li>Clear separation between `SARISA Commercial SaaS` UAS stacks and integrated flight/simulation runtime prerequisites (`PX4`, `ArduPilot`, `ROS 2`, `Gazebo`).</li>
             <li>Authentic `publisher_name` &amp; `publisher_url` metadata required on every resource.</li>
             <li>ROS compatibility tiers (`official`, `community_port`, `ros1_only`) linked directly to upstream manifests in `src/content/ros.ts`.</li>
           </ul>

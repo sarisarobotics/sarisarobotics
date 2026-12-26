@@ -9,19 +9,13 @@ const [paths, guides] = await Promise.all([
 ]);
 
 const pathWorkbenchMap: Record<string, { url: string; label: string }> = {
-  'getting-started-with-ros2': { url: '/workbench/?tool=tftree', label: 'Inspect REP-105 TF Tree' },
-  'autonomous-mobile-robotics-with-nav2': { url: '/workbench/?tool=costmap', label: 'Check Nav2 Costmap Margins' },
   'building-an-autonomous-uav-with-px4': { url: '/workbench/?tool=uav', label: 'Size UAV Thrust & Hover Time' },
-  'learning-slam-and-localization': { url: '/workbench/?tool=bandwidth', label: 'Plan LiDAR / VIO Rosbag Size' },
-  'starting-with-robotic-simulation': { url: '/workbench/?tool=inertia', label: 'Verify URDF Inertia Tensors' },
-  'ai-and-computer-vision-for-robotics': { url: '/workbench/?tool=bandwidth', label: 'Size Camera Stream Bandwidth' },
-  'embodied-ai-and-vla-policies': { url: '/workbench/?tool=yaml', label: 'Scaffold Hub Card YAML' },
-  'underwater-and-space-autonomy': { url: '/workbench/?tool=tftree', label: 'Inspect AUV / Flight TF Tree' }
+  'uas-common-core-flight-bridge-path': { url: '/workbench/?tool=quaternion&preset=ned-enu', label: 'Inspect NED ↔ ENU Math' }
 };
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 const learningJsonLd = {
   '@type': 'ItemList',
-  name: 'Structured Robotics Engineering Learning Paths',
+  name: 'SARISA Aerial Autonomy Engineering Paths',
   url: `${siteBase}/learning-paths/`,
   itemListElement: paths.map((p, idx) => ({
     '@type': 'ListItem',
@@ -38,8 +32,8 @@ const learningJsonLd = {
 ---
 
 <BaseLayout
-  title="Robotics Learning Paths"
-  description="Goal-oriented robotics learning tracks connecting math foundations, Gazebo/MuJoCo simulation, ROS 2 stacks, and local tools."
+  title="Aerial Autonomy Paths — SARISA UAS Tracks"
+  description="Goal-oriented aerial robotics tracks covering UAS Common Core flight bridges, PX4/ArduPilot SITL, Multi-Rotor VIO/DSMAC/Swarm, Fixed-Wing, and Tilt-Rotor VTOL."
   canonicalPath="/learning-paths/"
   jsonLd={learningJsonLd}
 >
@@ -48,29 +42,29 @@ const learningJsonLd = {
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
-            Learning Paths
+            Aerial Engineering Paths
           </h1>
           <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Clean, goal-driven tracks with estimated hours, milestone checklists saved in your browser, and capstone projects.
+            Structured UAS integration tracks with step-by-step flight-bridge checklists and how-to blogs across every SARISA autonomy stack.
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5 shrink-0">
           <a href="/paths/" class="sr-btn-primary">
-            Interactive Visual Roadmaps &rarr;
+            Interactive Aerial Roadmaps &rarr;
           </a>
-          <a href="/tutorials/" class="sr-btn-secondary">
-            All {guides.length} Guides
+          <a href="/blog/" class="sr-btn-secondary">
+            All {guides.length} Blogs
           </a>
         </div>
       </div>
 
       <ol class="mt-10 grid gap-4 md:grid-cols-5">
         {[
-          { step: '01', name: 'Math & Linux', note: 'REP-103 frames, git, C++/Python' },
-          { step: '02', name: 'Simulate', note: 'Gazebo, MuJoCo, or Webots first' },
-          { step: '03', name: 'Clone a Robot', note: 'TurtleBot 4, SO-ARM, PX4 SITL' },
-          { step: '04', name: 'Master ROS 2', note: 'Nav2, MoveIt 2, EKF, Zenoh' },
-          { step: '05', name: 'Embodied AI', note: 'LeRobot, OpenVLA, open datasets' }
+          { step: '01', name: 'Frames & Bridge', note: 'NED/FRD ↔ ENU/FLU via uas_flight_bridge' },
+          { step: '02', name: 'Gazebo SITL', note: 'PX4 x500 & ArduPilot SITL harnesses' },
+          { step: '03', name: 'Safety Gates', note: 'uas_safety_manager geofence & RTL' },
+          { step: '04', name: 'Flight Stack', note: 'Multi-Rotor, Fixed-Wing & VTOL' },
+          { step: '05', name: 'Custom Frame', note: 'URDF inertia & propulsion mixer tuning' }
         ].map((s) => (
           <li class="sr-card bg-[#F5F5F7] p-5 border-transparent dark:bg-[#1D1D1F]">
             <span class="text-[12px] font-semibold text-[#0066CC] dark:text-[#2997FF]">Stage {s.step}</span>

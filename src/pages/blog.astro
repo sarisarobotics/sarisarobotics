@@ -8,13 +8,16 @@ import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
 const guides = await getEngineeringGuides();
 const uasStackGuideSlugs = new Set(UAS_ENGINEERING_STACKS.map((s) => s.blogSlug));
 
-const aerialGuides = guides.filter((g) => g.domain === 'aerial_robotics' || uasStackGuideSlugs.has(g.slug));
-const coreGuides = guides.filter((g) => g.domain !== 'aerial_robotics' && !uasStackGuideSlugs.has(g.slug));
+const uasSeriesGuides = guides.filter((g) => uasStackGuideSlugs.has(g.slug));
+const aerialGuides = [
+  ...uasSeriesGuides,
+  ...guides.filter((g) => !uasStackGuideSlugs.has(g.slug))
+];
 
 const blogPosts = [
   ...aerialGuides.map((g) => ({
     id: g.slug,
-    series: uasStackGuideSlugs.has(g.slug) ? 'UAS_Engineering Stack Series' : 'Aerial & ROS 2 Guide',
+    series: uasStackGuideSlugs.has(g.slug) ? 'SARISA Stack How-To' : 'Flight & SITL Walkthrough',
     title: g.title,
     href: `/guides/${g.slug}/`,
     date: g.last_verified_at ? g.last_verified_at.slice(0, 10) : '2026-12-26',
@@ -26,58 +29,43 @@ const blogPosts = [
       ...g.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
     ]
   })),
-  ...REFERENCE_ARCHITECTURES
-    .filter((a) => a.domain === 'aerial_robotics')
-    .map((a) => ({
-      id: a.slug,
-      series: `Reference Architecture (${a.code})`,
-      title: a.title,
-      href: `/architectures/${a.slug}/`,
-      date: '2026-12-26',
-      readTime: 'Reference Blueprint',
-      excerpt: a.summary,
-      secondaryNote: `Target compute envelope: ${a.compute_profile}.`,
-      tags: [
-        { label: a.ros_distro.split('+')[0].trim(), href: `/architectures/${a.slug}/` },
-        ...a.compare_slugs.slice(0, 2).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
-      ]
-    })),
-  ...ENGINEERING_CASE_STUDIES
-    .filter((cs) => cs.domain === 'aerial_robotics')
-    .map((cs) => ({
-      id: cs.slug,
-      series: `Flight Case Study (${cs.code})`,
-      title: cs.title,
-      href: `/case-studies/${cs.slug}/`,
-      date: '2026-12-25',
-      readTime: 'Root Cause Note',
-      excerpt: cs.symptom,
-      secondaryNote: `${cs.metrics_verified} ${cs.resolution_steps[0] || ''}`,
-      tags: cs.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
-    })),
-  ...coreGuides.map((g) => ({
-    id: g.slug,
-    series: 'Cross-Stack Simulation & Perception',
-    title: g.title,
-    href: `/guides/${g.slug}/`,
-    date: g.last_verified_at ? g.last_verified_at.slice(0, 10) : '2026-12-25',
-    readTime: `${g.estimated_minutes} min read`,
-    excerpt: g.summary,
-    secondaryNote: `Prerequisites: ${g.prerequisites.slice(0, 2).join(', ') || 'Python / C++'}.`,
-    tags: g.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
+  ...REFERENCE_ARCHITECTURES.map((a) => ({
+    id: a.slug,
+    series: `System Architecture (${a.code})`,
+    title: a.title,
+    href: `/architectures/${a.slug}/`,
+    date: '2026-12-26',
+    readTime: 'Reference Blueprint',
+    excerpt: a.summary,
+    secondaryNote: `Compute target: ${a.compute_profile}.`,
+    tags: [
+      { label: a.ros_distro.split('+')[0].trim(), href: `/architectures/${a.slug}/` },
+      ...a.compare_slugs.slice(0, 2).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
+    ]
+  })),
+  ...ENGINEERING_CASE_STUDIES.map((cs) => ({
+    id: cs.slug,
+    series: `Flight Case Study (${cs.code})`,
+    title: cs.title,
+    href: `/case-studies/${cs.slug}/`,
+    date: '2026-12-26',
+    readTime: 'Engineering RCA',
+    excerpt: cs.symptom,
+    secondaryNote: `${cs.metrics_verified} ${cs.resolution_steps[0] || ''}`,
+    tags: cs.related_resource_slugs.slice(0, 3).map((slug) => ({ label: slug, href: `/resources/${slug}/` }))
   }))
 ];
 ---
 
 <BaseLayout
-  title="Aerial Robotics & UAS_Engineering Blog"
-  description="Practical engineering articles covering UAS_Common_Core, Multi-Rotor VINS/Swarms, Fixed-Wing Dubins/TECS, VTOL transitions, Custom Frames, and PX4 ROS 2."
+  title="Project How-To Blogs & Engineering Guides"
+  description="GitHub Pages-style engineering walkthroughs showing how to build, configure, and simulate SARISA UAS_Common_Core, Multi-Rotor, Fixed-Wing, VTOL, and Custom Frame stacks."
   canonicalPath="/blog/"
 >
   <section class="sr-section !pt-8">
     <div class="sr-container">
       <div class="mac-window overflow-hidden">
-        <!-- macOS Titlebar -->
+        <!-- macOS Wiki Window Titlebar -->
         <div class="mac-titlebar">
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-hidden="true">
@@ -86,20 +74,20 @@ const blogPosts = [
               <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
             </div>
             <p class="font-mono text-[12px] font-medium text-[#1D1D1F]/78 dark:text-[#F5F5F7]/78">
-              ~/UAS_Engineering/Blog — {blogPosts.length} Technical Articles &amp; Field Notes
+              github.com/sarisarobotics/blog &mdash; {blogPosts.length} Project Guides &amp; Field Notes
             </p>
           </div>
           <a href="/getting-started/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
-            Getting Started Docs &rarr;
+            Getting Started Wiki &rarr;
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)]">
-          <!-- Left Frosted Article Index Sidebar -->
+          <!-- Left Frosted Index Sidebar -->
           <aside aria-label="Blog post navigation" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
             <div class="lg:sticky lg:top-20">
               <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/60 dark:text-[#F5F5F7]/60">
-                All Engineering Posts ({blogPosts.length})
+                All Articles ({blogPosts.length})
               </p>
               <ul class="mt-3 space-y-1 text-[13px]">
                 {blogPosts.map((post) => (
@@ -116,15 +104,15 @@ const blogPosts = [
             </div>
           </aside>
 
-          <!-- Main Frosted Feed -->
+          <!-- Main Feed -->
           <main class="p-6 sm:p-8 lg:p-10">
             <header class="border-b border-black/[0.08] pb-6 dark:border-white/10">
-              <span class="sr-pill font-mono text-[11px]">UAS_Engineering · Aerial &amp; Autonomy Series</span>
+              <span class="sr-pill font-mono text-[11px]">SARISA Engineering Wiki · How-To Series</span>
               <h1 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-4xl">
-                Aerial Robotics &amp; UAS_Engineering Blog
+                SARISA UAS Project Blogs &amp; How-Tos
               </h1>
               <p class="mt-2.5 max-w-2xl text-[15.5px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                In-depth notes spanning all 5 <code class="font-mono text-[13px]">UAS_Engineering</code> autonomy repositories, multi-rotor VINS/DSMAC/swarm roadmaps, PX4 uXRCE-DDS offboard control, and Gazebo SITL workflows.
+                Practical documentation explaining what each SARISA UAS autonomy stack does and how to build, configure, simulate, and verify it step by step.
               </p>
             </header>
 
@@ -162,7 +150,7 @@ const blogPosts = [
                       ))}
                     </div>
                     <a href={post.href} class="sr-btn-primary !min-h-[36px] !px-4 !text-[13px]">
-                      Read more &rarr;
+                      Read walkthrough &rarr;
                     </a>
                   </footer>
                 </article>

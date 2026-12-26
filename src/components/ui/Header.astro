@@ -6,10 +6,9 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { label: 'Desktop', href: '/' },
-  { label: 'UAS Stacks', href: '/aerial-robotics/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'Getting Started', href: '/getting-started/' },
+  { label: 'Home', href: '/' },
+  { label: 'UAS Stack', href: '/aerial-robotics/' },
+  { label: 'Blogs', href: '/blog/' },
   { label: 'Workbench', href: '/workbench/?tool=uav' },
   { label: 'Explore', href: '/explore/' }
 ];
@@ -22,7 +21,7 @@ const isActive = (href: string) => {
 
 <header class="fixed top-0 left-0 z-30 w-full border-b border-black/[0.08] bg-white/70 backdrop-blur-[36px] saturate-[200%] dark:border-white/15 dark:bg-[rgba(28,28,32,0.78)]">
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 md:px-8">
-    <!-- Apple macOS Menu Bar Brand Identity -->
+    <!-- SARISA Robotics Aerial SaaS Brand Mark -->
     <a
       href="/"
       class="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
@@ -40,7 +39,7 @@ const isActive = (href: string) => {
         </svg>
       </span>
       <span class="text-[15px] font-semibold tracking-[-0.02em] whitespace-nowrap text-[#1D1D1F] dark:text-[#F5F5F7]">
-        SARISA <span class="text-[#005BBF] dark:text-[#5CB0FF]">UAS</span>
+        SARISA <span class="text-[#005BBF] dark:text-[#5CB0FF]">Robotics</span>
       </span>
     </a>
 
@@ -53,7 +52,7 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap',
+              'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap',
               active
                 ? 'bg-[#007AFF]/12 text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
                 : 'text-[#1D1D1F]/80 hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#F5F5F7]/80 dark:hover:bg-white/10 dark:hover:text-white'
@@ -65,12 +64,12 @@ const isActive = (href: string) => {
       })}
     </nav>
 
-    <!-- Spotlight Trigger, Light/Dark Switcher, GitHub & Submit CTA -->
+    <!-- Spotlight Trigger, Light/Dark Switcher, GitHub & Request Access CTA -->
     <div class="flex shrink-0 items-center gap-1.5">
       <button
         id="header-search-trigger"
         type="button"
-        aria-label="Search UAS stacks, blogs, and tools"
+        aria-label="Search UAS stacks, blogs, and workbench tools"
         class="inline-flex h-10 md:h-9 items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.04] px-3 text-[13px] font-medium text-[#1D1D1F] backdrop-blur-md transition-colors hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
       >
         <svg class="h-3.5 w-3.5 shrink-0 text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -102,10 +101,10 @@ const isActive = (href: string) => {
       </button>
 
       <a
-        href="https://github.com/sarisarobotics/sarisarobotics"
+        href="https://github.com/sarisarobotics"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="SARISA Robotics GitHub repository"
+        aria-label="SARISA Robotics GitHub organization"
         class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.04] text-[#1D1D1F] backdrop-blur-md transition-colors hover:bg-black/[0.08] dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -114,10 +113,10 @@ const isActive = (href: string) => {
       </a>
 
       <a
-        href="/submit/"
+        href="/contact/"
         class="hidden sm:inline-flex sr-btn-primary !min-h-[36px] !px-4 !text-[13px]"
       >
-        Submit
+        Contact
       </a>
 
       <button
@@ -160,11 +159,11 @@ const isActive = (href: string) => {
         );
       })}
       <div class="mt-3 flex flex-wrap gap-2 border-t border-black/[0.08] pt-3 dark:border-white/15">
-        <a href="/submit/" class="sr-btn-primary flex-1">
-          Submit Stack
+        <a href="/contact/" class="sr-btn-primary flex-1">
+          Request Access
         </a>
         <a
-          href="https://github.com/sarisarobotics/sarisarobotics"
+          href="https://github.com/sarisarobotics"
           target="_blank"
           rel="noopener noreferrer"
           class="sr-btn-secondary flex-1"
@@ -188,13 +187,13 @@ const isActive = (href: string) => {
         <circle cx="11" cy="11" r="7" />
         <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
       </svg>
-      <label for="header-search-input" class="sr-only">Search UAS stacks, blogs, tools, and packages</label>
+      <label for="header-search-input" class="sr-only">Search SARISA UAS stacks, blogs, and workbench tools</label>
       <input
         id="header-search-input"
         name="q"
         type="text"
         autocomplete="off"
-        placeholder="Search UAS_Common_Core, PX4, VINS, VTOL, Custom Frame, or packages..."
+        placeholder="Search UAS_Common_Core, VTOL, Fixed-Wing, Custom Frame, or PX4..."
         class="h-11 w-full rounded-[12px] border border-black/[0.08] bg-white/75 px-3 text-[15px] text-[#1D1D1F] placeholder-[#1D1D1F]/50 focus:border-[#007AFF] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:placeholder-[#F5F5F7]/50 dark:focus:border-[#5CB0FF]"
       />
       <button type="submit" class="sr-btn-primary shrink-0 !min-h-[40px] !px-4 !text-[13px]">
@@ -213,14 +212,14 @@ const isActive = (href: string) => {
   <div class="p-4">
     <div id="header-search-results" class="max-h-72 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/10">
       <p class="py-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
-        Type to search UAS_Engineering local stacks, aerial guides, or open catalogs (e.g., <code class="font-mono">uas_vtol</code>, <code class="font-mono">px4</code>, <code class="font-mono">vins</code>).
+        Type to search SARISA UAS autonomy stacks, how-to blogs, and UAV workbench calculators.
       </p>
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12px] text-[#1D1D1F]/70 dark:border-white/10 dark:text-[#F5F5F7]/70">
       <div class="flex flex-wrap gap-2">
         <a href="/resources/uas-common-core/" class="sr-pill hover:border-[#007AFF]">UAS_Common_Core</a>
         <a href="/resources/uas-vtol-autonomy-stack/" class="sr-pill hover:border-[#007AFF]">UAS_Vtol</a>
-        <a href="/blog/" class="sr-pill hover:border-[#007AFF]">Aerial Blogs</a>
+        <a href="/blog/" class="sr-pill hover:border-[#007AFF]">Project Blogs</a>
         <a href="/workbench/?tool=uav" class="sr-pill hover:border-[#007AFF]">UAV Thrust Tool</a>
       </div>
       <span class="hidden sm:inline font-mono">⌘K / &middot; ESC close</span>
@@ -285,7 +284,7 @@ const isActive = (href: string) => {
           title: d.name,
           sub: `${d.code} Reference Architecture`,
           href: d.url,
-          badge: 'Domain'
+          badge: 'Blueprint'
         }));
         const toolItems = (data.workbench_tools || []).map((t) => ({
           title: t.name,
@@ -306,7 +305,7 @@ const isActive = (href: string) => {
       const items = await loadHubIndex();
       if (!q) {
         resultsBox.innerHTML =
-          `<p class="py-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">Showing highlighted aerial &amp; workbench entries across ${items.length} indexed items.</p>`;
+          `<p class="py-2 text-[13px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">Showing SARISA UAS stacks &amp; engineering tools across ${items.length} indexed items.</p>`;
         return;
       }
       const hits = [];
@@ -316,7 +315,7 @@ const isActive = (href: string) => {
       }
       const top = hits.slice(0, 7);
       if (top.length === 0) {
-        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">No instant matches. Press Search to run a full filter query.</p>`;
+        resultsBox.innerHTML = `<p class="py-3 text-[14px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">No instant matches. Press Search to open Explore.</p>`;
         return;
       }
       resultsBox.innerHTML = top

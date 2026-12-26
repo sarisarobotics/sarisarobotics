@@ -44,25 +44,25 @@ const maintainers: MaintainerGroup[] = Array.from(ownerMap.entries())
   .slice(0, 12);
 ---
 
-<BaseLayout
-  title="Maintainers & Robotics Ecosystem"
-  description="Verified upstream robotics organizations, open-source maintainers, and community contributions on SARISA Robotics."
-  canonicalPath="/community/"
->
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
-    <div class="sr-container">
-      <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
-        Upstream Maintainers
-      </h1>
-      <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
-        Explore the {ownerMap.size} robotics organizations and maintainers publishing the open packages indexed on SARISA Robotics.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/submit/" class="sr-btn-primary">Submit a Stack</a>
-        <a href="/verification/" class="sr-btn-secondary">Verification Standards &rarr;</a>
+  <BaseLayout
+    title="Aerial Ecosystem & Stack Partners — SARISA Robotics"
+    description="Explore SARISA Robotics proprietary UAS stack repositories alongside integrated flight-control and simulation runtime partners."
+    canonicalPath="/community/"
+  >
+    <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+      <div class="sr-container">
+        <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+          UAS Ecosystem &amp; Maintainers
+        </h1>
+        <p class="mt-4 max-w-2xl text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+          SARISA Robotics maintains the core commercial UAS autonomy stacks and integrates with {ownerMap.size} verified flight-control and simulation ecosystems.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/aerial-robotics/" class="sr-btn-primary">View UAS Stacks &rarr;</a>
+          <a href="/contact/?topic=uas-evaluation" class="sr-btn-secondary">Request SaaS Access &rarr;</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <section class="sr-section sr-surface">
     <div class="sr-container space-y-12">
@@ -96,7 +96,7 @@ const maintainers: MaintainerGroup[] = Array.from(ownerMap.entries())
                     </p>
                   </div>
                   <span class="rounded-full bg-[#E8F5E9] px-2.5 py-0.5 text-[12px] font-medium text-[#14532D] dark:bg-[#062E1B] dark:text-[#6EE7B7] shrink-0">
-                    {org.osiCount}/{org.stacks.length} OSI
+                    {org.owner === 'sarisarobotics' ? 'SARISA SaaS' : `${org.osiCount}/${org.stacks.length} Prereqs`}
                   </span>
                 </div>
 

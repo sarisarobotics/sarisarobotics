@@ -7,22 +7,22 @@ const resources = await getPublishedResources();
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 const exploreJsonLd = {
   '@type': 'CollectionPage',
-  name: 'Explore Robotics Resources',
+  name: 'Explore SARISA Aerial Autonomy Stacks & Runtime Prerequisites',
   url: `${siteBase}/explore/`,
-  description: `Search and filter ${resources.length} license-audited robotics projects, ROS 2 frameworks, simulators, sensors, datasets, and research stacks.`
+  description: `Search and filter ${resources.length} SARISA proprietary UAS autonomy stacks and verified aerial flight/simulation runtime prerequisites.`
 };
 ---
 
 <BaseLayout
-  title="Explore Robotics Resources"
-  description="Search and filter open-source robotics projects, ROS 2 frameworks, simulators, perception libraries, UAV stacks, sensors, datasets, and learning resources."
+  title="Explore UAS Autonomy Stacks"
+  description="Search and filter SARISA Robotics proprietary UAV autonomy stacks, ROS 2 aerial bringup packages, PX4/ArduPilot flight bridges, and Gazebo simulation prerequisites."
   canonicalPath="/explore"
   jsonLd={exploreJsonLd}
 >
   <CategoryDirectoryShell
-    eyebrow="Universal Ecosystem Search"
-    title="Explore Robotics Resources"
-    description="Filter across every project, framework, simulator, sensor, dataset, research codebase, and engineering guide by domain, language, ROS distribution, hardware, license verification, and update status."
+    eyebrow="Aerial Autonomy Stack Index"
+    title="Explore UAS Autonomy Stacks"
+    description="Filter across SARISA Robotics proprietary UAV stacks (Common Core, Multi-Rotor, Fixed-Wing, VTOL, Custom Frame) and PX4, ArduPilot, ROS 2, and Gazebo runtime prerequisites."
     resources={resources}
   />
 </BaseLayout>

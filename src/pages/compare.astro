@@ -8,16 +8,16 @@ const resources = (await getPublishedResources()).map(stripHeavyResourceFields);
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 const compareJsonLd = {
   '@type': 'WebApplication',
-  name: 'SARISA Robotics Stack Comparator',
+  name: 'SARISA Aerial Autonomy Stack Comparator',
   url: `${siteBase}/compare/`,
   applicationCategory: 'DeveloperApplication',
-  description: 'Side-by-side engineering diff matrix comparing SPDX licenses, ROS 2 distros, simulators, hardware requirements, and upstream push health.'
+  description: 'Side-by-side engineering diff matrix comparing SARISA UAS stacks, ROS 2 distros, autopilot bridges, Gazebo SITL targets, and airframe compute requirements.'
 };
 ---
 
 <BaseLayout
-  title="Compare Robotics Stacks"
-  description="Compare up to four verified robotics stacks side-by-side across license classification, ROS support, languages, simulators, and hardware requirements."
+  title="Compare UAS Autonomy Stacks — SARISA Robotics"
+  description="Compare SARISA UAS stacks and aerial flight runtimes side-by-side across autopilot support, ROS 2 compatibility, Gazebo SITL targets, and payload limits."
   canonicalPath="/compare/"
   jsonLd={compareJsonLd}
 >

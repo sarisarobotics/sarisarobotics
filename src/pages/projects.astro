@@ -8,16 +8,16 @@ const scoped = filterResourcesByCategorySlug(all, 'projects');
 ---
 
 <BaseLayout
-  title="Robotics Projects"
-  description="Curated open-source robotics projects spanning mobile robots, autonomous ground vehicles, manipulators, quadrupeds, UAVs, underwater ROVs, agriculture, and space rovers."
+  title="SARISA UAS Autonomy Projects"
+  description="Proprietary UAV autonomy stacks developed by SARISA Robotics across Common Core, Multi-Rotor, Fixed-Wing, Tilt-Rotor VTOL, and Custom Frame platforms."
   canonicalPath="/projects"
 >
   <CategoryDirectoryShell
-    eyebrow="Robotics Systems & Platforms"
-    title="Open-Source Robotics Projects"
-    description="Complete robotic builds and full-stack open-source platforms across mobile AMRs, autonomous ground vehicles, manipulators, legged humanoids, UAVs, underwater ROVs, precision agriculture, and planetary rovers."
+    eyebrow="Aerial Autonomy Stacks"
+    title="SARISA UAS Autonomy Projects"
+    description="Commercial UAV autonomy stacks and flight-bridge systems across Common Core, Multi-Rotor VIO/Swarm, Fixed-Wing TECS/L1, Tilt-Rotor VTOL, and Custom Frame platforms."
     resources={scoped}
     initialFilters={{ category: 'projects' }}
-    presetScopeLabel="Robotics Projects"
+    presetScopeLabel="UAS Autonomy Projects"
   />
 </BaseLayout>

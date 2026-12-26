@@ -11,32 +11,17 @@ interface Props {
 
 const { status, spdx, licenseScope = 'single', compact = false } = Astro.props;
 
-const styleMap: Record<LicenseVerificationStatus, { classes: string; isOsi?: boolean }> = {
-  verified_osi: {
-    classes: 'bg-[#10B981] text-[#022C22] font-semibold group-hover:shadow-[0_0_12px_rgba(16,185,129,0.35)]',
-    isOsi: true
-  },
-  verified_open_content: {
-    classes: 'border border-[#0891B2] bg-[#ECFEFF] text-[#155E75] dark:border-[#06B6D4] dark:bg-[#11151E] dark:text-[#67E8F9]'
-  },
-  verified_non_commercial_or_custom: {
-    classes: 'border border-[#D97706] bg-transparent text-[#92400E] dark:border-[#F59E0B] dark:text-[#FDE68A]'
-  },
-  unverified_no_license: {
-    classes: 'border border-[#DC2626] bg-transparent text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]'
-  },
-  unverified_pending: {
-    classes: 'border border-[#DC2626] bg-transparent text-[#991B1B] dark:border-[#EF4444] dark:text-[#FCA5A5]'
-  }
-};
+const isSaas = spdx === 'Commercial SaaS' || status === 'verified_non_commercial_or_custom';
+const classes = isSaas
+  ? 'border border-[#007AFF]/35 bg-[#007AFF]/12 text-[#005BBF] font-semibold dark:border-[#5CB0FF]/35 dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]'
+  : 'border border-black/10 bg-black/[0.04] text-[#1D1D1F]/80 font-medium dark:border-white/15 dark:bg-white/[0.08] dark:text-[#F5F5F7]/85';
 
-const style = styleMap[status];
 const label = formatVerificationBadgeLabel(status, spdx, compact, licenseScope);
 ---
 
-<span class={`inline-flex shrink-0 items-center gap-1 rounded-[5px] px-2 py-0.5 font-mono text-[11.5px] font-medium transition-shadow duration-150 ${compact ? 'whitespace-nowrap' : 'max-w-full flex-wrap'} ${style.classes}`}>
-  {style.isOsi && (
-    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+<span class={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] transition-shadow duration-150 ${compact ? 'whitespace-nowrap' : 'max-w-full flex-wrap'} ${classes}`}>
+  {isSaas && (
+    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
       <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   )}

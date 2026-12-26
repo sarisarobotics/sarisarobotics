@@ -134,9 +134,9 @@ export function parseNaturalLanguageQuery(rawQuery: string): ParsedNaturalQuery 
     }
   }
 
-  if (/\b(open[- ]source|osi|mit|apache|bsd|gpl)\b/i.test(clean)) {
-    extractedFilters.licenseStatus = 'verified_osi';
-    inferredReasons.push('License: Verified OSI Open Source');
+  if (/\b(saas|commercial|sarisa)\b/i.test(clean)) {
+    extractedFilters.tag = 'sarisa-uas-stack';
+    inferredReasons.push('Scope: SARISA UAS Autonomy Suite');
   }
 
   if (/\bubuntu\b/i.test(clean)) {

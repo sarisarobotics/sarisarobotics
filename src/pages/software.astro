@@ -8,16 +8,16 @@ const scoped = filterResourcesByCategorySlug(all, 'software');
 ---
 
 <BaseLayout
-  title="Robotics Software & Frameworks"
-  description="Explore ROS 2, Nav2, MoveIt 2, PX4, ArduPilot, MAVSDK, OpenCV, PCL, Open3D, Micro-ROS, ros2_control, SLAM Toolbox, and BehaviorTree.CPP."
+  title="Aerial Middleware & Flight SDKs"
+  description="Explore SARISA UAS Common Core alongside PX4 Autopilot, ArduPilot, ROS 2, px4_ros_com uXRCE-DDS, MAVSDK, and MAVROS flight runtime integrations."
   canonicalPath="/software"
 >
   <CategoryDirectoryShell
-    eyebrow="Middleware, Autonomy & SDKs"
-    title="Robotics Software & Frameworks"
-    description="Core middleware, autonomous navigation stacks, motion planning libraries, flight control firmware, behavior trees, and embedded bridges organized by supported ROS distributions, languages, and licenses."
+    eyebrow="Middleware, Autonomy & Flight Bridges"
+    title="Aerial Software &amp; Flight Bridges"
+    description="SARISA proprietary autonomy nodes paired with verified PX4, ArduPilot, ROS 2, uXRCE-DDS, MAVSDK, and MAVROS runtime layers."
     resources={scoped}
     initialFilters={{ category: 'software' }}
-    presetScopeLabel="Software & Frameworks"
+    presetScopeLabel="Aerial Software & SDKs"
   />
 </BaseLayout>
