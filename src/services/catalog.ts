@@ -127,44 +127,57 @@ export function filterResourcesByCategorySlug(
   }
 }
 
+let cachedPublishedResourcesPromise: Promise<RoboticsResource[]> | null = null;
+
 export async function getPublishedResources(): Promise<RoboticsResource[]> {
-  const supabase = getSupabaseClient();
-  if (!supabase) {
-    return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
+  const isTest = typeof process !== 'undefined' && Boolean(process.env.VITEST);
+  if (!isTest && cachedPublishedResourcesPromise) {
+    return cachedPublishedResourcesPromise;
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('resources')
-      .select(
-        `
+  const load = async (): Promise<RoboticsResource[]> => {
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from('resources')
+        .select(
+          `
         *,
         resource_categories(categories(slug)),
         resource_tags(tags(slug))
       `
-      )
-      .eq('publication_status', 'published')
-      .order('featured', { ascending: false })
-      .order('created_at', { ascending: false });
+        )
+        .eq('publication_status', 'published')
+        .order('featured', { ascending: false })
+        .order('created_at', { ascending: false });
 
-    if (error || !data || data.length === 0) {
+      if (error || !data || data.length === 0) {
+        return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
+      }
+
+      // Enforce purified Aerial UAS SaaS + Core Prereq scope even if Supabase holds legacy rows
+      const mapped = (data as DbResourceRow[])
+        .filter((row) => VERIFIED_BY_SLUG.has(row.slug))
+        .map(mapDbResource);
+      const seen = new Set(mapped.map((r) => r.slug));
+      for (const curated of VERIFIED_RESOURCES) {
+        if (curated.publication_status === 'published' && !seen.has(curated.slug)) {
+          mapped.push(curated);
+        }
+      }
+      return mapped;
+    } catch {
       return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
     }
+  };
 
-    // Enforce purified Aerial UAS SaaS + Core Prereq scope even if Supabase holds legacy rows
-    const mapped = (data as DbResourceRow[])
-      .filter((row) => VERIFIED_BY_SLUG.has(row.slug))
-      .map(mapDbResource);
-    const seen = new Set(mapped.map((r) => r.slug));
-    for (const curated of VERIFIED_RESOURCES) {
-      if (curated.publication_status === 'published' && !seen.has(curated.slug)) {
-        mapped.push(curated);
-      }
-    }
-    return mapped;
-  } catch {
-    return VERIFIED_RESOURCES.filter((r) => r.publication_status === 'published');
-  }
+  if (isTest) return load();
+  cachedPublishedResourcesPromise = load();
+  return cachedPublishedResourcesPromise;
 }
 
 export async function getResourceBySlug(slug: string): Promise<RoboticsResource | null> {
