@@ -4,94 +4,131 @@ import { FOUNDER_PROFILE, SAAS_AND_FREELANCE_OFFERINGS } from '../content/founde
 ---
 
 <BaseLayout
-  title="Contact & SaaS / Freelance Inquiry — Sarisa Sai Dinesh"
-  description="Hire Sarisa Sai Dinesh for UAV autonomy software consulting or request commercial evaluation access to the SARISA UAS Stack Suite."
+  title="Hire Sarisa Sai Dinesh / License SARISA UAS SaaS"
+  description="Contact Sarisa Sai Dinesh for commercial SARISA UAS autonomy stack evaluation, counter-UAS / UAV contract development, onboard Jetson perception, and PX4/ArduPilot integration."
   canonicalPath="/contact/"
 >
-  <section class="sr-section border-b border-[rgba(237,231,220,0.13)] bg-[#0A0C0E]">
-    <div class="sr-container max-w-4xl space-y-4">
-      <p class="eyebrow-label text-[#E8913C]">
-        Commercial SaaS Licensing &amp; Contract Autonomy Engineering
-      </p>
-      <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#EDE7DC] sm:text-5xl">
-        Work with {FOUNDER_PROFILE.name}
-      </h1>
-      <p class="max-w-2xl text-[16px] leading-[1.65] text-[#9EA5A8]">
-        Direct contact for SARISA UAS autonomy stack SDK evaluation, custom PX4/ArduPilot ROS 2 integration, B-spline interception planning, vision pipelines, and Gazebo/Isaac Sim SITL bring-up.
-      </p>
-    </div>
-  </section>
+  <section class="sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
+    <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="eyebrow-label text-[#E8913C]">
+          Direct Contracting &amp; SaaS Licensing
+        </p>
+        <h1 class="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F1ECE4] sm:text-5xl">
+          Book <span class="text-[#22D3EE]">Sarisa Sai Dinesh</span> or License SARISA UAS
+        </h1>
+        <p class="max-w-2xl text-[16px] leading-[1.7] text-[#A8B3C2]">
+          Available for commercial SARISA UAS stack licensing (Common Core, Multi-Rotor VINS/Swarm, Fixed-Wing TECS, Hybrid VTOL, Custom Frame) and bespoke contract engineering across PX4, ArduPilot, ROS 2, B-spline trajectory planning, and onboard GPU vision.
+        </p>
 
-  <section class="sr-section bg-[#101317]">
-    <div class="sr-container grid gap-6 md:grid-cols-2">
-      <!-- Direct Personal & Freelance Coordinates -->
-      <div class="border border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] p-7 space-y-5 flex flex-col justify-between">
-        <div class="space-y-4">
-          <p class="eyebrow-label text-[#E8913C]">Direct Engineering Contact</p>
-          <h2 class="font-display text-2xl font-bold text-[#EDE7DC]">{FOUNDER_PROFILE.name}</h2>
-          <dl class="space-y-3 text-[14px]">
-            <div class="border-b border-[rgba(237,231,220,0.1)] pb-2.5">
-              <dt class="eyebrow-label text-[#9EA5A8]">Email</dt>
-              <dd class="mt-1 font-mono text-[#EDE7DC]">
-                <a href={`mailto:${FOUNDER_PROFILE.email}`} class="hover:text-[#E8913C]">
-                  {FOUNDER_PROFILE.email}
-                </a>
-              </dd>
+        <div class="grid gap-4 pt-2 sm:grid-cols-2">
+          <div class="aero-glass p-5 space-y-2">
+            <p class="eyebrow-label text-[#22D3EE]">Direct Email</p>
+            <a
+              href={`mailto:${FOUNDER_PROFILE.email}`}
+              class="block break-all font-mono text-[13.5px] font-medium text-[#F1ECE4] hover:text-[#E8913C]"
+            >
+              {FOUNDER_PROFILE.email}
+            </a>
+          </div>
+          <div class="aero-glass p-5 space-y-2">
+            <p class="eyebrow-label text-[#22D3EE]">Phone (India)</p>
+            <p class="font-mono text-[13.5px] text-[#F1ECE4]">
+              {FOUNDER_PROFILE.phones.join(' · ')}
+            </p>
+          </div>
+          <div class="aero-glass p-5 space-y-2">
+            <p class="eyebrow-label text-[#E8913C]">Personal GitHub &amp; LinkedIn</p>
+            <div class="flex flex-wrap gap-3 font-mono text-[12.5px]">
+              <a
+                href={FOUNDER_PROFILE.githubPersonalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#F1ECE4] hover:text-[#22D3EE]"
+              >
+                github.com/{FOUNDER_PROFILE.githubHandle} &nearr;
+              </a>
+              <a
+                href={FOUNDER_PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#22D3EE] hover:underline"
+              >
+                LinkedIn &nearr;
+              </a>
             </div>
-            <div class="border-b border-[rgba(237,231,220,0.1)] pb-2.5">
-              <dt class="eyebrow-label text-[#9EA5A8]">Phone</dt>
-              <dd class="mt-1 font-mono text-[#EDE7DC]">
-                {FOUNDER_PROFILE.phones.join(' · ')}
-              </dd>
-            </div>
-            <div>
-              <dt class="eyebrow-label text-[#9EA5A8]">Location</dt>
-              <dd class="mt-1 text-[#9EA5A8]">{FOUNDER_PROFILE.location}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a
-            href={FOUNDER_PROFILE.githubPersonalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sr-btn-primary"
-          >
-            GitHub / Dinesh25s &nearr;
-          </a>
-          <a
-            href={FOUNDER_PROFILE.githubOrgUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sr-btn-secondary"
-          >
-            SARISA Org &nearr;
-          </a>
+          </div>
+          <div class="aero-glass p-5 space-y-2">
+            <p class="eyebrow-label text-[#E8913C]">Curriculum Vitae</p>
+            <a
+              href={FOUNDER_PROFILE.resumePdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block font-mono text-[13px] font-semibold text-[#F1ECE4] hover:text-[#22D3EE]"
+            >
+              Download Resume PDF &nearr;
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Airframe Intake / Request Access -->
-      <div class="border border-[rgba(237,231,220,0.13)] bg-[#0A0C0E] p-7 space-y-5 flex flex-col justify-between">
-        <div class="space-y-4">
-          <p class="eyebrow-label text-[#E8913C]">Airframe &amp; Stack Onboarding</p>
-          <h2 class="font-display text-2xl font-bold text-[#EDE7DC]">
-            Scope an Autonomy Sprint or UAS Stack License
-          </h2>
-          <p class="text-[14.5px] leading-[1.6] text-[#9EA5A8]">
-            Submit target airframe constraints (Multi-Rotor, Fixed-Wing, VTOL, Custom Frame), companion compute (Jetson / ARM64 / x86), and PX4 or ArduPilot autopilot configuration for scoping.
-          </p>
-          <ul class="space-y-2 border-t border-[rgba(237,231,220,0.1)] pt-4 text-[13px] text-[#EDE7DC]/85">
-            {SAAS_AND_FREELANCE_OFFERINGS.map((s) => (
-              <li>&rarr; <span class="text-[#E8913C] font-mono">{s.code}</span> {s.title}</li>
-            ))}
-          </ul>
-        </div>
+      <div class="lg:col-span-5">
+        <div class="aero-glass p-6 space-y-5">
+          <div class="flex items-center gap-4">
+            <img
+              src={FOUNDER_PROFILE.avatarImage}
+              alt="Sarisa Sai Dinesh portrait"
+              class="h-20 w-20 rounded-[12px] border border-[rgba(241,236,228,0.2)] bg-[#070B11] object-cover object-top"
+            />
+            <div>
+              <h2 class="font-display text-[19px] font-bold text-[#F1ECE4]">
+                {FOUNDER_PROFILE.name}
+              </h2>
+              <p class="text-[12.5px] text-[#22D3EE]">
+                Robotics Software Engineer &middot; Arka Aerospace
+              </p>
+              <p class="text-[12px] text-[#A8B3C2]">
+                Ex-Skye Air Mobility &middot; B.Tech Mechatronics
+              </p>
+            </div>
+          </div>
 
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="/submit/" class="sr-btn-primary">Open Airframe Request Form &rarr;</a>
-          <a href="/aerial-robotics/" class="sr-btn-secondary">Inspect UAS Stacks</a>
+          <p class="border-t border-[rgba(241,236,228,0.12)] pt-4 text-[13.5px] leading-relaxed text-[#A8B3C2]">
+            When writing in, include your airframe configuration (`quad_x`, `hex_x`, fixed-wing, VTOL), target autopilot (`PX4`, `ArduPilot`, custom), companion computer (Jetson Orin, Raspberry Pi, x86), and ROS 2 timeline.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={`mailto:${FOUNDER_PROFILE.email}?subject=SARISA%20UAS%20SaaS%20%2F%20Contract%20Engineering%20Inquiry`}
+              class="sr-btn-primary w-full justify-center"
+            >
+              Email Directly &rarr;
+            </a>
+            <a href="/about/" class="sr-btn-secondary w-full justify-center">
+              Review Full CV &amp; Defense Track Record
+            </a>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sr-section sr-surface">
+    <div class="sr-container space-y-6">
+      <p class="eyebrow-label text-[#22D3EE]">SaaS &amp; Contract Scopes</p>
+      <div class="grid gap-5 md:grid-cols-2">
+        {SAAS_AND_FREELANCE_OFFERINGS.map((srv) => (
+          <article class="aero-glass p-6 space-y-3">
+            <p class="eyebrow-label text-[#E8913C]">{srv.code} · {srv.engagement}</p>
+            <h2 class="font-display text-[20px] font-bold text-[#F1ECE4]">{srv.title}</h2>
+            <p class="text-[13.5px] leading-relaxed text-[#A8B3C2]">{srv.summary}</p>
+            <ul class="space-y-1 font-mono text-[12px] text-[#F1ECE4]/90">
+              {srv.deliverables.map((d) => (
+                <li>&bull; {d}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </div>
   </section>

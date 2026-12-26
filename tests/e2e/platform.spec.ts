@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', () => {
-  test('portal hero starts closed, travels >100px reversibly on scroll, renders GitHub portrait, resume & 0 console errors', async ({ page }) => {
+  test('hero commander stage renders studio portrait, KPIs, 3D UAV Twin tab, Mission Archive modal, resume & 0 console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -18,49 +18,51 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     const headerBox = await header.boundingBox();
     expect(headerBox?.height).toBe(58);
     await expect(page.getByRole('link', { name: /DINESH SARISA/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Missions', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'UAS Stack', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Workbench', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Explore', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Book / License', exact: true })).toBeVisible();
 
-    // Portal starts CLOSED (panels meeting at center, X=0)
-    const closedShift = await page.evaluate(() => {
-      const pL = document.getElementById('portal-panel-left');
-      return pL ? Math.abs(pL.getBoundingClientRect().left) : -1;
-    });
-    expect(closedShift).toBe(0);
+    // Hero immediately showcases high-resolution portrait, KPIs, and toggleable 3D UAV Twin at y=0
+    const portrait = page.locator('#commander-studio-portrait');
+    await expect(portrait).toBeVisible();
+    const portraitStats = await portrait.evaluate((el) => ({
+      src: el.getAttribute('src') || '',
+      naturalWidth: (el as HTMLImageElement).naturalWidth,
+      complete: (el as HTMLImageElement).complete
+    }));
+    expect(portraitStats.src).toContain('/images/dinesh-portrait-dark.jpg');
+    expect(portraitStats.complete).toBe(true);
+    expect(portraitStats.naturalWidth).toBeGreaterThanOrEqual(800);
 
-    // Measure > 100px portal travel across the first 700px of scroll + verify reversal
-    await page.evaluate(() => window.scrollTo(0, 700));
-    await page.waitForTimeout(120);
-    const openMetrics = await page.evaluate(() => {
-      const pL = document.getElementById('portal-panel-left');
-      const pR = document.getElementById('portal-panel-right');
-      const wL = document.getElementById('portal-word-left');
-      const wR = document.getElementById('portal-word-right');
-      const leftTravel = pL ? Math.abs(pL.getBoundingClientRect().left) : 0;
-      const rightTravel = pR ? Math.abs(pR.getBoundingClientRect().left - window.innerWidth * 0.485) : 0;
-      const wordGap = wL && wR ? wR.getBoundingClientRect().left - wL.getBoundingClientRect().right : 0;
-      return { leftTravel, rightTravel, wordGap };
-    });
-    expect(openMetrics.leftTravel).toBeGreaterThan(100);
-    expect(openMetrics.wordGap).toBeGreaterThan(80);
+    await expect(page.getByText('3+ YRS', { exact: true })).toBeVisible();
+    await expect(page.getByText('4 IDEX', { exact: true })).toBeVisible();
+    await expect(page.getByText('AIR 4', { exact: true })).toBeVisible();
 
-    // Reversible scroll back to 0 closes the portal again
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(120);
-    const reclosedLeft = await page.evaluate(() => {
-      const pL = document.getElementById('portal-panel-left');
-      return pL ? Math.abs(pL.getBoundingClientRect().left) : -1;
-    });
-    expect(reclosedLeft).toBe(0);
+    // Switch commander display tab to 3D UAV Twin and back
+    await page.getByRole('tab', { name: /3D UAV Twin/i }).click();
+    await expect(page.getByText(/3D TF Kinematics Viewer/i)).toBeVisible({ timeout: 10000 });
+    await page.getByRole('tab', { name: /Studio Profile/i }).click();
+    await expect(portrait).toBeVisible();
 
-    // Statement fold, portrait, roster & resume experience checks
-    await expect(page.locator('#statement-portrait img')).toHaveAttribute('src', '/images/dinesh-portrait-dark.jpg');
-    await expect(page.getByText(/Autonomous flight stacks for/i)).toBeVisible();
-    await expect(page.getByRole('cell', { name: /Arka Aerospace/i }).first()).toBeVisible();
-    await expect(page.getByRole('cell', { name: /Skye Air Mobility/i }).first()).toBeVisible();
-    await expect(page.getByRole('cell', { name: /GNA University/i }).first()).toBeVisible();
+    // Mission Archive filtering & accessible pipeline modal
+    const missionsSection = page.locator('#missions');
+    await missionsSection.scrollIntoViewIfNeeded();
+    await page.getByRole('tab', { name: 'BVLOS Delivery', exact: true }).click();
+    await expect(page.getByRole('heading', { name: /Autonomous BVLOS Delivery, 4G Telemetry & Docking/i })).toBeVisible();
+    await page.getByRole('tab', { name: 'ALL', exact: true }).click();
+    await page.getByRole('button', { name: /Inspect Pipeline/i }).first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(/Autonomy Signal Chain/i)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+
+    // Resume experience rows & no false OSI labels
+    await expect(page.getByText('Arka Aerospace').first()).toBeVisible();
+    await expect(page.getByText('Skye Air Mobility').first()).toBeVisible();
+    await expect(page.getByText('GNA University').first()).toBeVisible();
     await expect(page.getByText(/Open source \(OSI\)/i)).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -86,15 +88,11 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByRole('heading', { name: 'UAS_Common_Core', exact: true })).toBeVisible();
   });
 
-  test('reduced motion renders uncovered portal immediately without hidden blocks', async ({ browser }) => {
+  test('reduced motion renders content immediately without hidden reveal blocks', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto('/', { waitUntil: 'networkidle' });
-    const panelLeftX = await page.evaluate(() => {
-      const pL = document.getElementById('portal-panel-left');
-      return pL ? Math.abs(pL.getBoundingClientRect().left) : 0;
-    });
-    expect(panelLeftX).toBeGreaterThan(200);
+    await expect(page.locator('#commander-studio-portrait')).toBeVisible();
     const statementOpacity = await page.locator('#statement h2').evaluate((el) => getComputedStyle(el).opacity);
     expect(Number(statementOpacity)).toBe(1);
     await ctx.close();
@@ -175,6 +173,7 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
       '/community/', '/verification/', '/architectures/', '/case-studies/',
       '/case-studies/px4-offboard-ned-enu-attitude-hazard/', '/account/', '/discover/',
       '/compare/', '/about/', '/submit/', '/docs/', '/contact/',
+      '/Sarisa_Sai_Dinesh_Resume.pdf',
       '/hub-index.json', '/llms.txt', '/robots.txt', '/sitemap.xml', '/sitemap-index.xml'
     ];
     for (const r of routes) {

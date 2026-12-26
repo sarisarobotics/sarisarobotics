@@ -50,102 +50,99 @@ const steps = [
   <section class="sr-section !pt-8">
     <div class="sr-container">
       <div class="mac-window overflow-hidden">
-        <!-- macOS Wiki Window Titlebar -->
         <div class="mac-titlebar">
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-2 w-2 rounded-full bg-[#22D3EE]"></span>
               <span class="h-2 w-2 rounded-full bg-[#E8913C]"></span>
-              <span class="h-2 w-2 rounded-full bg-[#2E6B72]"></span>
             </div>
-            <p class="font-mono text-[12px] font-medium text-[#EDE7DC]/85">
+            <p class="font-mono text-[12px] font-medium text-[#F1ECE4]/90">
               github.com/sarisarobotics/docs &mdash; Getting Started Project Wiki
             </p>
           </div>
-          <a href="/blog/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+          <a href="/blog/" class="font-mono text-[12px] font-semibold text-[#22D3EE] hover:underline">
             Project Blogs &rarr;
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_210px]">
-          <!-- Left Docs Sidebar -->
-          <aside aria-label="Documentation Navigation" class="mac-sidebar border-b border-black/[0.06] p-5 dark:border-white/10 lg:border-r lg:border-b-0">
+          <aside aria-label="Documentation Navigation" class="mac-sidebar border-b border-[rgba(241,236,228,0.12)] p-5 lg:border-r lg:border-b-0">
             <div class="lg:sticky lg:top-20">
-              <p class="rounded-[10px] bg-[#007AFF]/12 px-3 py-2 text-[13px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+              <p class="rounded-[10px] border border-[rgba(34,211,238,0.3)] bg-[#0E1520] px-3 py-2 font-mono text-[12px] font-semibold text-[#22D3EE]">
                 SARISA UAS Docs
               </p>
               <ul class="mt-3 space-y-1 text-[13.5px]">
                 <li>
-                  <a href="#uas-engineering-suite" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                  <a href="#uas-engineering-suite" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#F1ECE4] hover:bg-white/[0.06] hover:text-[#22D3EE]">
                     1. Onboarding Flow
                   </a>
                 </li>
                 <li>
-                  <a href="#colcon-bringup" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                  <a href="#colcon-bringup" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#F1ECE4] hover:bg-white/[0.06] hover:text-[#22D3EE]">
                     2. GitHub Clone &amp; Colcon Build
                   </a>
                 </li>
                 <li>
-                  <a href="#uav-stack-library" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                  <a href="#uav-stack-library" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#F1ECE4] hover:bg-white/[0.06] hover:text-[#22D3EE]">
                     3. Aerial Modules &amp; Runtimes
                   </a>
                 </li>
                 <li>
-                  <a href="#flight-safety" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]">
+                  <a href="#flight-safety" class="block rounded-[10px] px-3 py-1.5 font-medium text-[#F1ECE4] hover:bg-white/[0.06] hover:text-[#22D3EE]">
                     4. NED / ENU Safety Gates
                   </a>
                 </li>
               </ul>
 
-              <div class="mt-6 border-t border-black/[0.08] pt-4 dark:border-white/10 space-y-1.5 text-[13px]">
-                <a href="/domains/air/" class="block font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+              <div class="mt-6 border-t border-[rgba(241,236,228,0.12)] pt-4 space-y-1.5 text-[13px]">
+                <a href="/domains/air/" class="block font-medium text-[#22D3EE] hover:underline">
                   Aerial Domain Blueprint &rarr;
                 </a>
-                <a href="/contact/" class="block font-medium text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                <a href="/contact/" class="block font-medium text-[#E8913C] hover:underline">
                   Request Commercial SDK &rarr;
                 </a>
               </div>
             </div>
           </aside>
 
-          <!-- Center Wiki Content -->
           <article class="min-w-0 p-6 sm:p-8 lg:p-10">
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12.5px]">
-              <a href="/" class="sr-pill hover:border-[#007AFF]">Home</a>
-              <span class="text-[#1D1D1F]/50 dark:text-[#F5F5F7]/50" aria-hidden="true">/</span>
-              <span class="rounded-full bg-[#007AFF]/12 px-3 py-1 text-[12px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+              <a href="/" class="sr-pill hover:border-[#22D3EE]">Home</a>
+              <span class="text-[#A8B3C2]" aria-hidden="true">/</span>
+              <span class="rounded-full border border-[rgba(34,211,238,0.35)] bg-[#0E1520] px-3 py-1 font-mono text-[11px] font-semibold text-[#22D3EE]">
                 Getting Started
               </span>
             </nav>
 
-            <h1 class="mt-5 text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-4xl">
+            <h1 class="font-display mt-5 text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[#F1ECE4] sm:text-4xl">
               Getting Started with SARISA UAS Stacks
             </h1>
-            <p class="mt-3 text-[16px] leading-[1.6] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-              Follow this GitHub Pages project wiki to set up <code class="font-mono text-[13px]">UAS_Common_Core</code> alongside your Multi-Rotor, Fixed-Wing, VTOL, or Custom Frame flight packages in ROS 2 Humble &amp; Jazzy.
+            <p class="mt-3 text-[16px] leading-[1.6] text-[#A8B3C2]">
+              Follow this GitHub Pages project wiki to set up <code class="font-mono text-[13px] text-[#22D3EE]">UAS_Common_Core</code> alongside your Multi-Rotor, Fixed-Wing, VTOL, or Custom Frame flight packages in ROS 2 Humble &amp; Jazzy.
             </p>
 
             <section id="uas-engineering-suite" class="mt-8 scroll-mt-24">
-              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">
                 1. Four-Stage Onboarding Workflow
               </h2>
               <div class="mt-4 grid gap-4 sm:grid-cols-2">
                 {steps.map((s) => (
-                  <div class="mac-glass flex flex-col justify-between p-5 border-t-[3px] border-t-[#007AFF] dark:border-t-[#5CB0FF]">
+                  <div class="aero-glass flex flex-col justify-between p-5 border-t-[3px] border-t-[#22D3EE]">
                     <div>
-                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#005BBF] dark:text-[#5CB0FF]">
+                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#E8913C]">
                         {s.step}
                       </p>
-                      <h3 class="mt-1.5 text-[16.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <h3 class="font-display mt-1.5 text-[16.5px] font-bold text-[#F1ECE4]">
                         {s.title}
                       </h3>
-                      <p class="mt-2.5 text-[13px] leading-[1.5] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                        <strong>Prerequisite:</strong> {s.before}
+                      <p class="mt-2.5 text-[13px] leading-[1.5] text-[#A8B3C2]">
+                        <strong class="text-[#F1ECE4]">Prerequisite:</strong> {s.before}
                       </p>
-                      <p class="mt-1.5 text-[13px] leading-[1.5] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                        <strong>Outcome:</strong> {s.outcome}
+                      <p class="mt-1.5 text-[13px] leading-[1.5] text-[#A8B3C2]">
+                        <strong class="text-[#F1ECE4]">Outcome:</strong> {s.outcome}
                       </p>
                     </div>
-                    <a href={s.href} class="mt-4 text-[13px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                    <a href={s.href} class="mt-4 font-mono text-[12px] font-semibold text-[#22D3EE] hover:underline">
                       {s.linkText}
                     </a>
                   </div>
@@ -154,46 +151,46 @@ const steps = [
             </section>
 
             <section id="colcon-bringup" class="mt-10 scroll-mt-24">
-              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">
                 2. GitHub Clone &amp; Colcon Build Commands
               </h2>
-              <p class="mt-2 text-[14.5px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
-                Each SARISA UAS package ships with a <code class="font-mono text-[13px]">docker/Dockerfile</code> targeting ROS 2 Humble by default (<code class="font-mono text-[13px]">--build-arg ROS_DISTRO=jazzy</code> supported):
+              <p class="mt-2 text-[14.5px] text-[#A8B3C2]">
+                Each SARISA UAS package ships with a <code class="font-mono text-[13px] text-[#22D3EE]">docker/Dockerfile</code> targeting ROS 2 Humble by default (<code class="font-mono text-[13px] text-[#22D3EE]">--build-arg ROS_DISTRO=jazzy</code> supported):
               </p>
               <div class="mt-4 space-y-3">
                 {UAS_ENGINEERING_STACKS.map((stack) => (
-                  <div class="mac-glass p-4">
+                  <div class="aero-glass p-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <a href={`/resources/${stack.slug}/`} class="font-mono text-[14px] font-bold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                      <a href={`/resources/${stack.slug}/`} class="font-mono text-[14px] font-bold text-[#22D3EE] hover:underline">
                         {stack.repoName}
                       </a>
-                      <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="sr-pill font-mono text-[11px] hover:border-[#007AFF]">
+                      <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="sr-pill font-mono text-[11px] hover:border-[#22D3EE]">
                         {stack.bringupPackage} &nearr;
                       </a>
                     </div>
-                    <p class="mt-1.5 text-[13px] text-[#1D1D1F]/76 dark:text-[#F5F5F7]/78">
+                    <p class="mt-1.5 text-[13px] text-[#A8B3C2]">
                       {stack.whatItDoes}
                     </p>
-                    <pre tabindex="0" class="mt-2.5 overflow-x-auto rounded-[12px] border border-black/[0.08] bg-white/80 p-3 font-mono text-[12px] leading-relaxed text-[#1D1D1F] dark:border-white/15 dark:bg-[#11151E] dark:text-[#E5E7EB]"><code>{stack.quickstartCmd}</code></pre>
+                    <pre tabindex="0" class="mt-2.5 overflow-x-auto rounded-[10px] border border-[rgba(241,236,228,0.14)] bg-[#070B11] p-3 font-mono text-[12px] leading-relaxed text-[#F1ECE4]"><code>{stack.quickstartCmd}</code></pre>
                   </div>
                 ))}
               </div>
             </section>
 
             <section id="uav-stack-library" class="mt-10 scroll-mt-24">
-              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">
                 3. Complete Aerial Suite Index
               </h2>
               <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 {stackCards.map((item) => (
-                  <a href={`/resources/${item.slug}/`} class="mac-glass block p-4">
+                  <a href={`/resources/${item.slug}/`} class="aero-glass block p-4">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[14.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">{item.title}</span>
-                      <span class="font-mono text-[11px] font-medium text-[#005BBF] dark:text-[#5CB0FF]">
+                      <span class="font-display text-[14.5px] font-bold text-[#F1ECE4]">{item.title}</span>
+                      <span class="font-mono text-[11px] font-medium text-[#E8913C]">
                         {item.license_spdx}
                       </span>
                     </div>
-                    <p class="mt-1 line-clamp-2 text-[12.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/76">
+                    <p class="mt-1 line-clamp-2 text-[12.5px] text-[#A8B3C2]">
                       {item.what_it_does || item.short_description}
                     </p>
                   </a>
@@ -202,30 +199,29 @@ const steps = [
             </section>
 
             <section id="flight-safety" class="mt-10 scroll-mt-24">
-              <h2 class="text-[21px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">
                 4. Mandatory NED / ENU Safety Gates
               </h2>
-              <div class="mt-3 mac-glass p-5 border-l-4 border-l-[#FF9500]">
-                <ul class="space-y-2 text-[14px] leading-[1.55] text-[#1D1D1F]/82 dark:text-[#F5F5F7]/82">
-                  <li><strong>1. Strictly Isolate Frames:</strong> Keep all NED/FRD ↔ ENU/FLU conversions inside <code class="font-mono text-[12.5px]">UAS_Common_Core/src/uas_flight_bridge</code>.</li>
-                  <li><strong>2. Keep-Alive Heartbeat:</strong> Stream <code class="font-mono text-[12.5px]">OffboardControlMode</code> &ge; 5 Hz before arming offboard mode.</li>
-                  <li><strong>3. Four-Stage Verification Progression:</strong> Static XML/YAML lint &rarr; Gazebo/ArduPilot SIL &rarr; Props-Off HIL Bench &rarr; Geofenced Field Flight.</li>
+              <div class="mt-3 aero-glass p-5 border-l-4 border-l-[#E8913C]">
+                <ul class="space-y-2 text-[14px] leading-[1.55] text-[#A8B3C2]">
+                  <li><strong class="text-[#F1ECE4]">1. Strictly Isolate Frames:</strong> Keep all NED/FRD ↔ ENU/FLU conversions inside <code class="font-mono text-[12.5px] text-[#22D3EE]">UAS_Common_Core/src/uas_flight_bridge</code>.</li>
+                  <li><strong class="text-[#F1ECE4]">2. Keep-Alive Heartbeat:</strong> Stream <code class="font-mono text-[12.5px] text-[#22D3EE]">OffboardControlMode</code> &ge; 5 Hz before arming offboard mode.</li>
+                  <li><strong class="text-[#F1ECE4]">3. Four-Stage Verification Progression:</strong> Static XML/YAML lint &rarr; Gazebo/ArduPilot SIL &rarr; Props-Off HIL Bench &rarr; Geofenced Field Flight.</li>
                 </ul>
               </div>
             </section>
           </article>
 
-          <!-- Right Sticky On This Page Card -->
-          <aside aria-label="On this page" class="hidden border-l border-black/[0.06] p-5 dark:border-white/10 lg:block">
-            <div class="sticky top-20 mac-glass p-4">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1D1D1F]/65 dark:text-[#F5F5F7]/65">
+          <aside aria-label="On this page" class="hidden border-l border-[rgba(241,236,228,0.12)] p-5 lg:block">
+            <div class="sticky top-20 aero-glass p-4">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A8B3C2]">
                 On this page
               </p>
               <ul class="mt-3 space-y-2 text-[12.5px]">
-                <li><a href="#uas-engineering-suite" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Onboarding Flow</a></li>
-                <li><a href="#colcon-bringup" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Clone &amp; Colcon Build</a></li>
-                <li><a href="#uav-stack-library" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">Aerial Suite Index</a></li>
-                <li><a href="#flight-safety" class="text-[#1D1D1F]/80 hover:text-[#005BBF] dark:text-[#F5F5F7]/80 dark:hover:text-[#5CB0FF]">NED / ENU Safety Gates</a></li>
+                <li><a href="#uas-engineering-suite" class="text-[#F1ECE4]/85 hover:text-[#22D3EE]">Onboarding Flow</a></li>
+                <li><a href="#colcon-bringup" class="text-[#F1ECE4]/85 hover:text-[#22D3EE]">Clone &amp; Colcon Build</a></li>
+                <li><a href="#uav-stack-library" class="text-[#F1ECE4]/85 hover:text-[#22D3EE]">Aerial Suite Index</a></li>
+                <li><a href="#flight-safety" class="text-[#F1ECE4]/85 hover:text-[#22D3EE]">NED / ENU Safety Gates</a></li>
               </ul>
             </div>
           </aside>

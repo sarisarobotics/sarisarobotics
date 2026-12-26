@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title,
-  description = `${FOUNDER_PROFILE.name} — Robotics Software Engineer & Founder of SARISA Robotics. Commercial UAV autonomy SaaS stacks (PX4, ArduPilot, ROS 2) and freelance autonomy engineering.`,
+  description = `${FOUNDER_PROFILE.name} — Robotics Software Engineer & Founder of SARISA Robotics. Commercial UAV autonomy SaaS stacks (PX4, ArduPilot, ROS 2) and contract autonomy engineering.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
@@ -46,7 +46,7 @@ const baseNodes: Array<Record<string, unknown>> = [
     email: FOUNDER_PROFILE.email,
     image: `${siteBase}${FOUNDER_PROFILE.avatarImage}`,
     url: `${siteBase}/`,
-    sameAs: [FOUNDER_PROFILE.githubPersonalUrl, FOUNDER_PROFILE.githubOrgUrl],
+    sameAs: [FOUNDER_PROFILE.githubPersonalUrl, FOUNDER_PROFILE.githubOrgUrl, FOUNDER_PROFILE.linkedinUrl],
     worksFor: { '@type': 'Organization', name: 'Arka Aerospace' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: FOUNDER_PROFILE.education.institution }
   },
@@ -56,7 +56,7 @@ const baseNodes: Array<Record<string, unknown>> = [
     name: 'SARISA Robotics',
     url: `${siteBase}/`,
     logo: `${siteBase}/favicon.svg`,
-    sameAs: [FOUNDER_PROFILE.githubOrgUrl, FOUNDER_PROFILE.githubPersonalUrl],
+    sameAs: [FOUNDER_PROFILE.githubOrgUrl, FOUNDER_PROFILE.githubPersonalUrl, FOUNDER_PROFILE.linkedinUrl],
     founder: { '@id': `${siteBase}/#dinesh` }
   },
   {
@@ -120,10 +120,10 @@ const mergedJsonLd = {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
   </head>
-  <body class="relative min-h-screen flex flex-col bg-[#0A0C0E] text-[#EDE7DC]">
+  <body class="relative min-h-screen flex flex-col bg-[#070B11] text-[#F1ECE4]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#EDE7DC] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0A0C0E]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#F1ECE4] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#070B11]"
     >
       Skip to content
     </a>
@@ -154,7 +154,7 @@ const mergedJsonLd = {
               }
             }
           },
-          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
         );
         nodes.forEach((n) => io.observe(n));
       })();

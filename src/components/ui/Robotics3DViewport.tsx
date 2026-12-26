@@ -18,7 +18,7 @@ const MODE_META: Record<
   }
 > = {
   uav: {
-    label: 'Multi-Rotor UAV',
+    label: 'Multi-Rotor',
     stack: 'UAS_Multi_Rotor · PX4 · uXRCE-DDS',
     href: '/resources/uas-multi-rotor-autonomy-stack/',
     toolHref: '/workbench/?tool=quaternion&preset=ned-enu',
@@ -28,7 +28,7 @@ const MODE_META: Record<
     fallbackAlt: 'Autonomous multi-rotor UAV 3D render'
   },
   arm: {
-    label: 'Common Core Bridge',
+    label: 'Common Core',
     stack: 'UAS_Common_Core · Safety & Missions',
     href: '/resources/uas-common-core/',
     toolHref: '/workbench/?tool=inertia',
@@ -38,7 +38,7 @@ const MODE_META: Record<
     fallbackAlt: 'SARISA UAS flight control architecture 3D render'
   },
   rover: {
-    label: 'Custom & VTOL Frame',
+    label: 'VTOL / Custom',
     stack: 'UAS_Vtol · UAS_Custom_Frame',
     href: '/resources/uas-vtol-autonomy-stack/',
     toolHref: '/workbench/?tool=uav',
@@ -474,17 +474,17 @@ export default function Robotics3DViewport() {
   };
 
   return (
-    <div className="sr-reticle relative overflow-hidden rounded-[4px] border border-slate-800 bg-[#0b0f17] shadow-xl">
-      <div className="flex flex-col gap-2 bg-[#1D1D1F] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="sr-reticle relative overflow-hidden rounded-[12px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] shadow-xl">
+      <div className="flex flex-col gap-2 border-b border-[rgba(241,236,228,0.12)] bg-[#0E1520] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#2997FF]" aria-hidden="true"></span>
-          <span className="font-mono text-[12px] font-semibold uppercase tracking-wider text-white">
+          <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true"></span>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F1ECE4]">
             3D TF Kinematics Viewer
           </span>
         </div>
 
         <div
-          className="inline-flex rounded-full bg-black p-1"
+          className="inline-flex flex-wrap rounded-full border border-[rgba(241,236,228,0.14)] bg-[#070B11] p-1"
           role="tablist"
           aria-label="Select 3D robotics model"
         >
@@ -495,10 +495,10 @@ export default function Robotics3DViewport() {
               role="tab"
               aria-selected={mode === key}
               onClick={() => handleModeChange(key)}
-              className={`min-h-[36px] rounded-full px-3 text-[12px] font-semibold transition-colors ${
+              className={`min-h-[32px] whitespace-nowrap rounded-full px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                 mode === key
-                  ? 'bg-[#2997FF] text-black'
-                  : 'text-[#A1A1A6] hover:text-white'
+                  ? 'bg-[#22D3EE] text-[#070B11]'
+                  : 'text-[#A8B3C2] hover:text-[#F1ECE4]'
               }`}
             >
               {MODE_META[key].label}
@@ -508,7 +508,7 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Interactive 3D Canvas Area */}
-      <div className="relative h-56 sm:h-72 w-full bg-[#000000]">
+      <div className="relative h-56 sm:h-72 w-full bg-[#070B11]">
         {webglReady ? (
           <div
             ref={mountRef}
@@ -526,7 +526,7 @@ export default function Robotics3DViewport() {
 
         {/* Top Telemetry & Camera Control Row */}
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-          <div className="min-w-0 truncate rounded-full bg-[#1D1D1F]/90 px-3 py-1 font-mono text-[12px] font-medium text-[#2997FF]">
+          <div className="min-w-0 truncate rounded-full border border-[rgba(34,211,238,0.3)] bg-[#0E1520]/90 px-3 py-1 font-mono text-[11px] font-medium text-[#22D3EE]">
             {currentMeta.frameLabel}
           </div>
 
@@ -535,7 +535,7 @@ export default function Robotics3DViewport() {
               type="button"
               aria-label="Zoom in 3D view"
               onClick={() => zoomCamRef.current?.(-0.65)}
-              className="min-h-[36px] min-w-[36px] rounded-full bg-[#1D1D1F]/90 px-2.5 text-[12px] font-bold text-[#F5F5F7] hover:text-[#2997FF]"
+              className="min-h-[34px] min-w-[34px] rounded-full border border-[rgba(241,236,228,0.18)] bg-[#0E1520]/90 px-2.5 text-[12px] font-bold text-[#F1ECE4] hover:border-[#22D3EE] hover:text-[#22D3EE]"
             >
               +
             </button>
@@ -543,7 +543,7 @@ export default function Robotics3DViewport() {
               type="button"
               aria-label="Zoom out 3D view"
               onClick={() => zoomCamRef.current?.(0.65)}
-              className="min-h-[36px] min-w-[36px] rounded-full bg-[#1D1D1F]/90 px-2.5 text-[12px] font-bold text-[#F5F5F7] hover:text-[#2997FF]"
+              className="min-h-[34px] min-w-[34px] rounded-full border border-[rgba(241,236,228,0.18)] bg-[#0E1520]/90 px-2.5 text-[12px] font-bold text-[#F1ECE4] hover:border-[#22D3EE] hover:text-[#22D3EE]"
             >
               −
             </button>
@@ -551,14 +551,14 @@ export default function Robotics3DViewport() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Resume 3D motion' : 'Pause 3D motion'}
-              className="min-h-[36px] rounded-full bg-[#1D1D1F]/90 px-3 text-[12px] font-semibold text-[#F5F5F7] hover:text-[#2997FF]"
+              className="min-h-[34px] rounded-full border border-[rgba(241,236,228,0.18)] bg-[#0E1520]/90 px-3 font-mono text-[11px] font-semibold text-[#F1ECE4] hover:border-[#22D3EE] hover:text-[#22D3EE]"
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
             <button
               type="button"
               onClick={() => resetCamRef.current?.()}
-              className="min-h-[36px] rounded-full bg-[#1D1D1F]/90 px-3 text-[12px] font-semibold text-[#F5F5F7] hover:text-[#2997FF]"
+              className="min-h-[34px] rounded-full border border-[rgba(241,236,228,0.18)] bg-[#0E1520]/90 px-3 font-mono text-[11px] font-semibold text-[#F1ECE4] hover:border-[#E8913C] hover:text-[#E8913C]"
             >
               Reset
             </button>
@@ -566,42 +566,42 @@ export default function Robotics3DViewport() {
         </div>
 
         {/* Live Readout */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 text-[12px] font-mono">
-          <span className="rounded-full bg-[#1D1D1F]/90 px-3 py-1 text-[#F5F5F7]">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 text-[11px] font-mono">
+          <span className="rounded-full border border-[rgba(241,236,228,0.16)] bg-[#0E1520]/90 px-3 py-1 text-[#F1ECE4]">
             {simReadout}
           </span>
-          <span className="hidden sm:inline rounded-full bg-[#1D1D1F]/80 px-3 py-1 text-[#A1A1A6]">
+          <span className="hidden sm:inline rounded-full border border-[rgba(241,236,228,0.12)] bg-[#0E1520]/85 px-3 py-1 text-[#A8B3C2]">
             Drag to orbit &middot; +/- zoom
           </span>
         </div>
       </div>
 
       {/* Text Alternative & Quaternion Readout (WCAG 2.2 AA Accessible Equivalent) */}
-      <div className="border-t border-white/[0.1] bg-[#1D1D1F] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px]">
-        <div className="font-mono text-[#F5F5F7]">
-          <span className="text-[#2997FF] font-semibold">State ({currentMeta.frameLabel}):</span> q = [{liveQuat.x.toFixed(3)}, {liveQuat.y.toFixed(3)}, {liveQuat.z.toFixed(3)}, {liveQuat.w.toFixed(3)}] &middot; {simReadout}
+      <div className="border-t border-[rgba(241,236,228,0.12)] bg-[#0E1520] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[11.5px]">
+        <div className="font-mono text-[#F1ECE4]">
+          <span className="text-[#22D3EE] font-semibold">State ({currentMeta.frameLabel}):</span> q = [{liveQuat.x.toFixed(3)}, {liveQuat.y.toFixed(3)}, {liveQuat.z.toFixed(3)}, {liveQuat.w.toFixed(3)}] &middot; {simReadout}
         </div>
         <button
           type="button"
           onClick={handleCopyTf}
-          className="min-h-[36px] rounded-full bg-black px-3.5 font-mono text-[12px] font-semibold text-[#2997FF] hover:text-white"
+          className="min-h-[34px] rounded-full border border-[rgba(34,211,238,0.3)] bg-[#070B11] px-3.5 font-mono text-[11px] font-semibold text-[#22D3EE] hover:border-[#E8913C] hover:text-[#E8913C]"
         >
           {copiedTf ? 'Copied ROS2 CLI ✓' : 'Copy ROS2 TF CLI'}
         </button>
       </div>
 
       {/* Interactive Parameter Control Bar */}
-      <div className="border-t border-white/[0.1] bg-black px-4 py-3 text-[12px]">
+      <div className="border-t border-[rgba(241,236,228,0.12)] bg-[#070B11] px-4 py-3 text-[11.5px]">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
           <div className="sm:col-span-3 flex items-center gap-2">
             <button
               type="button"
               aria-pressed={manualControl}
               onClick={() => setManualControl((m) => !m)}
-              className={`min-h-[36px] rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
+              className={`min-h-[34px] rounded-full px-3.5 font-mono text-[11px] font-semibold transition-colors ${
                 manualControl
-                  ? 'bg-[#2997FF] text-black'
-                  : 'bg-[#1D1D1F] text-[#F5F5F7] hover:text-[#2997FF]'
+                  ? 'bg-[#22D3EE] text-[#070B11]'
+                  : 'border border-[rgba(241,236,228,0.2)] bg-[#0E1520] text-[#F1ECE4] hover:border-[#22D3EE]'
               }`}
             >
               {manualControl ? 'Manual Pose' : 'Auto Demo'}
@@ -609,8 +609,8 @@ export default function Robotics3DViewport() {
           </div>
 
           <div className="sm:col-span-9 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="flex items-center gap-2 text-[12px] text-[#F5F5F7]">
-              <span className="shrink-0 text-[#A1A1A6]">
+            <label className="flex items-center gap-2 font-mono text-[11.5px] text-[#F1ECE4]">
+              <span className="shrink-0 text-[#A8B3C2]">
                 {mode === 'uav' ? 'Pitch (deg)' : mode === 'arm' ? 'J1 Yaw (deg)' : 'Wheel'}
               </span>
               <input
@@ -623,12 +623,12 @@ export default function Robotics3DViewport() {
                   setManualControl(true);
                   setParamA(Number(e.target.value));
                 }}
-                className="w-full accent-[#2997FF] cursor-pointer"
+                className="w-full accent-[#22D3EE] cursor-pointer"
               />
             </label>
 
-            <label className="flex items-center gap-2 text-[12px] text-[#F5F5F7]">
-              <span className="shrink-0 text-[#A1A1A6]">
+            <label className="flex items-center gap-2 font-mono text-[11.5px] text-[#F1ECE4]">
+              <span className="shrink-0 text-[#A8B3C2]">
                 {mode === 'uav' ? 'Alt (m)' : mode === 'arm' ? 'J2 Shoulder' : 'Scan Hz'}
               </span>
               <input
@@ -641,7 +641,7 @@ export default function Robotics3DViewport() {
                   setManualControl(true);
                   setParamB(Number(e.target.value));
                 }}
-                className="w-full accent-[#2997FF] cursor-pointer"
+                className="w-full accent-[#E8913C] cursor-pointer"
               />
             </label>
           </div>
@@ -649,14 +649,14 @@ export default function Robotics3DViewport() {
       </div>
 
       {/* Bottom Telemetry Links */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.1] bg-[#1D1D1F] px-4 py-3 text-[12px]">
-        <span className="font-medium text-[#F5F5F7]">{currentMeta.stack}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(241,236,228,0.12)] bg-[#0E1520] px-4 py-3 font-mono text-[11.5px]">
+        <span className="font-medium text-[#F1ECE4]">{currentMeta.stack}</span>
         <div className="flex items-center gap-4">
-          <a href={currentMeta.toolHref} className="text-[#A1A1A6] hover:text-[#2997FF] transition-colors">
+          <a href={currentMeta.toolHref} className="text-[#A8B3C2] hover:text-[#22D3EE] transition-colors">
             {currentMeta.toolLabel} &rarr;
           </a>
-          <a href={currentMeta.href} className="font-semibold text-[#2997FF] hover:underline">
-            View resource card &rarr;
+          <a href={currentMeta.href} className="font-semibold text-[#E8913C] hover:underline">
+            View stack card &rarr;
           </a>
         </div>
       </div>

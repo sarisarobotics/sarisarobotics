@@ -158,37 +158,37 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
                 transition,
                 zIndex: visibleSlots - offset
               }}
-              className="deck-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[6px] border border-[rgba(237,231,220,0.18)] bg-[#101317] text-[#EDE7DC]"
+              className="deck-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(241,236,228,0.18)] bg-[#0E1520] text-[#F1ECE4]"
             >
               {/* Sleeve Visual Plate */}
-              <div className="relative h-[40%] w-full overflow-hidden border-b border-[rgba(237,231,220,0.13)] bg-[#0A0C0E]">
+              <div className="relative h-[42%] w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
                 <img
                   src={card.image}
                   alt={card.title}
                   loading={isTop ? 'eager' : 'lazy'}
                   draggable={false}
-                  className="h-full w-full object-cover opacity-85"
+                  className="h-full w-full object-cover opacity-90"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070B11]/88 via-[#070B11]/20 to-[#0E1520]"
                 />
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.14em]">
-                  <span className="text-[#E8913C]">{card.code}</span>
-                  <span className="text-[#EDE7DC]/80">{card.category}</span>
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.13em]">
+                  <span className="rounded-full border border-[rgba(34,211,238,0.4)] bg-[#070B11]/85 px-2.5 py-0.5 text-[#22D3EE]">{card.code}</span>
+                  <span className="rounded-full border border-[rgba(241,236,228,0.2)] bg-[#070B11]/85 px-2.5 py-0.5 text-[#F1ECE4]">{card.category}</span>
                 </div>
               </div>
 
               {/* Sleeve Copy & Metadata */}
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h3 className="font-display text-[20px] font-bold leading-[1.15] tracking-[-0.02em] text-[#EDE7DC]">
+                  <h3 className="font-display text-[20px] font-bold leading-[1.15] tracking-[-0.02em] text-[#F1ECE4]">
                     {card.title}
                   </h3>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-[#9EA5A8]">
+                  <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#22D3EE]">
                     {card.subtitle}
                   </p>
-                  <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.52] text-[#9EA5A8]">
+                  <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.54] text-[#A8B3C2]">
                     {card.summary}
                   </p>
                 </div>
@@ -198,21 +198,21 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
                     {card.stackTags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="border border-[rgba(237,231,220,0.16)] px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-[#EDE7DC]/90"
+                        className="rounded-full border border-[rgba(241,236,228,0.16)] bg-[#070B11]/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#F1ECE4]/90"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[rgba(237,231,220,0.13)] pt-3 text-[10.5px] uppercase tracking-[0.13em]">
-                    <span className="text-[#9EA5A8]">
+                  <div className="flex items-center justify-between border-t border-[rgba(241,236,228,0.12)] pt-3 font-mono text-[10.5px] uppercase tracking-[0.12em]">
+                    <span className="text-[#A8B3C2]">
                       {card.metaLeft} &middot; {card.metaRight}
                     </span>
                     <a
                       href={card.href}
                       tabIndex={isTop ? 0 : -1}
-                      className="font-semibold text-[#E8913C] hover:underline"
+                      className="font-semibold text-[#E8913C] hover:text-[#22D3EE] hover:underline"
                     >
                       {card.actionLabel} &rarr;
                     </a>
@@ -225,8 +225,8 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
       </div>
 
       {/* Hint Line, Controls & Progress Dots Below Deck */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(237,231,220,0.13)] pt-4">
-        <p className="text-[10.5px] uppercase tracking-[0.14em] text-[#9EA5A8]">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(241,236,228,0.12)] pt-4">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#A8B3C2]">
           Drag, fling, or &larr; / &rarr; keys
         </p>
 
@@ -251,8 +251,8 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
                   <span
                     className={`block rounded-full transition-all ${
                       active
-                        ? 'h-2 w-2 bg-[#E8913C]'
-                        : 'h-1.5 w-1.5 bg-[#9EA5A8]/45 hover:bg-[#EDE7DC]'
+                        ? 'h-2 w-2 bg-[#22D3EE]'
+                        : 'h-1.5 w-1.5 bg-[#A8B3C2]/45 hover:bg-[#F1ECE4]'
                     }`}
                   />
                 </button>
@@ -265,7 +265,7 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
               type="button"
               aria-label="Previous card"
               onClick={() => advanceDeck(-1)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(237,231,220,0.2)] text-[12px] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(241,236,228,0.2)] text-[12px] text-[#F1ECE4] hover:border-[#22D3EE] hover:text-[#22D3EE]"
             >
               &larr;
             </button>
@@ -273,7 +273,7 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
               type="button"
               aria-label="Next card"
               onClick={() => advanceDeck(1)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(237,231,220,0.2)] text-[12px] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(241,236,228,0.2)] text-[12px] text-[#F1ECE4] hover:border-[#22D3EE] hover:text-[#22D3EE]"
             >
               &rarr;
             </button>

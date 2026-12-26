@@ -19,66 +19,66 @@ const aerialResources = filterResourcesByCategorySlug(all, 'aerial-robotics');
         <div class="mac-titlebar">
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-2 w-2 rounded-full bg-[#22D3EE]"></span>
               <span class="h-2 w-2 rounded-full bg-[#E8913C]"></span>
-              <span class="h-2 w-2 rounded-full bg-[#2E6B72]"></span>
             </div>
-            <p class="font-mono text-[12px] font-medium text-[#EDE7DC]/85">
+            <p class="font-mono text-[12px] font-medium text-[#F1ECE4]/90">
               github.com/sarisarobotics &mdash; Commercial UAS Stack Suite &amp; What Each Stack Does
             </p>
           </div>
-          <a href="/architectures/uas-engineering-modular-flight-suite/" class="text-[12.5px] font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+          <a href="/architectures/uas-engineering-modular-flight-suite/" class="font-mono text-[12px] font-semibold text-[#22D3EE] hover:underline">
             ARCH-01 Architecture &rarr;
           </a>
         </div>
 
         <div class="p-6 sm:p-8 space-y-6">
           <div class="max-w-3xl">
-            <h1 class="text-2xl font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-4xl">
+            <h1 class="font-display text-2xl font-bold tracking-[-0.025em] text-[#F1ECE4] sm:text-4xl">
               SARISA UAS Stack Suite
             </h1>
-            <p class="mt-2.5 text-[15.5px] leading-[1.6] text-[#1D1D1F]/78 dark:text-[#F5F5F7]/80">
-              Every SARISA Robotics aerial flight stack is documented cleanly below — explaining exactly <strong>what it does</strong>, its ROS 2 bringup package, safety envelopes, parameter defaults, GitHub repository, and step-by-step blog guide.
+            <p class="mt-2.5 text-[15.5px] leading-[1.6] text-[#A8B3C2]">
+              Every SARISA Robotics aerial flight stack is documented cleanly below — explaining exactly <strong class="text-[#F1ECE4]">what it does</strong>, its ROS 2 bringup package, safety envelopes, parameter defaults, GitHub repository, and step-by-step blog guide.
             </p>
           </div>
 
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {UAS_ENGINEERING_STACKS.map((stack) => (
-              <article class="mac-glass flex flex-col justify-between p-5">
+              <article class="aero-glass flex flex-col justify-between p-5">
                 <div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="whitespace-nowrap rounded-full bg-[#007AFF]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#005BBF] dark:bg-[#0A84FF]/22 dark:text-[#5CB0FF]">
+                    <span class="whitespace-nowrap rounded-full border border-[rgba(34,211,238,0.35)] bg-[#070B11] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#22D3EE]">
                       {stack.categoryLabel}
                     </span>
-                    <span class="font-mono text-[11px] font-medium whitespace-nowrap text-[#1D1D1F]/72 dark:text-[#F5F5F7]/75">
+                    <span class="font-mono text-[11px] font-medium whitespace-nowrap text-[#E8913C]">
                       {stack.accessModel}
                     </span>
                   </div>
-                  <h2 class="mt-3 text-[16.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                    <a href={`/resources/${stack.slug}/`} class="hover:text-[#005BBF] dark:hover:text-[#5CB0FF]">
+                  <h2 class="mt-3 font-display text-[17px] font-bold leading-snug text-[#F1ECE4] [overflow-wrap:anywhere]">
+                    <a href={`/resources/${stack.slug}/`} class="hover:text-[#22D3EE]">
                       {stack.repoName}
                     </a>
                   </h2>
-                  <p class="mt-1 font-mono text-[11.5px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                  <p class="mt-1 font-mono text-[11.5px] text-[#A8B3C2]">
                     bringup: {stack.bringupPackage}
                   </p>
-                  <p class="mt-2.5 text-[13.5px] leading-[1.52] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/82">
-                    <strong class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">What it does:</strong> {stack.whatItDoes}
+                  <p class="mt-2.5 text-[13.5px] leading-[1.55] text-[#A8B3C2]">
+                    <strong class="font-semibold text-[#F1ECE4]">What it does:</strong> {stack.whatItDoes}
                   </p>
-                  <ul class="mt-3 space-y-1 text-[12px] font-mono text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">
+                  <ul class="mt-3 space-y-1 text-[12px] font-mono text-[#A8B3C2]">
                     {stack.paramsHighlights.slice(0, 2).map((p) => (
-                      <li><strong class="text-[#1D1D1F] dark:text-[#F5F5F7]">{p.key}:</strong> {p.value}</li>
+                      <li><strong class="text-[#F1ECE4]">{p.key}:</strong> {p.value}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[12.5px] dark:border-white/10">
-                  <a href={`/resources/${stack.slug}/`} class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(241,236,228,0.12)] pt-3 text-[12.5px]">
+                  <a href={`/resources/${stack.slug}/`} class="font-mono text-[11.5px] font-semibold text-[#22D3EE] hover:underline">
                     Docs &amp; Build &rarr;
                   </a>
-                  <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#1D1D1F]/78 hover:text-[#005BBF] dark:text-[#F5F5F7]/78 dark:hover:text-[#5CB0FF]">
+                  <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#F1ECE4]/85 hover:text-[#E8913C]">
                     How-To Blog
                   </a>
-                  <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[11.5px] text-[#1D1D1F]/72 hover:text-[#005BBF] dark:text-[#F5F5F7]/72 dark:hover:text-[#5CB0FF]">
+                  <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[11.5px] text-[#A8B3C2] hover:text-[#22D3EE]">
                     GitHub &nearr;
                   </a>
                 </div>
@@ -86,30 +86,30 @@ const aerialResources = filterResourcesByCategorySlug(all, 'aerial-robotics');
             ))}
 
             <!-- 6th Card: Multi-Rotor 4 Tracks -->
-            <div class="mac-glass flex flex-col justify-between p-5 border-[#FF9500]/35 dark:border-[#FF9F0A]/35">
+            <div class="aero-glass flex flex-col justify-between p-5 border-[rgba(232,145,60,0.45)]">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="whitespace-nowrap rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#92400E] dark:text-[#FDE68A]">
+                  <span class="whitespace-nowrap rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#E8913C]">
                     Multi-Rotor R&amp;D (4)
                   </span>
-                  <span class="font-mono text-[11px] text-[#1D1D1F]/70 dark:text-[#F5F5F7]/70">
+                  <span class="font-mono text-[11px] text-[#A8B3C2]">
                     UAS_Multi_Rotor/
                   </span>
                 </div>
-                <h2 class="mt-3 text-[16.5px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 class="mt-3 font-display text-[17px] font-bold text-[#F1ECE4]">
                   Specialized Autonomy Tracks
                 </h2>
                 <ul class="mt-3 space-y-2 text-[12px]">
                   {UAS_MULTI_ROTOR_ROADMAP.map((t) => (
-                    <li class="rounded-[10px] border border-black/[0.06] bg-white/60 px-2.5 py-1.5 dark:border-white/10 dark:bg-white/[0.06]">
-                      <span class="font-mono font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{t.folderName}</span>
-                      <span class="block text-[11.5px] text-[#1D1D1F]/74 dark:text-[#F5F5F7]/74">{t.whatItDoes}</span>
+                    <li class="rounded-[10px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/85 px-2.5 py-1.5">
+                      <span class="font-mono font-semibold text-[#22D3EE]">{t.folderName}</span>
+                      <span class="block text-[11.5px] text-[#A8B3C2]">{t.whatItDoes}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div class="mt-4 border-t border-black/[0.06] pt-3 text-[12.5px] dark:border-white/10">
-                <a href="/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/" class="font-semibold text-[#005BBF] hover:underline dark:text-[#5CB0FF]">
+              <div class="mt-4 border-t border-[rgba(241,236,228,0.12)] pt-3 text-[12.5px]">
+                <a href="/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/" class="font-mono text-[11.5px] font-semibold text-[#E8913C] hover:underline">
                   Read Full Implementation Blog &rarr;
                 </a>
               </div>
