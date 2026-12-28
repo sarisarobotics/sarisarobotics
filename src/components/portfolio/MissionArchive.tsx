@@ -68,7 +68,7 @@ export default function MissionArchive() {
           >
             <div>
               {/* Hardware / Field Visual Header */}
-              <div className="relative h-48 w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
+              <div className="sr-photo-stage relative h-48 w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
                 <picture>
                   <source
                     srcSet={mission.image.replace(/\.(jpg|jpeg)$/i, '.webp')}

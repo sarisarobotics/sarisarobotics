@@ -44,14 +44,14 @@ const quickTools = [
 
 <BaseLayout
   title="Sarisa Sai Dinesh — Freelance UAV Autonomy Engineer"
-  description="Freelance UAV autonomy engineer (PX4, ArduPilot, ROS 2). Fixed-scope sprints for precision landing, counter-UAS, Jetson perception & BVLOS systems."
+  description="Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS 2). Fixed-scope sprints for precision landing, counter-UAS, Jetson perception & BVLOS systems."
   canonicalPath="/"
   preloadImage="/images/hero-uas-portal-720.webp"
 >
-  <!-- HERO STAGE: Primary Freelance UAV Autonomy Positioning, WebP LCP Backdrop & Interactive 3D Twin -->
+  <!-- HERO STAGE: Primary Freelance UAV Autonomy Positioning & WebP LCP Backdrop -->
   <section
     id="hero-stage"
-    class="relative overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid"
+    class="relative overflow-hidden border-b border-[rgba(15,23,42,0.1)] bg-[#F5F7FB] dark:border-[rgba(241,236,228,0.12)] dark:bg-[#070B11] sr-tech-grid"
     aria-label="Sarisa Sai Dinesh Freelance UAV Autonomy Hero"
   >
     <picture>
@@ -69,12 +69,12 @@ const quickTools = [
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-10 dark:opacity-35"
       />
     </picture>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.14),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(232,145,60,0.12),transparent_55%),linear-gradient(180deg,rgba(7,11,17,0.68)_0%,rgba(7,11,17,0.92)_100%)]"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(3,105,161,0.1),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(180,83,9,0.08),transparent_55%),linear-gradient(180deg,rgba(245,247,251,0.72)_0%,rgba(245,247,251,0.92)_100%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.14),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(232,145,60,0.12),transparent_55%),linear-gradient(180deg,rgba(7,11,17,0.68)_0%,rgba(7,11,17,0.92)_100%)]"
     />
 
     <!-- Live Flight Trajectory & Interceptor Canvas -->
@@ -84,23 +84,23 @@ const quickTools = [
       <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
         <!-- Left Identity & Freelance Pitch Column -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(34,211,238,0.3)] bg-[#0E1520]/90 px-3.5 py-1.5 backdrop-blur-md">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(3,105,161,0.28)] bg-white/90 px-3.5 py-1.5 backdrop-blur-md dark:border-[rgba(34,211,238,0.3)] dark:bg-[#0E1520]/90">
             <span class="h-2 w-2 rounded-full bg-[#34C759]" aria-hidden="true"></span>
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#22D3EE]">
-              Freelance UAV Autonomy Engineer &middot; PX4 &middot; ArduPilot &middot; ROS 2
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#0369A1] dark:text-[#22D3EE]">
+              Freelance UAV Autonomy Engineer &middot; PX4 &middot; ArduPilot &middot; ROS &amp; ROS 2
             </span>
           </div>
 
           <div class="space-y-3">
-            <h1 class="font-display text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F1ECE4] sm:text-[56px] lg:text-[64px]">
-              Sarisa Sai <span class="text-[#E8913C]">Dinesh</span>
+            <h1 class="font-display text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#0F172A] dark:text-[#F1ECE4] sm:text-[56px] lg:text-[64px]">
+              Sarisa Sai <span class="text-[#B45309] dark:text-[#E8913C]">Dinesh</span>
             </h1>
-            <p class="font-display text-[20px] font-bold leading-[1.2] text-[#22D3EE] sm:text-[26px]">
+            <p class="font-display text-[20px] font-bold leading-[1.2] text-[#0369A1] dark:text-[#22D3EE] sm:text-[26px]">
               {FOUNDER_PROFILE.tagline}
             </p>
           </div>
 
-          <p class="max-w-2xl text-[15.5px] leading-[1.7] text-[#A8B3C2]">
+          <p class="max-w-2xl text-[15.5px] leading-[1.7] text-[#475569] dark:text-[#A8B3C2]">
             {FOUNDER_PROFILE.summary}
           </p>
 
@@ -113,7 +113,7 @@ const quickTools = [
             </a>
             <a
               href="/contact/?topic=srv-01"
-              class="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.13em] text-[#22D3EE] hover:text-[#E8913C] hover:underline px-2"
+              class="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.13em] text-[#0369A1] hover:text-[#B45309] dark:text-[#22D3EE] dark:hover:text-[#E8913C] hover:underline px-2"
             >
               License SDK &rarr;
             </a>
@@ -126,12 +126,12 @@ const quickTools = [
                 <p
                   class:list={[
                     'font-display text-[20px] font-extrabold tracking-[-0.02em] tabular-nums',
-                    idx % 2 === 0 ? 'text-[#22D3EE]' : 'text-[#E8913C]'
+                    idx % 2 === 0 ? 'text-[#0369A1] dark:text-[#22D3EE]' : 'text-[#B45309] dark:text-[#E8913C]'
                   ]}
                 >
                   {kpi.value}
                 </p>
-                <p class="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B3C2]">
+                <p class="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#475569] dark:text-[#A8B3C2]">
                   {kpi.label}
                 </p>
               </div>
@@ -139,7 +139,7 @@ const quickTools = [
           </div>
         </div>
 
-        <!-- Right Interactive Commander Showcase (Portrait <-> 3D Flight Twin) -->
+        <!-- Right Clean Studio Profile Showcase -->
         <div class="lg:col-span-5">
           <HeroCommanderShowcase client:load />
         </div>
@@ -265,7 +265,7 @@ const quickTools = [
           class="font-display font-bold leading-[1.06] tracking-[-0.025em] text-[#F1ECE4]"
           style="font-size: clamp(28px, 4vw, 48px);"
         >
-          Modular ROS 2 stacks you can license or integrate.
+          Modular ROS &amp; ROS 2 stacks you can license or integrate.
         </h2>
 
         <p class="max-w-lg text-[15.5px] leading-[1.7] text-[#A8B3C2]">
@@ -475,7 +475,7 @@ const quickTools = [
         <div class="space-y-3 max-w-2xl">
           <p class="eyebrow-label text-[#22D3EE]">Start a Fixed-Scope Sprint or Audit</p>
           <h2 class="font-display font-bold leading-[1.05] text-[#F1ECE4]" style="font-size: clamp(26px, 3.8vw, 44px);">
-            Need PX4, ArduPilot, or ROS 2 autonomy shipped reliably?
+            Need PX4, ArduPilot, ROS or ROS 2 autonomy shipped reliably?
           </h2>
           <p class="text-[14px] text-[#A8B3C2]">
             {FOUNDER_PROFILE.location} &middot;{' '}

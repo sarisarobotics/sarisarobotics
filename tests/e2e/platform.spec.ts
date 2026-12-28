@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', () => {
-  test('hero commander stage renders studio portrait, KPIs, 3D UAV Twin tab, Mission Archive modal, resume & 0 console errors', async ({ page }) => {
+  test('hero studio profile, light/dark toggle, unclipped bottom full name, Mission Archive modal & 0 console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -13,19 +13,30 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page).toHaveTitle(/Sarisa Sai Dinesh/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-preview\.png/);
 
-    // Fixed 58px Navigation check
+    // Fixed 58px Navigation check + full name + Theme toggle
     const header = page.locator('header').first();
     const headerBox = await header.boundingBox();
     expect(headerBox?.height).toBe(58);
-    await expect(page.getByRole('link', { name: /DINESH SARISA/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /SARISA SAI DINESH/i })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Services', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Missions', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'UAS Stack', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Workbench', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Explore', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Hire for UAV Project', exact: true })).toBeVisible();
+    await expect(page.locator('#theme-toggle')).toBeVisible();
 
-    // Hero immediately showcases high-resolution portrait, KPIs, and toggleable 3D UAV Twin at y=0
+    // Verify Light / Dark toggle switches cleanly and persists across reload
+    const initiallyDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    expect(initiallyDark).toBe(true);
+    await page.locator('#theme-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(false);
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(false);
+    await page.locator('#theme-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(true);
+
+    // Hero showcases clean studio portrait with NO 3D UAV Twin tab and NO SIM PREVIEW overlay
     const portrait = page.locator('#commander-studio-portrait');
     await expect(portrait).toBeVisible();
     const portraitStats = await portrait.evaluate((el) => ({
@@ -40,15 +51,21 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByText('3+ YRS', { exact: true })).toBeVisible();
     await expect(page.getByText('4 IDEX', { exact: true })).toBeVisible();
     await expect(page.getByText('AIR 4', { exact: true })).toBeVisible();
+    await expect(page.getByText('ROS · ROS 2', { exact: true })).toBeVisible();
+    await expect(page.getByText(/3D UAV Twin/i)).toHaveCount(0);
+    await expect(page.getByText(/SIM PREVIEW/i)).toHaveCount(0);
 
     // Services strip directly below hero
     await expect(page.locator('#services-strip')).toBeVisible();
 
-    // Switch commander display tab to 3D UAV Twin and back
-    await page.getByRole('tab', { name: /3D UAV Twin/i }).click();
-    await expect(page.getByText(/3D TF Kinematics Viewer/i)).toBeVisible({ timeout: 10000 });
-    await page.getByRole('tab', { name: /Studio Profile/i }).click();
-    await expect(portrait).toBeVisible();
+    // Footer renders complete full name without horizontal clipping
+    const footerName = page.locator('#footer-full-name');
+    await footerName.scrollIntoViewIfNeeded();
+    await expect(footerName).toHaveText('SARISA SAI DINESH');
+    const footerBox = await footerName.boundingBox();
+    expect(footerBox).not.toBeNull();
+    expect(footerBox!.x).toBeGreaterThanOrEqual(0);
+    expect(footerBox!.x + footerBox!.width).toBeLessThanOrEqual(1440);
 
     // Mission Archive filtering & accessible pipeline modal
     const missionsSection = page.locator('#missions');

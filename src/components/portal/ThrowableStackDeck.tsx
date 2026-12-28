@@ -161,7 +161,7 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
               className="deck-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(241,236,228,0.18)] bg-[#0E1520] text-[#F1ECE4]"
             >
               {/* Sleeve Visual Plate */}
-              <div className="relative h-[42%] w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
+              <div className="sr-photo-stage relative h-[42%] w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
                 <picture>
                   <source
                     srcSet={card.image.replace(/\.(jpg|jpeg)$/i, '.webp')}

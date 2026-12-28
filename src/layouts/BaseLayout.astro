@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title,
-  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS 2). Precision landing, edge perception, and commercial UAS stacks.`,
+  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS 2). Precision landing, edge perception, and commercial UAS stacks.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
@@ -45,7 +45,7 @@ const baseNodes: Array<Record<string, unknown>> = [
     '@type': 'Person',
     '@id': `${siteBase}/#dinesh`,
     name: FOUNDER_PROFILE.name,
-    jobTitle: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS 2)',
+    jobTitle: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS 2)',
     email: FOUNDER_PROFILE.email,
     image: `${siteBase}${FOUNDER_PROFILE.avatarImage}`,
     url: `${siteBase}/`,
@@ -114,6 +114,10 @@ const mergedJsonLd = {
     <script is:inline>
       (() => {
         try {
+          const saved = localStorage.getItem('sr-theme');
+          const theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!reduced) {
             document.documentElement.classList.add('sr-anim');
@@ -133,7 +137,7 @@ const mergedJsonLd = {
       ></script>
     )}
   </head>
-  <body class="relative min-h-screen flex flex-col bg-[#070B11] text-[#F1ECE4]">
+  <body class="relative min-h-screen flex flex-col bg-[#F5F7FB] text-[#0F172A] dark:bg-[#070B11] dark:text-[#F1ECE4] transition-colors duration-200">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#F1ECE4] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#070B11]"

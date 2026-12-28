@@ -100,12 +100,12 @@ export interface MissionCaseSpec {
 
 export const FOUNDER_PROFILE = {
   name: 'Sarisa Sai Dinesh',
-  shortMark: 'DINESH SARISA',
+  shortMark: 'SARISA SAI DINESH',
   brandMark: 'SARISA ROBOTICS',
-  role: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS 2)',
-  tagline: 'Freelance UAV autonomy engineer building PX4, ArduPilot & ROS 2 flight systems.',
+  role: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS 2)',
+  tagline: 'Freelance UAV autonomy engineer building PX4, ArduPilot, ROS & ROS 2 flight systems.',
   summary:
-    'UAV autonomy engineer with 3+ years on PX4, ArduPilot, and ROS 2. I build and validate precision landing, offboard control, edge perception, and multi-UAV swarm features in SITL and on hardware — previously at Skye Air Mobility, currently at Arka Aerospace.',
+    'UAV autonomy engineer with 3+ years across PX4, ArduPilot, ROS, and ROS 2. I build and validate precision landing, offboard control, edge perception, and multi-UAV swarm features in SITL and on hardware — previously at Skye Air Mobility, currently at Arka Aerospace.',
   location: 'Visakhapatnam & Hyderabad, India · Remote Worldwide',
   availability: 'Available for Fixed-Scope UAV Autonomy Sprints & Technical Audits',
   experienceYears: '3+ Years UAV Autonomy',
@@ -130,7 +130,7 @@ export const FOUNDER_PROFILE = {
 } as const;
 
 export const HERO_KPIS = [
-  { value: '3+ YRS', label: 'PX4 & ROS 2 UAV' },
+  { value: '3+ YRS', label: 'PX4, ROS & ROS 2' },
   { value: '4 IDEX', label: 'IAF & Navy Demos' },
   { value: 'AIR 4', label: 'SAE AUTONOM 2021' },
   { value: '24H', label: 'Brief Response SLA' }
@@ -140,7 +140,7 @@ export const TECHNICAL_SKILL_GROUPS: Array<{ code: string; label: string; items:
   {
     code: '01',
     label: 'Robotics Frameworks',
-    items: ['ROS / ROS 2', 'ArduPilot', 'PX4 Autopilot', 'Gazebo / Ignition', 'RViz', 'Micro XRCE-DDS']
+    items: ['ROS (Noetic)', 'ROS 2 (Humble / Jazzy)', 'PX4 Autopilot', 'ArduPilot', 'Gazebo / Ignition', 'Micro XRCE-DDS']
   },
   {
     code: '02',
@@ -440,7 +440,7 @@ export const CAREER_EXPERIENCE: ExperienceEntry[] = [
     mode: 'Onsite',
     summary:
       'Engineered precision visual landing, 4G BVLOS cloud telemetry, and automated parcel docking mechanisms for commercial aerial logistics.',
-    stack: ['Python', 'AWS IoT', 'OpenCV', 'ArduPilot', 'DroneKit'],
+    stack: ['ROS', 'ArduPilot', 'DroneKit', 'OpenCV', 'Python', 'AWS IoT'],
     programs: [
       {
         name: 'Autonomous UAV Delivery & Smart Docking',
@@ -481,7 +481,7 @@ export const SAAS_AND_FREELANCE_OFFERINGS: ServiceOffering[] = [
     code: 'SRV-01',
     topicId: 'srv-01',
     title: 'UAS Stack Evaluation & Bridge Integration',
-    engagement: 'Commercial Stack Access · PX4 / ArduPilot / ROS 2',
+    engagement: 'Commercial Stack Access · PX4 / ArduPilot / ROS & ROS 2',
     duration: '1–2 Weeks Setup',
     startingPrice: 'Custom Licensing',
     summary:
@@ -497,8 +497,8 @@ export const SAAS_AND_FREELANCE_OFFERINGS: ServiceOffering[] = [
     duration: '2–4 Weeks',
     startingPrice: 'Fixed-Scope Sprint',
     summary:
-      'Custom C++/Python offboard control, B-spline trajectory planning, moving-platform precision landing, and MAVLink/uXRCE-DDS integration with your airframe.',
-    deliverables: ['C++ / ROS 2 offboard nodes', 'EKF2 / VIO state estimation', 'SITL + bench test checklist'],
+      'Custom C++/Python offboard control, B-spline trajectory planning, moving-platform precision landing, and MAVLink/MAVROS/uXRCE-DDS integration across ROS & ROS 2.',
+    deliverables: ['C++ / ROS & ROS 2 offboard nodes', 'EKF2 / VIO state estimation', 'SITL + bench test checklist'],
     href: '/contact/?topic=srv-02'
   },
   {
@@ -521,7 +521,7 @@ export const SAAS_AND_FREELANCE_OFFERINGS: ServiceOffering[] = [
     duration: '1–2 Weeks',
     startingPrice: 'Fixed Fee',
     summary:
-      'Full PX4/ArduPilot + ROS 2 architecture review, REP-103 NED/ENU frame checks, Gazebo/Isaac Sim twin setup, custom mixer sys-ID, and failsafe validation.',
+      'Full PX4/ArduPilot + ROS / ROS 2 architecture review, REP-103 NED/ENU frame checks, Gazebo/Isaac Sim twin setup, custom mixer sys-ID, and failsafe validation.',
     deliverables: ['Written audit + prioritized fix list', 'URDF/SDF + Gazebo SITL repo', 'Failsafe & transition envelope checks'],
     href: '/contact/?topic=srv-04'
   }
@@ -538,14 +538,14 @@ export const FREELANCE_PACKAGES: FreelancePackage[] = [
     startingPrice: 'Fixed Fee (Scoped by Stack Size)',
     bestFor: 'Agri-tech, inspection & drone startups preparing for field trials',
     summary:
-      'Deep technical review of your PX4/ArduPilot + ROS 2 codebase, NED↔ENU frame boundaries, DDS/Zenoh QoS, failsafe gates, and SITL setup before expensive flight damage.',
+      'Deep technical review of your PX4/ArduPilot + ROS or ROS 2 codebase, NED↔ENU frame boundaries, DDS/Zenoh QoS, failsafe gates, and SITL setup before expensive flight damage.',
     deliverables: [
       'Written engineering findings report + prioritized P0/P1 fix backlog',
       'Coordinate-frame (NED/FRD ↔ ENU/FLU) & failsafe edge-case checklist',
       '60-minute architecture walkthrough call with your flight software team'
     ],
     scopeBoundary: 'Code/architecture review & fix roadmap; implementation sprints scoped separately if needed.',
-    clientInputs: ['Git access or zipped ROS 2 workspace', 'Autopilot param file (.params / PX4 params)', 'Target mission profile'],
+    clientInputs: ['Git access or zipped ROS / ROS 2 workspace', 'Autopilot param file (.params / PX4 params)', 'Target mission profile'],
     proofLabel: 'Inspect Sample NED/ENU & VTOL Design Notes',
     proofHref: '/case-studies/px4-offboard-ned-enu-attitude-hazard/',
     ctaHref: '/contact/?topic=audit'
@@ -560,14 +560,14 @@ export const FREELANCE_PACKAGES: FreelancePackage[] = [
     startingPrice: 'Fixed-Scope Milestone',
     bestFor: 'Early-stage drone teams needing one working autonomy capability fast',
     summary:
-      'A working, reproducible Gazebo Harmonic + PX4 or ArduPilot + ROS 2 implementation of one targeted mission feature — offboard waypoints, corridor avoidance, or VTOL transitions.',
+      'A working, reproducible Gazebo + PX4 or ArduPilot + ROS / ROS 2 implementation of one targeted mission feature — offboard waypoints, corridor avoidance, or VTOL transitions.',
     deliverables: [
-      'Clean ROS 2 C++/Python package with pinned Dockerfile & launch files',
+      'Clean ROS / ROS 2 C++/Python package with pinned Dockerfile & launch files',
       'Reproducible Gazebo SITL test world + automated pass/fail run script',
       'Recorded simulation walkthrough + integration README'
     ],
     scopeBoundary: 'Validated in SITL with clean FCU bridge; optional hardware bench extension quoted per airframe.',
-    clientInputs: ['Target autopilot (PX4 or ArduPilot) & ROS 2 distro', 'Airframe geometry / mass', 'Single target scenario'],
+    clientInputs: ['Target autopilot (PX4 or ArduPilot) & ROS / ROS 2 distro', 'Airframe geometry / mass', 'Single target scenario'],
     proofLabel: 'View Operation Sindoor Swarm Case Study',
     proofHref: '/case-studies/decentralized-fixed-wing-swarm-coordination/',
     ctaHref: '/contact/?topic=sitl-sprint'
