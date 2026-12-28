@@ -13,7 +13,14 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/admin') && !page.includes('/resources/lookup')
+      filter: (page) =>
+        !page.includes('/admin') &&
+        !page.includes('/resources/lookup') &&
+        !page.includes('/space-robotics') &&
+        !page.includes('/underwater-robotics') &&
+        !page.includes('/account') &&
+        !page.includes('/submit') &&
+        !page.includes('/community')
     })
   ],
   vite: {

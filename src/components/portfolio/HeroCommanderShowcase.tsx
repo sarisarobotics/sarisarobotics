@@ -54,17 +54,23 @@ export default function HeroCommanderShowcase() {
         <div>
           {/* Full Studio Portrait Stage — Crisp, Unobscured, Balanced Contrast */}
           <div className="relative aspect-[4/3] sm:aspect-[16/13] w-full overflow-hidden bg-[#070B11]">
-            <img
-              id="commander-studio-portrait"
-              src={FOUNDER_PROFILE.avatarImage}
-              alt="Sarisa Sai Dinesh — Robotics Software Engineer & Founder of SARISA Robotics"
-              width={960}
-              height={960}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="h-full w-full object-cover object-top"
-            />
+            <picture>
+              <source
+                srcSet="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 960w"
+                sizes="(max-width: 1024px) 100vw, 480px"
+                type="image/webp"
+              />
+              <img
+                id="commander-studio-portrait"
+                src={FOUNDER_PROFILE.avatarImage}
+                alt="Sarisa Sai Dinesh — Freelance UAV Autonomy Engineer & Founder of SARISA Robotics"
+                width={960}
+                height={960}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+            </picture>
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B11] via-[#070B11]/20 to-transparent"
@@ -77,7 +83,7 @@ export default function HeroCommanderShowcase() {
                 Arka Aerospace &middot; Hyderabad
               </span>
               <span className="rounded-full border border-[rgba(232,145,60,0.4)] bg-[#070B11]/82 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#E8913C] backdrop-blur-md">
-                ALT 120.4m &middot; MPC LOCK
+                SIM PREVIEW &middot; ALT 120.4m &middot; MPC
               </span>
             </div>
 
@@ -85,7 +91,7 @@ export default function HeroCommanderShowcase() {
             <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#E8913C]">
-                  Principal Robotics Software Engineer
+                  Robotics Software Engineer &middot; UAS Autonomy
                 </p>
                 <p className="font-display mt-0.5 text-[22px] font-bold leading-tight text-[#F1ECE4]">
                   {FOUNDER_PROFILE.name}

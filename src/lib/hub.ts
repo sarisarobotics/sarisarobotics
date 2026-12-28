@@ -135,13 +135,15 @@ export function buildUseSnippets(resource: RoboticsResource): UseSnippetTab[] {
 
   if (resource.tags.includes('sarisa-uas-stack') || resource.tags.includes('uas-engineering')) {
     const bringupPkg = BRINGUP_PACKAGE_BY_SLUG[resource.slug] || resource.slug.replace(/-/g, '_');
-    const repoUrl = resource.github_url || `https://github.com/sarisarobotics/${resource.title}`;
+    const setupLine = resource.github_url
+      ? `git clone ${resource.github_url}.git`
+      : `# Request private SDK deploy key / eval archive at /contact/?topic=srv-01&stack=${resource.slug}\nmkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src\n# Place licensed ${hubId} archive here`;
     tabs.push({
       id: 'ros2-sarisa',
       label: 'ROS 2 Workspace',
       language: 'bash',
-      code: `# Clone evaluation & integration docs (${hubId})\ngit clone ${repoUrl}.git\nsource /opt/ros/humble/setup.bash\nrosdep install --from-paths src --ignore-src -r -y\ncolcon build --symlink-install --packages-up-to ${bringupPkg}\nsource install/setup.bash`,
-      note: resource.installation_notes || 'Commercial SARISA SDK build inside ROS 2 Humble/Jazzy.'
+      code: `# Evaluation & integration workspace (${hubId})\n${setupLine}\nsource /opt/ros/humble/setup.bash\nrosdep install --from-paths src --ignore-src -r -y\ncolcon build --symlink-install --packages-up-to ${bringupPkg}\nsource install/setup.bash`,
+      note: resource.installation_notes || 'Commercial SARISA SDK build inside ROS 2 Humble/Jazzy (evaluation access via request).'
     });
     tabs.push({
       id: 'docker-sarisa',

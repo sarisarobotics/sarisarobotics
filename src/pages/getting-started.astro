@@ -152,10 +152,10 @@ const steps = [
 
             <section id="colcon-bringup" class="mt-10 scroll-mt-24">
               <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">
-                2. GitHub Clone &amp; Colcon Build Commands
+                2. Evaluation Workspace &amp; Colcon Build Commands
               </h2>
               <p class="mt-2 text-[14.5px] text-[#A8B3C2]">
-                Each SARISA UAS package ships with a <code class="font-mono text-[13px] text-[#22D3EE]">docker/Dockerfile</code> targeting ROS 2 Humble by default (<code class="font-mono text-[13px] text-[#22D3EE]">--build-arg ROS_DISTRO=jazzy</code> supported):
+                Each commercial SARISA UAS package ships with a <code class="font-mono text-[13px] text-[#22D3EE]">docker/Dockerfile</code> targeting ROS 2 Humble by default (<code class="font-mono text-[13px] text-[#22D3EE]">--build-arg ROS_DISTRO=jazzy</code> supported) upon evaluation access approval:
               </p>
               <div class="mt-4 space-y-3">
                 {UAS_ENGINEERING_STACKS.map((stack) => (
@@ -164,8 +164,8 @@ const steps = [
                       <a href={`/resources/${stack.slug}/`} class="font-mono text-[14px] font-bold text-[#22D3EE] hover:underline">
                         {stack.repoName}
                       </a>
-                      <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="sr-pill font-mono text-[11px] hover:border-[#22D3EE]">
-                        {stack.bringupPackage} &nearr;
+                      <a href={stack.githubUrl} class="sr-pill font-mono text-[11px] hover:border-[#22D3EE]">
+                        Request Eval Access ({stack.bringupPackage}) &rarr;
                       </a>
                     </div>
                     <p class="mt-1.5 text-[13px] text-[#A8B3C2]">

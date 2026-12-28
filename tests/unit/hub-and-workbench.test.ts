@@ -54,7 +54,7 @@ describe('SARISA Aerial Hub helpers', () => {
     expect(yaml).toContain('access_tier: "Commercial SaaS"');
     expect(formatVerificationBadgeLabel('verified_non_commercial_or_custom', 'Commercial SaaS', true)).toBe('Commercial SaaS');
     expect(formatVerificationBadgeLabel('verified_osi', 'BSD-3-Clause', true)).toBe('Runtime Prereq · BSD-3-Clause');
-    expect(evidence.sourceMethod).toBe('GitHub API + Upstream LICENSE');
+    expect(evidence.sourceMethod).toBe('SARISA Commercial Registry');
     expect(evidence.checkedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

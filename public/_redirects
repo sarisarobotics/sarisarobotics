@@ -1,0 +1,14 @@
+/services /freelance/ 301
+/services/ /freelance/ 301
+/hire /freelance/ 301
+/hire/ /freelance/ 301
+/pricing /freelance/#packages 301
+/pricing/ /freelance/#packages 301
+/portfolio /#missions 301
+/portfolio/ /#missions 301
+/resume /about/ 301
+/resume/ /about/ 301
+/space-robotics /aerial-robotics/ 301
+/space-robotics/ /aerial-robotics/ 301
+/underwater-robotics /aerial-robotics/ 301
+/underwater-robotics/ /aerial-robotics/ 301

@@ -67,13 +67,20 @@ const prereqCount = resources.length - saasCount;
       <div class="lg:col-span-4 flex lg:justify-end">
         <div class="aero-glass p-4 max-w-[320px] w-full">
           <div class="aspect-square w-full overflow-hidden rounded-[10px] border border-[rgba(241,236,228,0.14)] bg-[#070B11]">
-            <img
-              src={FOUNDER_PROFILE.avatarImage}
-              alt="Sarisa Sai Dinesh studio portrait"
-              width={960}
-              height={960}
-              class="h-full w-full object-cover object-top"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcset="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 1024w"
+                sizes="288px"
+              />
+              <img
+                src={FOUNDER_PROFILE.avatarImage}
+                alt="Sarisa Sai Dinesh studio portrait"
+                width={960}
+                height={960}
+                class="h-full w-full object-cover object-top"
+              />
+            </picture>
           </div>
           <dl class="mt-4 space-y-2 font-mono text-[11.5px]">
             <div class="flex justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
@@ -219,8 +226,8 @@ const prereqCount = resources.length - saasCount;
               </li>
             ))}
           </ul>
-          <a href="/contact/" class="sr-btn-primary w-full justify-center">
-            Request SaaS / Freelance Call &rarr;
+          <a href="/contact/?topic=freelance" class="sr-btn-primary w-full justify-center">
+            Hire Me for a UAV Project &rarr;
           </a>
         </div>
       </div>
@@ -250,7 +257,7 @@ const prereqCount = resources.length - saasCount;
             </ul>
             <div class="pt-2">
               <a href={srv.href} class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E8913C] hover:underline">
-                Inspect Scope &rarr;
+                Select Scope &amp; Enquire &rarr;
               </a>
             </div>
           </article>

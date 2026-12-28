@@ -306,8 +306,8 @@ export function computeFacetCounts(resources: RoboticsResource[]): FacetCountMap
   for (const r of resources) {
     if (r.publication_status !== 'published') continue;
     inc(counts.types, r.resource_type);
-    inc(counts.domains, r.primary_domain);
-    for (const sec of r.secondary_domains) inc(counts.domains, sec);
+    const uniqueDomains = new Set([r.primary_domain, ...r.secondary_domains]);
+    for (const dom of uniqueDomains) inc(counts.domains, dom);
     inc(counts.licenseStatuses, r.license_verification_status);
     for (const ros of r.supported_ros_distributions) inc(counts.rosDistributions, ros);
     for (const lang of r.programming_languages) inc(counts.languages, lang);

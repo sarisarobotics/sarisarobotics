@@ -207,7 +207,14 @@ const jsonLd = [
         <a href="#install" class="sr-btn-primary">
           Get started &rarr;
         </a>
-        {resource.github_url ? (
+        {isSarisaStack && !resource.github_url ? (
+          <a
+            href={`/contact/?topic=srv-01&stack=${encodeURIComponent(resource.slug)}`}
+            class="sr-btn-secondary"
+          >
+            Request Evaluation Access &rarr;
+          </a>
+        ) : resource.github_url ? (
           <a
             href={resource.github_url}
             target="_blank"
@@ -294,11 +301,9 @@ const jsonLd = [
               </a>
               <a
                 href={uasSpec.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 class="sr-btn-secondary text-[13px]"
               >
-                {uasSpec.repoName} on GitHub &nearr;
+                Request Evaluation Access &rarr;
               </a>
               <a href={uasSpec.workbenchHref} class="sr-btn-secondary text-[13px]">
                 {uasSpec.workbenchLabel} &rarr;
@@ -373,11 +378,6 @@ const jsonLd = [
             Install
           </h2>
           <ResourceHubCardPanel client:load resource={resource} />
-          <div class="sr-card p-6 sm:p-7 space-y-3">
-            <p class="text-[15px] leading-[1.55] text-[#1D1D1F] dark:text-[#F5F5F7]">
-              {resource.installation_notes || 'Follow the official repository documentation for platform-specific setup.'}
-            </p>
-          </div>
         </div>
 
         <!-- 2. Features & Compatibility -->
@@ -579,26 +579,38 @@ const jsonLd = [
       <!-- Sticky Right Sidebar: Links, Activity & Workbench Integration -->
       <aside class="space-y-6 lg:sticky lg:top-20 lg:col-span-4" aria-label="Quick actions and repository summary">
         <div class="sr-card p-6 space-y-5">
-          <h2 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Upstream links</h2>
+          <h2 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {isSarisaStack && !resource.github_url ? 'Evaluation & Documentation' : 'Upstream links'}
+          </h2>
           <div class="flex flex-col gap-2.5">
-            <a
-              href={resource.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sr-btn-primary w-full justify-between"
-            >
-              <span>Official website</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
+            {isSarisaStack && !resource.github_url ? (
+              <a
+                href={`/contact/?topic=srv-01&stack=${encodeURIComponent(resource.slug)}`}
+                class="sr-btn-primary w-full justify-between"
+              >
+                <span>Request evaluation access</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            ) : (
+              <a
+                href={resource.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sr-btn-primary w-full justify-between"
+              >
+                <span>Official website</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            )}
             {resource.documentation_url && (
               <a
                 href={resource.documentation_url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={resource.documentation_url.startsWith('https://sarisarobotics.pages.dev') ? undefined : '_blank'}
+                rel={resource.documentation_url.startsWith('https://sarisarobotics.pages.dev') ? undefined : 'noopener noreferrer'}
                 class="sr-btn-secondary w-full justify-between"
               >
                 <span>Documentation</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
             )}
             {resource.github_url && (
@@ -626,7 +638,9 @@ const jsonLd = [
           </div>
 
           <div class="border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-            <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Repository activity</h3>
+            <h3 class="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {isSarisaStack && !resource.github_url ? 'Release & Access' : 'Repository activity'}
+            </h3>
             {resource.github_url ? (
               <dl class="mt-2 divide-y divide-black/[0.06] dark:divide-white/[0.08] text-[13px]">
                 <div class="py-2 flex items-center justify-between gap-2">
@@ -658,12 +672,16 @@ const jsonLd = [
                   <dd class="font-mono font-semibold">{publisher.name}</dd>
                 </div>
                 <div class="py-2 flex items-center justify-between gap-2">
-                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Release Status</dt>
-                  <dd class="font-mono">Local Pre-Release · GitHub Pending</dd>
+                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Distribution</dt>
+                  <dd class="font-mono">Private Repo · Eval Request</dd>
                 </div>
                 <div class="py-2 flex items-center justify-between gap-2">
-                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Maintenance</dt>
-                  <dd class="capitalize font-medium">{resource.maintenance_status}</dd>
+                  <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Access Path</dt>
+                  <dd class="font-medium">
+                    <a href="/contact/?topic=srv-01" class="text-[#22D3EE] hover:underline">
+                      Deploy Key / NDA
+                    </a>
+                  </dd>
                 </div>
               </dl>
             ) : (

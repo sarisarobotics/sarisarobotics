@@ -208,7 +208,7 @@ export default function AccountPortal({ allResources }: AccountPortalProps) {
                 ? 'Bookmarks, personal collections, developer profile, and contribution tracking sync via Supabase RLS.'
                 : configured
                   ? 'Sign in or create a community account below to sync bookmarks across devices, publish collections, and create a developer profile.'
-                  : 'Supabase is not configured in this static preview. Bookmarks and personal collections save locally in browser storage; developer profiles and cloud sync activate once Supabase credentials are configured.'}
+                  : 'Local browser workspace active — bookmarks and personal collections save persistently in this browser without requiring an account.'}
             </p>
           </div>
         </div>

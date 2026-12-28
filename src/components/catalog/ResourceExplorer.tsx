@@ -89,9 +89,11 @@ export default function ResourceExplorer({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [savedViews, setSavedViews] = useState<SavedViewPreset[]>([]);
+  const [clientNowMs, setClientNowMs] = useState<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    setClientNowMs(Date.now());
     try {
       const raw = localStorage.getItem(SAVED_PRESETS_KEY);
       if (raw) {
@@ -922,11 +924,16 @@ export default function ResourceExplorer({
               <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 {visibleResources.map((r) => {
                   const accent = getDomainAccent(r);
-                  const evidence = getVerificationEvidence(r);
+                  const evidence = getVerificationEvidence(r, clientNowMs ?? 1766707200000);
                   const tier = getVerificationLevelBadge(r);
                   const eol = getRosEolWarning(r);
                   const verifiedMonth = getLastVerifiedMonth(r);
-                  const pushAge = formatUpstreamPushAge(r.latest_repository_update);
+                  const refNowMs =
+                    clientNowMs ??
+                    (Date.parse(r.metadata_checked_at || r.last_verified_at || '2026-12-26T00:00:00Z') ||
+                      1766707200000);
+                  const pushAge = formatUpstreamPushAge(r.latest_repository_update, refNowMs);
+                  const isGatedCommercial = r.tags.includes('sarisa-uas-stack') && !r.github_url;
                   const rosSummary = formatRosSupportSummary(
                     r.supported_ros_distributions,
                     r.ros_support_tier
@@ -988,7 +995,7 @@ export default function ResourceExplorer({
                         )}
 
                         {/* 2. Title + Repo Handle */}
-                        <h3 className="mt-3 text-[17px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0F172A] dark:text-[#F3F5F8]">
+                        <h3 className="mt-3 text-[16px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0F172A] dark:text-[#F3F5F8] [overflow-wrap:anywhere] break-words">
                           <a
                             href={`/resources/${r.slug}/`}
                             className="hover:text-[#0E7490] dark:hover:text-[#22D3EE] transition-colors"
@@ -1052,14 +1059,23 @@ export default function ResourceExplorer({
                           <span className="truncate font-mono">
                             Updated: {verifiedMonth}
                           </span>
-                          <a
-                            href={evidence.proofUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#B91C1C] dark:hover:text-[#FF5A6E]"
-                          >
-                            Source &nearr;
-                          </a>
+                          {isGatedCommercial ? (
+                            <a
+                              href={`/contact/?topic=srv-01&stack=${encodeURIComponent(r.slug)}`}
+                              className="inline-flex min-h-[32px] items-center shrink-0 font-mono text-[#E8913C] hover:underline"
+                            >
+                              Eval Access &rarr;
+                            </a>
+                          ) : (
+                            <a
+                              href={evidence.proofUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[32px] items-center shrink-0 font-mono hover:text-[#B91C1C] dark:hover:text-[#FF5A6E]"
+                            >
+                              Source ↗
+                            </a>
+                          )}
                         </div>
 
                         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">

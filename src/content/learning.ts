@@ -107,9 +107,10 @@ Mixing aerospace **NED / FRD** coordinates from PX4 or ArduPilot directly inside
 2. **\`uas_safety_manager/\`**: Enforces configurable geofence bounds (\`max_altitude_m: 120.0\`, \`max_radius_m: 500.0\`), monitors heartbeat deadlines (\`telemetry_timeout_s: 2.0\`), and arbitrates automatic RTL (\`25.0%\`) and Land (\`15.0%\`) battery failsafes.
 3. **\`uas_mission_core/\`**: Reusable waypoint/corridor mission state machine and structured status telemetry publisher.
 
-### How to Build & Launch
+### How to Build & Launch (Evaluation Workspace)
 \`\`\`bash
-git clone https://github.com/sarisarobotics/UAS_Common_Core.git
+# Request private evaluation deploy key via /contact/?topic=srv-01
+# Once provisioned inside ~/ros2_ws/src/UAS_Common_Core:
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_common_bringup
@@ -148,7 +149,7 @@ Built directly atop \`UAS_Common_Core\`, **\`UAS_Multi_Rotor_Autonomy_Stack\`** 
 1. **\`Vins_Autonomy_Stack\`**: Hardware time-synced stereo-IMU odometry for GPS-denied interiors and forest canopy flights.
 2. **\`Dsmac_Autonomy_Stack\`**: Nadir Digital Scene Matching Area Correlator matching camera frames to ortho-imagery priors to cancel drift.
 3. **\`Decentralized_Swarm_Autonomy_Stack\`**: Distributed trajectory deconfliction and formation flight without a ground-station SPOF.
-4. **\`Kamikazi_Autonomy_Stack\`**: High-rate reactive pursuit guidance and SE(3) body-rate envelope verification in SITL.`
+4. **\`Terminal_Pursuit_Autonomy_Stack\`**: High-rate reactive pursuit guidance and SE(3) body-rate envelope verification in SITL.`
   },
   {
     id: 'guide-uas-fixed-wing',
@@ -175,9 +176,10 @@ Unlike rotorcraft, fixed-wing aircraft cannot hover or turn on a zero radius. **
 - **Dubins Corridor Constraints**: \`min_turn_radius_m: 45.0\`, \`max_bank_angle_deg: 35.0\`, and \`loiter_radius_m: 60.0\`.
 - **Launch & Recovery**: Catapult/hand/runway launch gates, wind-corrected orbit holds, and \`6.0 deg\` glide-slope approach sequencing.
 
-### How to Test in SITL
+### How to Test in SITL (Evaluation Access)
 \`\`\`bash
-git clone https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack.git
+# Request evaluation access at /contact/?topic=srv-01
+# Once UAS_Fixed_Wing_Autonomy_Stack is inside ~/ros2_ws/src:
 colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup
 \`\`\`
 Test wind gusts and crosswind crab angles in ArduPilot Plane SITL (\`ardupilot_mavros\`) or PX4 \`gz_advanced_plane\` prior to runway trials.`

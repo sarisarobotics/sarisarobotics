@@ -122,7 +122,11 @@ export default function ProjectComparator({ allResources }: ProjectComparatorPro
     {
       label: 'GitHub Stars (verified)',
       render: (r) =>
-        r.repository_stars !== null ? r.repository_stars.toLocaleString('en-US') : 'Not on GitHub'
+        r.repository_stars !== null
+          ? r.repository_stars.toLocaleString('en-US')
+          : r.github_url
+            ? 'Commercial / Private Repo'
+            : 'N/A'
     },
     { label: 'Maintenance Status', render: (r) => r.maintenance_status },
     {

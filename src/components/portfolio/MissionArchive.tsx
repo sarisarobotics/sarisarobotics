@@ -69,13 +69,21 @@ export default function MissionArchive() {
             <div>
               {/* Hardware / Field Visual Header */}
               <div className="relative h-48 w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-                <img
-                  src={mission.image}
-                  alt={mission.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+                <picture>
+                  <source
+                    srcSet={mission.image.replace(/\.(jpg|jpeg)$/i, '.webp')}
+                    type="image/webp"
+                  />
+                  <img
+                    src={mission.image}
+                    alt={mission.alt}
+                    width={640}
+                    height={384}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B11] via-[#070B11]/35 to-[#070B11]/60"
@@ -84,11 +92,9 @@ export default function MissionArchive() {
                   <span className="rounded-full border border-[rgba(34,211,238,0.4)] bg-[#070B11]/85 px-2.5 py-0.5 text-[#22D3EE]">
                     {mission.period}
                   </span>
-                  {mission.featured && (
-                    <span className="rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11]/85 px-2.5 py-0.5 text-[#E8913C]">
-                      Field Proven
-                    </span>
-                  )}
+                  <span className="rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11]/85 px-2.5 py-0.5 text-[#E8913C]">
+                    {mission.evidenceBadge}
+                  </span>
                 </div>
                 <p className="absolute inset-x-3.5 bottom-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F1ECE4]/90">
                   {mission.organization}

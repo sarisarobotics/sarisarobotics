@@ -122,7 +122,7 @@ const BLUEPRINTS: Record<string, TrackBlueprint> = {
         cliSnippet: 'ros2 launch uas_custom_frame_bringup custom_frame.launch.py',
         workbenchHref: '/workbench/?tool=uav',
         workbenchLabel: 'Size UAV Endurance',
-        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'uas-vtol-autonomy-stack']
+        resourceSlugs: ['uas-multirotor-autonomy-stack', 'uas-vtol-autonomy-stack']
       }
     ]
   },
@@ -153,7 +153,7 @@ const BLUEPRINTS: Record<string, TrackBlueprint> = {
         cliSnippet: 'ros2 launch uas_multi_rotor_bringup multi_rotor_vio.launch.py',
         workbenchHref: '/workbench/?tool=tftree',
         workbenchLabel: 'Inspect PX4 NED/ENU Tree',
-        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'uas-common-core']
+        resourceSlugs: ['uas-multirotor-autonomy-stack', 'uas-common-core']
       },
       {
         id: 'uav-offboard',
@@ -165,7 +165,7 @@ const BLUEPRINTS: Record<string, TrackBlueprint> = {
         cliSnippet: 'ros2 topic hz /fmu/in/trajectory_setpoint',
         workbenchHref: '/workbench/?tool=dds',
         workbenchLabel: 'Generate Bridge QoS',
-        resourceSlugs: ['uas-multi-rotor-autonomy-stack', 'gazebo-sim']
+        resourceSlugs: ['uas-multirotor-autonomy-stack', 'gazebo-sim']
       }
     ]
   }

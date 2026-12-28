@@ -162,13 +162,22 @@ export default function ThrowableStackDeck({ cards }: ThrowableStackDeckProps) {
             >
               {/* Sleeve Visual Plate */}
               <div className="relative h-[42%] w-full overflow-hidden border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  loading={isTop ? 'eager' : 'lazy'}
-                  draggable={false}
-                  className="h-full w-full object-cover opacity-90"
-                />
+                <picture>
+                  <source
+                    srcSet={card.image.replace(/\.(jpg|jpeg)$/i, '.webp')}
+                    type="image/webp"
+                  />
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    width={640}
+                    height={280}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="h-full w-full object-cover opacity-90"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070B11]/88 via-[#070B11]/20 to-[#0E1520]"

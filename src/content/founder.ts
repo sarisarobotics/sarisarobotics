@@ -16,11 +16,32 @@ export interface ExperienceEntry {
 
 export interface ServiceOffering {
   code: string;
+  topicId: string;
   title: string;
   engagement: string;
+  duration: string;
+  startingPrice: string;
   summary: string;
   deliverables: string[];
   href: string;
+}
+
+export interface FreelancePackage {
+  id: string;
+  anchor: string;
+  topicId: string;
+  code: string;
+  title: string;
+  duration: string;
+  startingPrice: string;
+  bestFor: string;
+  summary: string;
+  deliverables: string[];
+  scopeBoundary: string;
+  clientInputs: string[];
+  proofLabel: string;
+  proofHref: string;
+  ctaHref: string;
 }
 
 export interface DeckCardSpec {
@@ -54,6 +75,7 @@ export interface MissionCaseSpec {
   code: string;
   period: string;
   featured: boolean;
+  evidenceBadge: string;
   organization: string;
   category: MissionCategory;
   title: string;
@@ -80,17 +102,18 @@ export const FOUNDER_PROFILE = {
   name: 'Sarisa Sai Dinesh',
   shortMark: 'DINESH SARISA',
   brandMark: 'SARISA ROBOTICS',
-  role: 'Robotics Software Engineer · UAS Autonomy SaaS & Contract Engineering',
-  tagline: 'Autonomous flight stacks built for contested, GPS-denied & BVLOS skies.',
+  role: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS 2)',
+  tagline: 'Freelance UAV autonomy engineer building PX4, ArduPilot & ROS 2 flight systems.',
   summary:
-    'Robotics Software Engineer with 3+ years developing UAV autonomy across counter-UAS interception, precision autonomous delivery, and multi-UAV swarms. Production work spans perception, SLAM, B-spline motion planning, PID/MPC control, Kalman/EKF/UKF state estimation, and ROS/ROS 2 integration.',
+    'UAV autonomy engineer with 3+ years on PX4, ArduPilot, and ROS 2. I build and validate precision landing, offboard control, edge perception, and multi-UAV swarm features in SITL and on hardware — previously at Skye Air Mobility, currently at Arka Aerospace.',
   location: 'Visakhapatnam & Hyderabad, India · Remote Worldwide',
-  availability: 'Available for Commercial UAS SaaS Licensing & Contract Engineering',
+  availability: 'Available for Fixed-Scope UAV Autonomy Sprints & Technical Audits',
   experienceYears: '3+ Years UAV Autonomy',
   email: 'sarisasaidinesh2536@gmail.com',
   phones: ['+91 91213 32536', '+91 86888 04614'],
   githubPersonalUrl: 'https://github.com/Dinesh25s',
   githubOrgUrl: 'https://github.com/sarisarobotics',
+  githubPlatformRepoUrl: 'https://github.com/sarisarobotics/sarisarobotics',
   linkedinUrl: 'https://www.linkedin.com/in/sarisa-sai-dinesh',
   resumePdfUrl: '/Sarisa_Sai_Dinesh_Resume.pdf',
   githubHandle: 'Dinesh25s',
@@ -107,10 +130,10 @@ export const FOUNDER_PROFILE = {
 } as const;
 
 export const HERO_KPIS = [
-  { value: '3+ YRS', label: 'UAV Autonomy' },
+  { value: '3+ YRS', label: 'PX4 & ROS 2 UAV' },
   { value: '4 IDEX', label: 'IAF & Navy Demos' },
   { value: 'AIR 4', label: 'SAE AUTONOM 2021' },
-  { value: '5 SDKs', label: 'SARISA UAS Suite' }
+  { value: '24H', label: 'Brief Response SLA' }
 ] as const;
 
 export const TECHNICAL_SKILL_GROUPS: Array<{ code: string; label: string; items: string[] }> = [
@@ -152,6 +175,7 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     code: 'MSN-01 · ARKA IDEX',
     period: '2024 – Present',
     featured: true,
+    evidenceBadge: 'IAF Flight Demo',
     organization: 'Arka Aerospace · Defense Counter-UAS',
     category: 'Counter-UAS & Defense',
     title: 'X-Terminator — Autonomous Interception Drone',
@@ -172,8 +196,8 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
       { stage: 'Actuation', detail: 'Multi-rotor interceptor propulsion + net deployment trigger' }
     ],
     primaryLink: {
-      label: 'Read Multi-Rotor Architecture Guide',
-      href: '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/'
+      label: 'Read Mission Case Study',
+      href: '/case-studies/x-terminator-counter-uas-interception/'
     },
     secondaryLink: {
       label: 'Explore Multi-Rotor SDK',
@@ -185,6 +209,7 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     code: 'MSN-02 · NAVY IDEX',
     period: '2024 – Present',
     featured: true,
+    evidenceBadge: 'Navy Flight Demo',
     organization: 'Arka Aerospace · Configurable UAS',
     category: 'Counter-UAS & Defense',
     title: 'Elastic Copter — Moving-Platform Precision Recovery',
@@ -205,12 +230,12 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
       { stage: 'Actuation', detail: 'PX4 / ArduPilot offboard velocity setpoints' }
     ],
     primaryLink: {
-      label: 'Inspect Common Core Bridge',
-      href: '/resources/uas-common-core/'
+      label: 'Read Mission Case Study',
+      href: '/case-studies/elastic-copter-moving-deck-precision-landing/'
     },
     secondaryLink: {
-      label: 'UAV Engineering Workbench',
-      href: '/workbench/?tool=uav'
+      label: 'Book Precision Landing Sprint',
+      href: '/freelance/#precision-landing'
     }
   },
   {
@@ -218,6 +243,7 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     code: 'MSN-03 · SWARM OPS',
     period: '2024 – Present',
     featured: true,
+    evidenceBadge: 'Simulation Validated',
     organization: 'Arka Aerospace · Multi-UAV Coordination',
     category: 'Swarm & Sim',
     title: 'Operation Sindoor & Decentralized Fixed-Wing Swarm',
@@ -238,12 +264,12 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
       { stage: 'Actuation', detail: 'Multi-agent fixed-wing & rotary autopilot mixers' }
     ],
     primaryLink: {
-      label: 'Fixed-Wing Swarm Stack',
-      href: '/resources/uas-fixed-wing-autonomy-stack/'
+      label: 'Read Mission Case Study',
+      href: '/case-studies/decentralized-fixed-wing-swarm-coordination/'
     },
     secondaryLink: {
-      label: 'Hybrid VTOL Stack',
-      href: '/resources/uas-vtol-autonomy-stack/'
+      label: 'Fixed-Wing Stack Docs',
+      href: '/resources/uas-fixed-wing-autonomy-stack/'
     }
   },
   {
@@ -251,6 +277,7 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     code: 'MSN-04 · SKYE AIR',
     period: 'Mar 2023 – Jun 2024',
     featured: true,
+    evidenceBadge: 'Flight Tested',
     organization: 'Skye Air Mobility · Gurugram',
     category: 'BVLOS Delivery',
     title: 'Autonomous BVLOS Delivery, 4G Telemetry & Docking',
@@ -271,19 +298,20 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
       { stage: 'Actuation', detail: 'Landing skids & motorized electromechanical parcel docking latch' }
     ],
     primaryLink: {
-      label: 'Custom Frame & Bring-Up Docs',
-      href: '/resources/uas-custom-frame-autonomy-stack/'
+      label: 'Read Mission Case Study',
+      href: '/case-studies/skye-air-bvlos-delivery-docking/'
     },
     secondaryLink: {
       label: 'Request BVLOS Consulting',
-      href: '/contact/?topic=uas-evaluation'
+      href: '/contact/?topic=srv-02'
     }
   },
   {
     id: 'sae-autonom-2021',
     code: 'MSN-05 · AUTONOM',
     period: 'Oct 2021 – Jul 2022',
-    featured: true,
+    featured: false,
+    evidenceBadge: 'Competition · AIR 4',
     organization: 'GNA University · Team Vice Captain',
     category: 'Swarm & Sim',
     title: 'SAE INDIA AUTONOM 2021 — All India Rank 4',
@@ -313,38 +341,38 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     }
   },
   {
-    id: 'github-sdk-repositories',
-    code: 'MSN-06 · GITHUB + SDK',
-    period: '2023 – 2026',
+    id: 'sarisa-open-workbench',
+    code: 'MSN-06 · OPEN PLATFORM',
+    period: '2024 – 2026',
     featured: false,
-    organization: 'SARISA Robotics & github.com/Dinesh25s',
+    evidenceBadge: 'Open Platform',
+    organization: 'SARISA Robotics · Public Engineering Platform',
     category: 'Vision & ROS SDKs',
-    title: 'Modular SARISA UAS SDK Suite & GitHub Repositories',
-    tagline: '5 ROS 2 flight autonomy packages + RoboAtlas taxonomy + Turtlesim swarm & OpenCV',
+    title: 'SARISA UAV Engineering Workbench & NED/ENU Reference',
+    tagline: '13 verified browser-local UAV calculators + PX4/ArduPilot NED ↔ ENU math library',
     brief:
-      'Commercial SARISA aerial packages (Common Core, Multi-Rotor, Fixed-Wing, VTOL Hybrid, Custom Frame) alongside public GitHub implementations spanning Turtlesim leader-follower swarm control, OpenCV vision pipelines, and RoboAtlas.',
+      'Open-source TypeScript & Three.js engineering platform implementing unit-tested quaternion/Euler REP-103 transforms, UAV thrust-to-weight endurance estimators, URDF inertia validation, and DDS/Zenoh QoS generators.',
     outcomes:
-      'Unified NED ↔ ENU bridge architecture documented across interactive ROS 2 blogs, compare matrices, and 13 browser-local math calculators.',
-    stack: ['ROS 2 Humble/Jazzy', 'uXRCE-DDS', 'MAVROS', 'Turtlesim', 'OpenCV', 'TypeScript'],
+      '43/43 automated unit tests verifying kinematics, propulsion sizing, and NED ↔ ENU bridge safety without uploading client files.',
+    stack: ['PX4 NED/ENU', 'ROS 2 Humble/Jazzy', 'uXRCE-DDS', 'Three.js', 'TypeScript', 'Vitest'],
     image: '/images/robotics/lidar-compute.jpg',
     alt: 'LiDAR perception and embedded ROS 2 flight compute node',
     architecture: [
-      { stage: 'Sensors', detail: 'Stereo / Depth Camera + 3D LiDAR + Pixhawk IMU' },
-      { stage: 'Perception', detail: 'ESDF occupancy mapping + OpenCV real-time vision pipelines' },
-      { stage: 'State Estimation', detail: 'Strict NED/FRD ↔ ENU/FLU frame boundary inside uas_flight_bridge' },
-      { stage: 'Planning', detail: 'Turtlesim swarm formation + RRT* / B-spline local planners' },
-      { stage: 'Control', detail: 'Modular PX4 Micro XRCE-DDS & ArduPilot MAVROS controllers' },
-      { stage: 'Actuation', detail: 'Parametric quad/hex/fixed-wing/VTOL mixer tables + safety gates' }
+      { stage: 'Sensors', detail: 'Camera / LiDAR throughput & MCAP rosbag bandwidth sizing' },
+      { stage: 'Perception', detail: 'URDF/Xacro inertia & link-tree sanity validation' },
+      { stage: 'State Estimation', detail: 'Strict NED/FRD ↔ ENU/FLU quaternion & SO(3) verification' },
+      { stage: 'Planning', detail: 'Multi-layer PX4 / ArduPilot / ROS 2 stack compatibility synthesis' },
+      { stage: 'Control', detail: 'uXRCE-DDS / rmw_zenoh_cpp QoS profile generation' },
+      { stage: 'Actuation', detail: 'UAV TWR, hover throttle, and LiPo endurance envelope checks' }
     ],
     primaryLink: {
-      label: 'Inspect Turtlesim Swarm Repo',
-      href: 'https://github.com/Dinesh25s/Turtlesim_operations',
+      label: 'Inspect Public GitHub Repo',
+      href: 'https://github.com/sarisarobotics/sarisarobotics',
       external: true
     },
     secondaryLink: {
-      label: 'View OpenCV Vision Repo',
-      href: 'https://github.com/Dinesh25s/Face_Recognigation_using_Open_CV_with_Python',
-      external: true
+      label: 'Launch UAV Workbench',
+      href: '/workbench/?tool=uav'
     }
   }
 ];
@@ -451,66 +479,163 @@ export const CAREER_EXPERIENCE: ExperienceEntry[] = [
 export const SAAS_AND_FREELANCE_OFFERINGS: ServiceOffering[] = [
   {
     code: 'SRV-01',
-    title: 'UAS Autonomy Stack Licensing (SaaS SDK)',
+    topicId: 'srv-01',
+    title: 'UAS Stack Evaluation & Bridge Integration',
     engagement: 'Commercial Stack Access · PX4 / ArduPilot / ROS 2',
+    duration: '1–2 Weeks Setup',
+    startingPrice: 'Custom Licensing',
     summary:
-      'Production-hardened ROS 2 autonomy packages covering Common Core NED/ENU flight bridging, Multi-Rotor VINS/DSMAC/Swarm, Fixed-Wing Dubins/TECS, and VTOL transition safety.',
+      'Evaluate or license SARISA UAS modules covering Common Core NED/ENU bridging, Multi-Rotor VINS/DSMAC/Swarm, Fixed-Wing Dubins/TECS, and VTOL transition safety.',
     deliverables: ['uas_flight_bridge + safety_manager', 'Gazebo Harmonic SITL harness', 'Containerized Humble/Jazzy builds'],
-    href: '/aerial-robotics/'
+    href: '/contact/?topic=srv-01'
   },
   {
     code: 'SRV-02',
-    title: 'Bespoke UAV Autonomy & B-Spline Planning',
-    engagement: 'Freelance Contract · Defense, Counter-UAS & Inspection',
+    topicId: 'srv-02',
+    title: 'Offboard UAV Autonomy & Precision Landing',
+    engagement: 'Freelance Contract · Defense, Delivery & Inspection',
+    duration: '2–4 Weeks',
+    startingPrice: 'Fixed-Scope Sprint',
     summary:
-      'Custom C++/Python guidance loops, offboard interceptor planning, moving-platform precision landing, and MAVLink/DDS autopilot bridge integration.',
-    deliverables: ['C++20 / ROS 2 offboard nodes', 'EKF2 / VIO state estimation', 'HIL bench validation'],
-    href: '/contact/?topic=uas-evaluation'
+      'Custom C++/Python offboard control, B-spline trajectory planning, moving-platform precision landing, and MAVLink/uXRCE-DDS integration with your airframe.',
+    deliverables: ['C++ / ROS 2 offboard nodes', 'EKF2 / VIO state estimation', 'SITL + bench test checklist'],
+    href: '/contact/?topic=srv-02'
   },
   {
     code: 'SRV-03',
-    title: 'Onboard Vision, PyTorch/ONNX & GStreamer Pipelines',
-    engagement: 'Freelance Contract · Edge AI & Tracking',
+    topicId: 'srv-03',
+    title: 'Onboard Edge Vision & GStreamer Pipelines',
+    engagement: 'Freelance Contract · Jetson Orin & Target Tracking',
+    duration: '2–3 Weeks',
+    startingPrice: 'Fixed-Scope Sprint',
     summary:
-      'Low-latency GPU-accelerated object detection, radar/vision target association, and RTSP/GStreamer video pipelines on Jetson Orin & Linux companions.',
-    deliverables: ['ONNX Runtime / PyTorch inference', 'Camera-IMU hardware sync', 'GCS/C2 operator feeds'],
-    href: '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/'
+      'Low-latency ONNX Runtime / PyTorch object detection, target association, and hardware-accelerated RTSP/GStreamer pipelines on Jetson Orin & Linux companions.',
+    deliverables: ['ONNX Runtime / PyTorch inference', 'GStreamer / FFmpeg video pipeline', 'Measured bench latency report'],
+    href: '/contact/?topic=srv-03'
   },
   {
     code: 'SRV-04',
-    title: 'Simulation Validation & Custom Frame Bring-Up',
-    engagement: 'Fixed-Scope Sprint · SITL/HITL to Flight Readiness',
+    topicId: 'srv-04',
+    title: 'Autonomy Audit & Gazebo SITL Bring-Up',
+    engagement: 'Fixed-Scope Entry · SITL/HITL Readiness',
+    duration: '1–2 Weeks',
+    startingPrice: 'Fixed Fee',
     summary:
-      'End-to-end Gazebo/Ignition/Isaac Sim digital twins, custom propulsion mixer derivation, chirp/doublet Sys-ID, and browser-local flight parameter verification.',
-    deliverables: ['URDF/SDF + inertia checks', 'Tethered envelope bring-up', 'Mission fail-safe audit'],
-    href: '/workbench/?tool=uav'
+      'Full PX4/ArduPilot + ROS 2 architecture review, REP-103 NED/ENU frame checks, Gazebo/Isaac Sim twin setup, custom mixer sys-ID, and failsafe validation.',
+    deliverables: ['Written audit + prioritized fix list', 'URDF/SDF + Gazebo SITL repo', 'Failsafe & transition envelope checks'],
+    href: '/contact/?topic=srv-04'
+  }
+];
+
+export const FREELANCE_PACKAGES: FreelancePackage[] = [
+  {
+    id: 'audit',
+    anchor: 'audit',
+    topicId: 'audit',
+    code: 'PKG-01 · 1-WEEK AUDIT',
+    title: 'Paid Autonomy & Architecture Audit',
+    duration: '5–7 Business Days',
+    startingPrice: 'Fixed Fee (Scoped by Stack Size)',
+    bestFor: 'Agri-tech, inspection & drone startups preparing for field trials',
+    summary:
+      'Deep technical review of your PX4/ArduPilot + ROS 2 codebase, NED↔ENU frame boundaries, DDS/Zenoh QoS, failsafe gates, and SITL setup before expensive flight damage.',
+    deliverables: [
+      'Written engineering findings report + prioritized P0/P1 fix backlog',
+      'Coordinate-frame (NED/FRD ↔ ENU/FLU) & failsafe edge-case checklist',
+      '60-minute architecture walkthrough call with your flight software team'
+    ],
+    scopeBoundary: 'Code/architecture review & fix roadmap; implementation sprints scoped separately if needed.',
+    clientInputs: ['Git access or zipped ROS 2 workspace', 'Autopilot param file (.params / PX4 params)', 'Target mission profile'],
+    proofLabel: 'Inspect Sample NED/ENU & VTOL Design Notes',
+    proofHref: '/case-studies/px4-offboard-ned-enu-attitude-hazard/',
+    ctaHref: '/contact/?topic=audit'
+  },
+  {
+    id: 'sitl-sprint',
+    anchor: 'sitl-sprint',
+    topicId: 'sitl-sprint',
+    code: 'PKG-02 · 2-WEEK SPRINT',
+    title: 'Gazebo + PX4/ArduPilot SITL Prototype Sprint',
+    duration: '2 Weeks Fixed Scope',
+    startingPrice: 'Fixed-Scope Milestone',
+    bestFor: 'Early-stage drone teams needing one working autonomy capability fast',
+    summary:
+      'A working, reproducible Gazebo Harmonic + PX4 or ArduPilot + ROS 2 implementation of one targeted mission feature — offboard waypoints, corridor avoidance, or VTOL transitions.',
+    deliverables: [
+      'Clean ROS 2 C++/Python package with pinned Dockerfile & launch files',
+      'Reproducible Gazebo SITL test world + automated pass/fail run script',
+      'Recorded simulation walkthrough + integration README'
+    ],
+    scopeBoundary: 'Validated in SITL with clean FCU bridge; optional hardware bench extension quoted per airframe.',
+    clientInputs: ['Target autopilot (PX4 or ArduPilot) & ROS 2 distro', 'Airframe geometry / mass', 'Single target scenario'],
+    proofLabel: 'View Operation Sindoor Swarm Case Study',
+    proofHref: '/case-studies/decentralized-fixed-wing-swarm-coordination/',
+    ctaHref: '/contact/?topic=sitl-sprint'
+  },
+  {
+    id: 'precision-landing',
+    anchor: 'precision-landing',
+    topicId: 'precision-landing',
+    code: 'PKG-03 · LANDING & DOCKING',
+    title: 'Precision Landing & Moving-Pad Module',
+    duration: '3–4 Weeks',
+    startingPrice: 'Milestone-Based',
+    bestFor: 'BVLOS delivery, maritime deck recovery & automated charging docks',
+    summary:
+      'AprilTag or custom visual-marker precision landing integrated into PX4 offboard or ArduPilot GUIDED/PRECISION_LAND loops with wave-off recovery and rangefinder fusion.',
+    deliverables: [
+      'Downward camera calibration + marker/pad pose estimator in ROS 2',
+      'Closed-loop landing controller + wave-off safety state machine',
+      'SITL validation + props-off / tethered bench verification guide'
+    ],
+    scopeBoundary: 'Covers autonomy software & camera calibration; mechanical dock fabrication handled by client team.',
+    clientInputs: ['Camera/rangefinder hardware specs', 'Target pad size & approach wind envelope', 'Companion SBC (Jetson/RPi)'],
+    proofLabel: 'Read Elastic Copter & Skye Air Case Studies',
+    proofHref: '/case-studies/elastic-copter-moving-deck-precision-landing/',
+    ctaHref: '/contact/?topic=precision-landing'
+  },
+  {
+    id: 'perception-poc',
+    anchor: 'perception-poc',
+    topicId: 'perception-poc',
+    code: 'PKG-04 · EDGE AI ON JETSON',
+    title: 'Onboard Perception Pipeline Proof of Concept',
+    duration: '2–3 Weeks',
+    startingPrice: 'Fixed-Scope PoC',
+    bestFor: 'Edge-AI UAV teams running detection/tracking over GStreamer on Jetson',
+    summary:
+      'End-to-end GStreamer/FFmpeg ingest paired with TensorRT / ONNX Runtime / PyTorch detection and ROS 2 target tracks, benchmarked for real frame latency on your companion computer.',
+    deliverables: [
+      'Low-latency GStreamer/RTSP capture + ROS 2 detection publisher node',
+      'ONNX/TensorRT inference wrapper with measured FPS & latency profile',
+      'C2/GCS overlay stream & sample bag/clip verification'
+    ],
+    scopeBoundary: 'Uses pre-trained or client-supplied weights; custom dataset labeling quoted separately.',
+    clientInputs: ['Camera/RTSP stream format', 'Target Jetson/x86 hardware', 'Target object classes & min FPS'],
+    proofLabel: 'See X-Terminator Counter-UAS Case Study',
+    proofHref: '/case-studies/x-terminator-counter-uas-interception/',
+    ctaHref: '/contact/?topic=perception-poc'
   }
 ];
 
 export const GITHUB_PERSONAL_REPOS = [
   {
-    name: 'Portfolio',
-    url: 'https://github.com/Dinesh25s/Portfolio',
-    tech: 'TypeScript',
-    note: 'Personal engineering portfolio & project index'
+    name: 'sarisarobotics/sarisarobotics',
+    url: 'https://github.com/sarisarobotics/sarisarobotics',
+    tech: 'TypeScript · Three.js · Vitest',
+    note: 'Open UAV engineering workbench (13 calculators, REP-103 NED↔ENU quaternion math, URDF validator, and 43 unit tests)'
   },
   {
-    name: 'RoboAtlas-wiki & RoboAtlas',
+    name: 'Dinesh25s/RoboAtlas-wiki',
     url: 'https://github.com/Dinesh25s/RoboAtlas-wiki',
-    tech: 'TypeScript / JS',
-    note: 'Structured robotics software & reference taxonomy'
+    tech: 'TypeScript · Robotics Docs',
+    note: 'Structured robotics software reference wiki & domain compatibility taxonomy'
   },
   {
-    name: 'Turtlesim_operations',
-    url: 'https://github.com/Dinesh25s/Turtlesim_operations',
-    tech: 'ROS / Python',
-    note: 'Programmed ROS tasks & leader-follower swarm control'
-  },
-  {
-    name: 'Face_Recognigation_using_Open_CV_with_Python',
-    url: 'https://github.com/Dinesh25s/Face_Recognigation_using_Open_CV_with_Python',
-    tech: 'OpenCV / Python',
-    note: 'Real-time webcam identity detection & OpenCV pipeline'
+    name: 'Dinesh25s/RoboAtlas',
+    url: 'https://github.com/Dinesh25s/RoboAtlas',
+    tech: 'JavaScript · Stack Index',
+    note: 'Curated index of robotics stacks, simulators, papers, and control references'
   }
 ] as const;
 
@@ -518,14 +643,14 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
   {
     id: 'deck-uas-common-core',
     code: 'UAS-01 · CORE SDK',
-    category: 'SARISA SaaS Stack',
+    category: 'SARISA Commercial Stack',
     title: 'UAS_Common_Core',
     subtitle: 'NED ↔ ENU Bridge · Safety · Missions',
     summary:
       'Isolates every autopilot NED/FRD conversion inside uas_flight_bridge while enforcing 120m geofences, 25% battery RTL failsafes, and reusable mission FSMs.',
     stackTags: ['ROS 2 Humble/Jazzy', 'PX4 uXRCE-DDS', 'ArduPilot MAVROS'],
     metaLeft: '3 CORE MODULES',
-    metaRight: 'COMMERCIAL SAAS',
+    metaRight: 'EVAL ACCESS',
     image: '/images/robotics/avionics.jpg',
     href: '/resources/uas-common-core/',
     actionLabel: 'Open Stack Docs'
@@ -533,7 +658,7 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
   {
     id: 'deck-x-terminator',
     code: 'FLD-01 · ARKA IDEX',
-    category: 'Counter-UAS Production',
+    category: 'IAF Flight Demo',
     title: 'X-Terminator (IDEX)',
     subtitle: 'Non-Kinetic Interceptor · IAF Demo',
     summary:
@@ -542,13 +667,13 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
     metaLeft: '4 IDEX MILESTONES',
     metaRight: 'IAF JODHPUR',
     image: '/images/hero-uas-portal.jpg',
-    href: '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/',
-    actionLabel: 'View Architecture'
+    href: '/case-studies/x-terminator-counter-uas-interception/',
+    actionLabel: 'Read Case Study'
   },
   {
     id: 'deck-multirotor',
     code: 'UAS-02 · MULTI-ROTOR',
-    category: 'SARISA SaaS Stack',
+    category: 'SARISA Commercial Stack',
     title: 'UAS_Multi_Rotor',
     subtitle: 'VINS · DSMAC · Swarm · Intercept',
     summary:
@@ -563,7 +688,7 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
   {
     id: 'deck-elastic-copter',
     code: 'FLD-02 · NAVY & ARMY',
-    category: 'Field Defense Autonomy',
+    category: 'Navy Flight Demo',
     title: 'Elastic Copter & Op Sindoor',
     subtitle: 'Precision Landing · Swarm Missions',
     summary:
@@ -578,7 +703,7 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
   {
     id: 'deck-fixed-wing-vtol',
     code: 'UAS-03/04 · FIXED & VTOL',
-    category: 'SARISA SaaS Stack',
+    category: 'SARISA Commercial Stack',
     title: 'Fixed-Wing & Hybrid VTOL',
     subtitle: 'Dubins TECS · Abort-Safe Transition',
     summary:
@@ -593,16 +718,16 @@ export const PORTAL_DECK_CARDS: DeckCardSpec[] = [
   {
     id: 'deck-skye-custom',
     code: 'FLD-03 · SKYE AIR + CUSTOM',
-    category: 'Delivery & Custom Frame',
+    category: 'Flight Tested',
     title: 'Skye Air & Custom Frame',
     subtitle: '4G AWS IoT Docking · Mixer Sys-ID',
     summary:
       'Autonomous delivery hover/docking with 4G cloud telemetry (Skye Air Mobility) plus parametric CAD/URDF mixer allocation, chirp/doublet sys-ID, and 10m tethered clamps.',
     stackTags: ['ArduPilot / DroneKit', 'AWS IoT / 4G', 'Control Allocation'],
     metaLeft: 'BVLOS + SYS-ID',
-    metaRight: 'PRODUCTION PROVEN',
+    metaRight: 'FLIGHT TESTED',
     image: '/images/robotics/hub.jpg',
-    href: '/resources/uas-custom-frame-autonomy-stack/',
-    actionLabel: 'View Custom Frame'
+    href: '/case-studies/skye-air-bvlos-delivery-docking/',
+    actionLabel: 'Read Case Study'
   }
 ];

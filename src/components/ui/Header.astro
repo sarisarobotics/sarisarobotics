@@ -6,6 +6,7 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
+  { label: 'Services', href: '/freelance/' },
   { label: 'Missions', href: '/#missions' },
   { label: 'UAS Stack', href: '/aerial-robotics/' },
   { label: 'Workbench', href: '/workbench/?tool=uav' },
@@ -21,7 +22,7 @@ const isActive = (href: string) => {
 ---
 
 <header
-  class="fixed top-0 left-0 z-40 h-[58px] w-full border-b border-[rgba(241,236,228,0.12)] bg-[rgba(7,11,17,0.82)] backdrop-blur-[16px]"
+  class="fixed top-0 left-0 z-40 h-[58px] w-full border-b border-[rgba(241,236,228,0.12)] bg-[rgba(7,11,17,0.88)] backdrop-blur-[16px]"
 >
   <div class="sr-container flex h-full items-center justify-between gap-4">
     <a
@@ -31,7 +32,7 @@ const isActive = (href: string) => {
       <span>DINESH SARISA</span><span class="text-[#E8913C]" aria-hidden="true">.</span>
     </a>
 
-    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 lg:gap-6">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
@@ -39,7 +40,7 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'inline-flex min-h-[44px] items-center whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#22D3EE]',
+              'inline-flex min-h-[44px] items-center whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-colors hover:text-[#22D3EE]',
               active ? 'text-[#22D3EE]' : 'text-[#F1ECE4]/82'
             ]}
           >
@@ -54,16 +55,18 @@ const isActive = (href: string) => {
         href="/Sarisa_Sai_Dinesh_Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden lg:inline-flex h-[34px] items-center rounded-full border border-[rgba(34,211,238,0.35)] px-3.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#22D3EE] whitespace-nowrap transition-colors hover:bg-[#22D3EE]/10"
+        data-track-event="resume_pdf_click"
+        class="hidden xl:inline-flex h-[34px] items-center rounded-full border border-[rgba(34,211,238,0.35)] px-3.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#22D3EE] whitespace-nowrap transition-colors hover:bg-[#22D3EE]/10"
       >
         Resume PDF &nearr;
       </a>
 
       <a
-        href="/contact/"
-        class="inline-flex h-[34px] items-center rounded-full bg-[#F1ECE4] px-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#070B11] whitespace-nowrap transition-colors hover:bg-[#E8913C]"
+        href="/contact/?topic=freelance"
+        data-track-event="hire_cta_header"
+        class="inline-flex h-[34px] items-center rounded-full bg-[#F1ECE4] px-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.11em] text-[#070B11] whitespace-nowrap transition-colors hover:bg-[#E8913C]"
       >
-        Book / License
+        Hire for UAV Project
       </a>
 
       <button
@@ -104,15 +107,17 @@ const isActive = (href: string) => {
       })}
       <div class="pt-4 flex flex-wrap gap-2.5">
         <a
-          href="/contact/"
-          class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-[#F1ECE4] px-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#070B11] hover:bg-[#E8913C]"
+          href="/contact/?topic=freelance"
+          data-track-event="hire_cta_mobile"
+          class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-[#F1ECE4] px-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.11em] text-[#070B11] hover:bg-[#E8913C]"
         >
-          Book / License
+          Hire for UAV Project
         </a>
         <a
           href="/Sarisa_Sai_Dinesh_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
+          data-track-event="resume_pdf_click"
           class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-full border border-[rgba(34,211,238,0.35)] px-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#22D3EE]"
         >
           Resume PDF &nearr;

@@ -12,18 +12,32 @@ const recentVerified = [...resources]
 ---
 
 <BaseLayout
-  title="Request Aerial Autonomy Onboarding"
-  description="Request SARISA Robotics commercial aerial autonomy SDK onboarding, custom airframe tuning, or technical documentation access."
+  title="Submit a Robotics Resource"
+  description="Suggest a verified ROS 2, PX4, ArduPilot, or aerial autonomy package, simulator, or documentation hub for the SARISA Robotics index."
   canonicalPath="/submit/"
+  noindex={true}
 >
   <section class="sr-section !pb-10 sm:!pb-14">
-    <div class="sr-container max-w-3xl">
-      <h1 class="text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] md:text-5xl">
-        Request SaaS &amp; Stack Onboarding
+    <div class="sr-container max-w-3xl space-y-5">
+      <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[#F1ECE4] md:text-5xl">
+        Submit a Robotics Resource
       </h1>
-      <p class="mt-4 text-[17px] leading-[1.52] text-[#4A453E] dark:text-gray-400">
-        Submit airframe specs, custom UAS mission requirements, or flight-bridge integration requests to the SARISA Robotics engineering team.
+      <p class="text-[16.5px] leading-[1.6] text-[#A8B3C2]">
+        Suggest an open-source aerial autonomy repository, ROS 2 package, simulator, or documentation hub for license verification and catalog indexing.
       </p>
+      <div class="aero-glass flex flex-wrap items-center justify-between gap-3 p-4">
+        <p class="text-[13.5px] text-[#F1ECE4]">
+          <strong class="text-[#22D3EE]">Looking to hire Sarisa Sai Dinesh</strong> or request SARISA UAS evaluation access?
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href="/freelance/" class="sr-btn-primary !min-h-[38px] !px-4 !text-[11px]">
+            View Services &rarr;
+          </a>
+          <a href="/contact/?topic=freelance" class="sr-btn-secondary !min-h-[38px] !px-4 !text-[11px]">
+            Send Project Brief &rarr;
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -34,26 +48,26 @@ const recentVerified = [...resources]
       <!-- Public Moderation Queue Workflow & Recently Verified Cards -->
       <div class="sr-card p-6 sm:p-8 space-y-6">
         <div>
-          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-            Aerial Onboarding &amp; Stack Readiness Stages
+          <h2 class="text-[21px] font-semibold text-[#F1ECE4]">
+            Catalog Verification &amp; Indexing Stages
           </h2>
-          <p class="mt-1.5 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
-            Every onboarding request passes flight-frame verification, SITL check, and SDK scoping:
+          <p class="mt-1.5 text-[14px] text-[#A8B3C2]">
+            Every catalog suggestion passes URL reachability, SPDX license inspection, and ROS 2 compatibility checks:
           </p>
         </div>
 
         <ol class="grid gap-3 sm:grid-cols-3 text-[13px]">
-          <li class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
-            <span class="font-semibold text-[#0066CC] dark:text-[#2997FF]">1. Airframe Intake</span>
-            <p class="mt-1 text-[#6E6E73] dark:text-[#A1A1A6]">Captures thrust-to-weight, autopilot target (PX4 / ArduPilot), and payload sensors.</p>
+          <li class="rounded-2xl bg-[#070B11] p-4 border border-[rgba(241,236,228,0.12)]">
+            <span class="font-semibold text-[#22D3EE]">1. Pending Queue</span>
+            <p class="mt-1 text-[#A8B3C2]">Validates canonical GitHub/official URL, resource type, and submitter contact.</p>
           </li>
-          <li class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
-            <span class="font-semibold text-[#0066CC] dark:text-[#2997FF]">2. ROS 2 &amp; SITL Match</span>
-            <p class="mt-1 text-[#6E6E73] dark:text-[#A1A1A6]">Maps Humble/Jazzy bridge packages, mixer geometry, and Gazebo world configs.</p>
+          <li class="rounded-2xl bg-[#070B11] p-4 border border-[rgba(241,236,228,0.12)]">
+            <span class="font-semibold text-[#22D3EE]">2. License &amp; ROS Audit</span>
+            <p class="mt-1 text-[#A8B3C2]">Verifies SPDX license headers, ROS 2 distro support, and simulator targets.</p>
           </li>
-          <li class="rounded-2xl bg-[#F5F5F7] p-4 dark:bg-black">
-            <span class="font-semibold text-[#14532D] dark:text-[#6EE7B7]">3. Stack Indexed ({resources.length} Live)</span>
-            <p class="mt-1 text-[#6E6E73] dark:text-[#A1A1A6]">Published across SARISA UAS Stack documentation and GitHub Pages project wikis.</p>
+          <li class="rounded-2xl bg-[#070B11] p-4 border border-[rgba(241,236,228,0.12)]">
+            <span class="font-semibold text-[#E8913C]">3. Catalog Indexed ({resources.length} Live)</span>
+            <p class="mt-1 text-[#A8B3C2]">Published across Explore, Compare, and Architecture Builder views.</p>
           </li>
         </ol>
 

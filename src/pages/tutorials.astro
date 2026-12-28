@@ -21,10 +21,10 @@ const learningResources = filterResourcesByCategorySlug(allResources, 'tutorials
     <div class="sr-container">
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <h1 class="text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+          <h1 class="font-display text-[36px] font-bold leading-[1.08] tracking-[-0.025em] text-[#F1ECE4] sm:text-[52px]">
             Aerial Engineering Guides
           </h1>
-          <p class="mt-4 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">
+          <p class="mt-4 text-[17px] leading-[1.52] text-[#A8B3C2]">
             Practical implementation walkthroughs across SARISA UAS stacks: NED/ENU flight bridges, multi-rotor VIO/DSMAC/swarm modules, TECS/L1 fixed-wing guidance, VTOL transitions, and Gazebo Harmonic SITL.
           </p>
         </div>
@@ -64,5 +64,6 @@ const learningResources = filterResourcesByCategorySlug(allResources, 'tutorials
     resources={learningResources}
     initialFilters={{ category: 'tutorials' }}
     presetScopeLabel="Courses & Docs"
+    headingTag="h2"
   />
 </BaseLayout>

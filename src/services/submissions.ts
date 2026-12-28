@@ -83,7 +83,7 @@ export async function submitResourceSuggestion(
       ok: false,
       requiresSetup: true,
       message:
-        'Supabase is not configured in this preview environment. Configure PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY (and deploy 001_initial_schema.sql) to enable live submission persistence.'
+        'Live database submissions are currently offline. Please email sarisasaidinesh2536@gmail.com or open a pull request on github.com/sarisarobotics/sarisarobotics to suggest a package.'
     };
   }
 

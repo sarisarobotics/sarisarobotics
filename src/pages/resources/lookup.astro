@@ -36,8 +36,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       const supabase = getSupabaseClient();
       if (!supabase) {
-        titleEl.textContent = `Resource "${slug}" not found in static snapshot`;
-        descEl.textContent = 'Supabase is not configured in this static preview.';
+        titleEl.textContent = `Resource "${slug}" not found in static catalog`;
+        descEl.textContent = 'Live database lookup is disabled in standalone mode. Browse verified aerial stacks in Explore.';
         return;
       }
 

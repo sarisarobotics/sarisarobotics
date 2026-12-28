@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title,
-  description = `${FOUNDER_PROFILE.name} — Robotics Software Engineer & Founder of SARISA Robotics. Commercial UAV autonomy SaaS stacks (PX4, ArduPilot, ROS 2) and contract autonomy engineering.`,
+  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS 2). Precision landing, edge perception, and commercial UAS stacks.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
@@ -29,20 +29,23 @@ const {
 } = Astro.props;
 
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
+const cfAnalyticsToken = (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '').trim();
+const plausibleDomain = (import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '').trim();
 const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
 const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
-const fullTitle = title.includes('SARISA') || title.includes('Sarisa Sai Dinesh')
-  ? title
-  : `${title} — Sarisa Sai Dinesh · SARISA Robotics`;
+const fullTitle =
+  title.includes('SARISA') || title.includes('Sarisa Sai Dinesh') || title.length > 48
+    ? title
+    : `${title} · SARISA Robotics`;
 
 const baseNodes: Array<Record<string, unknown>> = [
   {
     '@type': 'Person',
     '@id': `${siteBase}/#dinesh`,
     name: FOUNDER_PROFILE.name,
-    jobTitle: 'Robotics Software Engineer & UAS Autonomy SaaS Founder',
+    jobTitle: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS 2)',
     email: FOUNDER_PROFILE.email,
     image: `${siteBase}${FOUNDER_PROFILE.avatarImage}`,
     url: `${siteBase}/`,
@@ -119,6 +122,16 @@ const mergedJsonLd = {
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(mergedJsonLd)} />
+    {plausibleDomain && (
+      <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+    )}
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body class="relative min-h-screen flex flex-col bg-[#070B11] text-[#F1ECE4]">
     <a
@@ -138,25 +151,68 @@ const mergedJsonLd = {
 
     <script is:inline>
       (() => {
-        if (!document.documentElement.classList.contains('sr-anim')) return;
-        const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
-        if (nodes.length === 0) return;
-        if (!('IntersectionObserver' in window)) {
-          nodes.forEach((n) => n.classList.add('is-revealed'));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-revealed');
-                io.unobserve(entry.target);
-              }
+        if (document.documentElement.classList.contains('sr-anim')) {
+          const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+          if (nodes.length > 0) {
+            if (!('IntersectionObserver' in window)) {
+              nodes.forEach((n) => n.classList.add('is-revealed'));
+            } else {
+              const io = new IntersectionObserver(
+                (entries) => {
+                  for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                      entry.target.classList.add('is-revealed');
+                      io.unobserve(entry.target);
+                    }
+                  }
+                },
+                { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+              );
+              nodes.forEach((n) => io.observe(n));
             }
-          },
-          { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
-        );
-        nodes.forEach((n) => io.observe(n));
+          }
+        }
+
+        // Persist UTM attribution & track privacy-friendly conversion clicks (contact, email, tel, resume)
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => {
+            const val = sp.get(k);
+            if (val) sessionStorage.setItem('sarisa_' + k, val);
+          });
+        } catch {}
+
+        document.addEventListener('click', (e) => {
+          const anchor = e.target && e.target.closest ? e.target.closest('a') : null;
+          if (!anchor) return;
+          const href = anchor.getAttribute('href') || '';
+          const trackLabel = anchor.getAttribute('data-track-event');
+          let eventName = trackLabel || '';
+          if (!eventName) {
+            if (href.startsWith('mailto:')) eventName = 'email_click';
+            else if (href.startsWith('tel:')) eventName = 'phone_click';
+            else if (href.includes('Sarisa_Sai_Dinesh_Resume.pdf')) eventName = 'resume_pdf_click';
+            else if (href.startsWith('/contact')) eventName = 'contact_nav_click';
+            else if (href.startsWith('/freelance')) eventName = 'freelance_nav_click';
+          }
+          if (!eventName) return;
+
+          try {
+            if (typeof window.plausible === 'function') {
+              window.plausible(eventName, { props: { path: window.location.pathname } });
+            }
+            const host = window.location.hostname;
+            if (host !== '127.0.0.1' && host !== 'localhost' && navigator.sendBeacon) {
+              const payload = JSON.stringify({
+                event: eventName,
+                path: window.location.pathname,
+                target: href.slice(0, 120),
+                utm_source: sessionStorage.getItem('sarisa_utm_source') || ''
+              });
+              navigator.sendBeacon('/api/event', new Blob([payload], { type: 'application/json' }));
+            }
+          } catch {}
+        });
       })();
     </script>
   </body>

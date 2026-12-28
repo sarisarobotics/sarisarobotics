@@ -517,17 +517,17 @@ INSERT INTO public.resources (
 ) VALUES (
   'UAS_Common_Core', 'uas-common-core', 'Shared flight autonomy core providing PX4 (Micro XRCE-DDS / MAVSDK) & ArduPilot (MAVROS) bridges, strict NED-ENU transforms, geofences, and mission state machines.', 'UAS_Common_Core isolates all autopilot-specific NED/FRD to ROS 2 REP-105 ENU/FLU frame transforms strictly inside uas_flight_bridge, enforces geofence/battery RTL failsafe policies in uas_safety_manager, and exports reusable corridor mission state machines for vehicle autonomy stacks.', 'Serves as the shared dependency base layer under all UAS_Engineering airframe autonomy stacks so planners and missions stay autopilot-agnostic and REP-103 SI-unit compliant.', '{"Strict NED/FRD to ENU/FLU boundary conversion isolated in uas_flight_bridge","Dual PX4 (Micro XRCE-DDS / px4_msgs, MAVSDK) and ArduPilot (MAVROS / DDS) adapter patterns","Geofence altitude/radius clamps, telemetry timeout monitor, and battery RTL/Land failsafe arbitration","ROS 2 Humble/Jazzy colcon workspace packaging with Dockerfiles and XML/YAML CI workflows"}'::TEXT[],
   'framework'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"middleware"}'::public.robotics_domain_enum[],
-  'https://sarisarobotics.pages.dev/resources/uas-common-core/', 'https://github.com/sarisarobotics/UAS_Common_Core', 'sarisarobotics', 'UAS_Common_Core',
+  'https://sarisarobotics.pages.dev/resources/uas-common-core/', NULL, 'sarisarobotics', 'UAS_Common_Core',
   'SARISA Robotics', 'https://github.com/sarisarobotics',
   'https://sarisarobotics.pages.dev/guides/uas-common-core-ned-enu-bridge-architecture/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","MAVSDK"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","px4_msgs"}'::TEXT[],
   '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
   '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Pixhawk FMUv5/FMUv6X","NVIDIA Jetson Orin","x86_64 Docker Dev"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
-  '{"Pixhawk FMU flight controller","UART / Ethernet companion computer"}'::TEXT[], 'Review the project docs and clone integration manifests from https://github.com/sarisarobotics/UAS_Common_Core.git inside your ROS 2 colcon workspace.', 'intermediate'::public.difficulty_level_enum,
-  'SARISA Commercial SaaS · Evaluation & SDK Docs', 'Commercial SaaS', 'https://github.com/sarisarobotics/UAS_Common_Core',
+  '{"Pixhawk FMU flight controller","UART / Ethernet companion computer"}'::TEXT[], 'Request private evaluation archive or SSH deploy key via /contact/?topic=srv-01&stack=uas-common-core, then build uas_common_bringup inside a ROS 2 Humble or Jazzy colcon workspace.', 'intermediate'::public.difficulty_level_enum,
+  'SARISA Commercial SaaS · Evaluation Access', 'Commercial SaaS', 'https://sarisarobotics.pages.dev/contact/?topic=srv-01&stack=uas-common-core',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'single',
-  NULL, 'Commercial aerial autonomy software by SARISA Robotics; project documentation and integration SDK hosted on GitHub Pages (https://github.com/sarisarobotics/UAS_Common_Core).',
+  NULL, 'Commercial aerial autonomy software by SARISA Robotics (UAS_Common_Core). Source archive and private deploy keys provisioned upon evaluation request.',
   NULL, NULL, NULL,
-  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  NULL, 'active'::public.maintenance_status_enum,
   '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
   'human_verified', '2026-12-26T00:00:00Z',
   'published'::public.publication_status_enum, TRUE
@@ -580,17 +580,17 @@ INSERT INTO public.resources (
 ) VALUES (
   'UAS_Multi_Rotor_Autonomy_Stack', 'uas-multirotor-autonomy-stack', 'Autonomous quad/hex/octo rotorcraft ROS 2 stack for offboard flight, obstacle avoidance, VIO/GNSS-denied nav, precision landing & 4 specialized sub-tracks.', 'Built on UAS_Common_Core, UAS_Multi_Rotor_Autonomy_Stack provides modular perception, VIO/LIO localization, 3D ESDF/B-spline planning, offboard control, and precision landing modules, alongside 4 planned research tracks for VINS, DSMAC, decentralized swarms, and high-speed pursuit.', 'Drives quad_x, hex_x, and octo_x multirotors through GNSS-denied obstacle avoidance, inspection, and precision landing with explicit envelope limits (8 m/s cruise, 1.5 m clearance).', '{"Modular perception, localization, planning, control, and mission slots in uas_multirotor_bringup","Safe default kinematic ceilings and 1.5m minimum obstacle clearance parameters","Includes 4 roadmap sub-tracks: VINS, DSMAC terrain matching, Decentralized Swarm & Terminal Intercept","Gazebo SITL and Docker CI targets supporting ROS 2 Humble and Jazzy"}'::TEXT[],
   'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"swarm_robotics","ai_perception"}'::public.robotics_domain_enum[],
-  'https://sarisarobotics.pages.dev/resources/uas-multirotor-autonomy-stack/', 'https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack', 'sarisarobotics', 'UAS_Multi_Rotor_Autonomy_Stack',
+  'https://sarisarobotics.pages.dev/resources/uas-multirotor-autonomy-stack/', NULL, 'sarisarobotics', 'UAS_Multi_Rotor_Autonomy_Stack',
   'SARISA Robotics', 'https://github.com/sarisarobotics',
   'https://sarisarobotics.pages.dev/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
   '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
   '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Quadrotor","Hexacopter","Octocopter","Pixhawk + Jetson Companion"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
-  '{"Stereo/depth camera or 3D LiDAR","Pixhawk FCU","Companion SBC"}'::TEXT[], 'Review the project docs and clone integration manifests from https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack.git inside your ROS 2 colcon workspace.', 'advanced'::public.difficulty_level_enum,
-  'SARISA Commercial SaaS · Evaluation & SDK Docs', 'Commercial SaaS', 'https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack',
+  '{"Stereo/depth camera or 3D LiDAR","Pixhawk FCU","Companion SBC"}'::TEXT[], 'Request private evaluation archive or SSH deploy key via /contact/?topic=srv-01&stack=uas-multirotor-autonomy-stack, then build uas_multirotor_bringup inside a ROS 2 Humble or Jazzy colcon workspace.', 'advanced'::public.difficulty_level_enum,
+  'SARISA Commercial SaaS · Evaluation Access', 'Commercial SaaS', 'https://sarisarobotics.pages.dev/contact/?topic=srv-01&stack=uas-multirotor-autonomy-stack',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'single',
-  NULL, 'Commercial aerial autonomy software by SARISA Robotics; project documentation and integration SDK hosted on GitHub Pages (https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack).',
+  NULL, 'Commercial aerial autonomy software by SARISA Robotics (UAS_Multi_Rotor_Autonomy_Stack). Source archive and private deploy keys provisioned upon evaluation request.',
   NULL, NULL, NULL,
-  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  NULL, 'active'::public.maintenance_status_enum,
   '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
   'human_verified', '2026-12-26T00:00:00Z',
   'published'::public.publication_status_enum, TRUE
@@ -643,17 +643,17 @@ INSERT INTO public.resources (
 ) VALUES (
   'UAS_Fixed_Wing_Autonomy_Stack', 'uas-fixed-wing-autonomy-stack', 'Fixed-wing ROS 2 autonomy stack with stall-envelope safety, pitot airspeed + wind vector fusion, 45m Dubins corridor planning, and L1/TECS control.', 'UAS_Fixed_Wing_Autonomy_Stack bridges companion perception and Dubins corridor routing onto inner L1/TECS flight-controller loops via ArduPilot MAVROS or PX4 uXRCE-DDS, enforcing 11 m/s stall floors, 18 m/s cruise targets, and 6-degree landing approaches.', 'Enables fixed-wing UAVs to plan curvature-bounded Dubins paths, reject crosswinds via pitot+GNSS estimation, and execute catapult/runway missions safely.', '{"Airspeed envelope constraints (11 m/s stall, 18 m/s cruise, 28 m/s max, 35 deg bank limit)","Dubins minimum-turn-radius (45m) and loiter-orbit path planners respecting wind drift","EO/IR target tracking and ADS-B detect-and-avoid perception interfaces","Crosswind SITL regression targeting PX4 gz_advanced_plane and ArduPilot Plane"}'::TEXT[],
   'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"simulation"}'::public.robotics_domain_enum[],
-  'https://sarisarobotics.pages.dev/resources/uas-fixed-wing-autonomy-stack/', 'https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack', 'sarisarobotics', 'UAS_Fixed_Wing_Autonomy_Stack',
+  'https://sarisarobotics.pages.dev/resources/uas-fixed-wing-autonomy-stack/', NULL, 'sarisarobotics', 'UAS_Fixed_Wing_Autonomy_Stack',
   'SARISA Robotics', 'https://github.com/sarisarobotics',
   'https://sarisarobotics.pages.dev/guides/uas-fixed-wing-dubins-tecs-corridor-autonomy/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","ArduPilot MAVROS","PX4 uXRCE-DDS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
   '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
   '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Fixed-Wing Airframes","ArduPilot Plane","PX4 Fixed-Wing"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
-  '{"Pitot airspeed tube","GNSS + IMU","Pixhawk / Cube FCU"}'::TEXT[], 'Review the project docs and clone integration manifests from https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack.git inside your ROS 2 colcon workspace.', 'advanced'::public.difficulty_level_enum,
-  'SARISA Commercial SaaS · Evaluation & SDK Docs', 'Commercial SaaS', 'https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack',
+  '{"Pitot airspeed tube","GNSS + IMU","Pixhawk / Cube FCU"}'::TEXT[], 'Request private evaluation archive or SSH deploy key via /contact/?topic=srv-01&stack=uas-fixed-wing-autonomy-stack, then build uas_fixed_wing_bringup inside a ROS 2 Humble or Jazzy colcon workspace.', 'advanced'::public.difficulty_level_enum,
+  'SARISA Commercial SaaS · Evaluation Access', 'Commercial SaaS', 'https://sarisarobotics.pages.dev/contact/?topic=srv-01&stack=uas-fixed-wing-autonomy-stack',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'single',
-  NULL, 'Commercial aerial autonomy software by SARISA Robotics; project documentation and integration SDK hosted on GitHub Pages (https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack).',
+  NULL, 'Commercial aerial autonomy software by SARISA Robotics (UAS_Fixed_Wing_Autonomy_Stack). Source archive and private deploy keys provisioned upon evaluation request.',
   NULL, NULL, NULL,
-  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  NULL, 'active'::public.maintenance_status_enum,
   '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
   'human_verified', '2026-12-26T00:00:00Z',
   'published'::public.publication_status_enum, TRUE
@@ -706,17 +706,17 @@ INSERT INTO public.resources (
 ) VALUES (
   'UAS_Vtol_Autonomy_Stack', 'uas-vtol-autonomy-stack', 'Autonomous hybrid VTOL (quadplane, tiltrotor, tailsitter) ROS 2 stack featuring abort-safe transition state machines and hover-to-cruise fusion.', 'UAS_Vtol_Autonomy_Stack governs vertical takeoff cylinders, 15 m/s transition airspeed interlocks, 12-second timeout aborts back to hover, dual optical-flow/pitot sensor fusion, and wind-aligned VTOL landing approaches.', 'Manages the full MC -> TRANSITION_FW -> FW -> TRANSITION_MC -> LAND envelope across PX4 gz_standard_vtol and ArduPilot QuadPlane airframes.', '{"Explicit transition_manager state machine with abort_to_hover_on_timeout interlock","Enforces 20m minimum transition altitude and 15.0 m/s target transition airspeed","Mode-aware setpoint router switching cleanly between hover motors and cruise wing loops","Optical-flow/rangefinder hover localization paired with GNSS + pitot cruise estimation"}'::TEXT[],
   'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"middleware","simulation"}'::public.robotics_domain_enum[],
-  'https://sarisarobotics.pages.dev/resources/uas-vtol-autonomy-stack/', 'https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack', 'sarisarobotics', 'UAS_Vtol_Autonomy_Stack',
+  'https://sarisarobotics.pages.dev/resources/uas-vtol-autonomy-stack/', NULL, 'sarisarobotics', 'UAS_Vtol_Autonomy_Stack',
   'SARISA Robotics', 'https://github.com/sarisarobotics',
   'https://sarisarobotics.pages.dev/guides/uas-vtol-transition-manager-safety-envelope/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 uXRCE-DDS","ArduPilot MAVROS","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
   '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
   '{"Gazebo","PX4 SITL"}'::TEXT[], '{"QuadPlane VTOL","Tiltrotor","Tailsitter","Pixhawk FCU"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
-  '{"Downward rangefinder + optical flow","Pitot airspeed","Lift + pusher ESCs"}'::TEXT[], 'Review the project docs and clone integration manifests from https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack.git inside your ROS 2 colcon workspace.', 'advanced'::public.difficulty_level_enum,
-  'SARISA Commercial SaaS · Evaluation & SDK Docs', 'Commercial SaaS', 'https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack',
+  '{"Downward rangefinder + optical flow","Pitot airspeed","Lift + pusher ESCs"}'::TEXT[], 'Request private evaluation archive or SSH deploy key via /contact/?topic=srv-01&stack=uas-vtol-autonomy-stack, then build uas_vtol_bringup inside a ROS 2 Humble or Jazzy colcon workspace.', 'advanced'::public.difficulty_level_enum,
+  'SARISA Commercial SaaS · Evaluation Access', 'Commercial SaaS', 'https://sarisarobotics.pages.dev/contact/?topic=srv-01&stack=uas-vtol-autonomy-stack',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'single',
-  NULL, 'Commercial aerial autonomy software by SARISA Robotics; project documentation and integration SDK hosted on GitHub Pages (https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack).',
+  NULL, 'Commercial aerial autonomy software by SARISA Robotics (UAS_Vtol_Autonomy_Stack). Source archive and private deploy keys provisioned upon evaluation request.',
   NULL, NULL, NULL,
-  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  NULL, 'active'::public.maintenance_status_enum,
   '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
   'human_verified', '2026-12-26T00:00:00Z',
   'published'::public.publication_status_enum, TRUE
@@ -769,17 +769,17 @@ INSERT INTO public.resources (
 ) VALUES (
   'UAS_Custom_Frame_Autonomy_Stack', 'uas-custom-frame-autonomy-stack', 'Experimental UAS autonomy stack for coaxial, tri-rotor, morphing & tethered rigs with parametric URDF/SDF inertia, custom effectiveness matrices & sys-ID.', 'UAS_Custom_Frame_Autonomy_Stack gives airframe engineers parametric URDF/Xacro descriptions, control-allocation effectiveness mixers, skewed IMU estimator templates, and tethered flight-test profiles (10m altitude / 20 deg tilt clamps) for non-standard multi-actuator rigs.', 'Bridges CAD inertia tensors and thrust-stand curves into PX4 Control Allocation or ArduPilot scripting for safe tethered and sys-ID flight campaigns.', '{"Parametric URDF/Xacro & Gazebo SDF inertia and rotor arm definitions in description/","Custom mixer effectiveness matrices and saturation handling in control_allocation/","Tethered test_mode safety limits (10m max alt, 20 deg max tilt, chirp/doublet sys-ID logging)","Estimator templates supporting non-orthogonal sensor and IMU mounting orientations"}'::TEXT[],
   'project'::public.resource_type_enum, 'aerial_robotics'::public.robotics_domain_enum, '{"simulation","hardware_sensors"}'::public.robotics_domain_enum[],
-  'https://sarisarobotics.pages.dev/resources/uas-custom-frame-autonomy-stack/', 'https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack', 'sarisarobotics', 'UAS_Custom_Frame_Autonomy_Stack',
+  'https://sarisarobotics.pages.dev/resources/uas-custom-frame-autonomy-stack/', NULL, 'sarisarobotics', 'UAS_Custom_Frame_Autonomy_Stack',
   'SARISA Robotics', 'https://github.com/sarisarobotics',
   'https://sarisarobotics.pages.dev/guides/uas-custom-frame-control-allocation-sysid/', NULL, '{"C++","Python","CMake"}'::TEXT[], '{"ROS 2","PX4 Control Allocation","ArduPilot Scripting","UAS_Common_Core"}'::TEXT[], '{"rclcpp","std_msgs","geometry_msgs","nav_msgs","sensor_msgs"}'::TEXT[],
   '{"Humble","Jazzy"}'::TEXT[], 'official', 'https://sarisarobotics.pages.dev/getting-started/#uas-engineering-suite',
   '{"Gazebo","PX4 SITL"}'::TEXT[], '{"Coaxial UAVs","Tri-Rotors","Morphing Rigs","Tethered Testbeds"}'::TEXT[], '{"Ubuntu Linux"}'::TEXT[],
-  '{"Custom airframe + ESC thrust stand","Tether rig / Pixhawk FCU"}'::TEXT[], 'Review the project docs and clone integration manifests from https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack.git inside your ROS 2 colcon workspace.', 'advanced'::public.difficulty_level_enum,
-  'SARISA Commercial SaaS · Evaluation & SDK Docs', 'Commercial SaaS', 'https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack',
+  '{"Custom airframe + ESC thrust stand","Tether rig / Pixhawk FCU"}'::TEXT[], 'Request private evaluation archive or SSH deploy key via /contact/?topic=srv-01&stack=uas-custom-frame-autonomy-stack, then build uas_custom_frame_bringup inside a ROS 2 Humble or Jazzy colcon workspace.', 'advanced'::public.difficulty_level_enum,
+  'SARISA Commercial SaaS · Evaluation Access', 'Commercial SaaS', 'https://sarisarobotics.pages.dev/contact/?topic=srv-01&stack=uas-custom-frame-autonomy-stack',
   'verified_non_commercial_or_custom'::public.license_verification_enum, 'single',
-  NULL, 'Commercial aerial autonomy software by SARISA Robotics; project documentation and integration SDK hosted on GitHub Pages (https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack).',
+  NULL, 'Commercial aerial autonomy software by SARISA Robotics (UAS_Custom_Frame_Autonomy_Stack). Source archive and private deploy keys provisioned upon evaluation request.',
   NULL, NULL, NULL,
-  '2026-12-20T20:09:27Z', 'active'::public.maintenance_status_enum,
+  NULL, 'active'::public.maintenance_status_enum,
   '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z',
   'human_verified', '2026-12-26T00:00:00Z',
   'published'::public.publication_status_enum, TRUE
@@ -850,9 +850,10 @@ Mixing aerospace **NED / FRD** coordinates from PX4 or ArduPilot directly inside
 2. **`uas_safety_manager/`**: Enforces configurable geofence bounds (`max_altitude_m: 120.0`, `max_radius_m: 500.0`), monitors heartbeat deadlines (`telemetry_timeout_s: 2.0`), and arbitrates automatic RTL (`25.0%`) and Land (`15.0%`) battery failsafes.
 3. **`uas_mission_core/`**: Reusable waypoint/corridor mission state machine and structured status telemetry publisher.
 
-### How to Build & Launch
+### How to Build & Launch (Evaluation Workspace)
 ```bash
-git clone https://github.com/sarisarobotics/UAS_Common_Core.git
+# Request private evaluation deploy key via /contact/?topic=srv-01
+# Once provisioned inside ~/ros2_ws/src/UAS_Common_Core:
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_common_bringup
@@ -874,7 +875,7 @@ Built directly atop `UAS_Common_Core`, **`UAS_Multi_Rotor_Autonomy_Stack`** powe
 1. **`Vins_Autonomy_Stack`**: Hardware time-synced stereo-IMU odometry for GPS-denied interiors and forest canopy flights.
 2. **`Dsmac_Autonomy_Stack`**: Nadir Digital Scene Matching Area Correlator matching camera frames to ortho-imagery priors to cancel drift.
 3. **`Decentralized_Swarm_Autonomy_Stack`**: Distributed trajectory deconfliction and formation flight without a ground-station SPOF.
-4. **`Kamikazi_Autonomy_Stack`**: High-rate reactive pursuit guidance and SE(3) body-rate envelope verification in SITL.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 24, (SELECT id FROM public.learning_paths WHERE slug = 'building-an-autonomous-uav-with-px4'), 4, '{"UAS_Common_Core built cleanly","PX4 SITL gz_x500 setup"}'::TEXT[], '{"uas-multirotor-autonomy-stack","uas-common-core","px4-autopilot","mavsdk","gazebo-sim"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
+4. **`Terminal_Pursuit_Autonomy_Stack`**: High-rate reactive pursuit guidance and SE(3) body-rate envelope verification in SITL.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 24, (SELECT id FROM public.learning_paths WHERE slug = 'building-an-autonomous-uav-with-px4'), 4, '{"UAS_Common_Core built cleanly","PX4 SITL gz_x500 setup"}'::TEXT[], '{"uas-multirotor-autonomy-stack","uas-common-core","px4-autopilot","mavsdk","gazebo-sim"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;
 INSERT INTO public.guides (slug, title, summary, content_markdown, domain, difficulty_level, estimated_minutes, learning_path_id, step_order, prerequisites, related_resource_slugs, publication_status, last_verified_at) VALUES ('uas-fixed-wing-dubins-tecs-corridor-autonomy', 'How to Run UAS_Fixed_Wing: Stall Envelopes, Wind Estimation & Dubins L1/TECS', 'Architecting fixed-wing UAS corridors with 11 m/s stall protection, pitot+GNSS wind vector fusion, 45 m minimum-turn Dubins planning, and 6-deg glide-slope landings.', '## What UAS_Fixed_Wing_Autonomy_Stack Does
 
 Unlike rotorcraft, fixed-wing aircraft cannot hover or turn on a zero radius. **`UAS_Fixed_Wing_Autonomy_Stack`** enforces continuous aerodynamic envelopes across every planner and mission leg.
@@ -884,9 +885,10 @@ Unlike rotorcraft, fixed-wing aircraft cannot hover or turn on a zero radius. **
 - **Dubins Corridor Constraints**: `min_turn_radius_m: 45.0`, `max_bank_angle_deg: 35.0`, and `loiter_radius_m: 60.0`.
 - **Launch & Recovery**: Catapult/hand/runway launch gates, wind-corrected orbit holds, and `6.0 deg` glide-slope approach sequencing.
 
-### How to Test in SITL
+### How to Test in SITL (Evaluation Access)
 ```bash
-git clone https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack.git
+# Request evaluation access at /contact/?topic=srv-01
+# Once UAS_Fixed_Wing_Autonomy_Stack is inside ~/ros2_ws/src:
 colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup
 ```
 Test wind gusts and crosswind crab angles in ArduPilot Plane SITL (`ardupilot_mavros`) or PX4 `gz_advanced_plane` prior to runway trials.', 'aerial_robotics'::public.robotics_domain_enum, 'advanced'::public.difficulty_level_enum, 22, (SELECT id FROM public.learning_paths WHERE slug = 'getting-started-with-ros2'), 1, '{"Fixed-wing aerodynamics & TECS basics","ArduPilot Plane or PX4 fixed-wing SITL"}'::TEXT[], '{"uas-fixed-wing-autonomy-stack","uas-common-core","ardupilot","px4-autopilot","mavros"}'::TEXT[], 'published'::public.publication_status_enum, '2026-12-26T00:00:00Z') ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, summary = EXCLUDED.summary, content_markdown = EXCLUDED.content_markdown;

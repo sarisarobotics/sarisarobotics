@@ -9,7 +9,7 @@ export interface UasStackSpec {
   categoryLabel: 'Common Core' | 'Multi-Rotor' | 'Fixed-Wing' | 'VTOL Hybrid' | 'Custom Frame';
   middleware: string;
   rosDistros: string[];
-  accessModel: 'Commercial SaaS · SDK Docs';
+  accessModel: 'Commercial SaaS · Eval Access';
   maintainer: string;
   whatItDoes: string;
   summary: string;
@@ -45,13 +45,13 @@ export const UAS_ENGINEERING_STACKS: UasStackSpec[] = [
     slug: 'uas-common-core',
     repoName: 'UAS_Common_Core',
     bringupPackage: 'uas_common_bringup',
-    githubUrl: 'https://github.com/sarisarobotics/UAS_Common_Core',
+    githubUrl: '/contact/?topic=srv-01&stack=uas-common-core',
     githubDocsUrl: '/guides/uas-common-core-ned-enu-bridge-architecture/',
     vehicleClass: 'Shared Flight Bridge, Safety & Mission Core',
     categoryLabel: 'Common Core',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / px4_msgs, MAVSDK) & ArduPilot (MAVROS / DDS)',
     rosDistros: ['Humble', 'Jazzy'],
-    accessModel: 'Commercial SaaS · SDK Docs',
+    accessModel: 'Commercial SaaS · Eval Access',
     maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
     whatItDoes:
       'Isolates autopilot NED/FRD transforms inside a single uas_flight_bridge boundary, enforces geofence/battery failsafe arbitration, and drives reusable mission state machines across every SARISA UAV stack.',
@@ -88,7 +88,8 @@ export const UAS_ENGINEERING_STACKS: UasStackSpec[] = [
     telemetry_timeout_s: 2.0
     geofence: { enabled: true, max_altitude_m: 120.0, max_radius_m: 500.0 }
     battery: { rtl_voltage_pct: 25.0, land_voltage_pct: 15.0 }`,
-    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Common_Core.git
+    quickstartCmd: `# Request private evaluation archive / deploy key at /contact/?topic=srv-01
+# Unpack UAS_Common_Core into ~/ros2_ws/src/
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_common_bringup`,
@@ -103,13 +104,13 @@ colcon build --symlink-install --packages-up-to uas_common_bringup`,
     slug: 'uas-multirotor-autonomy-stack',
     repoName: 'UAS_Multi_Rotor_Autonomy_Stack',
     bringupPackage: 'uas_multirotor_bringup',
-    githubUrl: 'https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack',
+    githubUrl: '/contact/?topic=srv-01&stack=uas-multirotor-autonomy-stack',
     githubDocsUrl: '/guides/uas-multirotor-gnss-denied-and-swarm-roadmap/',
     vehicleClass: 'Multirotor (quad_x | hex_x | octo_x)',
     categoryLabel: 'Multi-Rotor',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    accessModel: 'Commercial SaaS · SDK Docs',
+    accessModel: 'Commercial SaaS · Eval Access',
     maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
     whatItDoes:
       'Executes offboard multirotor flight, depth/LiDAR obstacle avoidance, GNSS-denied visual/inertial localization, and precision AprilTag landing — plus 4 specialized autonomy sub-tracks.',
@@ -158,7 +159,8 @@ colcon build --symlink-install --packages-up-to uas_common_bringup`,
     safety:
       enable_obstacle_avoidance: true
       min_obstacle_distance_m: 1.5`,
-    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Multi_Rotor_Autonomy_Stack.git
+    quickstartCmd: `# Request private evaluation archive / deploy key at /contact/?topic=srv-01
+# Unpack UAS_Multi_Rotor_Autonomy_Stack into ~/ros2_ws/src/
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_multirotor_bringup`,
@@ -173,13 +175,13 @@ colcon build --symlink-install --packages-up-to uas_multirotor_bringup`,
     slug: 'uas-fixed-wing-autonomy-stack',
     repoName: 'UAS_Fixed_Wing_Autonomy_Stack',
     bringupPackage: 'uas_fixed_wing_bringup',
-    githubUrl: 'https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack',
+    githubUrl: '/contact/?topic=srv-01&stack=uas-fixed-wing-autonomy-stack',
     githubDocsUrl: '/guides/uas-fixed-wing-dubins-tecs-corridor-autonomy/',
     vehicleClass: 'Fixed-Wing Aircraft',
     categoryLabel: 'Fixed-Wing',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    accessModel: 'Commercial SaaS · SDK Docs',
+    accessModel: 'Commercial SaaS · Eval Access',
     maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
     whatItDoes:
       'Plans curvature-bounded Dubins flight corridors, rejects crosswind drift via pitot airspeed + GNSS fusion, and commands L1/TECS loops with strict 11 m/s stall protection and 6-deg glide landings.',
@@ -227,7 +229,8 @@ colcon build --symlink-install --packages-up-to uas_multirotor_bringup`,
       min_turn_radius_m: 45.0
       max_bank_angle_deg: 35.0
     mission: { loiter_radius_m: 60.0, approach_glide_slope_deg: 6.0 }`,
-    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Fixed_Wing_Autonomy_Stack.git
+    quickstartCmd: `# Request private evaluation archive / deploy key at /contact/?topic=srv-01
+# Unpack UAS_Fixed_Wing_Autonomy_Stack into ~/ros2_ws/src/
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup`,
@@ -242,13 +245,13 @@ colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup`,
     slug: 'uas-vtol-autonomy-stack',
     repoName: 'UAS_Vtol_Autonomy_Stack',
     bringupPackage: 'uas_vtol_bringup',
-    githubUrl: 'https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack',
+    githubUrl: '/contact/?topic=srv-01&stack=uas-vtol-autonomy-stack',
     githubDocsUrl: '/guides/uas-vtol-transition-manager-safety-envelope/',
     vehicleClass: 'Hybrid VTOL (quadplane | tiltrotor | tailsitter)',
     categoryLabel: 'VTOL Hybrid',
     middleware: 'ROS 2 + PX4 (Micro XRCE-DDS / MAVSDK) or ArduPilot (MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    accessModel: 'Commercial SaaS · SDK Docs',
+    accessModel: 'Commercial SaaS · Eval Access',
     maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
     whatItDoes:
       'Governs vertical takeoff, 15 m/s airspeed-gated forward transition, back-transition abort recovery back to hover if timeouts fire, and wind-aligned VTOL landing corridors.',
@@ -298,7 +301,8 @@ colcon build --symlink-install --packages-up-to uas_fixed_wing_bringup`,
       min_transition_altitude_m: 20.0
       max_transition_duration_s: 12.0
       abort_to_hover_on_timeout: true`,
-    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Vtol_Autonomy_Stack.git
+    quickstartCmd: `# Request private evaluation archive / deploy key at /contact/?topic=srv-01
+# Unpack UAS_Vtol_Autonomy_Stack into ~/ros2_ws/src/
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_vtol_bringup`,
@@ -313,13 +317,13 @@ colcon build --symlink-install --packages-up-to uas_vtol_bringup`,
     slug: 'uas-custom-frame-autonomy-stack',
     repoName: 'UAS_Custom_Frame_Autonomy_Stack',
     bringupPackage: 'uas_custom_frame_bringup',
-    githubUrl: 'https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack',
+    githubUrl: '/contact/?topic=srv-01&stack=uas-custom-frame-autonomy-stack',
     githubDocsUrl: '/guides/uas-custom-frame-control-allocation-sysid/',
     vehicleClass: 'Experimental Airframes (coaxial | tri-rotor | morphing | tethered)',
     categoryLabel: 'Custom Frame',
     middleware: 'ROS 2 + PX4 (Control Allocation / Micro XRCE-DDS) or ArduPilot (custom scripting / MAVROS)',
     rosDistros: ['Humble', 'Jazzy'],
-    accessModel: 'Commercial SaaS · SDK Docs',
+    accessModel: 'Commercial SaaS · Eval Access',
     maintainer: 'SARISA Robotics (Sarisa Sai Dinesh)',
     whatItDoes:
       'Turns parametric CAD URDF/SDF inertia tensors and ESC thrust curves into calibrated PX4/ArduPilot effectiveness matrices, protected by 10m tethered clamps during chirp/doublet sys-ID flights.',
@@ -366,7 +370,8 @@ colcon build --symlink-install --packages-up-to uas_vtol_bringup`,
       max_altitude_m: 10.0
       max_tilt_deg: 20.0
       enable_sysid_logging: true`,
-    quickstartCmd: `git clone https://github.com/sarisarobotics/UAS_Custom_Frame_Autonomy_Stack.git
+    quickstartCmd: `# Request private evaluation archive / deploy key at /contact/?topic=srv-01
+# Unpack UAS_Custom_Frame_Autonomy_Stack into ~/ros2_ws/src/
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --packages-up-to uas_custom_frame_bringup`,
@@ -419,7 +424,7 @@ export const UAS_MULTI_ROTOR_ROADMAP: MultiRotorRoadmapTrack[] = [
     status: 'Active R&D · Multi-Rotor Module',
     whatItDoes: 'Coordinates collision-free formation flying and dynamic airspace deconfliction across multiple UAVs without a ground station single point of failure.',
     summary:
-      'Zero-SPOF multi-agent planning architecture exchanging compact trajectory polynomials and peer velocity intents over lossy tactical tactical radios or Zenoh bridges.',
+      'Zero-SPOF multi-agent planning architecture exchanging compact trajectory polynomials and peer velocity intents over lossy tactical radios or Zenoh bridges.',
     pipelineNotes: [
       'Uses throttled trajectory broadcast and Zenoh session routing to prevent DDS multicast storms on Wi-Fi.',
       'Runs pairwise conflict checks inside planning/ with deterministic altitude-layer fallbacks.'
@@ -429,7 +434,7 @@ export const UAS_MULTI_ROTOR_ROADMAP: MultiRotorRoadmapTrack[] = [
   },
   {
     id: 'terminal-intercept-track',
-    folderName: 'Kamikazi_Autonomy_Stack',
+    folderName: 'Terminal_Pursuit_Autonomy_Stack',
     title: 'High-Speed Terminal Intercept Guidance Track',
     focusArea: 'Agile Pursuit Control · SE(3) Body-Rate Setpoints',
     status: 'Active R&D · Multi-Rotor Module',

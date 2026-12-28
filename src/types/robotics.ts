@@ -209,6 +209,12 @@ export interface EngineeringCaseStudy {
   code: string;
   title: string;
   domain: RoboticsDomain;
+  kind?: 'mission_case_study' | 'architecture_note';
+  evidence_badge?: string;
+  organization?: string;
+  contribution?: string;
+  architecture_stages?: Array<{ stage: string; detail: string }>;
+  evidence_note?: string;
   symptom: string;
   root_cause: string;
   resolution_steps: string[];

@@ -170,7 +170,7 @@ export default function RoboticsWorkbench() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const rawTool = params.get('tool');
-    const t = (rawTool === 'urdf' ? 'inertia' : rawTool) as ToolId | null;
+    const t = (rawTool === 'urdf' ? 'inertia' : rawTool === 'matrix' ? 'compat' : rawTool) as ToolId | null;
     if (
       t &&
       [
@@ -1876,7 +1876,7 @@ export default function RoboticsWorkbench() {
                 Interactive 3D Kinematics &amp; TF Frame Viewer
               </h2>
               <p className="mt-1 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                Inspect UAV body attitude, 6-DOF manipulator joint frames, and AMR wheel odometry in real time. WebGL loads only inside this view.
+                Inspect Multi-Rotor PX4 NED/ENU attitude, Common Core TF frames, and VTOL / Custom propulsion kinematics in real time. WebGL loads only inside this view.
               </p>
             </div>
             <Suspense

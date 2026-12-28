@@ -66,7 +66,9 @@ export function getVerificationEvidence(
   }
 
   let sourceMethod = 'Official Publisher Website';
-  if (resource.github_url && resource.license_url) {
+  if (resource.tags.includes('sarisa-uas-stack') && !resource.github_url) {
+    sourceMethod = 'SARISA Commercial Registry';
+  } else if (resource.github_url && resource.license_url) {
     sourceMethod = 'GitHub API + Upstream LICENSE';
   } else if (resource.github_url) {
     sourceMethod = 'GitHub API Check';

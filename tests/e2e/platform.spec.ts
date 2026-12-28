@@ -18,11 +18,12 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     const headerBox = await header.boundingBox();
     expect(headerBox?.height).toBe(58);
     await expect(page.getByRole('link', { name: /DINESH SARISA/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Services', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Missions', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'UAS Stack', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Workbench', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Explore', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Book / License', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Hire for UAV Project', exact: true })).toBeVisible();
 
     // Hero immediately showcases high-resolution portrait, KPIs, and toggleable 3D UAV Twin at y=0
     const portrait = page.locator('#commander-studio-portrait');
@@ -34,11 +35,14 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     }));
     expect(portraitStats.src).toContain('/images/dinesh-portrait-dark.jpg');
     expect(portraitStats.complete).toBe(true);
-    expect(portraitStats.naturalWidth).toBeGreaterThanOrEqual(800);
+    expect(portraitStats.naturalWidth).toBeGreaterThanOrEqual(480);
 
     await expect(page.getByText('3+ YRS', { exact: true })).toBeVisible();
     await expect(page.getByText('4 IDEX', { exact: true })).toBeVisible();
     await expect(page.getByText('AIR 4', { exact: true })).toBeVisible();
+
+    // Services strip directly below hero
+    await expect(page.locator('#services-strip')).toBeVisible();
 
     // Switch commander display tab to 3D UAV Twin and back
     await page.getByRole('tab', { name: /3D UAV Twin/i }).click();
@@ -59,11 +63,12 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 
-    // Resume experience rows & no false OSI labels
+    // Resume experience rows & no false OSI labels or sensitive legacy wording
     await expect(page.getByText('Arka Aerospace').first()).toBeVisible();
     await expect(page.getByText('Skye Air Mobility').first()).toBeVisible();
     await expect(page.getByText('GNA University').first()).toBeVisible();
     await expect(page.getByText(/Open source \(OSI\)/i)).toHaveCount(0);
+    await expect(page.getByText(/Kamikazi/i)).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -158,9 +163,66 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByText(/3D TF Kinematics Viewer/i)).toBeVisible();
   });
 
+  test('Freelance intake, contact topic preselection, case-study diagrams, hydration & heading rules work cleanly', async ({ page }) => {
+    // 1. /aerial-robotics/ and /explore/ must have 0 console/pageerrors (React #418 fixed), single h1, and #multirotor-modules anchor
+    for (const checkRoute of ['/aerial-robotics/', '/explore/', '/tutorials/']) {
+      const routeErrors: string[] = [];
+      const onPageErr = (err: Error) => routeErrors.push(err.message);
+      const onConsole = (msg: { type(): string; text(): string }) => {
+        if (msg.type() === 'error') routeErrors.push(msg.text());
+      };
+      page.on('pageerror', onPageErr);
+      page.on('console', onConsole);
+      await page.goto(checkRoute, { waitUntil: 'networkidle' });
+      const h1Count = await page.locator('h1').count();
+      expect(h1Count, `Single h1 on ${checkRoute}`).toBe(1);
+      expect(routeErrors, `Zero console errors on ${checkRoute}`).toEqual([]);
+      page.off('pageerror', onPageErr);
+      page.off('console', onConsole);
+    }
+
+    await page.goto('/aerial-robotics/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#multirotor-modules')).toBeVisible();
+
+    // 2. /freelance/ packages, OfferCatalog JSON-LD, and inquiry submission
+    await page.goto('/freelance/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#audit')).toBeVisible();
+    await expect(page.locator('#sitl-sprint')).toBeVisible();
+    await expect(page.locator('#precision-landing')).toBeVisible();
+    await expect(page.locator('#perception-poc')).toBeVisible();
+    const ldText = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(ldText).toContain('OfferCatalog');
+
+    await page.locator('input[name="name"]').fill('Arjun Rao');
+    await page.locator('input[name="email"]').fill('arjun@uav-client.example');
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText(/Brief Prepared · Ref SRQ-/i)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('link', { name: 'Open in Email App' })).toHaveAttribute(
+      'href',
+      /^mailto:sarisasaidinesh2536@gmail\.com\?subject=/
+    );
+
+    // 3. /contact/?topic=sitl-sprint preselects projectType and has tel: link
+    await page.goto('/contact/?topic=sitl-sprint', { waitUntil: 'networkidle' });
+    await expect(page.locator('select[name="projectType"]')).toHaveValue('2-Week Gazebo + PX4/ArduPilot SITL Sprint');
+    await expect(page.locator('a[href^="tel:+91"]').first()).toBeVisible();
+
+    // 4. Mission Case Study renders evidence badge, contribution, and inline SVG signal-chain diagram
+    await page.goto('/case-studies/x-terminator-counter-uas-interception/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByText('IAF Flight Demo').first()).toBeVisible();
+    await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+
+    // 5. Noindex on utility/stub pages
+    for (const noindexRoute of ['/submit/', '/account/', '/community/', '/space-robotics/', '/underwater-robotics/']) {
+      await page.goto(noindexRoute, { waitUntil: 'domcontentloaded' });
+      const robotsContent = await page.locator('meta[name="robots"]').getAttribute('content');
+      expect(robotsContent, `noindex on ${noindexRoute}`).toContain('noindex');
+    }
+  });
+
   test('All key public, SaaS, resume, guide, architecture, case-study, and SEO routes return 200 with zero mobile overflow', async ({ page }) => {
     const routes = [
-      '/', '/blog/', '/getting-started/', '/domains/', '/domains/air/',
+      '/', '/freelance/', '/blog/', '/getting-started/', '/domains/', '/domains/air/',
       '/paths/', '/changelog/',
       '/explore/', '/projects/', '/software/', '/simulators/', '/ai-robotics/',
       '/aerial-robotics/', '/hardware/', '/datasets/', '/research/', '/workbench/',
@@ -171,6 +233,7 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
       '/tutorials/', '/learning-paths/', '/learning-paths/getting-started-with-ros2/', '/learning-paths/building-an-autonomous-uav-with-px4/', '/collections/',
       '/guides/px4-offboard-ros2-architecture/',
       '/community/', '/verification/', '/architectures/', '/case-studies/',
+      '/case-studies/x-terminator-counter-uas-interception/', '/case-studies/elastic-copter-moving-deck-precision-landing/',
       '/case-studies/px4-offboard-ned-enu-attitude-hazard/', '/account/', '/discover/',
       '/compare/', '/about/', '/submit/', '/docs/', '/contact/',
       '/Sarisa_Sai_Dinesh_Resume.pdf',

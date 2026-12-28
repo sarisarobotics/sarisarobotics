@@ -20,10 +20,10 @@ const MODE_META: Record<
   uav: {
     label: 'Multi-Rotor',
     stack: 'UAS_Multi_Rotor · PX4 · uXRCE-DDS',
-    href: '/resources/uas-multi-rotor-autonomy-stack/',
+    href: '/resources/uas-multirotor-autonomy-stack/',
     toolHref: '/workbench/?tool=quaternion&preset=ned-enu',
     toolLabel: 'NED/ENU Math',
-    frameLabel: 'TF: PX4 (NED) → uas_flight_bridge → ENU',
+    frameLabel: 'PX4 NED → ENU',
     fallbackImg: '/images/robotics/drone.jpg',
     fallbackAlt: 'Autonomous multi-rotor UAV 3D render'
   },
@@ -58,6 +58,7 @@ export default function Robotics3DViewport() {
   const [paramA, setParamA] = useState(0); // UAV: pitch deg | Arm: J1 deg | Rover: speed x
   const [paramB, setParamB] = useState(55); // UAV: alt cm | Arm: J2 offset | Rover: scanHz
   const [simReadout, setSimReadout] = useState('SIM · ALT 0.55m · PITCH 0°');
+  const [animAngles, setAnimAngles] = useState({ roll: 0, pitch: 0, yaw: 0 });
   const [copiedTf, setCopiedTf] = useState(false);
 
   const modeRef = useRef<RobotModelMode>(mode);
@@ -418,15 +419,19 @@ export default function Robotics3DViewport() {
         lastUiUpdate = t;
         if (active === 'uav') {
           const alt = isManual ? pB / 100 : 0.52 + Math.sin(t * 2.1) * 0.08;
-          const pitchDeg = isManual ? pA : Math.round((uavGroup.rotation.x * 180) / Math.PI);
-          setSimReadout(`SIM · ALT ${alt.toFixed(2)}m · PITCH ${pitchDeg}°`);
+          const pitchDeg = isManual ? pA : (uavGroup.rotation.x * 180) / Math.PI;
+          const rollDeg = isManual ? 0 : (uavGroup.rotation.z * 180) / Math.PI;
+          setSimReadout(`SIM · ALT ${alt.toFixed(2)}m · PITCH ${Math.round(pitchDeg)}°`);
+          setAnimAngles({ roll: rollDeg, pitch: pitchDeg, yaw: 0 });
         } else if (active === 'arm') {
-          const j1 = Math.round((turret.rotation.y * 180) / Math.PI);
-          const j2 = Math.round((shoulderPivot.rotation.z * 180) / Math.PI);
-          setSimReadout(`SIM · J1 ${j1}° · J2 ${j2}°`);
+          const j1 = (turret.rotation.y * 180) / Math.PI;
+          const j2 = (shoulderPivot.rotation.z * 180) / Math.PI;
+          setSimReadout(`SIM · J1 ${Math.round(j1)}° · J2 ${Math.round(j2)}°`);
+          setAnimAngles({ roll: 0, pitch: j2, yaw: j1 });
         } else {
-          const deg = Math.round(((lidarMast.rotation.y * 180) / Math.PI) % 360);
-          setSimReadout(`SIM · LIDAR ${deg}° · ${isManual ? (pA / 10).toFixed(1) : '1.8'} rad/s`);
+          const deg = ((lidarMast.rotation.y * 180) / Math.PI) % 360;
+          setSimReadout(`SIM · LIDAR ${Math.round(deg)}° · ${isManual ? (pA / 10).toFixed(1) : '1.8'} rad/s`);
+          setAnimAngles({ roll: 0, pitch: 0, yaw: deg });
         }
       }
 
@@ -448,10 +453,13 @@ export default function Robotics3DViewport() {
   const currentMeta = MODE_META[mode];
 
   const liveQuat = useMemo(() => {
-    if (mode === 'uav') return eulerDegToQuaternion(0, paramA, 0);
-    if (mode === 'arm') return eulerDegToQuaternion(0, paramB, paramA);
-    return eulerDegToQuaternion(0, 0, (paramA / 10) * 15);
-  }, [mode, paramA, paramB]);
+    if (manualControl) {
+      if (mode === 'uav') return eulerDegToQuaternion(0, paramA, 0);
+      if (mode === 'arm') return eulerDegToQuaternion(0, paramB, paramA);
+      return eulerDegToQuaternion(0, 0, (paramA / 10) * 15);
+    }
+    return eulerDegToQuaternion(animAngles.roll, animAngles.pitch, animAngles.yaw);
+  }, [manualControl, mode, paramA, paramB, animAngles]);
 
   const ros2TfCli = useMemo(() => {
     if (mode === 'uav') {

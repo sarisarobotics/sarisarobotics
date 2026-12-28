@@ -20,97 +20,213 @@ interface Props {
 
 const { cs, allResources } = Astro.props;
 const related = allResources.filter((r) => cs.related_resource_slugs.includes(r.slug));
+const isMission = cs.kind === 'mission_case_study';
+const stages = cs.architecture_stages ?? [];
 const caseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: cs.title,
-  description: cs.symptom,
+  description: cs.contribution ?? cs.symptom,
   dateModified: cs.last_verified_at.slice(0, 10),
   url: `https://sarisarobotics.pages.dev/case-studies/${cs.slug}/`,
-  author: { '@type': 'Person', name: 'Sarisa Sai Dinesh' }
+  author: {
+    '@type': 'Person',
+    name: 'Sarisa Sai Dinesh',
+    url: 'https://sarisarobotics.pages.dev/about/'
+  }
 };
 ---
 
 <BaseLayout
   title={cs.title}
-  description={cs.symptom}
+  description={cs.contribution ?? cs.symptom}
   canonicalPath={`/case-studies/${cs.slug}/`}
   ogType="article"
   jsonLd={caseJsonLd}
 >
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000] !pb-10 sm:!pb-14">
+  <section class="sr-section !pb-10 sm:!pb-12">
     <div class="sr-container">
-      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">
-        <a href="/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Home</a>
+      <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-[14px] text-[#8B97A8]">
+        <a href="/" class="hover:text-[#22D3EE]">Home</a>
         <span>/</span>
-        <a href="/case-studies/" class="hover:text-[#0066CC] dark:hover:text-[#2997FF]">Case Studies</a>
+        <a href="/case-studies/" class="hover:text-[#22D3EE]">Case Studies</a>
         <span>/</span>
-        <span class="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{DOMAIN_LABELS[cs.domain]}</span>
+        <span class="font-medium text-[#F1ECE4]">{cs.code ?? DOMAIN_LABELS[cs.domain]}</span>
       </nav>
 
-      <div class="flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
-        <span class="rounded-full bg-[#F5F5F7] px-3 py-1 text-[#0066CC] dark:bg-[#1D1D1F] dark:text-[#2997FF]">
+      <div class="flex flex-wrap items-center gap-2.5 text-[12.5px] font-medium">
+        {cs.code && (
+          <span class="font-mono-tech rounded border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-2.5 py-0.5 text-[#22D3EE]">
+            {cs.code}
+          </span>
+        )}
+        <span class="rounded-full border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-3 py-0.5 text-[#FCD34D]">
+          {cs.evidence_badge ?? (isMission ? 'Mission Case Study' : 'Architecture Design Note')}
+        </span>
+        <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 text-[#A8B3C2]">
           {DOMAIN_LABELS[cs.domain]}
         </span>
-        <span>Updated {cs.last_verified_at.slice(0, 10)}</span>
+        <span class="font-mono-tech text-[#8B97A8]">Updated {cs.last_verified_at.slice(0, 10)}</span>
       </div>
 
-      <h1 class="mt-4 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[56px]">
+      {cs.organization && (
+        <p class="mt-3 text-sm font-medium text-[#22D3EE]">{cs.organization}</p>
+      )}
+
+      <h1 class="font-display mt-3 max-w-4xl text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F1ECE4] sm:text-5xl">
         {cs.title}
       </h1>
+
+      {cs.contribution && (
+        <div class="obsidian-card mt-6 max-w-4xl rounded-2xl border-[#22D3EE]/30 p-5 sm:p-6">
+          <p class="eyebrow-label text-[#22D3EE]">Role &amp; Engineering Contribution — Sarisa Sai Dinesh</p>
+          <p class="mt-2 text-[16px] leading-relaxed text-[#F1ECE4]">{cs.contribution}</p>
+        </div>
+      )}
     </div>
   </section>
 
-  <!-- Problem / Cause / Fix / Test Structured Sequence -->
+  {stages.length > 0 && (
+    <section class="sr-section sr-surface !py-10">
+      <div class="sr-container space-y-6">
+        <div>
+          <p class="eyebrow-label text-[#22D3EE]">Autonomy Pipeline Architecture</p>
+          <h2 class="font-display mt-1 text-2xl font-bold text-[#F1ECE4]">
+            End-to-End Signal &amp; Control Chain
+          </h2>
+        </div>
+
+        <!-- Inline SVG Signal-Chain Schematic -->
+        <div class="obsidian-card overflow-x-auto rounded-2xl p-4 sm:p-5">
+          <svg
+            viewBox={`0 0 ${stages.length * 168} 96`}
+            class="min-w-[680px] w-full h-auto"
+            role="img"
+            aria-label={`Autonomy architecture pipeline for ${cs.title}`}
+          >
+            {stages.map((st, idx) => {
+              const x = idx * 168 + 8;
+              const isLast = idx === stages.length - 1;
+              return (
+                <g>
+                  <rect
+                    x={x}
+                    y="12"
+                    width="144"
+                    height="72"
+                    rx="12"
+                    fill="#0C121C"
+                    stroke={idx === 2 || idx === 3 ? '#22D3EE' : '#334155'}
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x={x + 14}
+                    y="35"
+                    fill="#22D3EE"
+                    font-family="monospace"
+                    font-size="11"
+                    font-weight="600"
+                  >
+                    {`0${idx + 1}`}
+                  </text>
+                  <text
+                    x={x + 14}
+                    y="58"
+                    fill="#F1ECE4"
+                    font-family="system-ui, sans-serif"
+                    font-size="13"
+                    font-weight="700"
+                  >
+                    {st.stage}
+                  </text>
+                  {!isLast && (
+                    <g stroke="#22D3EE" stroke-width="1.75" fill="none">
+                      <line x1={x + 144} y1="48" x2={x + 166} y2="48" />
+                      <polyline points={`${x + 160},43 ${x + 166},48 ${x + 160},53`} />
+                    </g>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stages.map((st, idx) => (
+            <div class="obsidian-card rounded-xl p-4">
+              <p class="font-mono-tech text-xs text-[#22D3EE]">STAGE 0{idx + 1} · {st.stage}</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#A8B3C2]">{st.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Problem / Cause / Fix / Verification Sequence -->
   <section class="sr-section sr-surface">
     <div class="sr-container space-y-6">
       <div class="grid gap-5 md:grid-cols-2">
-        <article class="sr-card p-6 sm:p-7">
-          <p class="text-[13px] font-semibold text-[#B45309] dark:text-[#FCD34D]">01 &middot; Problem</p>
-          <h2 class="mt-2 text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Observed Failure Symptom</h2>
-          <p class="mt-3 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">{cs.symptom}</p>
+        <article class="obsidian-card rounded-2xl p-6 sm:p-7">
+          <p class="font-mono-tech text-[12.5px] font-semibold text-[#FCD34D]">01 &middot; Problem</p>
+          <h2 class="font-display mt-2 text-[21px] font-bold text-[#F1ECE4]">
+            {isMission ? 'Mission & Autonomy Challenge' : 'Observed Failure Symptom'}
+          </h2>
+          <p class="mt-3 text-[16px] leading-relaxed text-[#A8B3C2]">{cs.symptom}</p>
         </article>
 
-        <article class="sr-card p-6 sm:p-7">
-          <p class="text-[13px] font-semibold text-[#0066CC] dark:text-[#2997FF]">02 &middot; Cause</p>
-          <h2 class="mt-2 text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Technical Root Cause</h2>
-          <p class="mt-3 text-[17px] leading-[1.52] text-[#6E6E73] dark:text-[#A1A1A6]">{cs.root_cause}</p>
+        <article class="obsidian-card rounded-2xl p-6 sm:p-7">
+          <p class="font-mono-tech text-[12.5px] font-semibold text-[#22D3EE]">02 &middot; Cause</p>
+          <h2 class="font-display mt-2 text-[21px] font-bold text-[#F1ECE4]">Technical Root Cause</h2>
+          <p class="mt-3 text-[16px] leading-relaxed text-[#A8B3C2]">{cs.root_cause}</p>
         </article>
       </div>
 
-      <article class="sr-card p-6 sm:p-8">
-        <p class="text-[13px] font-semibold text-[#15803D] dark:text-[#6EE7B7]">03 &middot; Fix</p>
-        <h2 class="mt-2 text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Resolution Steps</h2>
-        <ol class="mt-4 list-decimal pl-5 space-y-2.5 text-[17px] leading-[1.5] text-[#1D1D1F] dark:text-[#F5F5F7]">
+      <article class="obsidian-card rounded-2xl p-6 sm:p-8">
+        <p class="font-mono-tech text-[12.5px] font-semibold text-[#34D399]">03 &middot; Architecture &amp; Resolution</p>
+        <h2 class="font-display mt-2 text-[21px] font-bold text-[#F1ECE4]">Engineering Implementation</h2>
+        <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-[16px] leading-relaxed text-[#F1ECE4]">
           {cs.resolution_steps.map((step) => (
             <li>{step}</li>
           ))}
         </ol>
       </article>
 
-      <article class="sr-card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <article class="obsidian-card flex flex-col gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div class="space-y-2">
-          <p class="text-[13px] font-semibold text-[#0066CC] dark:text-[#2997FF]">04 &middot; Test &amp; Verify</p>
-          <h2 class="text-[21px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{cs.workbench_tool_label}</h2>
-          <p class="text-[14px] text-[#6E6E73] dark:text-[#A1A1A6]">Basis: {cs.metrics_verified}</p>
+          <p class="font-mono-tech text-[12.5px] font-semibold text-[#22D3EE]">04 &middot; Evidence &amp; Workbench Check</p>
+          <h2 class="font-display text-[21px] font-bold text-[#F1ECE4]">{cs.workbench_tool_label}</h2>
+          <p class="text-[14.5px] leading-relaxed text-[#A8B3C2]">
+            <strong class="text-[#F1ECE4]">Verification Basis:</strong> {cs.metrics_verified}
+          </p>
+          {cs.evidence_note && (
+            <p class="text-[13px] text-[#8B97A8]">Note: {cs.evidence_note}</p>
+          )}
         </div>
-        <a href={cs.workbench_tool_href} class="sr-btn-primary shrink-0">
-          Open Workbench Tool &rarr;
-        </a>
+        <div class="flex shrink-0 flex-wrap gap-3">
+          <a href={cs.workbench_tool_href} class="sr-btn-primary">
+            Open Workbench Tool &rarr;
+          </a>
+          <a href="/contact/?topic=freelance" class="sr-btn-secondary">
+            Discuss Similar Project
+          </a>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="sr-section bg-[#FFFFFF] dark:bg-[#000000]">
-    <div class="sr-container">
-      <h2 class="text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-[40px]">
-        Related verified packages
-      </h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {related.map((r) => (
-          <ResourceCard resource={r} />
-        ))}
+  {related.length > 0 && (
+    <section class="sr-section">
+      <div class="sr-container">
+        <h2 class="font-display text-[26px] font-bold tracking-[-0.02em] text-[#F1ECE4] sm:text-[34px]">
+          Related Stacks &amp; Flight Prerequisites
+        </h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((r) => (
+            <ResourceCard resource={r} />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>

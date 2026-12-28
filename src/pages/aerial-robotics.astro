@@ -53,7 +53,7 @@ const aerialResources = filterResourcesByCategorySlug(all, 'aerial-robotics');
                       {stack.accessModel}
                     </span>
                   </div>
-                  <h2 class="mt-3 font-display text-[17px] font-bold leading-snug text-[#F1ECE4] [overflow-wrap:anywhere]">
+                  <h2 class="mt-3 font-display text-[15.5px] font-bold leading-snug text-[#F1ECE4] [overflow-wrap:anywhere]">
                     <a href={`/resources/${stack.slug}/`} class="hover:text-[#22D3EE]">
                       {stack.repoName}
                     </a>
@@ -78,15 +78,15 @@ const aerialResources = filterResourcesByCategorySlug(all, 'aerial-robotics');
                   <a href={`/guides/${stack.blogSlug}/`} class="font-medium text-[#F1ECE4]/85 hover:text-[#E8913C]">
                     How-To Blog
                   </a>
-                  <a href={stack.githubUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[11.5px] text-[#A8B3C2] hover:text-[#22D3EE]">
-                    GitHub &nearr;
+                  <a href={stack.githubUrl} class="font-mono text-[11.5px] text-[#A8B3C2] hover:text-[#22D3EE]">
+                    Eval Access &rarr;
                   </a>
                 </div>
               </article>
             ))}
 
             <!-- 6th Card: Multi-Rotor 4 Tracks -->
-            <div class="aero-glass flex flex-col justify-between p-5 border-[rgba(232,145,60,0.45)]">
+            <div id="multirotor-modules" class="scroll-mt-24 aero-glass flex flex-col justify-between p-5 border-[rgba(232,145,60,0.45)]">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="whitespace-nowrap rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#E8913C]">
@@ -127,5 +127,6 @@ const aerialResources = filterResourcesByCategorySlug(all, 'aerial-robotics');
     resources={aerialResources}
     initialFilters={{ category: 'aerial-robotics', sort: 'relevant' }}
     presetScopeLabel="Aerial Autonomy"
+    headingTag="h2"
   />
 </BaseLayout>

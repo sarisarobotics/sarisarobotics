@@ -18,7 +18,7 @@ export const PLATFORM_CHANGELOG: ChangelogEntry[] = [
       'Repositioned SARISA Robotics as a dedicated Commercial Aerial Autonomy Software company focused strictly on our 5 UAS_Engineering ROS 2 stacks, 4 multi-rotor R&D tracks, implementation blogs, and local UAV engineering workbench.',
     highlights: [
       'Published commercial SaaS evaluation & SDK documentation for UAS_Common_Core, UAS_Multi_Rotor_Autonomy_Stack, UAS_Fixed_Wing_Autonomy_Stack, UAS_Vtol_Autonomy_Stack, and UAS_Custom_Frame_Autonomy_Stack.',
-      'Documented the 4 Multi-Rotor specialized tracks (Vins_Autonomy_Stack, Dsmac_Autonomy_Stack, Decentralized_Swarm_Autonomy_Stack, Kamikazi_Autonomy_Stack) with clear "What It Does" operational breakdowns.',
+      'Documented the 4 Multi-Rotor specialized tracks (Vins_Autonomy_Stack, Dsmac_Autonomy_Stack, Decentralized_Swarm_Autonomy_Stack, Terminal_Pursuit_Autonomy_Stack) with clear "What It Does" operational breakdowns.',
       'Focused the platform exclusively on commercial aerial autonomy stacks and verified PX4, ArduPilot, ROS 2, Gazebo, MAVSDK, and MAVROS flight/simulation integration prerequisites.',
       'Delivered GitHub Pages-style project docs and how-to blogs inside an adaptive Apple macOS Liquid Glass desktop-window + floating Dock interface.'
     ],

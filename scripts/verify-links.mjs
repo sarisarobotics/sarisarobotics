@@ -16,7 +16,15 @@ function walkHtml(dir) {
 function resolveDistTarget(rawRef, currentFile) {
   const clean = rawRef.split('#')[0].split('?')[0].trim();
   if (!clean) return null;
-  if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('mailto:')) return null;
+  if (
+    clean.startsWith('http://') ||
+    clean.startsWith('https://') ||
+    clean.startsWith('mailto:') ||
+    clean.startsWith('tel:') ||
+    clean.startsWith('sms:') ||
+    clean.startsWith('data:')
+  )
+    return null;
 
   let relPath = clean;
   if (clean.startsWith('/')) {
