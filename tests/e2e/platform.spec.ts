@@ -26,11 +26,18 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByRole('link', { name: 'Hire for UAV project', exact: true })).toBeVisible();
     await expect(page.locator('#theme-toggle')).toBeVisible();
 
-    // Verify Light / Dark toggle switches cleanly and persists across reload
+    // Verify Light / Dark toggle switches cleanly, persists, and keeps Hero showcase metrics dark-contrasted in Light mode
     const initiallyDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
     expect(initiallyDark).toBe(true);
     await page.locator('#theme-toggle').click();
     await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(false);
+    const autopilotTileContrast = await page.getByText('PX4 · ArduPilot', { exact: true }).evaluate((el) => ({
+      color: getComputedStyle(el).color,
+      bg: getComputedStyle(el.parentElement!).backgroundColor
+    }));
+    expect(autopilotTileContrast.color).toBe('rgb(241, 236, 228)');
+    expect(autopilotTileContrast.bg).not.toBe('rgb(245, 247, 251)');
+    expect(autopilotTileContrast.bg).not.toBe('rgb(255, 255, 255)');
     await page.reload({ waitUntil: 'networkidle' });
     expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(false);
     await page.locator('#theme-toggle').click();
@@ -55,10 +62,12 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByText(/3D UAV Twin/i)).toHaveCount(0);
     await expect(page.getByText(/SIM PREVIEW/i)).toHaveCount(0);
 
-    // Storyboard sections: proof-bar -> services-strip -> missions -> engagement -> statement
+    // Storyboard sections: proof-bar -> services-strip -> missions -> engagement -> statement -> workbench-briefing
     await expect(page.locator('#proof-bar')).toBeVisible();
     await expect(page.locator('#services-strip')).toBeVisible();
     await expect(page.locator('#engagement')).toBeVisible();
+    await page.locator('#workbench-briefing').scrollIntoViewIfNeeded();
+    await expect(page.locator('#workbench-briefing h2')).toBeVisible();
 
     // Footer renders complete full name without horizontal clipping & uses <p> not <h2> column titles
     const footerName = page.locator('#footer-full-name');

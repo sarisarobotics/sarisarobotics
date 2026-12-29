@@ -534,11 +534,11 @@ html.dark .bg-\[\#10B981\] {
  * Light Aerospace Mode Mapping (html:not(.dark))
  * Adapts Obsidian utility classes cleanly while keeping dark image overlays intact
  * ========================================================================== */
-html:not(.dark) :is(section, footer, div, article, aside, main, form):where([class*="bg-[#070B11]"]):not(.sr-photo-stage) {
+html:not(.dark) :is(section, footer, div, article, aside, main, form):where([class*="bg-[#070B11]"]):not(.sr-photo-stage):not(.sr-photo-stage *) {
   background-color: #f5f7fb;
 }
 
-html:not(.dark) :is(section, div, article, aside):where([class*="bg-[#0B111A]"], [class*="bg-[#0C121C]"], [class*="bg-[#0E1520]"], [class*="bg-[rgba(14,21,32"]):not(.sr-photo-stage) {
+html:not(.dark) :is(section, div, article, aside):where([class*="bg-[#0B111A]"], [class*="bg-[#0C121C]"], [class*="bg-[#0E1520]"], [class*="bg-[rgba(14,21,32"]):not(.sr-photo-stage):not(.sr-photo-stage *) {
   background-color: #ffffff;
 }
 
