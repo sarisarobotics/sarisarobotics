@@ -14,10 +14,12 @@ const year = new Date().getFullYear();
         >
           <span>SARISA ROBOTICS</span><span class="text-[#B45309] dark:text-[#E8913C]" aria-hidden="true">.</span>
         </a>
-        <p class="max-w-sm text-[13.5px] leading-relaxed text-[#475569] dark:text-[#A8B3C2]">
-          {FOUNDER_PROFILE.name} — Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS &amp; ROS 2). Fixed-scope SITL sprints, precision landing, edge vision &amp; SARISA UAS stack evaluation.
+        <p class="max-w-sm font-sans text-[13.5px] leading-relaxed text-[#475569] dark:text-[#A8B3C2]">
+          {FOUNDER_PROFILE.name} &mdash; Freelance UAV Autonomy Engineer (PX4, ArduPilot,{' '}
+          <span class="nowrap-token">ROS &amp; ROS 2</span>). Fixed-scope SITL sprints, precision landing,
+          edge vision &amp; SARISA UAS stack evaluation.
         </p>
-        <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] uppercase tracking-[0.12em]">
+        <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-[12px]">
           <a href={`mailto:${FOUNDER_PROFILE.email}`} class="text-[#B45309] dark:text-[#E8913C] hover:underline">
             {FOUNDER_PROFILE.email}
           </a>
@@ -27,33 +29,33 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <div class="md:col-span-7 grid grid-cols-2 gap-6 sm:grid-cols-3">
+      <div class="md:col-span-7 grid grid-cols-2 gap-6 sm:grid-cols-3 font-sans">
         <div>
-          <h2 class="eyebrow-label text-[#475569] dark:text-[#A8B3C2]">Freelance Services</h2>
-          <ul class="mt-4 space-y-2.5 text-[13px] text-[#334155] dark:text-[#F1ECE4]/85">
-            <li><a href="/freelance/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Services Overview</a></li>
-            <li><a href="/freelance/#audit" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">1-Week Autonomy Audit</a></li>
-            <li><a href="/freelance/#sitl-sprint" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">2-Week SITL Sprint</a></li>
-            <li><a href="/freelance/#precision-landing" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Precision Landing</a></li>
-            <li><a href="/contact/?topic=freelance" class="font-semibold text-[#B45309] dark:text-[#E8913C] hover:underline">Hire for UAV Project &rarr;</a></li>
+          <p class="eyebrow text-[#475569] dark:text-[#A8B3C2]">Freelance Services</p>
+          <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#F1ECE4]/85">
+            <li><a href="/freelance/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Services overview</a></li>
+            <li><a href="/freelance/#audit" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">PKG-01: Autonomy audit</a></li>
+            <li><a href="/freelance/#sitl-sprint" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">PKG-02: SITL sprint</a></li>
+            <li><a href="/freelance/#precision-landing" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">PKG-03: Precision landing</a></li>
+            <li><a href="/contact/?topic=freelance" class="font-semibold text-[#B45309] dark:text-[#E8913C] hover:underline">Hire for UAV project &rarr;</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="eyebrow-label text-[#475569] dark:text-[#A8B3C2]">Engineering &amp; SDKs</h2>
-          <ul class="mt-4 space-y-2.5 text-[13px] text-[#334155] dark:text-[#F1ECE4]/85">
-            <li><a href="/aerial-robotics/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">SARISA UAS Stacks</a></li>
-            <li><a href="/case-studies/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Mission Case Studies</a></li>
-            <li><a href="/blog/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Technical How-To Blogs</a></li>
-            <li><a href="/workbench/?tool=uav" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">UAV Workbench (13 Tools)</a></li>
-            <li><a href="/contact/?topic=srv-01" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">License SDK</a></li>
+          <p class="eyebrow text-[#475569] dark:text-[#A8B3C2]">Engineering &amp; SDKs</p>
+          <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#F1ECE4]/85">
+            <li><a href="/aerial-robotics/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">SARISA UAS stacks</a></li>
+            <li><a href="/case-studies/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Mission case studies</a></li>
+            <li><a href="/blog/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Technical guides</a></li>
+            <li><a href="/workbench/?tool=uav" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">UAV workbench (13 tools)</a></li>
+            <li><a href="/contact/?topic=sdk-eval" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Request SDK evaluation</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="eyebrow-label text-[#475569] dark:text-[#A8B3C2]">Profile &amp; Proof</h2>
-          <ul class="mt-4 space-y-2.5 text-[13px] text-[#334155] dark:text-[#F1ECE4]/85">
-            <li><a href="/about/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Resume &amp; Skills</a></li>
+          <p class="eyebrow text-[#475569] dark:text-[#A8B3C2]">Profile &amp; Proof</p>
+          <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#F1ECE4]/85">
+            <li><a href="/about/" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">Resume &amp; skills</a></li>
             <li>
               <a href={FOUNDER_PROFILE.resumePdfUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#B45309] dark:hover:text-[#E8913C]">
                 Download Resume PDF &nearr;
@@ -61,7 +63,7 @@ const year = new Date().getFullYear();
             </li>
             <li>
               <a href={FOUNDER_PROFILE.githubPlatformRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">
-                Platform Source (GitHub) &nearr;
+                Platform source (GitHub) &nearr;
               </a>
             </li>
             <li>
@@ -71,7 +73,7 @@ const year = new Date().getFullYear();
             </li>
             <li>
               <a href={FOUNDER_PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#0369A1] dark:hover:text-[#22D3EE]">
-                LinkedIn Profile &nearr;
+                LinkedIn profile &nearr;
               </a>
             </li>
           </ul>

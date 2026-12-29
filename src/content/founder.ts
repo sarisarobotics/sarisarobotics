@@ -478,52 +478,52 @@ export const CAREER_EXPERIENCE: ExperienceEntry[] = [
 
 export const SAAS_AND_FREELANCE_OFFERINGS: ServiceOffering[] = [
   {
-    code: 'SRV-01',
-    topicId: 'srv-01',
-    title: 'UAS Stack Evaluation & Bridge Integration',
-    engagement: 'Commercial Stack Access · PX4 / ArduPilot / ROS & ROS 2',
-    duration: '1–2 Weeks Setup',
-    startingPrice: 'Custom Licensing',
-    summary:
-      'Evaluate or license SARISA UAS modules covering Common Core NED/ENU bridging, Multi-Rotor VINS/DSMAC/Swarm, Fixed-Wing Dubins/TECS, and VTOL transition safety.',
-    deliverables: ['uas_flight_bridge + safety_manager', 'Gazebo Harmonic SITL harness', 'Containerized Humble/Jazzy builds'],
-    href: '/contact/?topic=srv-01'
-  },
-  {
-    code: 'SRV-02',
-    topicId: 'srv-02',
-    title: 'Offboard UAV Autonomy & Precision Landing',
-    engagement: 'Freelance Contract · Defense, Delivery & Inspection',
-    duration: '2–4 Weeks',
-    startingPrice: 'Fixed-Scope Sprint',
-    summary:
-      'Custom C++/Python offboard control, B-spline trajectory planning, moving-platform precision landing, and MAVLink/MAVROS/uXRCE-DDS integration across ROS & ROS 2.',
-    deliverables: ['C++ / ROS & ROS 2 offboard nodes', 'EKF2 / VIO state estimation', 'SITL + bench test checklist'],
-    href: '/contact/?topic=srv-02'
-  },
-  {
-    code: 'SRV-03',
-    topicId: 'srv-03',
-    title: 'Onboard Edge Vision & GStreamer Pipelines',
-    engagement: 'Freelance Contract · Jetson Orin & Target Tracking',
-    duration: '2–3 Weeks',
-    startingPrice: 'Fixed-Scope Sprint',
-    summary:
-      'Low-latency ONNX Runtime / PyTorch object detection, target association, and hardware-accelerated RTSP/GStreamer pipelines on Jetson Orin & Linux companions.',
-    deliverables: ['ONNX Runtime / PyTorch inference', 'GStreamer / FFmpeg video pipeline', 'Measured bench latency report'],
-    href: '/contact/?topic=srv-03'
-  },
-  {
-    code: 'SRV-04',
-    topicId: 'srv-04',
-    title: 'Autonomy Audit & Gazebo SITL Bring-Up',
-    engagement: 'Fixed-Scope Entry · SITL/HITL Readiness',
-    duration: '1–2 Weeks',
+    code: 'PKG-01',
+    topicId: 'audit',
+    title: 'Paid Autonomy & Architecture Audit',
+    engagement: 'Fixed-Scope Entry · PX4 / ArduPilot / ROS & ROS 2',
+    duration: '5–7 Business Days',
     startingPrice: 'Fixed Fee',
     summary:
-      'Full PX4/ArduPilot + ROS / ROS 2 architecture review, REP-103 NED/ENU frame checks, Gazebo/Isaac Sim twin setup, custom mixer sys-ID, and failsafe validation.',
-    deliverables: ['Written audit + prioritized fix list', 'URDF/SDF + Gazebo SITL repo', 'Failsafe & transition envelope checks'],
-    href: '/contact/?topic=srv-04'
+      'Architecture review of your PX4/ArduPilot + ROS or ROS 2 workspace, REP-103 NED/ENU frame checks, DDS/Zenoh QoS, failsafe gates, and SITL readiness.',
+    deliverables: ['Written findings + prioritized fix backlog', 'NED/ENU & failsafe edge-case checklist', '60-min walkthrough call'],
+    href: '/contact/?topic=audit'
+  },
+  {
+    code: 'PKG-02',
+    topicId: 'sitl-sprint',
+    title: 'Gazebo + PX4/ArduPilot SITL Sprint',
+    engagement: 'Freelance Sprint · Offboard Control & Guidance',
+    duration: '2 Weeks Fixed Scope',
+    startingPrice: 'Fixed-Scope Milestone',
+    summary:
+      'Reproducible Gazebo + PX4 or ArduPilot + ROS / ROS 2 package implementing one targeted capability — offboard waypoints, corridor avoidance, or VTOL transition.',
+    deliverables: ['ROS / ROS 2 C++/Python nodes + Dockerfile', 'Automated Gazebo SITL pass/fail run', 'Simulation clip & integration README'],
+    href: '/contact/?topic=sitl-sprint'
+  },
+  {
+    code: 'PKG-03',
+    topicId: 'precision-landing',
+    title: 'Precision Landing & Moving-Pad Module',
+    engagement: 'Freelance Sprint · BVLOS Delivery & Recovery',
+    duration: '3–4 Weeks',
+    startingPrice: 'Milestone-Based',
+    summary:
+      'AprilTag or custom visual-marker precision landing integrated into PX4 offboard or ArduPilot GUIDED loops with wave-off recovery and rangefinder fusion.',
+    deliverables: ['Camera calibration & ROS 2 pose estimator', 'Closed-loop landing + wave-off FSM', 'SITL + bench test guide'],
+    href: '/contact/?topic=precision-landing'
+  },
+  {
+    code: 'PKG-04',
+    topicId: 'perception-poc',
+    title: 'Onboard Edge Vision & GStreamer Pipeline',
+    engagement: 'Freelance Sprint · Jetson Orin & Target Tracking',
+    duration: '2–3 Weeks',
+    startingPrice: 'Fixed-Scope PoC',
+    summary:
+      'Low-latency TensorRT / ONNX Runtime / PyTorch detection and GStreamer/RTSP video pipelines benchmarked on your NVIDIA Jetson or Linux companion SBC.',
+    deliverables: ['GStreamer / RTSP capture + detection node', 'ONNX/TensorRT FPS & latency benchmark', 'GCS overlay stream & rosbag check'],
+    href: '/contact/?topic=perception-poc'
   }
 ];
 

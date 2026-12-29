@@ -16,27 +16,27 @@ const prereqCount = resources.length - saasCount;
 ---
 
 <BaseLayout
-  title="Resume, Experience & SARISA Profile — Sarisa Sai Dinesh"
-  description="Resume and engineering dossier of Sarisa Sai Dinesh: Robotics Software Engineer (Arka Aerospace, Skye Air Mobility, B.Tech Mechatronics) and Founder of SARISA Robotics."
+  title="Sarisa Sai Dinesh — Resume, Experience & Skills"
+  description="Resume and engineering dossier of Sarisa Sai Dinesh: Robotics Software Engineer (PX4, ArduPilot, ROS & ROS 2) and Founder of SARISA Robotics."
   canonicalPath="/about/"
 >
-  <section class="sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
+  <section class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
     <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-8 space-y-5">
-        <p class="eyebrow-label text-[#E8913C]">
+        <p class="eyebrow text-[#E8913C]">
           Curriculum Vitae &middot; UAS Autonomy Founder
         </p>
-        <h1 class="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] text-[#F1ECE4] sm:text-5xl">
+        <h1 class="h-display text-[#F1ECE4]">
           {FOUNDER_PROFILE.name}
         </h1>
-        <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#22D3EE]">
+        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#22D3EE]">
           {FOUNDER_PROFILE.role} &middot; {FOUNDER_PROFILE.location}
         </p>
-        <p class="max-w-2xl text-[16px] leading-[1.7] text-[#A8B3C2]">
+        <p class="lead text-[#A8B3C2]">
           {FOUNDER_PROFILE.summary}
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="/contact/?topic=freelance" class="sr-btn-primary">Hire Me for a UAV Project &rarr;</a>
+          <a href="/contact/?topic=freelance" class="sr-btn-primary">Hire me for a UAV project &rarr;</a>
           <a
             href={FOUNDER_PROFILE.resumePdfUrl}
             target="_blank"
@@ -65,8 +65,8 @@ const prereqCount = resources.length - saasCount;
       </div>
 
       <div class="lg:col-span-4 flex lg:justify-end">
-        <div class="aero-glass p-4 max-w-[320px] w-full">
-          <div class="aspect-square w-full overflow-hidden rounded-[10px] border border-[rgba(241,236,228,0.14)] bg-[#070B11]">
+        <div class="glass p-4 max-w-[320px] w-full">
+          <div class="sr-photo-stage aspect-square w-full overflow-hidden rounded-[12px] border border-[rgba(241,236,228,0.14)] bg-[#070B11]">
             <picture>
               <source
                 type="image/webp"
@@ -89,7 +89,7 @@ const prereqCount = resources.length - saasCount;
             </div>
             <div class="flex justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
               <dt class="uppercase tracking-[0.12em] text-[#A8B3C2]">UAS SaaS</dt>
-              <dd class="text-[#E8913C]">{saasCount} Stacks · {prereqCount} Prereqs</dd>
+              <dd class="text-[#E8913C]">{saasCount} Stacks &middot; {prereqCount} Prereqs</dd>
             </div>
             <div class="flex justify-between gap-2">
               <dt class="uppercase tracking-[0.12em] text-[#A8B3C2]">Degree</dt>
@@ -104,31 +104,31 @@ const prereqCount = resources.length - saasCount;
   <!-- Detailed Career Experience & Defense / Delivery Programs -->
   <section class="sr-section sr-surface">
     <div class="sr-container space-y-12">
-      <div>
-        <p class="eyebrow-label text-[#22D3EE]">01 / Professional Experience</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#F1ECE4]">
-          Field-Deployed UAV &amp; Autonomy Programs
+      <div data-reveal>
+        <p class="eyebrow text-[#22D3EE]">01 / Professional Experience</p>
+        <h2 class="h-section mt-2 text-[#F1ECE4]">
+          Field-deployed UAV &amp; autonomy programs
         </h2>
       </div>
 
       <div class="space-y-8">
         {CAREER_EXPERIENCE.map((exp) => (
-          <article class="aero-glass p-6 sm:p-8 space-y-6">
+          <article class="glass glass-interactive p-6 sm:p-8 space-y-6" data-reveal>
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[rgba(241,236,228,0.12)] pb-5">
               <div>
-                <p class="eyebrow-label text-[#E8913C]">
+                <p class="eyebrow text-[#E8913C]">
                   {exp.organization} &middot; {exp.location} ({exp.mode})
                 </p>
                 <h3 class="mt-1.5 font-display text-2xl font-bold text-[#F1ECE4]">{exp.role}</h3>
               </div>
-              <span class="rounded-full border border-[rgba(34,211,238,0.35)] px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#22D3EE]">
+              <span class="rounded-full border border-[rgba(34,211,238,0.35)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#22D3EE]">
                 {exp.period}
               </span>
             </div>
 
             <div class="flex flex-wrap gap-2">
               {exp.stack.map((tech) => (
-                <span class="rounded-full border border-[rgba(241,236,228,0.16)] bg-[#070B11]/80 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A8B3C2]">
+                <span class="rounded-full border border-[rgba(241,236,228,0.16)] bg-[#070B11]/65 px-3 py-1 font-sans text-[11.5px] font-medium text-[#A8B3C2]">
                   {tech}
                 </span>
               ))}
@@ -137,9 +137,9 @@ const prereqCount = resources.length - saasCount;
             <div class="grid gap-6 md:grid-cols-2">
               {exp.programs.map((prog) => (
                 <div class="border-l-2 border-[#22D3EE]/55 pl-4 space-y-2.5">
-                  <p class="eyebrow-label text-[#E8913C]">{prog.scope}</p>
+                  <p class="eyebrow text-[#E8913C]">{prog.scope}</p>
                   <h4 class="font-display text-[17px] font-bold text-[#F1ECE4]">{prog.name}</h4>
-                  <ul class="space-y-2 text-[13.5px] leading-[1.6] text-[#A8B3C2]">
+                  <ul class="space-y-2 font-sans text-[13.5px] leading-[1.6] text-[#A8B3C2]">
                     {prog.highlights.map((h) => (
                       <li>&bull; {h}</li>
                     ))}
@@ -154,21 +154,21 @@ const prereqCount = resources.length - saasCount;
   </section>
 
   <!-- Technical Skills, Education & GitHub Worked Stack -->
-  <section class="sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
+  <section class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
     <div class="sr-container grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-7 space-y-6">
-        <div>
-          <p class="eyebrow-label text-[#E8913C]">02 / Technical Skills</p>
-          <h2 class="mt-2 font-display text-2xl font-bold text-[#F1ECE4]">Core Engineering Matrix</h2>
+        <div data-reveal>
+          <p class="eyebrow text-[#E8913C]">02 / Technical Skills</p>
+          <h2 class="h-section mt-2 text-[#F1ECE4]">Core engineering matrix</h2>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           {TECHNICAL_SKILL_GROUPS.map((group) => (
-            <div class="aero-glass p-5 space-y-3">
-              <h3 class="eyebrow-label text-[#22D3EE]">{group.code} · {group.label}</h3>
+            <div class="glass glass-interactive p-5 space-y-3" data-reveal>
+              <h3 class="eyebrow text-[#22D3EE]">{group.code} &middot; {group.label}</h3>
               <ul class="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
-                  <li class="rounded-full border border-[rgba(241,236,228,0.15)] bg-[#070B11]/85 px-2.5 py-1 font-mono text-[11px] text-[#F1ECE4]">
+                  <li class="rounded-full border border-[rgba(241,236,228,0.15)] bg-[#070B11]/65 px-2.5 py-1 font-sans text-[11.5px] text-[#F1ECE4]">
                     {item}
                   </li>
                 ))}
@@ -177,12 +177,12 @@ const prereqCount = resources.length - saasCount;
           ))}
         </div>
 
-        <div class="aero-glass p-6 space-y-2">
-          <p class="eyebrow-label text-[#E8913C]">Education &amp; National Recognition</p>
-          <h3 class="font-display text-[19px] font-bold text-[#F1ECE4]">
+        <div class="glass p-6 space-y-2" data-reveal>
+          <p class="eyebrow text-[#E8913C]">Education &amp; National Recognition</p>
+          <h3 class="h-card text-[#F1ECE4]">
             {FOUNDER_PROFILE.education.degree}
           </h3>
-          <p class="text-[14px] text-[#A8B3C2]">
+          <p class="font-sans text-[14px] text-[#A8B3C2]">
             {FOUNDER_PROFILE.education.institution} &middot; {FOUNDER_PROFILE.education.period}
           </p>
           <p class="font-mono text-[12px] text-[#22D3EE]">
@@ -192,9 +192,9 @@ const prereqCount = resources.length - saasCount;
       </div>
 
       <div class="lg:col-span-5 space-y-6">
-        <div>
-          <p class="eyebrow-label text-[#22D3EE]">03 / Worked Stack &amp; Offerings</p>
-          <h2 class="mt-2 font-display text-2xl font-bold text-[#F1ECE4]">GitHub &amp; SARISA SaaS</h2>
+        <div data-reveal>
+          <p class="eyebrow text-[#22D3EE]">03 / Worked Stack &amp; Offerings</p>
+          <h2 class="h-section mt-2 text-[#F1ECE4]">GitHub &amp; optional SDKs</h2>
         </div>
 
         <div class="space-y-3">
@@ -203,20 +203,20 @@ const prereqCount = resources.length - saasCount;
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="aero-glass block p-4"
+              class="glass glass-interactive block p-4"
             >
               <div class="flex items-center justify-between gap-2">
                 <span class="font-display text-[15px] font-bold text-[#F1ECE4]">{repo.name}</span>
                 <span class="font-mono text-[10.5px] uppercase text-[#22D3EE]">{repo.tech} &nearr;</span>
               </div>
-              <p class="mt-1 text-[13px] text-[#A8B3C2]">{repo.note}</p>
+              <p class="mt-1 font-sans text-[13px] text-[#A8B3C2]">{repo.note}</p>
             </a>
           ))}
         </div>
 
-        <div class="aero-glass p-5 space-y-3">
-          <h3 class="eyebrow-label text-[#E8913C]">SARISA Commercial Stack ({UAS_ENGINEERING_STACKS.length})</h3>
-          <ul class="space-y-2 text-[13px]">
+        <div class="glass p-5 space-y-3" data-reveal>
+          <h3 class="eyebrow text-[#E8913C]">Optional SARISA Reference Stacks ({UAS_ENGINEERING_STACKS.length})</h3>
+          <ul class="space-y-2 font-sans text-[13px]">
             {UAS_ENGINEERING_STACKS.map((stack) => (
               <li class="flex items-center justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
                 <a href={`/resources/${stack.slug}/`} class="text-[#F1ECE4] hover:text-[#22D3EE]">
@@ -227,7 +227,7 @@ const prereqCount = resources.length - saasCount;
             ))}
           </ul>
           <a href="/contact/?topic=freelance" class="sr-btn-primary w-full justify-center">
-            Hire Me for a UAV Project &rarr;
+            Hire me for a UAV project &rarr;
           </a>
         </div>
       </div>
@@ -237,27 +237,27 @@ const prereqCount = resources.length - saasCount;
   <!-- Service Engagement Models -->
   <section class="sr-section sr-surface">
     <div class="sr-container space-y-8">
-      <div>
-        <p class="eyebrow-label text-[#E8913C]">04 / Engagement Scopes</p>
-        <h2 class="mt-2 font-display text-3xl font-bold text-[#F1ECE4]">
-          SaaS Licensing &amp; Contract Engineering
+      <div data-reveal>
+        <p class="eyebrow text-[#E8913C]">04 / Engagement Scopes</p>
+        <h2 class="h-section mt-2 text-[#F1ECE4]">
+          Fixed-scope freelance packages
         </h2>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
         {SAAS_AND_FREELANCE_OFFERINGS.map((srv) => (
-          <article class="aero-glass p-6 space-y-3">
-            <p class="eyebrow-label text-[#22D3EE]">{srv.code} · {srv.engagement}</p>
-            <h3 class="font-display text-[19px] font-bold text-[#F1ECE4]">{srv.title}</h3>
-            <p class="text-[13.5px] leading-relaxed text-[#A8B3C2]">{srv.summary}</p>
-            <ul class="pt-1 space-y-1 font-mono text-[12px] text-[#F1ECE4]/90">
+          <article class="glass glass-interactive p-6 space-y-3" data-reveal>
+            <p class="eyebrow text-[#22D3EE]">{srv.code} &middot; {srv.engagement}</p>
+            <h3 class="h-card text-[#F1ECE4]">{srv.title}</h3>
+            <p class="font-sans text-[13.5px] leading-relaxed text-[#A8B3C2]">{srv.summary}</p>
+            <ul class="pt-1 space-y-1 font-sans text-[12.5px] text-[#F1ECE4]/90">
               {srv.deliverables.map((d) => (
                 <li>&bull; {d}</li>
               ))}
             </ul>
             <div class="pt-2">
-              <a href={srv.href} class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E8913C] hover:underline">
-                Select Scope &amp; Enquire &rarr;
+              <a href={srv.href} class="font-sans text-[13px] font-semibold text-[#E8913C] hover:underline">
+                Select scope &amp; enquire &rarr;
               </a>
             </div>
           </article>

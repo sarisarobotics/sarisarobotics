@@ -85,149 +85,148 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS 2)"
+  title="Freelance UAV Autonomy Engineer — PX4, ROS & ROS 2"
   description="Hire Sarisa Sai Dinesh for fixed-scope PX4, ArduPilot, ROS & ROS 2 offboard control, precision landing, Jetson perception & Gazebo SITL sprints."
   canonicalPath="/freelance/"
   jsonLd={freelanceJsonLd}
 >
-  <!-- ABOVE-THE-FOLD: PITCH, ENTRY PACKAGES & DIRECT INTAKE FORM -->
-  <section class="sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
-    <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(34,211,238,0.3)] bg-[#0E1520]/90 px-3.5 py-1.5">
+  <!-- 1. HERO: Positioning, Stack Chips & Primary CTAs -->
+  <section class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
+    <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="glass inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1.5">
           <span class="h-2 w-2 rounded-full bg-[#34C759]" aria-hidden="true"></span>
-          <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#22D3EE]">
+          <span class="eyebrow text-[#22D3EE]">
             Available for UAV Autonomy Contracts &amp; Audits
           </span>
         </div>
 
-        <h1 class="font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F1ECE4] sm:text-5xl">
-          Freelance UAV Autonomy Engineer <span class="text-[#E8913C]">(PX4, ArduPilot, ROS &amp; ROS 2)</span>
+        <h1 class="h-display text-[#F1ECE4]">
+          Freelance UAV Autonomy Engineer
         </h1>
 
-        <p class="text-[16px] leading-[1.68] text-[#A8B3C2]">
+        <div class="flex flex-wrap items-center gap-2" aria-label="Supported flight stacks">
+          {['PX4', 'ArduPilot', 'ROS', 'ROS 2', 'Gazebo Harmonic', 'NVIDIA Jetson'].map((chip) => (
+            <span class="glass nowrap-token rounded-full px-3 py-1 font-mono text-[11.5px] font-medium text-[#22D3EE]">
+              {chip}
+            </span>
+          ))}
+        </div>
+
+        <p class="lead text-[#A8B3C2]">
           {FOUNDER_PROFILE.summary}
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
           <a href="#inquiry-form" class="sr-btn-primary">
-            Hire Me for a UAV Project &rarr;
+            Start a project brief &rarr;
           </a>
           <a href="#packages" class="sr-btn-secondary">
-            View Fixed-Scope Packages &darr;
+            View fixed-scope packages &darr;
           </a>
           <a
             href={FOUNDER_PROFILE.resumePdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.13em] text-[#22D3EE] hover:underline px-2"
+            class="inline-flex min-h-[44px] items-center px-2 font-sans text-[13.5px] font-medium text-[#22D3EE] hover:underline"
           >
             Resume PDF &nearr;
           </a>
         </div>
+      </div>
 
-        <!-- Credibility Proof Strip -->
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 pt-1">
-          <div class="aero-glass px-3.5 py-3">
-            <p class="font-display text-[19px] font-extrabold text-[#22D3EE]">4 IDEX</p>
-            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B3C2]">IAF &amp; Navy Demos</p>
-          </div>
-          <div class="aero-glass px-3.5 py-3">
-            <p class="font-display text-[19px] font-extrabold text-[#E8913C]">BVLOS</p>
-            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B3C2]">4G &amp; Docking Shipped</p>
-          </div>
-          <div class="aero-glass px-3.5 py-3">
-            <p class="font-display text-[19px] font-extrabold text-[#22D3EE]">100% IP</p>
-            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B3C2]">NDA &amp; Client Owned</p>
-          </div>
-          <div class="aero-glass px-3.5 py-3">
-            <p class="font-display text-[19px] font-extrabold text-[#E8913C]">&lt; 24H</p>
-            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B3C2]">Brief Response SLA</p>
-          </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+        <div class="glass px-4 py-4">
+          <p class="font-display text-[22px] font-bold text-[#22D3EE]">4 IDEX</p>
+          <p class="mt-0.5 font-sans text-[12.5px] text-[#A8B3C2]">IAF &amp; Navy Demos</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-4 border-t border-[rgba(241,236,228,0.12)] pt-4 font-mono text-[12px]">
+        <div class="glass px-4 py-4">
+          <p class="font-display text-[22px] font-bold text-[#E8913C]">BVLOS</p>
+          <p class="mt-0.5 font-sans text-[12.5px] text-[#A8B3C2]">4G &amp; Docking Shipped</p>
+        </div>
+        <div class="glass px-4 py-4">
+          <p class="font-display text-[22px] font-bold text-[#22D3EE]">100% IP</p>
+          <p class="mt-0.5 font-sans text-[12.5px] text-[#A8B3C2]">NDA &amp; Client Owned</p>
+        </div>
+        <div class="glass px-4 py-4">
+          <p class="font-display text-[22px] font-bold text-[#E8913C]">&lt; 24h</p>
+          <p class="mt-0.5 font-sans text-[12.5px] text-[#A8B3C2]">Brief Response SLA</p>
+        </div>
+        <div class="col-span-2 glass px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[12px]">
           <a href={`mailto:${FOUNDER_PROFILE.email}`} class="text-[#22D3EE] hover:underline">
             {FOUNDER_PROFILE.email}
           </a>
           <a href={`tel:${FOUNDER_PROFILE.phones[0].replace(/\s+/g, '')}`} class="text-[#F1ECE4] hover:text-[#E8913C]">
             {FOUNDER_PROFILE.phones[0]}
           </a>
-          <a href="/case-studies/" class="text-[#E8913C] hover:underline">
-            Inspect Case Studies &rarr;
-          </a>
         </div>
-      </div>
-
-      <div id="inquiry-form" class="lg:col-span-6 scroll-mt-24">
-        <ContactInquiryForm client:load compactTitle="Start a UAV Project Brief" />
       </div>
     </div>
   </section>
 
-  <!-- FIXED-SCOPE ENTRY PACKAGES WITH DIRECT ANCHORS & PROOF -->
+  <!-- 2. PACKAGES: Immediately Below Hero -->
   <section id="packages" class="sr-section sr-surface scroll-mt-20">
     <div class="sr-container space-y-8">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
         <div class="max-w-3xl space-y-2">
-          <p class="eyebrow-label text-[#E8913C]">01 // Fixed-Scope Entry Offers</p>
-          <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[#F1ECE4] sm:text-4xl">
-            Start small with a low-friction audit or 2-week SITL sprint.
+          <p class="eyebrow text-[#E8913C]">01 // Fixed-scope entry offers</p>
+          <h2 class="h-section text-[#F1ECE4]">
+            Start small with a low-friction audit or 2-week SITL sprint
           </h2>
-          <p class="text-[15px] leading-[1.65] text-[#A8B3C2]">
-            Every package includes explicit deliverables, scope boundaries, required client inputs, and directly inspectable proof from comparable UAV programs.
+          <p class="lead text-[#A8B3C2]">
+            Every package includes explicit deliverables, scope boundaries, required client inputs, and inspectable mission proof.
           </p>
         </div>
         <a href="/aerial-robotics/" class="sr-btn-secondary">
-          License SARISA SDKs Separately &rarr;
+          Explore optional SARISA SDKs &rarr;
         </a>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-2">
         {FREELANCE_PACKAGES.map((pkg) => (
-          <article id={pkg.anchor} class="scroll-mt-24 aero-glass p-6 flex flex-col justify-between gap-5">
+          <article id={pkg.anchor} class="glass glass-interactive scroll-mt-24 p-6 flex flex-col justify-between gap-5" data-reveal>
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(241,236,228,0.12)] pb-3">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#22D3EE]">
+                <span class="eyebrow text-[#22D3EE]">
                   {pkg.code}
                 </span>
-                <span class="rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#E8913C]">
+                <span class="rounded-full border border-[rgba(232,145,60,0.45)] bg-[#070B11]/75 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#E8913C]">
                   {pkg.duration} &middot; {pkg.startingPrice}
                 </span>
               </div>
 
               <div>
-                <h3 class="font-display text-[22px] font-bold leading-snug text-[#F1ECE4]">
+                <h3 class="h-card text-[#F1ECE4]">
                   {pkg.title}
                 </h3>
-                <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#22D3EE]">
+                <p class="mt-1 font-sans text-[12.5px] font-medium text-[#22D3EE]">
                   Best for: {pkg.bestFor}
                 </p>
-                <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#A8B3C2]">
+                <p class="mt-2.5 font-sans text-[14.5px] leading-[1.6] text-[#A8B3C2]">
                   {pkg.summary}
                 </p>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-[10px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/85 p-3.5">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E8913C]">Deliverables</p>
-                  <ul class="mt-2 space-y-1.5 text-[12.5px] text-[#F1ECE4]/90">
+                <div class="rounded-[12px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/65 p-3.5">
+                  <p class="eyebrow text-[#E8913C]">Deliverables</p>
+                  <ul class="mt-2 space-y-1.5 font-sans text-[12.5px] text-[#F1ECE4]/90">
                     {pkg.deliverables.map((d) => (
                       <li>&bull; {d}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div class="rounded-[10px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/85 p-3.5 space-y-2.5">
+                <div class="rounded-[12px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/65 p-3.5 space-y-2.5">
                   <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#22D3EE]">Inputs Needed From You</p>
-                    <ul class="mt-1.5 space-y-1 text-[12px] text-[#A8B3C2]">
+                    <p class="eyebrow text-[#22D3EE]">Inputs needed from you</p>
+                    <ul class="mt-1.5 space-y-1 font-sans text-[12px] text-[#A8B3C2]">
                       {pkg.clientInputs.map((inp) => (
                         <li>&bull; {inp}</li>
                       ))}
                     </ul>
                   </div>
-                  <p class="border-t border-[rgba(241,236,228,0.1)] pt-2 text-[11.5px] text-[#8B96A6]">
+                  <p class="border-t border-[rgba(241,236,228,0.1)] pt-2 font-sans text-[12px] text-[#8B96A6]">
                     <strong class="text-[#F1ECE4]">Boundary:</strong> {pkg.scopeBoundary}
                   </p>
                 </div>
@@ -235,15 +234,15 @@ const faqs = [
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(241,236,228,0.12)] pt-4">
-              <a href={pkg.proofHref} class="font-mono text-[11.5px] text-[#22D3EE] hover:underline">
+              <a href={pkg.proofHref} class="font-sans text-[12.5px] font-medium text-[#22D3EE] hover:underline">
                 {pkg.proofLabel} &rarr;
               </a>
               <a
-                href={pkg.ctaHref}
+                href="#inquiry-form"
                 data-select-topic={pkg.topicId}
-                class="sr-btn-primary !min-h-[38px] !px-4 !text-[11px]"
+                class="sr-btn-primary !min-h-[40px] !px-4"
               >
-                Select This Package &rarr;
+                Select this package &rarr;
               </a>
             </div>
           </article>
@@ -252,34 +251,34 @@ const faqs = [
     </div>
   </section>
 
-  <!-- HOW ENGAGEMENTS WORK, NDA/IP TRUST & FAQ -->
-  <section id="trust" class="sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
+  <!-- 3. ENGAGEMENT PROCESS, NDA/IP TRUST & FAQ -->
+  <section id="trust" class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] scroll-mt-20">
     <div class="sr-container space-y-12">
       <div class="space-y-6">
-        <div>
-          <p class="eyebrow-label text-[#22D3EE]">02 // Engagement &amp; Buyer Trust</p>
-          <h2 class="font-display mt-2 text-3xl font-bold text-[#F1ECE4]">
-            Clear milestones, NDA protection &amp; predictable handover.
+        <div data-reveal>
+          <p class="eyebrow text-[#22D3EE]">02 // Engagement &amp; buyer trust</p>
+          <h2 class="h-section mt-2 text-[#F1ECE4]">
+            Clear milestones, NDA protection &amp; predictable handover
           </h2>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {engagementSteps.map((s) => (
-            <div class="aero-glass p-5 space-y-2">
-              <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#E8913C]">
+            <div data-timeline-step class="glass p-5 space-y-2.5">
+              <p class="timeline-node inline-flex rounded-full border border-[rgba(232,145,60,0.4)] bg-[#070B11]/60 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#E8913C]">
                 {s.step}
               </p>
-              <h3 class="font-display text-[17px] font-bold text-[#F1ECE4]">{s.title}</h3>
-              <p class="text-[13px] leading-relaxed text-[#A8B3C2]">{s.detail}</p>
+              <h3 class="h-card text-[#F1ECE4]">{s.title}</h3>
+              <p class="font-sans text-[13.5px] leading-relaxed text-[#A8B3C2]">{s.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div class="lg:col-span-5 aero-glass p-6 space-y-4">
-          <p class="eyebrow-label text-[#E8913C]">Commercial Terms &amp; Overlap</p>
-          <dl class="space-y-3 text-[13.5px]">
+      <div class="grid gap-6 lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-5 glass p-6 space-y-4">
+          <p class="eyebrow text-[#E8913C]">Commercial terms &amp; overlap</p>
+          <dl class="space-y-3 font-sans text-[13.5px]">
             <div class="border-b border-[rgba(241,236,228,0.1)] pb-2.5">
               <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#22D3EE]">NDA &amp; IP Ownership</dt>
               <dd class="mt-1 text-[#A8B3C2]">Mutual NDA signed upfront. Client retains 100% IP rights to custom deliverables.</dd>
@@ -295,8 +294,8 @@ const faqs = [
           </dl>
         </div>
 
-        <div class="lg:col-span-7 aero-glass p-6 space-y-3">
-          <p class="eyebrow-label text-[#22D3EE]">Frequently Asked Questions</p>
+        <div class="lg:col-span-7 glass p-6 space-y-3">
+          <p class="eyebrow text-[#22D3EE]">Frequently asked questions</p>
           <div class="divide-y divide-[rgba(241,236,228,0.12)]">
             {faqs.map((item) => (
               <details class="py-3 group">
@@ -304,11 +303,48 @@ const faqs = [
                   <span>{item.q}</span>
                   <span class="font-mono text-[#E8913C] text-[13px] shrink-0">+</span>
                 </summary>
-                <p class="mt-2 text-[13.5px] leading-relaxed text-[#A8B3C2]">{item.a}</p>
+                <p class="mt-2 font-sans text-[13.5px] leading-relaxed text-[#A8B3C2]">{item.a}</p>
               </details>
             ))}
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FRAMED INQUIRY FORM -->
+  <section id="inquiry-form" class="sr-section sr-surface scroll-mt-24">
+    <div class="sr-container grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5 space-y-5" data-reveal>
+        <p class="eyebrow text-[#E8913C]">03 // Start your brief</p>
+        <h2 class="h-section text-[#F1ECE4]">
+          Share your airframe, stack &amp; flight timeline
+        </h2>
+        <p class="lead text-[#A8B3C2]">
+          Every submission generates a trackable brief reference immediately and goes directly to Sarisa Sai Dinesh within 24 hours.
+        </p>
+
+        <div class="glass p-5 space-y-3 font-sans text-[13.5px]">
+          <p class="eyebrow text-[#22D3EE]">Helpful details to include</p>
+          <ul class="space-y-2 text-[#A8B3C2]">
+            <li>&bull; Autopilot firmware (PX4 version or ArduPilot version)</li>
+            <li>&bull; Companion computer (Jetson Orin, Raspberry Pi, x86)</li>
+            <li>&bull; Simulation environment (Gazebo Harmonic/Garden, HITL, or bench)</li>
+            <li>&bull; Target delivery window or upcoming flight test date</li>
+          </ul>
+          <div class="border-t border-[rgba(241,236,228,0.1)] pt-3 flex flex-wrap gap-3 font-mono text-[12px]">
+            <a href={`mailto:${FOUNDER_PROFILE.email}`} class="text-[#E8913C] hover:underline">
+              {FOUNDER_PROFILE.email}
+            </a>
+            <a href="/case-studies/" class="text-[#22D3EE] hover:underline">
+              Inspect case studies &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <ContactInquiryForm client:load compactTitle="Start a UAV Project Brief" />
       </div>
     </div>
   </section>

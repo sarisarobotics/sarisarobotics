@@ -1,28 +1,32 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, CheckCircle2, Copy, Mail, Send, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { Check, CheckCircle2, Copy, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
 import { FOUNDER_PROFILE } from '../../content/founder';
 
 const PROJECT_TYPES = [
-  '1-Week Paid Autonomy & Architecture Audit',
-  '2-Week Gazebo + PX4/ArduPilot SITL Sprint',
-  'Precision Landing & Moving-Pad Module',
-  'Onboard Edge Vision & GStreamer Pipeline (Jetson)',
-  'Offboard UAV Autonomy & B-Spline Planning',
-  'SARISA UAS Commercial Stack Evaluation',
-  'Freelance UAV Autonomy Engineering Project'
+  'PKG-01: Paid Autonomy & Architecture Audit',
+  'PKG-02: Gazebo + PX4/ArduPilot SITL Sprint',
+  'PKG-03: Precision Landing & Moving-Pad Module',
+  'PKG-04: Onboard Edge Vision & GStreamer Pipeline',
+  'Optional: SARISA UAS Stack Evaluation (SDK-EVAL)',
+  'General: Custom Freelance UAV Autonomy Brief'
 ] as const;
 
 const TOPIC_TO_PROJECT_TYPE: Record<string, string> = {
-  audit: '1-Week Paid Autonomy & Architecture Audit',
-  'sitl-sprint': '2-Week Gazebo + PX4/ArduPilot SITL Sprint',
-  'precision-landing': 'Precision Landing & Moving-Pad Module',
-  'perception-poc': 'Onboard Edge Vision & GStreamer Pipeline (Jetson)',
-  'srv-01': 'SARISA UAS Commercial Stack Evaluation',
-  'srv-02': 'Offboard UAV Autonomy & B-Spline Planning',
-  'srv-03': 'Onboard Edge Vision & GStreamer Pipeline (Jetson)',
-  'srv-04': '1-Week Paid Autonomy & Architecture Audit',
-  'uas-evaluation': 'SARISA UAS Commercial Stack Evaluation',
-  freelance: 'Freelance UAV Autonomy Engineering Project'
+  audit: 'PKG-01: Paid Autonomy & Architecture Audit',
+  'pkg-01': 'PKG-01: Paid Autonomy & Architecture Audit',
+  'sitl-sprint': 'PKG-02: Gazebo + PX4/ArduPilot SITL Sprint',
+  'pkg-02': 'PKG-02: Gazebo + PX4/ArduPilot SITL Sprint',
+  'precision-landing': 'PKG-03: Precision Landing & Moving-Pad Module',
+  'pkg-03': 'PKG-03: Precision Landing & Moving-Pad Module',
+  'perception-poc': 'PKG-04: Onboard Edge Vision & GStreamer Pipeline',
+  'pkg-04': 'PKG-04: Onboard Edge Vision & GStreamer Pipeline',
+  'srv-01': 'Optional: SARISA UAS Stack Evaluation (SDK-EVAL)',
+  'sdk-eval': 'Optional: SARISA UAS Stack Evaluation (SDK-EVAL)',
+  'srv-02': 'PKG-03: Precision Landing & Moving-Pad Module',
+  'srv-03': 'PKG-04: Onboard Edge Vision & GStreamer Pipeline',
+  'srv-04': 'PKG-01: Paid Autonomy & Architecture Audit',
+  'uas-evaluation': 'Optional: SARISA UAS Stack Evaluation (SDK-EVAL)',
+  freelance: 'General: Custom Freelance UAV Autonomy Brief'
 };
 
 const AIRFRAMES = ['quad_x', 'hex_x', 'fixed-wing', 'hybrid-vtol', 'custom'] as const;
@@ -40,11 +44,11 @@ const TIMELINES = [
   'Flexible / Exploratory'
 ] as const;
 const BUDGET_RANGES = [
+  'Discuss on Call',
   '$500 – $1,500 (Audit / Review)',
   '$1,500 – $4,000 (2-Week SITL Sprint)',
   '$4,000 – $10,000 (Autonomy Module)',
-  '$10,000+ (End-to-End / Retainer)',
-  'Discuss on Call'
+  '$10,000+ (End-to-End / Retainer)'
 ] as const;
 
 interface Props {
@@ -57,13 +61,13 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [projectType, setProjectType] = useState<string>(
-    (defaultTopic && TOPIC_TO_PROJECT_TYPE[defaultTopic]) || PROJECT_TYPES[6]
+    (defaultTopic && TOPIC_TO_PROJECT_TYPE[defaultTopic]) || PROJECT_TYPES[5]
   );
   const [airframe, setAirframe] = useState<string>(AIRFRAMES[0]);
   const [autopilot, setAutopilot] = useState<string>(AUTOPILOTS[0]);
   const [companion, setCompanion] = useState<string>(COMPUTERS[0]);
   const [timeline, setTimeline] = useState<string>(TIMELINES[0]);
-  const [budgetRange, setBudgetRange] = useState<string>(BUDGET_RANGES[1]);
+  const [budgetRange, setBudgetRange] = useState<string>(BUDGET_RANGES[0]);
   const [message, setMessage] = useState('');
   const [topicParam, setTopicParam] = useState(defaultTopic || '');
   const [stackParam, setStackParam] = useState('');
@@ -209,7 +213,7 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
     return true;
   }
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     if (honeypot.trim()) {
       setError('Submission blocked by spam check.');
@@ -262,8 +266,8 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
             delivery,
             notice:
               delivery === 'client_fallback'
-                ? 'Your structured UAV brief is ready. Click "Open in Email App" below (or copy the brief) to send it directly to Sarisa Sai Dinesh.'
-                : data.message || `Inquiry ${refId} delivered! Expect a technical reply within 24 hours.`
+                ? 'Your structured UAV brief is prepared below. Click "Open in Email App" (or copy the brief) so it lands in Sarisa Sai Dinesh’s inbox.'
+                : data.message || `Inquiry ${refId} sent and confirmed! Expect a technical reply within 24 hours.`
           });
           setSubmitting(false);
           return;
@@ -285,7 +289,7 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
       inquiryId: fallbackId,
       delivery: 'client_fallback',
       notice:
-        'Your structured UAV brief is ready. Send via your email app below or copy the formatted brief to share directly.'
+        'Your structured UAV brief is ready. Click "Open in Email App" or copy the formatted brief to share directly.'
     });
     setSubmitting(false);
   }
@@ -306,16 +310,17 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
       onSubmit={handleSubmit}
       onFocusCapture={() => setTurnstileReady(true)}
       noValidate
+      aria-busy={submitting}
       className="aero-glass p-6 sm:p-7 space-y-4"
     >
       <div className="border-b border-[rgba(241,236,228,0.12)] pb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="eyebrow-label text-[#22D3EE]">Structured UAV Engineering Intake</p>
-          <h2 className="font-display mt-1 text-[20px] font-bold text-[#F1ECE4]">
-            {compactTitle || 'Send a Project Brief or Evaluation Request'}
+          <p className="eyebrow text-[#22D3EE]">Project Intake Brief</p>
+          <h2 className="h-card mt-1 font-display font-semibold text-[#F1ECE4]">
+            {compactTitle || 'Send a project brief or evaluation request'}
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34C759]/40 bg-[#34C759]/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#86EFAC]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34C759]/40 bg-[#34C759]/10 px-2.5 py-1 font-sans text-[11px] font-medium text-[#34C759]">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           <span>24h Reply SLA</span>
         </span>
@@ -338,7 +343,7 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
       {error && (
         <div
           role="alert"
-          className="rounded-[10px] border border-[#EF4444]/50 bg-[#EF4444]/10 px-3.5 py-2.5 text-[13px] text-[#FCA5A5]"
+          className="rounded-[10px] border border-[#EF4444]/50 bg-[#EF4444]/10 px-3.5 py-2.5 text-[13.5px] font-medium text-[#EF4444] dark:text-[#FCA5A5]"
         >
           {error}
         </div>
@@ -350,27 +355,34 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
           className="rounded-[12px] border border-[#22D3EE]/45 bg-[#070B11] p-4 space-y-3"
         >
           <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#34C759] mt-0.5" aria-hidden="true" />
+            <CheckCircle2
+              className={`h-5 w-5 shrink-0 mt-0.5 ${
+                resultState.delivery === 'client_fallback' ? 'text-[#E8913C]' : 'text-[#34C759]'
+              }`}
+              aria-hidden="true"
+            />
             <div className="space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#22D3EE]">
-                Brief Prepared &middot; Ref {resultState.inquiryId}
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#22D3EE]">
+                {resultState.delivery === 'client_fallback'
+                  ? `Brief Prepared · Ref ${resultState.inquiryId}`
+                  : `Brief Sent & Confirmed · Ref ${resultState.inquiryId}`}
               </p>
               <p className="text-[13.5px] leading-relaxed text-[#F1ECE4]">{resultState.notice}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
-            <a href={buildMailtoHref(resultState.inquiryId)} className="sr-btn-primary !min-h-[38px] !px-4 !text-[11px]">
+            <a href={buildMailtoHref(resultState.inquiryId)} className="sr-btn-primary !min-h-[38px] !px-4 !text-[13px]">
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Open in Email App</span>
             </a>
             <button
               type="button"
               onClick={handleCopyBrief}
-              className="sr-btn-secondary !min-h-[38px] !px-4 !text-[11px]"
+              className="sr-btn-secondary !min-h-[38px] !px-4 !text-[13px]"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-[#34C759]" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-              <span>{copied ? 'Copied Brief' : 'Copy Structured Brief'}</span>
+              <span>{copied ? 'Copied brief' : 'Copy structured brief'}</span>
             </button>
           </div>
         </div>
@@ -378,8 +390,8 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
 
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Your Name *
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Your name *
           </span>
           <input
             type="text"
@@ -388,13 +400,13 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Arjun Rao"
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[14px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
           />
         </label>
 
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Work / Contact Email *
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Work or contact email *
           </span>
           <input
             type="email"
@@ -410,28 +422,28 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
 
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Company / Lab
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Company or lab
           </span>
           <input
             type="text"
             name="company"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Startup, OEM, or R&D Lab"
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
+            placeholder="Startup, OEM, or R&D lab"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[14px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
           />
         </label>
 
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Project Type / Package
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Project scope / package
           </span>
           <select
             name="projectType"
             value={projectType}
             onChange={(e) => setProjectType(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[14px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {PROJECT_TYPES.map((item) => (
               <option key={item} value={item}>
@@ -444,14 +456,14 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
 
       <div className="grid gap-3.5 sm:grid-cols-3">
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
             Airframe
           </span>
           <select
             name="airframe"
             value={airframe}
             onChange={(e) => setAirframe(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 font-mono text-[12.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 font-sans text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {AIRFRAMES.map((item) => (
               <option key={item} value={item}>
@@ -462,14 +474,14 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
         </label>
 
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
             Autopilot
           </span>
           <select
             name="autopilot"
             value={autopilot}
             onChange={(e) => setAutopilot(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 font-mono text-[12.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 font-sans text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {AUTOPILOTS.map((item) => (
               <option key={item} value={item}>
@@ -480,14 +492,14 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
         </label>
 
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Companion
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Companion SBC
           </span>
           <select
             name="companion"
             value={companion}
             onChange={(e) => setCompanion(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[12.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {COMPUTERS.map((item) => (
               <option key={item} value={item}>
@@ -500,14 +512,14 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
 
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Target Timeline
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Target timeline
           </span>
           <select
             name="timeline"
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {TIMELINES.map((item) => (
               <option key={item} value={item}>
@@ -518,14 +530,14 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
         </label>
 
         <label className="block space-y-1.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-            Budget Range
+          <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+            Budget range
           </span>
           <select
             name="budgetRange"
             value={budgetRange}
             onChange={(e) => setBudgetRange(e.target.value)}
-            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] focus:border-[#22D3EE] focus:outline-none"
           >
             {BUDGET_RANGES.map((item) => (
               <option key={item} value={item}>
@@ -537,8 +549,8 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
       </div>
 
       <label className="block space-y-1.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B3C2]">
-          Mission Requirements &amp; Current Blockers
+        <span className="font-sans text-[12.5px] font-medium text-[#A8B3C2]">
+          Mission requirements &amp; current blockers
         </span>
         <textarea
           name="message"
@@ -546,7 +558,7 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Describe what you need validated in SITL or on hardware (e.g. PX4 offboard precision landing, NED/ENU cleanup, Jetson ONNX + GStreamer detection)..."
-          className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[13.5px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
+          className="w-full rounded-[10px] border border-[rgba(241,236,228,0.16)] bg-[#070B11] px-3 py-2.5 text-[14px] text-[#F1ECE4] placeholder:text-[#8B96A6] focus:border-[#22D3EE] focus:outline-none"
         />
       </label>
 
@@ -558,8 +570,12 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
           disabled={submitting}
           className="sr-btn-primary flex-1 justify-center disabled:opacity-60"
         >
-          <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{submitting ? 'Sending Brief...' : 'Submit Project Brief'}</span>
+          {submitting ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Send className="h-4 w-4" aria-hidden="true" />
+          )}
+          <span>{submitting ? 'Sending brief...' : 'Submit project brief'}</span>
         </button>
         <button
           type="button"
@@ -568,19 +584,19 @@ export default function ContactInquiryForm({ defaultTopic, compactTitle }: Props
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-[#34C759]" aria-hidden="true" />
+              <Check className="h-4 w-4 text-[#34C759]" aria-hidden="true" />
               <span>Copied</span>
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Copy Brief</span>
+              <Copy className="h-4 w-4" aria-hidden="true" />
+              <span>Copy brief</span>
             </>
           )}
         </button>
       </div>
 
-      <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#8B96A6]">
+      <p className="flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] text-[#8B96A6]">
         <span className="inline-flex items-center gap-1.5">
           <Mail className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
           <a href={`mailto:${FOUNDER_PROFILE.email}`} className="hover:text-[#22D3EE]">

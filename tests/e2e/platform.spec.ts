@@ -23,7 +23,7 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByRole('link', { name: 'UAS Stack', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Workbench', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Explore', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Hire for UAV Project', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Hire for UAV project', exact: true })).toBeVisible();
     await expect(page.locator('#theme-toggle')).toBeVisible();
 
     // Verify Light / Dark toggle switches cleanly and persists across reload
@@ -55,13 +55,16 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByText(/3D UAV Twin/i)).toHaveCount(0);
     await expect(page.getByText(/SIM PREVIEW/i)).toHaveCount(0);
 
-    // Services strip directly below hero
+    // Storyboard sections: proof-bar -> services-strip -> missions -> engagement -> statement
+    await expect(page.locator('#proof-bar')).toBeVisible();
     await expect(page.locator('#services-strip')).toBeVisible();
+    await expect(page.locator('#engagement')).toBeVisible();
 
-    // Footer renders complete full name without horizontal clipping
+    // Footer renders complete full name without horizontal clipping & uses <p> not <h2> column titles
     const footerName = page.locator('#footer-full-name');
     await footerName.scrollIntoViewIfNeeded();
     await expect(footerName).toHaveText('SARISA SAI DINESH');
+    await expect(page.locator('footer h2')).toHaveCount(0);
     const footerBox = await footerName.boundingBox();
     expect(footerBox).not.toBeNull();
     expect(footerBox!.x).toBeGreaterThanOrEqual(0);
@@ -81,9 +84,9 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(dialog).toBeHidden();
 
     // Resume experience rows & no false OSI labels or sensitive legacy wording
-    await expect(page.getByText('Arka Aerospace').first()).toBeVisible();
-    await expect(page.getByText('Skye Air Mobility').first()).toBeVisible();
-    await expect(page.getByText('GNA University').first()).toBeVisible();
+    await expect(page.getByText(/Arka Aerospace/i).first()).toBeVisible();
+    await expect(page.getByText(/Skye Air Mobility/i).first()).toBeVisible();
+    await expect(page.getByText(/GNA University/i).first()).toBeVisible();
     await expect(page.getByText(/Open source \(OSI\)/i)).toHaveCount(0);
     await expect(page.getByText(/Kamikazi/i)).toHaveCount(0);
     expect(errors).toEqual([]);
@@ -201,12 +204,16 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await page.goto('/aerial-robotics/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#multirotor-modules')).toBeVisible();
 
-    // 2. /freelance/ packages, OfferCatalog JSON-LD, and inquiry submission
+    // 2. /freelance/ packages come before inquiry-form, OfferCatalog JSON-LD, Discuss on Call default, and submission
     await page.goto('/freelance/', { waitUntil: 'networkidle' });
     await expect(page.locator('#audit')).toBeVisible();
     await expect(page.locator('#sitl-sprint')).toBeVisible();
     await expect(page.locator('#precision-landing')).toBeVisible();
     await expect(page.locator('#perception-poc')).toBeVisible();
+    const pkgTop = await page.locator('#packages').evaluate((el) => el.getBoundingClientRect().top);
+    const formTop = await page.locator('#inquiry-form').evaluate((el) => el.getBoundingClientRect().top);
+    expect(pkgTop).toBeLessThan(formTop);
+    await expect(page.locator('select[name="budgetRange"]')).toHaveValue('Discuss on Call');
     const ldText = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(ldText).toContain('OfferCatalog');
 
@@ -219,17 +226,23 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
       /^mailto:sarisasaidinesh2536@gmail\.com\?subject=/
     );
 
-    // 3. /contact/?topic=sitl-sprint preselects projectType and has tel: link
+    // 3. /contact/?topic=sitl-sprint preselects unified PKG-02 value, Discuss on Call default, and has tel: link
     await page.goto('/contact/?topic=sitl-sprint', { waitUntil: 'networkidle' });
-    await expect(page.locator('select[name="projectType"]')).toHaveValue('2-Week Gazebo + PX4/ArduPilot SITL Sprint');
+    await expect(page.locator('select[name="projectType"]')).toHaveValue('PKG-02: Gazebo + PX4/ArduPilot SITL Sprint');
+    await expect(page.locator('select[name="budgetRange"]')).toHaveValue('Discuss on Call');
     await expect(page.locator('a[href^="tel:+91"]').first()).toBeVisible();
 
-    // 4. Mission Case Study renders evidence badge, contribution, and inline SVG signal-chain diagram
+    // 4. /404.html renders direct hire & services recovery links
+    await page.goto('/404.html', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('link', { name: /View services/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Send project brief/i })).toBeVisible();
+
+    // 5. Mission Case Study renders evidence badge, contribution, and inline SVG signal-chain diagram
     await page.goto('/case-studies/x-terminator-counter-uas-interception/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('IAF Flight Demo').first()).toBeVisible();
     await expect(page.locator('svg[role="img"]').first()).toBeVisible();
 
-    // 5. Noindex on utility/stub pages
+    // 6. Noindex on utility/stub pages
     for (const noindexRoute of ['/submit/', '/account/', '/community/', '/space-robotics/', '/underwater-robotics/']) {
       await page.goto(noindexRoute, { waitUntil: 'domcontentloaded' });
       const robotsContent = await page.locator('meta[name="robots"]').getAttribute('content');

@@ -3,6 +3,9 @@ import '../styles/global.css';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
 import { FOUNDER_PROFILE } from '../content/founder';
+import spaceGrotesk700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -35,10 +38,22 @@ const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPat
 const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+const trimToWord = (input: string, maxEscapedLen: number) => {
+  const clean = input.trim();
+  const escapedLen = (s: string) => s.replaceAll('&', '&amp;').length;
+  if (escapedLen(clean) <= maxEscapedLen) return clean;
+  let cut = clean.slice(0, maxEscapedLen - 3);
+  while (cut.length > 10 && escapedLen(cut + '...') > maxEscapedLen) {
+    cut = cut.slice(0, cut.lastIndexOf(' '));
+  }
+  return cut.replace(/[,\s:;-]+$/, '') + '...';
+};
+const rawTitle = title.trim();
 const fullTitle =
-  title.includes('SARISA') || title.includes('Sarisa Sai Dinesh') || title.length > 48
-    ? title
-    : `${title} · SARISA Robotics`;
+  rawTitle.includes('SARISA') || rawTitle.includes('Sarisa Sai Dinesh') || rawTitle.length > 44
+    ? trimToWord(rawTitle, 64)
+    : `${rawTitle} · SARISA Robotics`;
+const metaDescription = trimToWord(description, 158);
 
 const baseNodes: Array<Record<string, unknown>> = [
   {
@@ -90,17 +105,20 @@ const mergedJsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={spaceGrotesk700} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={inter400} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={inter600} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 
     <meta property="og:site_name" content="SARISA Robotics — Sarisa Sai Dinesh" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:image:width" content="1200" />
@@ -108,7 +126,7 @@ const mergedJsonLd = {
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={absoluteOgImage} />
 
     <script is:inline>
@@ -156,21 +174,31 @@ const mergedJsonLd = {
     <script is:inline>
       (() => {
         if (document.documentElement.classList.contains('sr-anim')) {
-          const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+          const nodes = Array.from(document.querySelectorAll('[data-reveal], [data-timeline-step]'));
           if (nodes.length > 0) {
+            const parentCounts = new WeakMap();
+            nodes.forEach((node) => {
+              const parent = node.parentElement;
+              const idx = parent ? (parentCounts.get(parent) || 0) : 0;
+              if (parent) parentCounts.set(parent, idx + 1);
+              if (!node.style.getPropertyValue('--reveal-delay')) {
+                node.style.setProperty('--reveal-delay', `${Math.min(idx * 65, 260)}ms`);
+              }
+            });
+
             if (!('IntersectionObserver' in window)) {
-              nodes.forEach((n) => n.classList.add('is-revealed'));
+              nodes.forEach((n) => n.classList.add('is-visible', 'is-revealed'));
             } else {
               const io = new IntersectionObserver(
                 (entries) => {
                   for (const entry of entries) {
                     if (entry.isIntersecting) {
-                      entry.target.classList.add('is-revealed');
+                      entry.target.classList.add('is-visible', 'is-revealed');
                       io.unobserve(entry.target);
                     }
                   }
                 },
-                { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+                { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
               );
               nodes.forEach((n) => io.observe(n));
             }
