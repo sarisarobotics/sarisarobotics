@@ -507,12 +507,26 @@ export default function RoboticsWorkbench() {
     }
   ] as const;
 
+  useEffect(() => {
+    const raw = sessionStorage.getItem('workbench-load');
+    if (!raw) return;
+    sessionStorage.removeItem('workbench-load');
+    const data = JSON.parse(raw);
+    const setters: Record<string, (v: string) => void> = {qx: setQx,qy: setQy,qz: setQz,qw: setQw,eRoll: setERoll,ePitch: setEPitch,eYaw: setEYaw,mass: setMass,dimX: setDimX,dimY: setDimY,dimZ: setDimZ,radius: setRadius,length: setLength,camW: setCamW,camH: setCamH,camFps: setCamFps,camBpp: setCamBpp,lidarPts: setLidarPts,lidarBpp: setLidarBpp,wheelR: setWheelR,trackW: setTrackW,maxRpm: setMaxRpm,cmdVelX: setCmdVelX,cmdVelW: setCmdVelW,uavMass: setUavMass,uavRotors: setUavRotors,uavThrustEach: setUavThrustEach,uavBatteryWh: setUavBatteryWh,uavHoverW: setUavHoverW,uavAvionicsW: setUavAvionicsW};
+    for (const [key, set] of Object.entries(setters)) {
+      if (typeof data?.[key] === 'string' && data[key].length < 64 && Number.isFinite(Number(data[key]))) set(data[key]);
+    }
+  }, []);
   const activeToolMeta = tools.find((t) => t.id === activeTool)!;
   const inputCls =
     'mt-1.5 w-full min-h-[44px] rounded-[8px] border border-[#E4E4E7] bg-white px-3.5 font-mono text-[14px] tabular-nums text-[#09090B] focus:border-[#2563EB] focus:outline-none dark:border-[#27272A] dark:bg-[#0A0A0B] dark:text-[#FAFAFA] dark:focus:border-[#3B82F6]';
 
   return (
     <div className="space-y-8">
+      <button type="button" className="text-sm font-semibold text-[#22D3EE]" onClick={() => {
+        sessionStorage.setItem('workbench-draft', JSON.stringify({qx, qy, qz, qw, eRoll, ePitch, eYaw, mass, dimX, dimY, dimZ, radius, length, camW, camH, camFps, camBpp, lidarPts, lidarBpp, wheelR, trackW, maxRpm, cmdVelX, cmdVelW, uavMass, uavRotors, uavThrustEach, uavBatteryWh, uavHoverW, uavAvionicsW}));
+        window.location.assign('/cloud.html');
+      }}>Save or load numeric presets · Cloud ↗</button>
       {/* Symmetrical Instrument Selector */}
       <div
         role="tablist"
