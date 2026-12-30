@@ -1,0 +1,32 @@
+name: Publish Mumbai production
+on:
+  push:
+    branches: [antigravity]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: mumbai-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/antigravity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare tracked source and deployment client
+        run: |
+          git archive --format=zip -o "$RUNNER_TEMP/site.zip" HEAD -- . ':!.github' ':!.env*'
+          python3 -m pip install --quiet boto3==1.45.10
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708
+        with:
+          role-to-assume: arn:aws:iam::111036658180:role/SarisaRoboticsGitHubDeploy
+          aws-region: ap-south-1
+          role-session-name: publish-${{ github.run_id }}
+          role-duration-seconds: 1200
+      - name: Publish and wait for Amplify
+        run: python3 .github/publish.py
