@@ -70,8 +70,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   const email = String(body.email || '').trim();
   const company = String(body.company || '').trim();
   const projectType = String(body.projectType || 'Freelance UAV Autonomy').trim();
-  const airframe = String(body.airframe || 'quad_x').trim();
-  const autopilot = String(body.autopilot || 'PX4').trim();
+  const airframe = String(body.airframe || 'Not specified').trim();
+  const autopilot = String(body.autopilot || 'Not specified').trim();
   const companion = String(body.companion || 'Not specified').trim();
   const timeline = String(body.timeline || 'Not specified').trim();
   const budgetRange = String(body.budgetRange || 'Discuss on Call').trim();

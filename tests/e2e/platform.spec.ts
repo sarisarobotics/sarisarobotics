@@ -219,6 +219,7 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.locator('#sitl-sprint')).toBeVisible();
     await expect(page.locator('#precision-landing')).toBeVisible();
     await expect(page.locator('#perception-poc')).toBeVisible();
+    await expect(page.locator('#perception-poc')).toContainText('Onboard Edge Vision & GStreamer Pipeline');
     const pkgTop = await page.locator('#packages').evaluate((el) => el.getBoundingClientRect().top);
     const formTop = await page.locator('#inquiry-form').evaluate((el) => el.getBoundingClientRect().top);
     expect(pkgTop).toBeLessThan(formTop);
@@ -235,10 +236,12 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
       /^mailto:sarisasaidinesh2536@gmail\.com\?subject=/
     );
 
-    // 3. /contact/?topic=sitl-sprint preselects unified PKG-02 value, Discuss on Call default, and has tel: link
+    // 3. /contact/?topic=sitl-sprint preselects unified PKG-02 value, neutral optional defaults, and has tel: link
     await page.goto('/contact/?topic=sitl-sprint', { waitUntil: 'networkidle' });
     await expect(page.locator('select[name="projectType"]')).toHaveValue('PKG-02: Gazebo + PX4/ArduPilot SITL Sprint');
     await expect(page.locator('select[name="budgetRange"]')).toHaveValue('Discuss on Call');
+    await expect(page.locator('select[name="airframe"]')).toHaveValue('Not specified yet (Discuss on Call)');
+    await expect(page.locator('select[name="autopilot"]')).toHaveValue('Not specified yet (Discuss on Call)');
     await expect(page.locator('a[href^="tel:+91"]').first()).toBeVisible();
 
     // 4. /404.html renders direct hire & services recovery links
@@ -246,12 +249,25 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
     await expect(page.getByRole('link', { name: /View services/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Send project brief/i })).toBeVisible();
 
-    // 5. Mission Case Study renders evidence badge, contribution, and inline SVG signal-chain diagram
+    // 5. Header and liquid-glass card retain unprefixed backdrop-filter blur in Chrome
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const glassEffects = await page.evaluate(() => {
+      const hdr = document.getElementById('site-header');
+      const card = document.querySelector('#proof-bar .glass');
+      return {
+        headerBlur: hdr ? getComputedStyle(hdr).backdropFilter : '',
+        cardBlur: card ? getComputedStyle(card).backdropFilter : ''
+      };
+    });
+    expect(glassEffects.headerBlur).toContain('blur(');
+    expect(glassEffects.cardBlur).toContain('blur(');
+
+    // 6. Mission Case Study renders evidence badge, contribution, and inline SVG signal-chain diagram
     await page.goto('/case-studies/x-terminator-counter-uas-interception/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('IAF Flight Demo').first()).toBeVisible();
     await expect(page.locator('svg[role="img"]').first()).toBeVisible();
 
-    // 6. Noindex on utility/stub pages
+    // 7. Noindex on utility/stub pages
     for (const noindexRoute of ['/submit/', '/account/', '/community/', '/space-robotics/', '/underwater-robotics/']) {
       await page.goto(noindexRoute, { waitUntil: 'domcontentloaded' });
       const robotsContent = await page.locator('meta[name="robots"]').getAttribute('content');
@@ -283,11 +299,35 @@ test.describe('SARISA Robotics & Sarisa Sai Dinesh Platform E2E Verification', (
       expect(resp?.status(), `Route ${r} status`).toBe(200);
     }
 
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-    expect(overflow).toBe(false);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileCheckRoutes = [
+      '/',
+      '/freelance/',
+      '/contact/',
+      '/resources/uas-common-core/',
+      '/resources/uas-custom-frame-autonomy-stack/',
+      '/resources/uas-fixed-wing-autonomy-stack/',
+      '/resources/uas-multirotor-autonomy-stack/',
+      '/resources/px4-autopilot/',
+      '/case-studies/x-terminator-counter-uas-interception/',
+      '/guides/px4-offboard-ros2-architecture/',
+      '/architectures/uas-engineering-modular-flight-suite/',
+      '/collections/uas-engineering-autonomy-suite/',
+      '/docs/'
+    ];
+    for (const mobileRoute of mobileCheckRoutes) {
+      await page.goto(mobileRoute, { waitUntil: 'domcontentloaded' });
+      const metrics = await page.evaluate(() => ({
+        docSw: document.documentElement.scrollWidth,
+        bodySw: document.body.scrollWidth,
+        mainSw: document.querySelector('main')?.scrollWidth || 0
+      }));
+      expect(metrics.docSw, `doc scrollWidth on ${mobileRoute}`).toBeLessThanOrEqual(391);
+      expect(metrics.bodySw, `body scrollWidth on ${mobileRoute}`).toBeLessThanOrEqual(391);
+      expect(metrics.mainSw, `main scrollWidth on ${mobileRoute}`).toBeLessThanOrEqual(391);
+    }
 
+    await page.goto('/', { waitUntil: 'networkidle' });
     const menuBtn = page.getByRole('button', { name: 'Toggle navigation menu' });
     await menuBtn.click();
     await expect(page.locator('#mobile-nav-drawer')).toBeVisible();

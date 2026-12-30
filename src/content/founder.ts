@@ -102,10 +102,10 @@ export const FOUNDER_PROFILE = {
   name: 'Sarisa Sai Dinesh',
   shortMark: 'SARISA SAI DINESH',
   brandMark: 'SARISA ROBOTICS',
-  role: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS 2)',
-  tagline: 'Freelance UAV autonomy engineer building PX4, ArduPilot, ROS & ROS 2 flight systems.',
+  role: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS\u00A02)',
+  tagline: 'Freelance UAV autonomy engineer building PX4, ArduPilot, ROS & ROS\u00A02 flight systems.',
   summary:
-    'UAV autonomy engineer with 3+ years across PX4, ArduPilot, ROS, and ROS 2. I build and validate precision landing, offboard control, edge perception, and multi-UAV swarm features in SITL and on hardware — previously at Skye Air Mobility, currently at Arka Aerospace.',
+    'UAV autonomy engineer with 3+ years across PX4, ArduPilot, ROS, and ROS\u00A02. I build and validate precision landing, offboard control, edge perception, and multi-UAV swarm features in SITL and on hardware — previously at Skye Air Mobility, currently at Arka Aerospace.',
   location: 'Visakhapatnam & Hyderabad, India · Remote Worldwide',
   availability: 'Available for Fixed-Scope UAV Autonomy Sprints & Technical Audits',
   experienceYears: '3+ Years UAV Autonomy',
@@ -130,7 +130,7 @@ export const FOUNDER_PROFILE = {
 } as const;
 
 export const HERO_KPIS = [
-  { value: '3+ YRS', label: 'PX4, ROS & ROS 2' },
+  { value: '3+ YRS', label: 'PX4, ROS & ROS\u00A02' },
   { value: '4 IDEX', label: 'IAF & Navy Demos' },
   { value: 'AIR 4', label: 'SAE AUTONOM 2021' },
   { value: '24H', label: 'Brief Response SLA' }
@@ -303,7 +303,7 @@ export const ACTIVE_MISSIONS: MissionCaseSpec[] = [
     },
     secondaryLink: {
       label: 'Request BVLOS Consulting',
-      href: '/contact/?topic=srv-02'
+      href: '/contact/?topic=precision-landing'
     }
   },
   {
@@ -599,14 +599,14 @@ export const FREELANCE_PACKAGES: FreelancePackage[] = [
     anchor: 'perception-poc',
     topicId: 'perception-poc',
     code: 'PKG-04 · EDGE AI ON JETSON',
-    title: 'Onboard Perception Pipeline Proof of Concept',
+    title: 'Onboard Edge Vision & GStreamer Pipeline',
     duration: '2–3 Weeks',
     startingPrice: 'Fixed-Scope PoC',
     bestFor: 'Edge-AI UAV teams running detection/tracking over GStreamer on Jetson',
     summary:
-      'End-to-end GStreamer/FFmpeg ingest paired with TensorRT / ONNX Runtime / PyTorch detection and ROS 2 target tracks, benchmarked for real frame latency on your companion computer.',
+      'End-to-end GStreamer/FFmpeg ingest paired with TensorRT / ONNX Runtime / PyTorch detection and ROS\u00A02 target tracks, benchmarked for real frame latency on your companion computer.',
     deliverables: [
-      'Low-latency GStreamer/RTSP capture + ROS 2 detection publisher node',
+      'Low-latency GStreamer/RTSP capture + ROS\u00A02 detection publisher node',
       'ONNX/TensorRT inference wrapper with measured FPS & latency profile',
       'C2/GCS overlay stream & sample bag/clip verification'
     ],

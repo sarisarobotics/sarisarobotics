@@ -61,9 +61,10 @@ export default function MissionArchive() {
 
       {/* Mission Cards Grid */}
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {visibleMissions.map((mission) => (
+        {visibleMissions.map((mission, idx) => (
           <article
-            key={mission.id}
+            key={`${activeFilter}-${mission.id}`}
+            style={{ animation: 'srFadeSlideUp 320ms var(--spring) both', animationDelay: `${Math.min(idx * 45, 225)}ms` }}
             className="glass glass-interactive group flex flex-col justify-between overflow-hidden"
           >
             <div>

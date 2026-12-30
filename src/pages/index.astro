@@ -44,9 +44,10 @@ const quickTools = [
 
 <BaseLayout
   title="Sarisa Sai Dinesh — Freelance UAV Autonomy Engineer"
-  description="Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS 2): precision landing, counter-UAS, Jetson vision & BVLOS sprints."
+  description={"Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS\u00A02): precision landing, counter-UAS, Jetson vision & BVLOS sprints."}
   canonicalPath="/"
-  preloadImage="/images/hero-uas-portal-720.webp"
+  preloadImageSrcSet="/images/hero-uas-portal-720.webp 720w, /images/hero-uas-portal.webp 1344w"
+  preloadImageSizes="100vw"
 >
   <!-- 1. HERO STAGE: Positioning, Single Primary CTA & Tilt Portrait Showcase -->
   <section
@@ -80,7 +81,7 @@ const quickTools = [
     <!-- Subtle Live Flight Trajectory Canvas -->
     <MissionFlightCanvas client:idle />
 
-    <div class="sr-container relative z-20 py-10 sm:py-14 lg:py-16">
+    <div class="sr-container relative z-20 py-8 sm:py-13 lg:py-16">
       <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
         <!-- Left Identity & Freelance Pitch Column -->
         <div class="lg:col-span-7 space-y-6">

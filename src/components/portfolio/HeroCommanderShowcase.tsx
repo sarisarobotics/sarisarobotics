@@ -55,7 +55,7 @@ export default function HeroCommanderShowcase() {
           <span>Arka Aerospace &middot; Hyderabad</span>
         </div>
         <span className="nowrap-token font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A8B3C2]">
-          ROS &middot; ROS 2 &middot; PX4
+          ROS &middot; ROS&nbsp;2 &middot; PX4
         </span>
       </div>
 
@@ -75,6 +75,7 @@ export default function HeroCommanderShowcase() {
               width={960}
               height={960}
               loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover object-top"
             />
@@ -109,7 +110,7 @@ export default function HeroCommanderShowcase() {
             </div>
             <div className="rounded-[10px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/85 px-3 py-2">
               <span className="block text-[9.5px] uppercase tracking-[0.12em] text-[#A8B3C2]">Middleware</span>
-              <span className="nowrap-token mt-0.5 block font-semibold text-[#22D3EE]">ROS &middot; ROS 2</span>
+              <span className="nowrap-token mt-0.5 block font-semibold text-[#22D3EE]">ROS &middot; ROS&nbsp;2</span>
             </div>
             <div className="rounded-[10px] border border-[rgba(241,236,228,0.12)] bg-[#070B11]/85 px-3 py-2">
               <span className="block text-[9.5px] uppercase tracking-[0.12em] text-[#A8B3C2]">Autopilot</span>

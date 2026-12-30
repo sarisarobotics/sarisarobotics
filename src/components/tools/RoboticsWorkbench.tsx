@@ -56,6 +56,35 @@ type ToolId =
   | 'yaml'
   | 'inspector';
 
+function AnimatedNum({ value, decimals = 1 }: { value: number; decimals?: number }) {
+  const [display, setDisplay] = useState(value);
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(value);
+      return;
+    }
+    const startVal = display;
+    const diff = value - startVal;
+    if (Math.abs(diff) < 1e-4) {
+      setDisplay(value);
+      return;
+    }
+    const duration = 220;
+    const startTime = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(startVal + diff * eased);
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else setDisplay(value);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{Number.isFinite(display) ? display.toFixed(decimals) : '0'}</>;
+}
+
 export default function RoboticsWorkbench() {
   const [activeTool, setActiveTool] = useState<ToolId>('quaternion');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -1564,18 +1593,18 @@ export default function RoboticsWorkbench() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-[#1D1D1F] p-4">
                   <div className="text-[12px] text-[#A1A1A6]">Thrust-to-Weight Ratio</div>
-                  <div className={`mt-1 font-mono text-[21px] font-semibold tabular-nums ${uavResult.thrustToWeight >= 2 ? 'text-[#6EE7B7]' : 'text-amber-300'}`}>
-                    {uavResult.thrustToWeight.toFixed(2)} : 1
+                  <div className={`mt-1 font-mono text-[21px] font-semibold tabular-nums transition-colors duration-200 ${uavResult.thrustToWeight >= 2 ? 'text-[#6EE7B7]' : 'text-amber-300'}`}>
+                    <AnimatedNum value={uavResult.thrustToWeight} decimals={2} /> : 1
                   </div>
                   <div className="mt-1 text-[12px] capitalize text-[#A1A1A6]">{uavResult.regime.replace(/_/g, ' ')}</div>
                 </div>
                 <div className="rounded-xl bg-[#1D1D1F] p-4">
                   <div className="text-[12px] text-[#A1A1A6]">Usable Hover Time (80%)</div>
                   <div className="mt-1 font-mono text-[21px] font-semibold tabular-nums text-[#2997FF]">
-                    {uavResult.estimatedHoverMinutes.toFixed(1)} min
+                    <AnimatedNum value={uavResult.estimatedHoverMinutes} decimals={1} /> min
                   </div>
                   <div className="mt-1 font-mono text-[12px] text-[#A1A1A6]">
-                    {uavResult.usableEnergyWh.toFixed(1)} Wh / {uavResult.totalHoverDrawW.toFixed(0)} W
+                    <AnimatedNum value={uavResult.usableEnergyWh} decimals={1} /> Wh / <AnimatedNum value={uavResult.totalHoverDrawW} decimals={0} /> W
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#1D1D1F] p-4">

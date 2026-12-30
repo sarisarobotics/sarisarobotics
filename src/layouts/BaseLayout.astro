@@ -16,18 +16,22 @@ interface Props {
   noindex?: boolean;
   flushTop?: boolean;
   preloadImage?: string;
+  preloadImageSrcSet?: string;
+  preloadImageSizes?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
-  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS 2). Precision landing, edge perception, and commercial UAS stacks.`,
+  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS\u00A02). Precision landing, edge perception, and commercial UAS stacks.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
   noindex = false,
   flushTop = false,
   preloadImage,
+  preloadImageSrcSet,
+  preloadImageSizes = '100vw',
   jsonLd
 } = Astro.props;
 
@@ -112,7 +116,18 @@ const mergedJsonLd = {
     <link rel="preload" as="font" type="font/woff2" crossorigin href={spaceGrotesk700} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={inter400} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={inter600} />
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {preloadImageSrcSet ? (
+      <link
+        rel="preload"
+        as="image"
+        imagesrcset={preloadImageSrcSet}
+        imagesizes={preloadImageSizes}
+        type="image/webp"
+        fetchpriority="high"
+      />
+    ) : preloadImage ? (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    ) : null}
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 
     <meta property="og:site_name" content="SARISA Robotics — Sarisa Sai Dinesh" />

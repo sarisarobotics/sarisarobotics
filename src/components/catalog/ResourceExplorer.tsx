@@ -1061,7 +1061,7 @@ export default function ResourceExplorer({
                           </span>
                           {isGatedCommercial ? (
                             <a
-                              href={`/contact/?topic=srv-01&stack=${encodeURIComponent(r.slug)}`}
+                              href={`/contact/?topic=sdk-eval&stack=${encodeURIComponent(r.slug)}`}
                               className="inline-flex min-h-[32px] items-center shrink-0 font-mono text-[#E8913C] hover:underline"
                             >
                               Eval Access &rarr;

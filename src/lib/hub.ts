@@ -137,7 +137,7 @@ export function buildUseSnippets(resource: RoboticsResource): UseSnippetTab[] {
     const bringupPkg = BRINGUP_PACKAGE_BY_SLUG[resource.slug] || resource.slug.replace(/-/g, '_');
     const setupLine = resource.github_url
       ? `git clone ${resource.github_url}.git`
-      : `# Request private SDK deploy key / eval archive at /contact/?topic=srv-01&stack=${resource.slug}\nmkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src\n# Place licensed ${hubId} archive here`;
+      : `# Request private SDK deploy key / eval archive at /contact/?topic=sdk-eval&stack=${resource.slug}\nmkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src\n# Place licensed ${hubId} archive here`;
     tabs.push({
       id: 'ros2-sarisa',
       label: 'ROS 2 Workspace',

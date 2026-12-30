@@ -46,10 +46,12 @@ export default function ResourceHubCardPanel({ resource }: Props) {
   };
 
   return (
-    <div className="sr-card overflow-hidden">
+    <div className="sr-card min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] px-5 py-3.5 dark:border-white/[0.1]">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{hubId}</span>
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          <span className="min-w-0 max-w-full font-mono text-[13px] font-semibold [overflow-wrap:anywhere] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {hubId}
+          </span>
           <button
             type="button"
             onClick={() => handleCopy('hubid', hubId)}

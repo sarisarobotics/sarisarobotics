@@ -29,19 +29,20 @@ const TOPIC_TO_PROJECT_TYPE: Record<string, string> = {
   freelance: 'General: Custom Freelance UAV Autonomy Brief'
 };
 
-const AIRFRAMES = ['quad_x', 'hex_x', 'fixed-wing', 'hybrid-vtol', 'custom'] as const;
-const AUTOPILOTS = ['PX4', 'ArduPilot', 'Custom'] as const;
+const AIRFRAMES = ['Not specified yet (Discuss on Call)', 'quad_x', 'hex_x', 'fixed-wing', 'hybrid-vtol', 'custom'] as const;
+const AUTOPILOTS = ['Not specified yet (Discuss on Call)', 'PX4', 'ArduPilot', 'Custom'] as const;
 const COMPUTERS = [
+  'Not specified yet (Discuss on Call)',
   'NVIDIA Jetson Orin / Xavier',
   'Raspberry Pi 4 / 5',
   'x86 Industrial Companion',
   'Autopilot Only (No Companion)'
 ] as const;
 const TIMELINES = [
+  'Flexible / Discuss on Call',
   'Immediate (1–2 weeks)',
   'Within 30 days',
-  '1–3 months',
-  'Flexible / Exploratory'
+  '1–3 months'
 ] as const;
 const BUDGET_RANGES = [
   'Discuss on Call',

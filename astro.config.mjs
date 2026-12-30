@@ -24,6 +24,9 @@ export default defineConfig({
     })
   ],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      cssTarget: ['chrome120', 'edge120', 'firefox120', 'safari18']
+    }
   }
 });

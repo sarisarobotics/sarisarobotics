@@ -209,7 +209,7 @@ const jsonLd = [
         </a>
         {isSarisaStack && !resource.github_url ? (
           <a
-            href={`/contact/?topic=srv-01&stack=${encodeURIComponent(resource.slug)}`}
+            href={`/contact/?topic=sdk-eval&stack=${encodeURIComponent(resource.slug)}`}
             class="sr-btn-secondary"
           >
             Request Evaluation Access &rarr;
@@ -285,7 +285,7 @@ const jsonLd = [
   <!-- Two-Column Detail Body: Primary Docs Left (8 cols) + Sticky Sidebar Right (4 cols) -->
   <section id="install" class="sr-section sr-surface">
     <div class="sr-container grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div class="space-y-8 lg:col-span-8">
+      <div class="min-w-0 space-y-8 lg:col-span-8">
         <!-- What It Does & Project Wiki Overview -->
         <div class="sr-card p-6 sm:p-7">
           <p class="text-[12px] font-semibold uppercase tracking-wide text-[#0066CC] dark:text-[#2997FF]">
@@ -313,13 +313,13 @@ const jsonLd = [
         </div>
 
         {uasSpec && (
-          <article class="mac-glass sr-card p-6 sm:p-7 space-y-5">
+          <article class="mac-glass sr-card min-w-0 p-6 sm:p-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-4 dark:border-white/[0.08]">
-              <div>
+              <div class="min-w-0 max-w-full">
                 <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#005BBF] dark:text-[#5CB0FF]">
                   GitHub Pages Project Documentation &middot; {uasSpec.categoryLabel}
                 </p>
-                <h2 class="mt-1 text-[22px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 class="mt-1 text-[22px] font-semibold tracking-[-0.015em] text-[#1D1D1F] [overflow-wrap:anywhere] dark:text-[#F5F5F7]">
                   {uasSpec.repoName} &mdash; Module Architecture &amp; Parameters
                 </h2>
               </div>
@@ -577,7 +577,7 @@ const jsonLd = [
       </div>
 
       <!-- Sticky Right Sidebar: Links, Activity & Workbench Integration -->
-      <aside class="space-y-6 lg:sticky lg:top-20 lg:col-span-4" aria-label="Quick actions and repository summary">
+      <aside class="min-w-0 space-y-6 lg:sticky lg:top-20 lg:col-span-4" aria-label="Quick actions and repository summary">
         <div class="sr-card p-6 space-y-5">
           <h2 class="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             {isSarisaStack && !resource.github_url ? 'Evaluation & Documentation' : 'Upstream links'}
@@ -585,7 +585,7 @@ const jsonLd = [
           <div class="flex flex-col gap-2.5">
             {isSarisaStack && !resource.github_url ? (
               <a
-                href={`/contact/?topic=srv-01&stack=${encodeURIComponent(resource.slug)}`}
+                href={`/contact/?topic=sdk-eval&stack=${encodeURIComponent(resource.slug)}`}
                 class="sr-btn-primary w-full justify-between"
               >
                 <span>Request evaluation access</span>
@@ -678,7 +678,7 @@ const jsonLd = [
                 <div class="py-2 flex items-center justify-between gap-2">
                   <dt class="text-[#6E6E73] dark:text-[#A1A1A6]">Access Path</dt>
                   <dd class="font-medium">
-                    <a href="/contact/?topic=srv-01" class="text-[#22D3EE] hover:underline">
+                    <a href="/contact/?topic=sdk-eval" class="text-[#22D3EE] hover:underline">
                       Deploy Key / NDA
                     </a>
                   </dd>
