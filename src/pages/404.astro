@@ -4,31 +4,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Page Not Found"
-  description="The requested robotics resource or page could not be found."
+  description="The requested SARISA Robotics page could not be found."
   noindex={true}
 >
-  <section class="sr-section bg-[#070B11] sr-tech-grid">
-    <div class="sr-container max-w-2xl text-center">
-      <p class="eyebrow-label text-[#22D3EE]">404 &middot; Not Found</p>
-      <h1 class="font-display mt-3 text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-[#F1ECE4] sm:text-[56px]">
-        Resource or Page Not Found
+  <section class="sr-section" style="border-bottom:none;">
+    <div class="sr-container max-w-2xl text-center py-8 space-y-4">
+      <p class="sr-eyebrow">404 &middot; Route Not Found</p>
+      <h1 class="font-display text-[36px] sm:text-[52px] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+        Page not found
       </h1>
-      <p class="mt-4 text-[16.5px] leading-[1.6] text-[#A8B3C2]">
-        The route you requested does not exist or may have moved. Need fixed-scope PX4, ArduPilot, ROS or ROS&nbsp;2 engineering, or looking for documentation?
+      <p class="text-[16px] leading-relaxed text-[var(--text-secondary)]">
+        This route moved during the site focus rebuild or does not exist. Explore worked robotics missions, autonomy domains, or freelance engineering packages below.
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/freelance/" class="sr-btn-primary">
-          View services
-        </a>
-        <a href="/contact/?topic=freelance" class="sr-btn-secondary">
-          Send project brief
-        </a>
-        <a href="/explore/" class="sr-btn-secondary">
-          Browse catalogue
-        </a>
-        <a href="/" class="sr-btn-secondary">
-          Return home
-        </a>
+      <div class="pt-4 flex flex-wrap justify-center gap-3">
+        <a href="/" class="sr-btn-primary">Return home &rarr;</a>
+        <a href="/autonomy/" class="sr-btn-secondary">Autonomy domains</a>
+        <a href="/missions/" class="sr-btn-secondary">Missions</a>
+        <a href="/freelance/" class="sr-btn-secondary">Services</a>
+        <a href="/contact/" class="sr-btn-secondary">Contact</a>
       </div>
     </div>
   </section>

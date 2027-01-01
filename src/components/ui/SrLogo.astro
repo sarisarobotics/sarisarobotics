@@ -1,0 +1,30 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<span class="sr-brand-link inline-flex items-center gap-2.5 whitespace-nowrap select-none">
+  <svg
+    class:list={[compact ? 'w-[30px] h-[18px]' : 'w-[34px] h-[20px]', 'shrink-0 text-[var(--text-primary)]']}
+    viewBox="0 0 272 164"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      class="sr-mark-s"
+      fill="currentColor"
+      d="M 50 1 H 85 L 110 34 H 50 A 16 16 0 0 0 50 66 H 103 A 49 49 0 0 1 103 162 H 4 V 130 H 103 A 16 16 0 0 0 103 98 H 50 A 49 49 0 0 1 50 1 Z"
+    />
+    <path
+      class="sr-mark-r"
+      fill="currentColor"
+      d="M 111 1 H 218 A 49 49 0 0 1 224 98 L 270 162 H 227 L 158 66 H 218 A 16 16 0 0 0 218 34 H 134 Z"
+    />
+  </svg>
+  <span class="font-display inline-flex items-baseline gap-1.5 text-[15px] tracking-[0.04em] uppercase leading-none">
+    <strong class="font-bold text-[var(--text-primary)]">SARISA</strong>
+    <span class="font-semibold text-[var(--wordmark-muted)]">ROBOTICS</span>
+  </span>
+</span>

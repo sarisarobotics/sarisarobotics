@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import {
+  DOMAINS,
+  getDomainWithComputedStatus,
+  type DomainDefinition
+} from '../../content/autonomy';
+
+export function getStaticPaths() {
+  return DOMAINS.map((domain) => ({
+    params: { domain: domain.slug },
+    props: { domainDef: domain }
+  }));
+}
+
+interface Props {
+  domainDef: DomainDefinition;
+}
+
+const { domainDef } = Astro.props;
+const domain = getDomainWithComputedStatus(domainDef);
+---
+
+<BaseLayout
+  title={`${domain.name} — Autonomy Domain`}
+  description={domain.missionCount > 0 ? domain.overview : `${domain.name} — Mission not started. ${domain.unstartedCopy || ''}`}
+  canonicalPath={`/autonomy/${domain.slug}/`}
+>
+  <section class="sr-section">
+    <div class="sr-container">
+      <div class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--blueprint)]">Home</a>
+        <span>/</span>
+        <a href="/autonomy/" class="hover:text-[var(--blueprint)]">Autonomy</a>
+        <span>/</span>
+        <span class="text-[var(--text-primary)]">{domain.shortName}</span>
+      </div>
+
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-6">
+        <div class="max-w-3xl space-y-2.5">
+          <p class="sr-eyebrow">{domain.code}</p>
+          <h1 class="font-display text-[32px] sm:text-[44px] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+            {domain.name}
+          </h1>
+          <p class="text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            {domain.overview}
+          </p>
+        </div>
+        <StatusBadge status={domain.status} detail={domain.statusLabel} />
+      </div>
+
+      {domain.missionCount > 0 ? (
+        <div class="mt-9 space-y-10">
+          <div>
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="sr-eyebrow">Verified Engineering Programs</p>
+                <h2 class="mt-1 font-display text-[22px] font-bold text-[var(--text-primary)]">
+                  Worked company &amp; competition projects ({domain.missionCount})
+                </h2>
+              </div>
+              <a href="/missions/" class="sr-btn-text">View all domains &rarr;</a>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              {domain.missions.map((mission) => (
+                <a href={`/missions/${mission.slug}/`} class="sr-card group">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="sr-eyebrow">{mission.organization}</span>
+                    <StatusBadge status={mission.status} />
+                  </div>
+                  <h3 class="m-0 font-display text-[19px] font-bold text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+                    {mission.title}
+                  </h3>
+                  <p class="m-0 text-[13px] font-mono text-[var(--text-muted)]">
+                    {mission.affiliationLabel}
+                  </p>
+                  <p class="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)] flex-grow">
+                    {mission.problem}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    {mission.techUsed.slice(0, 5).map((tech) => (
+                      <span class="sr-tech-chip">{tech}</span>
+                    ))}
+                  </div>
+                  <span class="sr-btn-text">Inspect mission brief &rarr;</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {domain.referenceStacks.length > 0 && (
+            <div class="rounded-[10px] border border-[var(--border)] bg-[var(--bg-band)] p-6">
+              <div class="border-b border-[var(--border)] pb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="sr-eyebrow">SARISA UAS Reference Outlines</p>
+                  <h2 class="mt-1 font-display text-[20px] font-bold text-[var(--text-primary)]">
+                    Planned SARISA UAS reference stacks (5)
+                  </h2>
+                </div>
+                <StatusBadge status="not-started" detail="Mission not started" />
+              </div>
+              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {domain.referenceStacks.map((stack) => (
+                  <div class="rounded-[8px] border border-[var(--border)] bg-[var(--bg-card)] p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="m-0 font-display text-[16px] font-bold text-[var(--text-primary)]">{stack.name}</h3>
+                      <StatusBadge status="not-started" detail="Mission not started" />
+                    </div>
+                    <p class="m-0 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                      {stack.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="mt-10 rounded-[10px] border border-dashed border-[var(--border)] bg-[var(--bg-card)] p-8 sm:p-10 space-y-4 max-w-2xl">
+          <StatusBadge status="not-started" detail="Mission not started" />
+          <h2 class="m-0 font-display text-[24px] font-bold text-[var(--text-primary)]">
+            {domain.unstartedCopy}
+          </h2>
+          <p class="m-0 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            No shipped or documented projects exist in {domain.name} yet. Rather than filling this bay with generic links, this section stays intentionally clear until real work is verified.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/autonomy/uas/" class="sr-btn-primary">View Aerial (UAS) work &rarr;</a>
+            <a href="/autonomy/agv/" class="sr-btn-secondary">View Ground (AGV) work</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

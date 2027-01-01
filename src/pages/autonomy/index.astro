@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import { getAllDomainsWithStatus, SARISA_UAS_REFERENCE_STACKS } from '../../content/autonomy';
+
+const domains = getAllDomainsWithStatus();
+---
+
+<BaseLayout
+  title="Autonomy Domains — SARISA Robotics"
+  description="Six robotics autonomy domains tracked with verified engineering status: UAS (Flight Demo), AGV (Simulation), and unstarted bays for Space, Humanoid, Manipulator, and DIY."
+  canonicalPath="/autonomy/"
+>
+  <section class="sr-section">
+    <div class="sr-container">
+      <div class="max-w-3xl space-y-3">
+        <p class="sr-eyebrow">Autonomy Index</p>
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)]">
+          Six robotics domains, status derived strictly from shipped work
+        </h1>
+        <p class="text-[16px] leading-relaxed text-[var(--text-secondary)]">
+          Every domain status is computed directly from the missions in <code class="font-mono text-[13.5px] text-[var(--blueprint)]">src/content/autonomy.ts</code>. Unstarted bays are labeled <strong class="font-semibold text-[var(--text-primary)]">Mission not started</strong> without placeholder claims.
+        </p>
+      </div>
+
+      <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {domains.map((domain) => (
+          <a href={`/autonomy/${domain.slug}/`} class="sr-card group">
+            <div class="flex items-center justify-between gap-2">
+              <span class="sr-eyebrow">{domain.code}</span>
+              <StatusBadge status={domain.status} detail={domain.statusLabel} />
+            </div>
+
+            <h2 class="m-0 font-display text-[19px] font-bold text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+              {domain.name}
+            </h2>
+
+            <p class="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)] flex-grow">
+              {domain.missionCount > 0 ? domain.overview : domain.unstartedCopy}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="sr-tech-chip">
+                {domain.missionCount === 0
+                  ? '0 programs'
+                  : `${domain.missionCount} ${domain.missionCount === 1 ? 'program' : 'programs'}`}
+              </span>
+              {domain.slug === 'uas' && (
+                <span class="sr-tech-chip">{SARISA_UAS_REFERENCE_STACKS.length} planned stacks</span>
+              )}
+            </div>
+
+            <span class="sr-btn-text mt-1">
+              {domain.missionCount > 0 ? `Explore ${domain.shortName} programs →` : 'View domain bay →'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

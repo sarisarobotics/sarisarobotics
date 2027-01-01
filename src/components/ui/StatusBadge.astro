@@ -1,0 +1,22 @@
+---
+import { STATUS_LABELS, type AutonomyStatus } from '../../content/autonomy';
+
+interface Props {
+  status: AutonomyStatus;
+  detail?: string;
+}
+
+const { status, detail } = Astro.props;
+
+const classByStatus: Record<AutonomyStatus, string> = {
+  'flight-demo': 'sr-status-flight',
+  'field-tested': 'sr-status-field',
+  simulation: 'sr-status-sim',
+  'not-started': 'sr-status-idle'
+};
+---
+
+<span class:list={['sr-status-pill', classByStatus[status]]}>
+  {status !== 'not-started' && <span class="dot" aria-hidden="true"></span>}
+  <span>{detail || STATUS_LABELS[status]}</span>
+</span>

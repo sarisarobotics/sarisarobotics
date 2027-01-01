@@ -1,162 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactInquiryForm from '../components/portfolio/ContactInquiryForm';
-import { FOUNDER_PROFILE, SAAS_AND_FREELANCE_OFFERINGS } from '../content/founder';
+import { FOUNDER_PROFILE } from '../content/founder';
 
 const siteBase = (import.meta.env.PUBLIC_SITE_URL || 'https://sarisarobotics.pages.dev').replace(/\/$/, '');
 const contactJsonLd = {
   '@type': 'ContactPage',
-  name: 'Hire Sarisa Sai Dinesh — UAV Autonomy Project Brief',
+  name: 'Contact Sarisa Sai Dinesh — Robotics & Autonomy Engineer',
   url: `${siteBase}/contact/`,
-  description: 'Direct project inquiry and SARISA UAS SDK evaluation request form.',
+  description: 'Direct project inquiry and engineering scoping request form.',
   mainEntity: { '@id': `${siteBase}/#dinesh` }
 };
 ---
 
 <BaseLayout
-  title="Hire Sarisa Sai Dinesh — UAV Project Brief"
-  description="Send a UAV autonomy brief for fixed-scope PX4, ArduPilot, ROS & ROS 2 sprints, precision landing, or Jetson edge vision."
+  title="Contact — Hire Sarisa Sai Dinesh"
+  description="Send a project brief to Sarisa Sai Dinesh for ROS / ROS 2 autonomy audits, Gazebo/Isaac Sim prototyping, precision landing, or onboard vision pipelines."
   canonicalPath="/contact/"
   jsonLd={contactJsonLd}
 >
-  <section class="sr-section relative border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid ambient">
+  <section class="sr-section" style="border-bottom:none;">
     <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-6 space-y-5">
-        <p class="eyebrow text-[#E8913C]">
-          Freelance UAV Autonomy &amp; Stack Evaluation
-        </p>
-        <h1 class="h-section font-display font-bold text-[#F1ECE4]">
-          Hire <span class="text-[#22D3EE]">Sarisa Sai Dinesh</span> for your UAV project
+      <div class="lg:col-span-5 space-y-5">
+        <p class="sr-eyebrow">Direct Contact</p>
+        <h1 class="font-display text-[32px] sm:text-[42px] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+          Start an engineering scope discussion
         </h1>
-        <p class="max-w-2xl text-[16px] leading-[1.68] text-[#A8B3C2]">
-          Share your airframe, autopilot target, and timeline for fixed-scope PX4, ArduPilot, <span class="nowrap-token">ROS</span>, or <span class="nowrap-token">ROS 2</span> engineering, autonomy audits, Jetson vision, or optional SARISA UAS stack evaluation.
+        <p class="text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
+          Share your airframe or robotics platform, autonomy goals, and timeline for fixed-scope packages or technical consulting.
         </p>
 
-        <div class="grid gap-4 pt-2 sm:grid-cols-2">
-          <div class="aero-glass glass-interactive p-5 space-y-1.5 sm:col-span-2">
-            <p class="eyebrow text-[#22D3EE]">Direct Email (24h Reply SLA)</p>
-            <a
-              href={`mailto:${FOUNDER_PROFILE.email}`}
-              class="inline-block font-sans text-[15px] font-semibold tracking-tight text-[#F1ECE4] hover:text-[#E8913C] break-words"
-            >
+        <div class="space-y-3">
+          <div class="sr-card">
+            <p class="sr-eyebrow">Direct Email</p>
+            <a href={`mailto:${FOUNDER_PROFILE.email}`} class="font-semibold text-[15px] text-[var(--text-primary)] hover:text-[var(--blueprint)] break-words">
               {FOUNDER_PROFILE.email}
             </a>
           </div>
-          <div class="aero-glass glass-interactive p-5 space-y-1.5">
-            <p class="eyebrow text-[#22D3EE]">Phone (India · Call / WhatsApp)</p>
-            <div class="flex flex-wrap gap-x-2 gap-y-1 font-sans text-[14px] font-medium text-[#F1ECE4]">
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">Phone (India · Call / WhatsApp)</p>
+            <div class="flex flex-wrap gap-3 font-mono text-[13.5px] text-[var(--text-primary)]">
               {FOUNDER_PROFILE.phones.map((phone, idx) => (
                 <>
-                  <a
-                    href={`tel:${phone.replace(/\s+/g, '')}`}
-                    class="hover:text-[#E8913C] hover:underline"
-                  >
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} class="hover:text-[var(--blueprint)]">
                     {phone}
                   </a>
-                  {idx === 0 && <span class="text-[#A8B3C2]">&middot;</span>}
+                  {idx === 0 && <span class="text-[var(--text-muted)]">&middot;</span>}
                 </>
               ))}
             </div>
           </div>
-          <div class="aero-glass glass-interactive p-5 space-y-1.5">
-            <p class="eyebrow text-[#E8913C]">Proof &amp; Services</p>
-            <div class="flex flex-wrap gap-3 font-sans text-[13.5px] font-medium">
-              <a href="/freelance/#packages" class="text-[#F1ECE4] hover:text-[#22D3EE]">
-                View packages &rarr;
-              </a>
-              <a
-                href={FOUNDER_PROFILE.resumePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[#E8913C] hover:underline"
-              >
-                Resume PDF &nearr;
-              </a>
-              <a
-                href={FOUNDER_PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[#22D3EE] hover:underline"
-              >
-                LinkedIn &nearr;
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">Links &amp; Background</p>
+            <div class="flex flex-wrap gap-4 text-[13.5px] font-medium">
+              <a href="/freelance/" class="text-[var(--blueprint)] hover:underline">Services &rarr;</a>
+              <a href="/about/" class="text-[var(--blueprint)] hover:underline">Resume &amp; CV &rarr;</a>
+              <a href={FOUNDER_PROFILE.resumePdfUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--amber-text)] hover:underline">
+                Resume PDF &#8599;
               </a>
             </div>
           </div>
         </div>
-
-        <div class="aero-glass p-5 space-y-4">
-          <div class="flex items-center gap-4">
-            <picture>
-              <source type="image/webp" srcset="/images/dinesh-portrait-dark-720.webp" />
-              <img
-                src={FOUNDER_PROFILE.avatarImage}
-                alt="Sarisa Sai Dinesh portrait"
-                width={64}
-                height={64}
-                class="h-16 w-16 rounded-[12px] border border-[rgba(241,236,228,0.2)] bg-[#070B11] object-cover object-top"
-              />
-            </picture>
-            <div>
-              <h2 class="font-display text-[18px] font-bold text-[#F1ECE4]">
-                {FOUNDER_PROFILE.name}
-              </h2>
-              <p class="text-[13px] font-medium text-[#22D3EE]">
-                Robotics Software Engineer &middot; Arka Aerospace
-              </p>
-              <p class="text-[12.5px] text-[#A8B3C2]">
-                Ex-Skye Air Mobility &middot; Mutual NDA &amp; 100% Client IP
-              </p>
-            </div>
-          </div>
-
-          <p class="border-t border-[rgba(241,236,228,0.12)] pt-3 text-[13.5px] leading-relaxed text-[#A8B3C2]">
-            Include your airframe configuration (<code class="text-[#22D3EE]">quad_x</code>, <code class="text-[#22D3EE]">hex_x</code>, fixed-wing, VTOL), target autopilot (<code class="text-[#22D3EE]">PX4</code>, <code class="text-[#22D3EE]">ArduPilot</code>, custom), companion SBC (Jetson Orin, Raspberry Pi, x86), and target timeline.
-          </p>
-        </div>
       </div>
 
-      <div class="lg:col-span-6">
-        <ContactInquiryForm client:load />
-      </div>
-    </div>
-  </section>
-
-  <section class="sr-section sr-surface">
-    <div class="sr-container space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="eyebrow text-[#22D3EE]">Fixed-Scope Scopes</p>
-          <h2 class="h-section mt-1 font-display font-semibold text-[#F1ECE4]">
-            Same packages — select to prefill the form
-          </h2>
-        </div>
-        <a href="/freelance/#packages" class="font-sans text-[13.5px] font-semibold text-[#E8913C] hover:underline">
-          Compare deliverables &amp; NDA terms &rarr;
-        </a>
-      </div>
-      <div class="grid gap-5 md:grid-cols-2">
-        {SAAS_AND_FREELANCE_OFFERINGS.map((pkg) => (
-          <article class="aero-glass glass-interactive p-6 flex flex-col justify-between space-y-3">
-            <div class="space-y-2.5">
-              <p class="eyebrow text-[#E8913C]">{pkg.code} &middot; {pkg.duration}</p>
-              <h3 class="h-card font-display font-semibold text-[#F1ECE4]">{pkg.title}</h3>
-              <p class="text-[14px] leading-relaxed text-[#A8B3C2]">{pkg.summary}</p>
-              <ul class="space-y-1 text-[13px] text-[#F1ECE4]/90">
-                {pkg.deliverables.map((d) => (
-                  <li>&bull; {d}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="pt-2">
-              <a
-                href={pkg.href}
-                class="font-sans text-[13.5px] font-semibold text-[#22D3EE] hover:underline"
-              >
-                Preselect {pkg.code.split(' ')[0]} in form &uarr;
-              </a>
-            </div>
-          </article>
-        ))}
+      <div class="lg:col-span-7">
+        <ContactInquiryForm client:load compactTitle="Send a robotics project brief" />
       </div>
     </div>
   </section>

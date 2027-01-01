@@ -3,47 +3,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   CAREER_EXPERIENCE,
   FOUNDER_PROFILE,
-  GITHUB_PERSONAL_REPOS,
-  SAAS_AND_FREELANCE_OFFERINGS,
   TECHNICAL_SKILL_GROUPS
 } from '../content/founder';
-import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
-import { getPublishedResources } from '../services/catalog';
-
-const resources = await getPublishedResources();
-const saasCount = resources.filter((r) => r.tags.includes('sarisa-uas-stack')).length;
-const prereqCount = resources.length - saasCount;
+import { AUTONOMY_MISSIONS } from '../content/autonomy';
 ---
 
 <BaseLayout
-  title="Sarisa Sai Dinesh — Resume, Experience & Skills"
-  description="Resume and engineering dossier of Sarisa Sai Dinesh: Robotics Software Engineer (PX4, ArduPilot, ROS & ROS 2) and Founder of SARISA Robotics."
+  title="Sarisa Sai Dinesh — Resume & CV"
+  description="Complete resume and engineering CV of Sarisa Sai Dinesh: Robotics Software Engineer at Arka Aerospace, previously UAS R&D Engineer at Skye Air Mobility, B.Tech Mechatronics."
   canonicalPath="/about/"
+  preloadImage={FOUNDER_PROFILE.avatarImage}
 >
-  <section class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11] sr-tech-grid">
+  <section class="sr-section sr-section-band">
     <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-8 space-y-5">
-        <p class="eyebrow text-[#E8913C]">
-          Curriculum Vitae &middot; UAS Autonomy Founder
-        </p>
-        <h1 class="h-display text-[#F1ECE4]">
+      <div class="lg:col-span-8 space-y-4">
+        <p class="sr-eyebrow">Curriculum Vitae &middot; Engineering Dossier</p>
+        <h1 class="font-display text-[36px] sm:text-[50px] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--text-primary)]">
           {FOUNDER_PROFILE.name}
         </h1>
-        <p class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#22D3EE]">
-          {FOUNDER_PROFILE.role} &middot; {FOUNDER_PROFILE.location}
+        <p class="font-mono text-[12px] uppercase tracking-[0.11em] text-[var(--blueprint)]">
+          {FOUNDER_PROFILE.role} &middot; {FOUNDER_PROFILE.homeLocation}
         </p>
-        <p class="lead text-[#A8B3C2]">
+        <p class="max-w-2xl text-[16px] leading-relaxed text-[var(--text-secondary)]">
           {FOUNDER_PROFILE.summary}
         </p>
+
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="/contact/?topic=freelance" class="sr-btn-primary">Hire me for a UAV project &rarr;</a>
           <a
             href={FOUNDER_PROFILE.resumePdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="sr-btn-secondary"
+            data-track-event="resume_pdf_click"
+            class="sr-btn-primary"
           >
-            Download Resume PDF &nearr;
+            Download Resume PDF &#8599;
+          </a>
+          <a href="/contact/" class="sr-btn-secondary">
+            Send inquiry &rarr;
           </a>
           <a
             href={FOUNDER_PROFILE.githubPersonalUrl}
@@ -51,7 +47,7 @@ const prereqCount = resources.length - saasCount;
             rel="noopener noreferrer"
             class="sr-btn-secondary"
           >
-            github.com/{FOUNDER_PROFILE.githubHandle} &nearr;
+            GitHub @{FOUNDER_PROFILE.githubHandle} &#8599;
           </a>
           <a
             href={FOUNDER_PROFILE.linkedinUrl}
@@ -59,41 +55,41 @@ const prereqCount = resources.length - saasCount;
             rel="noopener noreferrer"
             class="sr-btn-secondary"
           >
-            LinkedIn &nearr;
+            LinkedIn &#8599;
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-4 flex lg:justify-end">
-        <div class="glass p-4 max-w-[320px] w-full">
-          <div class="sr-photo-stage aspect-square w-full overflow-hidden rounded-[12px] border border-[rgba(241,236,228,0.14)] bg-[#070B11]">
+        <div class="w-full max-w-[320px] overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--bg-card)]">
+          <div class="aspect-square w-full overflow-hidden bg-[#09111E]">
             <picture>
               <source
                 type="image/webp"
                 srcset="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 1024w"
-                sizes="288px"
+                sizes="320px"
               />
               <img
-                src={FOUNDER_PROFILE.avatarImage}
+                src={FOUNDER_PROFILE.avatarFallbackImage}
                 alt="Sarisa Sai Dinesh studio portrait"
                 width={960}
                 height={960}
-                class="h-full w-full object-cover object-top"
+                class="h-full w-full object-cover object-[center_14%]"
               />
             </picture>
           </div>
-          <dl class="mt-4 space-y-2 font-mono text-[11.5px]">
-            <div class="flex justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
-              <dt class="uppercase tracking-[0.12em] text-[#A8B3C2]">GitHub</dt>
-              <dd class="text-[#22D3EE]">@{FOUNDER_PROFILE.githubHandle}</dd>
+          <dl class="m-0 divide-y divide-[var(--border)] px-4 py-1 font-mono text-[11.5px]">
+            <div class="flex justify-between gap-2 py-2.5">
+              <dt class="uppercase text-[var(--text-muted)]">Email</dt>
+              <dd class="m-0 text-[var(--text-primary)] truncate">{FOUNDER_PROFILE.email}</dd>
             </div>
-            <div class="flex justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
-              <dt class="uppercase tracking-[0.12em] text-[#A8B3C2]">UAS SaaS</dt>
-              <dd class="text-[#E8913C]">{saasCount} Stacks &middot; {prereqCount} Prereqs</dd>
+            <div class="flex justify-between gap-2 py-2.5">
+              <dt class="uppercase text-[var(--text-muted)]">Phones</dt>
+              <dd class="m-0 text-[var(--text-primary)]">{FOUNDER_PROFILE.phones[0]}</dd>
             </div>
-            <div class="flex justify-between gap-2">
-              <dt class="uppercase tracking-[0.12em] text-[#A8B3C2]">Degree</dt>
-              <dd class="text-[#F1ECE4]">B.Tech Mechatronics</dd>
+            <div class="flex justify-between gap-2 py-2.5">
+              <dt class="uppercase text-[var(--text-muted)]">Programs</dt>
+              <dd class="m-0 text-[var(--blueprint)]">{AUTONOMY_MISSIONS.length} Documented</dd>
             </div>
           </dl>
         </div>
@@ -101,50 +97,42 @@ const prereqCount = resources.length - saasCount;
     </div>
   </section>
 
-  <!-- Detailed Career Experience & Defense / Delivery Programs -->
-  <section class="sr-section sr-surface">
-    <div class="sr-container space-y-12">
-      <div data-reveal>
-        <p class="eyebrow text-[#22D3EE]">01 / Professional Experience</p>
-        <h2 class="h-section mt-2 text-[#F1ECE4]">
-          Field-deployed UAV &amp; autonomy programs
+  <!-- EXPERIENCE -->
+  <section class="sr-section">
+    <div class="sr-container space-y-6">
+      <div class="max-w-3xl space-y-1.5">
+        <p class="sr-eyebrow">Work Experience</p>
+        <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-[var(--text-primary)]">
+          Industry &amp; University Autonomy Experience
         </h2>
       </div>
 
-      <div class="space-y-8">
+      <div class="space-y-5">
         {CAREER_EXPERIENCE.map((exp) => (
-          <article class="glass glass-interactive p-6 sm:p-8 space-y-6" data-reveal>
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[rgba(241,236,228,0.12)] pb-5">
+          <article class="sr-card">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
               <div>
-                <p class="eyebrow text-[#E8913C]">
-                  {exp.organization} &middot; {exp.location} ({exp.mode})
+                <h3 class="m-0 font-display text-[20px] font-bold text-[var(--text-primary)]">{exp.role}</h3>
+                <p class="m-0 mt-0.5 text-[14px] font-medium text-[var(--blueprint)]">
+                  {exp.organization} &middot; {exp.location} &middot; {exp.mode}
                 </p>
-                <h3 class="mt-1.5 font-display text-2xl font-bold text-[#F1ECE4]">{exp.role}</h3>
               </div>
-              <span class="rounded-full border border-[rgba(34,211,238,0.35)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#22D3EE]">
-                {exp.period}
-              </span>
+              <span class="font-mono text-[12px] text-[var(--text-muted)]">{exp.period}</span>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-              {exp.stack.map((tech) => (
-                <span class="rounded-full border border-[rgba(241,236,228,0.16)] bg-[#070B11]/65 px-3 py-1 font-sans text-[11.5px] font-medium text-[#A8B3C2]">
-                  {tech}
-                </span>
+            <p class="m-0 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
+              {exp.summary}
+            </p>
+
+            <ul class="m-0 space-y-2 pl-5 text-[14px] leading-relaxed text-[var(--text-secondary)] list-disc">
+              {exp.highlights.map((bullet) => (
+                <li>{bullet}</li>
               ))}
-            </div>
+            </ul>
 
-            <div class="grid gap-6 md:grid-cols-2">
-              {exp.programs.map((prog) => (
-                <div class="border-l-2 border-[#22D3EE]/55 pl-4 space-y-2.5">
-                  <p class="eyebrow text-[#E8913C]">{prog.scope}</p>
-                  <h4 class="font-display text-[17px] font-bold text-[#F1ECE4]">{prog.name}</h4>
-                  <ul class="space-y-2 font-sans text-[13.5px] leading-[1.6] text-[#A8B3C2]">
-                    {prog.highlights.map((h) => (
-                      <li>&bull; {h}</li>
-                    ))}
-                  </ul>
-                </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              {exp.stack.map((tech) => (
+                <span class="sr-tech-chip">{tech}</span>
               ))}
             </div>
           </article>
@@ -153,115 +141,54 @@ const prereqCount = resources.length - saasCount;
     </div>
   </section>
 
-  <!-- Technical Skills, Education & GitHub Worked Stack -->
-  <section class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-    <div class="sr-container grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-7 space-y-6">
-        <div data-reveal>
-          <p class="eyebrow text-[#E8913C]">02 / Technical Skills</p>
-          <h2 class="h-section mt-2 text-[#F1ECE4]">Core engineering matrix</h2>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2">
+  <!-- TECHNICAL SKILLS, EDUCATION & SOFT SKILLS -->
+  <section class="sr-section sr-section-band" style="border-bottom:none;">
+    <div class="sr-container space-y-8">
+      <div>
+        <p class="sr-eyebrow">Technical Skills</p>
+        <h2 class="mt-1.5 font-display text-[26px] font-bold text-[var(--text-primary)]">
+          Verified engineering skill set
+        </h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
           {TECHNICAL_SKILL_GROUPS.map((group) => (
-            <div class="glass glass-interactive p-5 space-y-3" data-reveal>
-              <h3 class="eyebrow text-[#22D3EE]">{group.code} &middot; {group.label}</h3>
-              <ul class="flex flex-wrap gap-1.5">
+            <div class="sr-card">
+              <h3 class="m-0 font-display text-[17px] font-bold text-[var(--text-primary)]">{group.category}</h3>
+              <div class="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
-                  <li class="rounded-full border border-[rgba(241,236,228,0.15)] bg-[#070B11]/65 px-2.5 py-1 font-sans text-[11.5px] text-[#F1ECE4]">
-                    {item}
-                  </li>
+                  <span class="sr-tech-chip">{item}</span>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
-
-        <div class="glass p-6 space-y-2" data-reveal>
-          <p class="eyebrow text-[#E8913C]">Education &amp; National Recognition</p>
-          <h3 class="h-card text-[#F1ECE4]">
-            {FOUNDER_PROFILE.education.degree}
-          </h3>
-          <p class="font-sans text-[14px] text-[#A8B3C2]">
-            {FOUNDER_PROFILE.education.institution} &middot; {FOUNDER_PROFILE.education.period}
-          </p>
-          <p class="font-mono text-[12px] text-[#22D3EE]">
-            {FOUNDER_PROFILE.education.achievement}
-          </p>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 space-y-6">
-        <div data-reveal>
-          <p class="eyebrow text-[#22D3EE]">03 / Worked Stack &amp; Offerings</p>
-          <h2 class="h-section mt-2 text-[#F1ECE4]">GitHub &amp; optional SDKs</h2>
-        </div>
-
-        <div class="space-y-3">
-          {GITHUB_PERSONAL_REPOS.map((repo) => (
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="glass glass-interactive block p-4"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-display text-[15px] font-bold text-[#F1ECE4]">{repo.name}</span>
-                <span class="font-mono text-[10.5px] uppercase text-[#22D3EE]">{repo.tech} &nearr;</span>
-              </div>
-              <p class="mt-1 font-sans text-[13px] text-[#A8B3C2]">{repo.note}</p>
-            </a>
-          ))}
-        </div>
-
-        <div class="glass p-5 space-y-3" data-reveal>
-          <h3 class="eyebrow text-[#E8913C]">Optional SARISA Reference Stacks ({UAS_ENGINEERING_STACKS.length})</h3>
-          <ul class="space-y-2 font-sans text-[13px]">
-            {UAS_ENGINEERING_STACKS.map((stack) => (
-              <li class="flex items-center justify-between gap-2 border-b border-[rgba(241,236,228,0.1)] pb-1.5">
-                <a href={`/resources/${stack.slug}/`} class="text-[#F1ECE4] hover:text-[#22D3EE]">
-                  {stack.repoName}
-                </a>
-                <span class="font-mono text-[10.5px] uppercase text-[#A8B3C2]">{stack.categoryLabel}</span>
-              </li>
-            ))}
-          </ul>
-          <a href="/contact/?topic=freelance" class="sr-btn-primary w-full justify-center">
-            Hire me for a UAV project &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Engagement Models -->
-  <section class="sr-section sr-surface">
-    <div class="sr-container space-y-8">
-      <div data-reveal>
-        <p class="eyebrow text-[#E8913C]">04 / Engagement Scopes</p>
-        <h2 class="h-section mt-2 text-[#F1ECE4]">
-          Fixed-scope freelance packages
-        </h2>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
-        {SAAS_AND_FREELANCE_OFFERINGS.map((srv) => (
-          <article class="glass glass-interactive p-6 space-y-3" data-reveal>
-            <p class="eyebrow text-[#22D3EE]">{srv.code} &middot; {srv.engagement}</p>
-            <h3 class="h-card text-[#F1ECE4]">{srv.title}</h3>
-            <p class="font-sans text-[13.5px] leading-relaxed text-[#A8B3C2]">{srv.summary}</p>
-            <ul class="pt-1 space-y-1 font-sans text-[12.5px] text-[#F1ECE4]/90">
-              {srv.deliverables.map((d) => (
-                <li>&bull; {d}</li>
-              ))}
-            </ul>
-            <div class="pt-2">
-              <a href={srv.href} class="font-sans text-[13px] font-semibold text-[#E8913C] hover:underline">
-                Select scope &amp; enquire &rarr;
-              </a>
-            </div>
-          </article>
-        ))}
+        <div class="sr-card">
+          <p class="sr-eyebrow">Education</p>
+          <h3 class="m-0 font-display text-[19px] font-bold text-[var(--text-primary)]">
+            {FOUNDER_PROFILE.education.degree}
+          </h3>
+          <p class="m-0 text-[14.5px] text-[var(--text-secondary)]">{FOUNDER_PROFILE.education.institution}</p>
+          <p class="m-0 font-mono text-[12px] text-[var(--text-muted)]">{FOUNDER_PROFILE.education.period}</p>
+        </div>
+
+        <div class="sr-card">
+          <p class="sr-eyebrow">Core Collaboration &amp; Soft Skills</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {FOUNDER_PROFILE.softSkills.map((skill) => (
+              <span class="sr-tech-chip">{skill}</span>
+            ))}
+          </div>
+          <div class="mt-auto pt-3 border-t border-[var(--border)] flex flex-wrap gap-4 font-mono text-[12px]">
+            <a href={`tel:${FOUNDER_PROFILE.phones[0].replace(/\s+/g, '')}`} class="text-[var(--blueprint)] hover:underline">
+              {FOUNDER_PROFILE.phones[0]}
+            </a>
+            <a href={`tel:${FOUNDER_PROFILE.phones[1].replace(/\s+/g, '')}`} class="text-[var(--blueprint)] hover:underline">
+              {FOUNDER_PROFILE.phones[1]}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

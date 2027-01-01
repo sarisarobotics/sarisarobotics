@@ -3,9 +3,9 @@ import '../styles/global.css';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
 import { FOUNDER_PROFILE } from '../content/founder';
-import spaceGrotesk700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
-import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import archivo700 from '@fontsource/archivo/files/archivo-latin-700-normal.woff2?url';
+import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -14,24 +14,18 @@ interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
-  flushTop?: boolean;
   preloadImage?: string;
-  preloadImageSrcSet?: string;
-  preloadImageSizes?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
-  description = `${FOUNDER_PROFILE.name} — Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS\u00A02). Precision landing, edge perception, and commercial UAS stacks.`,
+  description = `${FOUNDER_PROFILE.name} — ${FOUNDER_PROFILE.role}. Autonomy, guidance, perception, and swarm engineering across defense and enterprise UAS programs.`,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = '/images/og-preview.png',
   noindex = false,
-  flushTop = false,
   preloadImage,
-  preloadImageSrcSet,
-  preloadImageSizes = '100vw',
   jsonLd
 } = Astro.props;
 
@@ -42,16 +36,16 @@ const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPat
 const normalizedPath = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
-const trimToWord = (input: string, maxEscapedLen: number) => {
+
+const trimToWord = (input: string, maxLen: number) => {
   const clean = input.trim();
-  const escapedLen = (s: string) => s.replaceAll('&', '&amp;').length;
-  if (escapedLen(clean) <= maxEscapedLen) return clean;
-  let cut = clean.slice(0, maxEscapedLen - 3);
-  while (cut.length > 10 && escapedLen(cut + '...') > maxEscapedLen) {
-    cut = cut.slice(0, cut.lastIndexOf(' '));
-  }
+  if (clean.length <= maxLen) return clean;
+  let cut = clean.slice(0, maxLen - 3);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace > 12) cut = cut.slice(0, lastSpace);
   return cut.replace(/[,\s:;-]+$/, '') + '...';
 };
+
 const rawTitle = title.trim();
 const fullTitle =
   rawTitle.includes('SARISA') || rawTitle.includes('Sarisa Sai Dinesh') || rawTitle.length > 44
@@ -64,7 +58,7 @@ const baseNodes: Array<Record<string, unknown>> = [
     '@type': 'Person',
     '@id': `${siteBase}/#dinesh`,
     name: FOUNDER_PROFILE.name,
-    jobTitle: 'Freelance UAV Autonomy Engineer (PX4, ArduPilot, ROS & ROS 2)',
+    jobTitle: FOUNDER_PROFILE.role,
     email: FOUNDER_PROFILE.email,
     image: `${siteBase}${FOUNDER_PROFILE.avatarImage}`,
     url: `${siteBase}/`,
@@ -75,7 +69,7 @@ const baseNodes: Array<Record<string, unknown>> = [
   {
     '@type': 'Organization',
     '@id': `${siteBase}/#organization`,
-    name: 'SARISA Robotics',
+    name: FOUNDER_PROFILE.brand,
     url: `${siteBase}/`,
     logo: `${siteBase}/favicon.svg`,
     sameAs: [FOUNDER_PROFILE.githubOrgUrl, FOUNDER_PROFILE.githubPersonalUrl, FOUNDER_PROFILE.linkedinUrl],
@@ -84,14 +78,9 @@ const baseNodes: Array<Record<string, unknown>> = [
   {
     '@type': 'WebSite',
     '@id': `${siteBase}/#website`,
-    name: 'Sarisa Sai Dinesh — SARISA Robotics',
+    name: `${FOUNDER_PROFILE.brand} — ${FOUNDER_PROFILE.name}`,
     url: `${siteBase}/`,
-    publisher: { '@id': `${siteBase}/#organization` },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteBase}/explore/?q={search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    }
+    publisher: { '@id': `${siteBase}/#organization` }
   }
 ];
 
@@ -113,21 +102,10 @@ const mergedJsonLd = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={spaceGrotesk700} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={inter400} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={inter600} />
-    {preloadImageSrcSet ? (
-      <link
-        rel="preload"
-        as="image"
-        imagesrcset={preloadImageSrcSet}
-        imagesizes={preloadImageSizes}
-        type="image/webp"
-        fetchpriority="high"
-      />
-    ) : preloadImage ? (
-      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
-    ) : null}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={archivo700} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={plexSans400} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={plexSans600} />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 
     <meta property="og:site_name" content="SARISA Robotics — Sarisa Sai Dinesh" />
@@ -150,11 +128,8 @@ const mergedJsonLd = {
           const saved = localStorage.getItem('sr-theme');
           const theme = saved === 'light' ? 'light' : 'dark';
           document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.classList.toggle('light', theme === 'light');
           document.documentElement.style.colorScheme = theme;
-          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!reduced) {
-            document.documentElement.classList.add('sr-anim');
-          }
         } catch {}
       })();
     </script>
@@ -170,17 +145,17 @@ const mergedJsonLd = {
       ></script>
     )}
   </head>
-  <body class="relative min-h-screen flex flex-col bg-[#F5F7FB] text-[#0F172A] dark:bg-[#070B11] dark:text-[#F1ECE4] transition-colors duration-200">
+  <body class="relative min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#F1ECE4] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#070B11]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--cta-bg)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--cta-ink)]"
     >
       Skip to content
     </a>
 
     <Header currentPath={Astro.url.pathname} />
 
-    <main id="main-content" class:list={['relative flex-1', flushTop ? 'pt-0' : 'pt-[58px]']}>
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
@@ -188,39 +163,6 @@ const mergedJsonLd = {
 
     <script is:inline>
       (() => {
-        if (document.documentElement.classList.contains('sr-anim')) {
-          const nodes = Array.from(document.querySelectorAll('[data-reveal], [data-timeline-step]'));
-          if (nodes.length > 0) {
-            const parentCounts = new WeakMap();
-            nodes.forEach((node) => {
-              const parent = node.parentElement;
-              const idx = parent ? (parentCounts.get(parent) || 0) : 0;
-              if (parent) parentCounts.set(parent, idx + 1);
-              if (!node.style.getPropertyValue('--reveal-delay')) {
-                node.style.setProperty('--reveal-delay', `${Math.min(idx * 65, 260)}ms`);
-              }
-            });
-
-            if (!('IntersectionObserver' in window)) {
-              nodes.forEach((n) => n.classList.add('is-visible', 'is-revealed'));
-            } else {
-              const io = new IntersectionObserver(
-                (entries) => {
-                  for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                      entry.target.classList.add('is-visible', 'is-revealed');
-                      io.unobserve(entry.target);
-                    }
-                  }
-                },
-                { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
-              );
-              nodes.forEach((n) => io.observe(n));
-            }
-          }
-        }
-
-        // Persist UTM attribution & track privacy-friendly conversion clicks (contact, email, tel, resume)
         try {
           const sp = new URLSearchParams(window.location.search);
           ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => {
@@ -243,7 +185,6 @@ const mergedJsonLd = {
             else if (href.startsWith('/freelance')) eventName = 'freelance_nav_click';
           }
           if (!eventName) return;
-
           try {
             if (typeof window.plausible === 'function') {
               window.plausible(eventName, { props: { path: window.location.pathname } });

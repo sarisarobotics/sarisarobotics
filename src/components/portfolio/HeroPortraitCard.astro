@@ -1,0 +1,96 @@
+---
+import { FOUNDER_PROFILE } from '../../content/founder';
+---
+
+<aside
+  class="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--bg-card)]"
+  aria-label="Sarisa Sai Dinesh Engineer Profile"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+    <span class="inline-flex items-center gap-2 font-medium text-[var(--text-primary)]">
+      <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)] shrink-0" aria-hidden="true"></span>
+      <span>Arka Aerospace &middot; Hyderabad</span>
+    </span>
+    <span>ROS &middot; ROS&nbsp;2 &middot; ArduPilot</span>
+  </div>
+
+  <div class="relative aspect-[4/3.7] max-h-[365px] w-full overflow-hidden bg-[#09111E]">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 1024w"
+        sizes="(min-width: 960px) 440px, 92vw"
+      />
+      <img
+        src={FOUNDER_PROFILE.avatarFallbackImage}
+        alt="Sarisa Sai Dinesh — Robotics & Autonomy Engineer"
+        width={960}
+        height={960}
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[center_14%]"
+      />
+    </picture>
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[50%]"
+      style="background: linear-gradient(to top, rgba(9, 17, 30, 0.94) 0%, rgba(9, 17, 30, 0.58) 58%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div class="absolute inset-x-0 bottom-0 z-10 px-5 py-4 text-[#EDE8DC]">
+      <p class="m-0 font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#FFB020]">
+        Robotics Software Engineer &middot; UAS Autonomy
+      </p>
+      <p class="mt-1 mb-0 font-display text-[21px] font-bold leading-tight text-white">
+        {FOUNDER_PROFILE.name}
+      </p>
+      <p class="mt-1 mb-0 text-[12.5px] text-[#BAC9DF]">
+        B.Tech Mechatronics &middot; GNA University (2019&ndash;2023)
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 border-t border-[var(--border)]">
+    <div class="border-r border-[var(--border)] px-3.5 py-3">
+      <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">IDEX Trials</span>
+      <span class="mt-0.5 block text-[12px] font-semibold leading-snug text-[var(--text-primary)]">IAF &amp; Indian Navy</span>
+    </div>
+    <div class="border-r border-[var(--border)] px-3.5 py-3">
+      <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">Estimation</span>
+      <span class="mt-0.5 block text-[12px] font-semibold leading-snug text-[var(--text-primary)]">EKF / UKF &middot; SLAM</span>
+    </div>
+    <div class="px-3.5 py-3">
+      <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">SAE Autonom</span>
+      <span class="mt-0.5 block text-[12px] font-semibold leading-snug text-[var(--text-primary)]">AIR 4 &middot; CarMaker</span>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg-band)] px-4 py-3 font-mono text-[11.5px]">
+    <div class="flex flex-wrap items-center gap-4 text-[var(--text-secondary)]">
+      <a
+        href={FOUNDER_PROFILE.githubPersonalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--blueprint)]"
+      >
+        GitHub @{FOUNDER_PROFILE.githubHandle} &#8599;
+      </a>
+      <a
+        href={FOUNDER_PROFILE.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--blueprint)]"
+      >
+        LinkedIn &#8599;
+      </a>
+    </div>
+    <a
+      href={FOUNDER_PROFILE.resumePdfUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-event="resume_pdf_click"
+      class="font-medium text-[var(--amber-text)] hover:underline"
+    >
+      Resume PDF &darr;
+    </a>
+  </div>
+</aside>

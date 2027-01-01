@@ -1,514 +1,283 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroCommanderShowcase from '../components/portfolio/HeroCommanderShowcase';
-import MissionFlightCanvas from '../components/portfolio/MissionFlightCanvas';
-import MissionArchive from '../components/portfolio/MissionArchive';
-import ThrowableStackDeck from '../components/portal/ThrowableStackDeck';
-import {
-  CAREER_EXPERIENCE,
-  FOUNDER_PROFILE,
-  FREELANCE_PACKAGES,
-  GITHUB_PERSONAL_REPOS,
-  HERO_KPIS,
-  PORTAL_DECK_CARDS,
-  TECHNICAL_SKILL_GROUPS
-} from '../content/founder';
-import { UAS_ENGINEERING_STACKS } from '../content/uas-engineering';
-import { getPublishedResources } from '../services/catalog';
+import HeroPortraitCard from '../components/portfolio/HeroPortraitCard.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import { CAREER_EXPERIENCE, FOUNDER_PROFILE, FREELANCE_PACKAGES } from '../content/founder';
+import { getAllDomainsWithStatus, getFeaturedMissions } from '../content/autonomy';
 
-const allResources = await getPublishedResources();
-const saasCount = allResources.filter((r) => r.tags.includes('sarisa-uas-stack')).length;
-const prereqCount = allResources.filter((r) => !r.tags.includes('sarisa-uas-stack')).length;
-
-const quickTools = [
-  {
-    tag: 'WRK-01 · FLIGHT MATH',
-    title: 'UAV Thrust-to-Weight & Endurance Estimator',
-    summary: 'Model multi-rotor TWR, hover draw, ESC headroom, and mission endurance locally in browser memory.',
-    href: '/workbench/?tool=uav'
-  },
-  {
-    tag: 'WRK-02 · REP-103 FRAMES',
-    title: 'NED ↔ ENU & Quaternion Frame Converter',
-    summary: 'Inspect PX4/ArduPilot NED-FRD transforms against ROS 2 ENU-FLU before publishing offboard setpoints.',
-    href: '/workbench/?tool=quaternion&preset=ned-enu'
-  },
-  {
-    tag: 'WRK-03 · BUILD MATRIX',
-    title: 'ROS 2 Humble/Jazzy & Gazebo Dockerfile Builder',
-    summary: 'Generate pinned Humble/Jazzy base images, RMW Zenoh QoS profiles, and JetPack/CUDA notes.',
-    href: '/workbench/?tool=compat'
-  }
-];
+const domains = getAllDomainsWithStatus();
+const activeDomains = domains.filter((d) => d.missionCount > 0);
+const unstartedDomains = domains.filter((d) => d.missionCount === 0);
+const featuredMissions = getFeaturedMissions();
 ---
 
 <BaseLayout
-  title="Sarisa Sai Dinesh — Freelance UAV Autonomy Engineer"
-  description={"Freelance UAV autonomy engineer (PX4, ArduPilot, ROS & ROS\u00A02): precision landing, counter-UAS, Jetson vision & BVLOS sprints."}
+  title="SARISA Robotics — Sarisa Sai Dinesh · Robotics & Autonomy Engineer"
+  description="Robotics & Autonomy Engineer portfolio of Sarisa Sai Dinesh: worked company programs across Arka Aerospace, Skye Air Mobility, and GNA Autoignite, plus scoped engineering services."
   canonicalPath="/"
-  preloadImageSrcSet="/images/hero-uas-portal-720.webp 720w, /images/hero-uas-portal.webp 1344w"
-  preloadImageSizes="100vw"
+  preloadImage={FOUNDER_PROFILE.avatarImage}
 >
-  <!-- 1. HERO STAGE: Positioning, Single Primary CTA & Tilt Portrait Showcase -->
-  <section
-    id="hero-stage"
-    class="ambient relative overflow-hidden border-b border-[rgba(15,23,42,0.1)] bg-[#F5F7FB] dark:border-[rgba(241,236,228,0.12)] dark:bg-[#070B11] sr-tech-grid"
-    aria-label="Sarisa Sai Dinesh Freelance UAV Autonomy Hero"
-  >
-    <picture>
-      <source
-        srcset="/images/hero-uas-portal-720.webp 720w, /images/hero-uas-portal.webp 1344w"
-        sizes="100vw"
-        type="image/webp"
-      />
-      <img
-        src={FOUNDER_PROFILE.heroImage}
-        alt=""
-        aria-hidden="true"
-        width={1344}
-        height={756}
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-10 dark:opacity-30"
-      />
-    </picture>
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(3,105,161,0.1),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(180,83,9,0.08),transparent_55%),linear-gradient(180deg,rgba(245,247,251,0.72)_0%,rgba(245,247,251,0.94)_100%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.13),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(232,145,60,0.11),transparent_55%),linear-gradient(180deg,rgba(7,11,17,0.68)_0%,rgba(7,11,17,0.94)_100%)]"
-    />
+  <!-- 1. HERO + ENGINEER PORTRAIT DOSSIER -->
+  <section class="border-b border-[var(--border)] py-11 lg:py-16">
+    <div class="sr-container grid items-center gap-10 min-[960px]:grid-cols-12 min-[960px]:gap-12">
+      <div class="min-[960px]:col-span-7">
+        <p class="inline-flex items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.11em] text-[var(--text-secondary)]">
+          <span class="h-[1.5px] w-4 bg-[var(--amber)] shrink-0" aria-hidden="true"></span>
+          <span>{FOUNDER_PROFILE.name} &middot; Hyderabad, India</span>
+        </p>
 
-    <!-- Subtle Live Flight Trajectory Canvas -->
-    <MissionFlightCanvas client:idle />
+        <h1 class="mt-3.5 font-display text-[36px] sm:text-[48px] lg:text-[56px] font-bold leading-[1.04] tracking-[-0.025em] text-[var(--text-primary)]">
+          {FOUNDER_PROFILE.headline}
+        </h1>
 
-    <div class="sr-container relative z-20 py-8 sm:py-13 lg:py-16">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <!-- Left Identity & Freelance Pitch Column -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="glass inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1.5">
-            <span class="h-2 w-2 rounded-full bg-[#34C759]" aria-hidden="true"></span>
-            <span class="eyebrow text-[#0369A1] dark:text-[#22D3EE]">
-              Freelance UAV Autonomy Engineer &middot; PX4 &middot; ArduPilot &middot;{' '}
-              <span class="nowrap-token">ROS &amp; ROS 2</span>
-            </span>
-          </div>
+        <p class="mt-4 max-w-[56ch] text-[16.5px] leading-[1.65] text-[var(--text-secondary)]">
+          Three years developing multi-sensor fusion, closed-loop guidance, precision landing, and multi-aircraft swarm autonomy across defense and enterprise programs &mdash; currently at <strong class="font-semibold text-[var(--text-primary)]">Arka Aerospace</strong>, previously at <strong class="font-semibold text-[var(--text-primary)]">Skye Air Mobility</strong>.
+        </p>
 
-          <div class="space-y-3">
-            <h1 class="h-display text-[#0F172A] dark:text-[#F1ECE4]">
-              Sarisa Sai <span class="text-[#B45309] dark:text-[#E8913C]">Dinesh</span>
-            </h1>
-            <p class="font-display text-[20px] font-bold leading-[1.22] text-[#0369A1] dark:text-[#22D3EE] sm:text-[25px]">
-              {FOUNDER_PROFILE.tagline}
-            </p>
-          </div>
-
-          <p class="lead text-[#475569] dark:text-[#A8B3C2]">
-            {FOUNDER_PROFILE.summary}
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="/contact/?topic=freelance" data-track-event="hire_cta_hero" class="sr-btn-primary">
-              Hire me for a UAV project &rarr;
-            </a>
-            <a href="#services-strip" class="sr-btn-secondary">
-              View fixed-scope services &darr;
-            </a>
-            <a
-              href={FOUNDER_PROFILE.resumePdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-event="resume_pdf_click"
-              class="inline-flex min-h-[44px] items-center px-2 font-sans text-[13.5px] font-medium text-[#0369A1] hover:text-[#B45309] dark:text-[#22D3EE] dark:hover:text-[#E8913C] hover:underline"
-            >
-              Resume PDF &nearr;
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Clean Studio Profile Showcase -->
-        <div class="lg:col-span-5">
-          <HeroCommanderShowcase client:load />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. PROOF BAR: Key Delivery Metrics in Frosted Glass -->
-  <section id="proof-bar" class="border-b border-[rgba(241,236,228,0.12)] bg-[#0B111A] py-6">
-    <div class="sr-container">
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {HERO_KPIS.map((kpi, idx) => (
-          <div class="glass px-4 py-3.5" data-reveal>
-            <p
-              class:list={[
-                'font-display text-[22px] font-bold tracking-[-0.02em] tabular-nums',
-                idx % 2 === 0 ? 'text-[#22D3EE]' : 'text-[#E8913C]'
-              ]}
-            >
-              {kpi.value}
-            </p>
-            <p class="mt-0.5 font-sans text-[12.5px] font-medium text-[#A8B3C2]">
-              {kpi.label}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SERVICES: Unified Fixed-Scope Freelance Offerings (PKG-01..04) -->
-  <section id="services-strip" class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-    <div class="sr-container space-y-8">
-      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-        <div class="max-w-2xl space-y-2">
-          <p class="eyebrow text-[#E8913C]">01 // Services</p>
-          <h2 class="h-section text-[#F1ECE4]">
-            Fixed-scope UAV autonomy sprints &amp; audits
-          </h2>
-          <p class="lead text-[#A8B3C2]">
-            Start with a 1-week risk audit or commission production offboard control, precision landing, and onboard perception.
-          </p>
-        </div>
-        <a href="/freelance/" class="sr-btn-secondary">
-          Compare scope, NDA &amp; terms &rarr;
-        </a>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {FREELANCE_PACKAGES.map((pkg) => (
-          <article
-            class="glass glass-interactive p-5 flex flex-col justify-between gap-4"
-            data-reveal
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="/missions/" class="sr-btn-primary">
+            Inspect missions &rarr;
+          </a>
+          <a href="/freelance/" class="sr-btn-secondary">
+            View services
+          </a>
+          <a
+            href={FOUNDER_PROFILE.resumePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="resume_pdf_click"
+            class="sr-btn-text px-1 py-2"
           >
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="eyebrow text-[#E8913C]">{pkg.code}</span>
-                <span class="rounded-full border border-[rgba(34,211,238,0.28)] bg-[#070B11]/65 px-2.5 py-0.5 font-mono text-[10.5px] text-[#22D3EE]">
-                  {pkg.startingPrice}
-                </span>
-              </div>
-              <h3 class="h-card text-[#F1ECE4]">
-                {pkg.title}
-              </h3>
-              <p class="font-sans text-[13.5px] leading-[1.6] text-[#A8B3C2]">
-                {pkg.summary}
-              </p>
-
-              <details class="pt-1 group">
-                <summary class="cursor-pointer list-none font-sans text-[12.5px] font-medium text-[#22D3EE] hover:underline">
-                  View key deliverables +
-                </summary>
-                <ul class="mt-2 space-y-1 border-t border-[rgba(241,236,228,0.1)] pt-2 font-sans text-[12px] text-[#A8B3C2]">
-                  {pkg.deliverables.slice(0, 3).map((d) => (
-                    <li>&bull; {d}</li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-
-            <div class="flex items-center justify-between border-t border-[rgba(241,236,228,0.12)] pt-3">
-              <span class="font-mono text-[11px] text-[#A8B3C2]">{pkg.duration}</span>
-              <a
-                href={`/freelance/#${pkg.anchor}`}
-                class="font-sans text-[13px] font-semibold text-[#E8913C] hover:text-[#22D3EE] hover:underline"
-              >
-                Select scope &rarr;
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. DELIVERED MISSIONS: Filterable Field Archive & Signal Chains -->
-  <section id="missions" class="sr-section sr-surface">
-    <div class="sr-container">
-      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-        <div class="max-w-3xl space-y-2">
-          <p class="eyebrow text-[#22D3EE]">02 // Delivered missions</p>
-          <h2 class="h-section text-[#F1ECE4]">
-            Field-tested autonomy &amp; interception programs
-          </h2>
-          <p class="lead text-[#A8B3C2]">
-            Filter by operational domain, inspect any 6-stage signal chain in a liquid-glass modal, or read the full case study.
-          </p>
-        </div>
-
-        <a href="/case-studies/" class="sr-btn-secondary">
-          All mission case studies &rarr;
-        </a>
-      </div>
-
-      <MissionArchive client:visible />
-    </div>
-  </section>
-
-  <!-- 5. ENGAGEMENT TIMELINE: Transparent 4-Step Delivery Process -->
-  <section id="engagement" class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-    <div class="sr-container space-y-10">
-      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-        <div class="max-w-2xl space-y-2">
-          <p class="eyebrow text-[#E8913C]">03 // How engagement works</p>
-          <h2 class="h-section text-[#F1ECE4]">
-            Brief to verified flight code in four milestones
-          </h2>
-          <p class="lead text-[#A8B3C2]">
-            Structured weekly progress, mutual NDA from day one, and full IP handover on your repository.
-          </p>
-        </div>
-        <a href="/freelance/#trust" class="sr-btn-secondary">
-          NDA, IP &amp; FAQ details &rarr;
-        </a>
-      </div>
-
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            step: '01',
-            label: 'Brief',
-            title: 'Send airframe & stack brief',
-            detail: 'Share autopilot (PX4/ArduPilot), companion computer, and mission objective. Feasibility reply within 24 hours.'
-          },
-          {
-            step: '02',
-            label: 'Scoping',
-            title: 'Lock architecture & NDA',
-            detail: 'Execute mutual NDA, confirm acceptance criteria, and agree on fixed-scope milestones before any sprint starts.'
-          },
-          {
-            step: '03',
-            label: 'SITL + Code',
-            title: 'Ship reproducible ROS 2 PRs',
-            detail: 'Receive clean C++/Python commits, parameter tables, and Gazebo Harmonic SITL verification runs each week.'
-          },
-          {
-            step: '04',
-            label: 'Handover',
-            title: 'Bench bring-up & 100% IP',
-            detail: 'Remote flight-readiness review plus full ownership of every custom node, launch file, and calibration profile.'
-          }
-        ].map((item) => (
-          <div
-            data-timeline-step
-            class="glass p-5 flex flex-col gap-3"
-          >
-            <div class="flex items-center gap-3">
-              <span class="timeline-node inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(241,236,228,0.2)] bg-[#070B11]/70 font-mono text-[12px] font-semibold text-[#22D3EE]">
-                {item.step}
-              </span>
-              <span class="eyebrow text-[#E8913C]">{item.label}</span>
-            </div>
-            <h3 class="h-card text-[#F1ECE4]">{item.title}</h3>
-            <p class="font-sans text-[13.5px] leading-[1.6] text-[#A8B3C2]">{item.detail}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. ABOUT, CORE CAPABILITIES & PROOF (Compact Dossier) -->
-  <section id="statement" class="sr-section sr-surface">
-    <div class="sr-container space-y-12">
-      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div class="max-w-3xl space-y-2.5">
-          <p class="eyebrow text-[#22D3EE]">04 // Background &amp; core skills</p>
-          <h2 class="h-section text-[#F1ECE4]">
-            Engineering autonomy for <span class="text-[#22D3EE]">GPS-denied skies</span>
-          </h2>
-          <p class="lead text-[#A8B3C2]">
-            {CAREER_EXPERIENCE.map((e) => `${e.role} at ${e.organization} (${e.period})`).join(' · ')}.
-          </p>
-        </div>
-
-        <a href="/about/" class="sr-btn-secondary">
-          Full resume &amp; experience &rarr;
-        </a>
-      </div>
-
-      <!-- Compact 6-Domain Capability Matrix -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TECHNICAL_SKILL_GROUPS.map((group) => (
-          <div class="glass glass-interactive p-5 flex flex-col justify-between gap-3" data-reveal>
-            <div class="flex items-center justify-between gap-2">
-              <span class="eyebrow text-[#E8913C]">
-                {group.code} // {group.label}
-              </span>
-              <span class="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" aria-hidden="true"></span>
-            </div>
-            <p class="font-mono text-[12px] leading-[1.7] text-[#A8B3C2]">
-              {group.items.join(' · ')}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Compact Credentials & Real Open-Source GitHub Repositories -->
-      <div class="grid gap-6 lg:grid-cols-12" data-reveal>
-        <div class="lg:col-span-5 glass p-6 flex flex-col justify-between gap-4">
-          <div>
-            <p class="eyebrow text-[#E8913C]">Education &amp; National Recognition</p>
-            <h3 class="h-card mt-2 text-[#F1ECE4]">
-              {FOUNDER_PROFILE.education.degree}
-            </h3>
-            <p class="mt-1 font-sans text-[14px] text-[#A8B3C2]">{FOUNDER_PROFILE.education.institution}</p>
-          </div>
-          <div class="border-t border-[rgba(241,236,228,0.12)] pt-4 space-y-1 font-mono text-[12px]">
-            <p class="text-[#22D3EE]">{FOUNDER_PROFILE.education.achievement}</p>
-            <p class="text-[#A8B3C2]">{FOUNDER_PROFILE.education.period}</p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 glass p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(241,236,228,0.12)] pb-3">
-            <p class="eyebrow text-[#22D3EE]">Selected Open Robotics Repositories</p>
-            <a
-              href={FOUNDER_PROFILE.githubPersonalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-sans text-[12.5px] font-medium text-[#E8913C] hover:underline"
-            >
-              github.com/{FOUNDER_PROFILE.githubHandle} &nearr;
-            </a>
-          </div>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2">
-            {GITHUB_PERSONAL_REPOS.map((repo) => (
-              <a
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="glass glass-interactive rounded-[12px] p-3.5"
-              >
-                <div class="flex items-center justify-between gap-2">
-                  <span class="truncate font-mono text-[12.5px] font-semibold text-[#F1ECE4]">
-                    {repo.name}
-                  </span>
-                  <span class="shrink-0 font-mono text-[10px] uppercase text-[#E8913C]">
-                    {repo.tech}
-                  </span>
-                </div>
-                <p class="mt-1.5 font-sans text-[12.5px] leading-relaxed text-[#A8B3C2]">{repo.note}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. SECONDARY: DETERMINISTIC UAV WORKBENCH + OPTIONAL SDK STACKS -->
-  <section id="releases" class="ambient sr-section border-b border-[rgba(241,236,228,0.12)] bg-[#070B11]">
-    <div class="sr-container space-y-14">
-      <!-- Workbench Top Calculators -->
-      <div class="space-y-6" data-reveal>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-2">
-            <p class="eyebrow text-[#22D3EE]">05 // Secondary tools &amp; optional SDKs</p>
-            <h2 class="h-section text-[#F1ECE4]">
-              13 deterministic browser UAV calculators
-            </h2>
-          </div>
-          <a href="/workbench/" class="sr-btn-secondary">
-            Open full workbench &rarr;
+            Resume PDF &#8599;
           </a>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-3">
-          {quickTools.map((tool) => (
-            <a href={tool.href} class="glass glass-interactive p-5 flex flex-col justify-between gap-4">
-              <div>
-                <p class="eyebrow text-[#22D3EE]">{tool.tag}</p>
-                <h3 class="h-card mt-2 text-[#F1ECE4]">{tool.title}</h3>
-                <p class="mt-2 font-sans text-[13.5px] leading-relaxed text-[#A8B3C2]">{tool.summary}</p>
-              </div>
-              <span class="font-sans text-[13px] font-semibold text-[#E8913C]">
-                Launch local tool &rarr;
+        <div class="mt-8 grid gap-4 border-t border-[var(--border)] pt-5 sm:grid-cols-3" aria-label="Verified career summary">
+          <div>
+            <span class="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--text-muted)]">Track Record</span>
+            <span class="mt-0.5 block text-[13.5px] font-semibold text-[var(--text-primary)]">3+ Years &middot; Flight &amp; Sim</span>
+          </div>
+          <div>
+            <span class="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--text-muted)]">Primary Stack</span>
+            <span class="mt-0.5 block text-[13.5px] font-semibold text-[var(--text-primary)]">C++ &middot; Python &middot; ROS / ROS&nbsp;2 &middot; ArduPilot</span>
+          </div>
+          <div>
+            <span class="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--text-muted)]">Trials &amp; Benchmarks</span>
+            <span class="mt-0.5 block text-[13.5px] font-semibold text-[var(--text-primary)]">IAF Jodhpur &middot; Indian Navy &middot; SAE AIR 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="min-[960px]:col-span-5">
+        <HeroPortraitCard />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. AUTONOMY DOMAINS -->
+  <section id="domains" class="sr-section sr-section-band">
+    <div class="sr-container">
+      <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="sr-eyebrow">Autonomy Domains</p>
+          <h2 class="mt-1.5 font-display text-[24px] sm:text-[32px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
+            Six robotics domains with verified status
+          </h2>
+          <p class="mt-2 max-w-[62ch] text-[14.5px] text-[var(--text-secondary)]">
+            Contributed company &amp; university engineering programs sit in Aerial (UAS) and Ground (AGV). Domains not yet started stay explicitly honest.
+          </p>
+        </div>
+        <a href="/autonomy/" class="sr-btn-secondary">
+          Open all 6 domains &rarr;
+        </a>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 mb-4">
+        {activeDomains.map((domain) => (
+          <a href={`/autonomy/${domain.slug}/`} class="sr-card group">
+            <div class="flex items-center justify-between gap-3">
+              <span class="sr-eyebrow">/autonomy/{domain.slug}/</span>
+              <StatusBadge status={domain.status} detail={domain.statusLabel} />
+            </div>
+            <h3 class="m-0 font-display text-[19px] font-bold text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+              {domain.name}
+            </h3>
+            <p class="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)] flex-grow">
+              {domain.overview}
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="sr-tech-chip">
+                {domain.missionCount} {domain.missionCount === 1 ? 'Program' : 'Programs'}
               </span>
-            </a>
+              {domain.slug === 'uas' ? (
+                <>
+                  <span class="sr-tech-chip">ROS / ROS&nbsp;2</span>
+                  <span class="sr-tech-chip">ArduPilot</span>
+                  <span class="sr-tech-chip">5 Planned Reference Stacks</span>
+                </>
+              ) : (
+                <>
+                  <span class="sr-tech-chip">IPG CarMaker</span>
+                  <span class="sr-tech-chip">Sensor Fusion</span>
+                  <span class="sr-tech-chip">AIR 4 (SAE 2021)</span>
+                </>
+              )}
+            </div>
+            <span class="sr-btn-text mt-1">
+              Open {domain.shortName} domain &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="grid overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-card)] sm:grid-cols-2 lg:grid-cols-4" aria-label="Unstarted robotics domains">
+        {unstartedDomains.map((domain) => (
+          <a
+            href={`/autonomy/${domain.slug}/`}
+            class="flex flex-col gap-2 border-b border-[var(--border)] p-5 transition-colors hover:bg-[var(--bg-card-hover)] sm:border-r lg:border-b-0 lg:last:border-r-0"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-[15.5px] font-bold text-[var(--text-primary)]">{domain.shortName}</span>
+              <StatusBadge status="not-started" detail="Not started" />
+            </div>
+            <p class="m-0 text-[13px] text-[var(--text-muted)]">{domain.unstartedCopy}</p>
+            <span class="mt-auto font-mono text-[11px] font-medium text-[var(--blueprint)]">Mission not started &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED MISSIONS + CAREER TIMELINE -->
+  <section id="missions" class="sr-section">
+    <div class="sr-container">
+      <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="sr-eyebrow">Worked Company Missions</p>
+          <h2 class="mt-1.5 font-display text-[24px] sm:text-[32px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
+            Selected company &amp; field-tested programs
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-[14.5px] text-[var(--text-secondary)]">
+            Engineering contributions delivered while employed at Arka Aerospace and Skye Air Mobility. Hardware platforms and program IP belong to each organization.
+          </p>
+        </div>
+        <a href="/missions/" class="sr-btn-secondary">
+          View all 6 missions &rarr;
+        </a>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {featuredMissions.map((mission) => (
+          <a href={`/missions/${mission.slug}/`} class="sr-card group">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="sr-eyebrow">{mission.organization.split('·')[0].trim()}</span>
+              <StatusBadge status={mission.status} detail={mission.status === 'flight-demo' ? 'Flight Demo' : 'Field Tested'} />
+            </div>
+
+            <h3 class="m-0 font-display text-[18.5px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+              {mission.title}
+            </h3>
+
+            <p class="m-0 text-[13.5px] leading-relaxed text-[var(--text-secondary)] flex-grow">
+              {mission.problem}
+            </p>
+
+            <div class="rounded-[5px] border border-[var(--border)] bg-[var(--bg-band)] px-3 py-2 font-mono text-[11px] leading-snug text-[var(--text-secondary)]">
+              <strong class="mr-1.5 font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">Contribution</strong>
+              {mission.myRole}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              {mission.techUsed.slice(0, 4).map((tech) => (
+                <span class="sr-tech-chip">{tech}</span>
+              ))}
+            </div>
+
+            <span class="sr-btn-text mt-1">
+              Inspect mission brief &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-7 rounded-[8px] border border-[var(--border)] bg-[var(--bg-band)] p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="sr-eyebrow">Resume &amp; Engineering Experience</p>
+          <a href="/about/" class="sr-btn-text">Full Resume &amp; CV &rarr;</a>
+        </div>
+        <div class="mt-4 grid gap-5 md:grid-cols-3">
+          {CAREER_EXPERIENCE.map((exp) => (
+            <div class:list={['border-l-2 pl-3.5', exp.current ? 'border-[var(--amber)]' : 'border-[var(--border)]']}>
+              <div class="font-mono text-[11px] text-[var(--text-muted)]">{exp.period}</div>
+              <div class="mt-0.5 font-display text-[15px] font-bold text-[var(--text-primary)]">{exp.role}</div>
+              <div class="text-[13px] text-[var(--text-secondary)]">{exp.organization} &middot; {exp.location}</div>
+            </div>
           ))}
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Optional Modular SDKs + Stack Deck -->
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center" data-reveal>
-        <div class="lg:col-span-6 space-y-5">
-          <p class="eyebrow text-[#E8913C]">
-            Optional &middot; Commercial Reference Stacks ({saasCount})
-          </p>
-          <h3 class="h-section text-[#F1ECE4]">
-            Modular <span class="nowrap-token">ROS &amp; ROS 2</span> autonomy modules
-          </h3>
-          <p class="lead text-[#A8B3C2]">
-            Need an accelerated starting block? Evaluate proprietary SARISA modules covering NED/ENU bridging, VINS/swarm navigation, fixed-wing TECS, and VTOL transitions.
-          </p>
-
-          <div class="grid gap-2.5 sm:grid-cols-2">
-            {UAS_ENGINEERING_STACKS.map((stack, i) => (
-              <a
-                href={`/resources/${stack.slug}/`}
-                class="glass glass-interactive flex items-center justify-between gap-2 rounded-[12px] px-3.5 py-2.5"
-              >
-                <div class="min-w-0">
-                  <p class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#22D3EE]">
-                    UAS-0{i + 1} &middot; {stack.categoryLabel}
-                  </p>
-                  <p class="truncate font-display text-[13.5px] font-bold text-[#F1ECE4]">
-                    {stack.repoName}
-                  </p>
-                </div>
-                <span class="font-mono text-[11px] text-[#E8913C]" aria-hidden="true">&rarr;</span>
-              </a>
-            ))}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="/contact/?topic=sdk-eval" class="sr-btn-secondary">
-              Request SDK evaluation &rarr;
-            </a>
-            <a href="/aerial-robotics/" class="font-sans text-[13.5px] font-medium text-[#22D3EE] hover:underline px-2">
-              Explore all {prereqCount} ROS 2 docs &rarr;
-            </a>
-          </div>
+  <!-- 4. FREELANCE SERVICES TEASER -->
+  <section id="services" class="sr-section sr-section-band">
+    <div class="sr-container grid items-start gap-8 min-[960px]:grid-cols-12 min-[960px]:gap-10">
+      <div class="min-[960px]:col-span-5">
+        <p class="sr-eyebrow">Freelance Services</p>
+        <h2 class="mt-1.5 font-display text-[24px] sm:text-[32px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
+          Fixed-scope autonomy engagements
+        </h2>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
+          Practical engineering deliverables across codebase audits, simulation integration, precision landing modules, and onboard perception pipelines.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/freelance/" class="sr-btn-primary">
+            Compare all 4 packages &rarr;
+          </a>
+          <a href="/contact/" class="sr-btn-secondary">
+            Request scope
+          </a>
         </div>
+      </div>
 
-        <div class="lg:col-span-6">
-          <ThrowableStackDeck client:visible cards={PORTAL_DECK_CARDS} />
-        </div>
+      <div class="min-[960px]:col-span-7 grid overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-card)] sm:grid-cols-2">
+        {FREELANCE_PACKAGES.map((pkg) => (
+          <a
+            href={`/freelance/#${pkg.anchor}`}
+            class="border-b border-[var(--border)] p-5 transition-colors hover:bg-[var(--bg-card-hover)] sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
+          >
+            <p class="sr-eyebrow">{pkg.code.split('·')[0].trim()}</p>
+            <h3 class="mt-1.5 mb-1.5 font-display text-[16.5px] font-bold text-[var(--text-primary)]">{pkg.title}</h3>
+            <p class="m-0 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">{pkg.bestFor}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 8. CLOSING CONVERSION CTA -->
-  <section id="workbench-briefing" class="sr-section sr-surface">
+  <!-- 5. DIRECT CONTACT -->
+  <section class="py-14 lg:py-16">
     <div class="sr-container">
-      <div
-        class="glass-strong p-7 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
-        data-reveal
-      >
-        <div class="space-y-2.5 max-w-2xl">
-          <p class="eyebrow text-[#22D3EE]">06 // Start a conversation &middot; &lt;24h SLA</p>
-          <h2 class="h-section text-[#F1ECE4]">
-            Need PX4, ArduPilot,{' '}
-            <span class="nowrap-token">ROS or ROS 2</span> autonomy shipped reliably?
+      <div class="flex flex-wrap items-center justify-between gap-6 rounded-[10px] border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-9">
+        <div class="space-y-2">
+          <p class="sr-eyebrow">Direct Contact</p>
+          <h2 class="m-0 font-display text-[22px] sm:text-[28px] font-bold leading-tight text-[var(--text-primary)]">
+            {FOUNDER_PROFILE.headline} &mdash; Ready for mission review
           </h2>
-          <p class="font-sans text-[14.5px] text-[#A8B3C2]">
-            {FOUNDER_PROFILE.location} &middot;{' '}
-            <a href={`mailto:${FOUNDER_PROFILE.email}`} class="text-[#E8913C] hover:underline font-mono text-[13px]">
-              {FOUNDER_PROFILE.email}
-            </a>{' '}
-            &middot;{' '}
-            <a href={`tel:${FOUNDER_PROFILE.phones[0].replace(/\s+/g, '')}`} class="text-[#22D3EE] hover:underline font-mono text-[13px]">
-              {FOUNDER_PROFILE.phones[0]}
-            </a>
+          <p class="m-0 font-mono text-[12.5px] text-[var(--text-secondary)]">
+            {FOUNDER_PROFILE.email} &middot; {FOUNDER_PROFILE.phones[0]} &middot; {FOUNDER_PROFILE.location}
           </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="/contact/?topic=freelance" data-track-event="hire_cta_footer_strip" class="sr-btn-primary">
-            Hire me for a UAV project &rarr;
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact/" class="sr-btn-primary">
+            Hire me &rarr;
           </a>
-          <a href="/freelance/" class="sr-btn-secondary">
-            Compare packages
+          <a
+            href={FOUNDER_PROFILE.resumePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sr-btn-secondary"
+          >
+            Resume &amp; CV PDF &#8599;
           </a>
         </div>
       </div>

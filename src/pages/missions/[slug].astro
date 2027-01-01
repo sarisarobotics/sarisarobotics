@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import MissionPipeline from '../../components/portfolio/MissionPipeline.astro';
+import {
+  AUTONOMY_MISSIONS,
+  DOMAINS,
+  type AutonomyMission
+} from '../../content/autonomy';
+
+export function getStaticPaths() {
+  return AUTONOMY_MISSIONS.map((mission) => ({
+    params: { slug: mission.slug },
+    props: { mission }
+  }));
+}
+
+interface Props {
+  mission: AutonomyMission;
+}
+
+const { mission } = Astro.props;
+const domain = DOMAINS.find((d) => d.slug === mission.domain);
+const otherMissions = AUTONOMY_MISSIONS.filter((m) => m.slug !== mission.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${mission.title} — Mission Brief`}
+  description={mission.problem}
+  canonicalPath={`/missions/${mission.slug}/`}
+  ogType="article"
+>
+  <section class="sr-section">
+    <div class="sr-container space-y-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--blueprint)]">Home</a>
+        <span>/</span>
+        <a href="/missions/" class="hover:text-[var(--blueprint)]">Missions</a>
+        <span>/</span>
+        {domain && (
+          <>
+            <a href={`/autonomy/${domain.slug}/`} class="hover:text-[var(--blueprint)]">{domain.shortName}</a>
+            <span>/</span>
+          </>
+        )}
+        <span class="text-[var(--text-primary)]">{mission.organization.split('·')[0].trim()}</span>
+      </div>
+
+      <header class="border-b border-[var(--border)] pb-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="sr-eyebrow">{mission.organization}</span>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">&middot; {mission.dates}</span>
+          </div>
+          <StatusBadge status={mission.status} detail={mission.statusDetail} />
+        </div>
+
+        <h1 class="font-display text-[30px] sm:text-[42px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)] max-w-4xl">
+          {mission.title}
+        </h1>
+
+        <div class="rounded-[8px] border border-[var(--border)] bg-[var(--bg-band)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="block font-mono text-[10.5px] uppercase tracking-[0.09em] text-[var(--blueprint)]">
+              Program Attribution
+            </span>
+            <p class="m-0 text-[14px] font-medium text-[var(--text-primary)]">
+              {mission.affiliationLabel}
+            </p>
+          </div>
+          <span class="font-mono text-[11.5px] text-[var(--text-secondary)]">
+            {mission.myRole}
+          </span>
+        </div>
+      </header>
+
+      <MissionPipeline pipeline={mission.pipeline} title={mission.title} />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="sr-card">
+            <p class="sr-eyebrow">Problem &amp; Objective</p>
+            <p class="m-0 text-[15.5px] leading-relaxed text-[var(--text-primary)]">
+              {mission.problem}
+            </p>
+          </div>
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">What I Engineered</p>
+            <ul class="m-0 space-y-3 pl-5 text-[15px] leading-relaxed text-[var(--text-secondary)] list-disc">
+              {mission.whatIDid.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">Verified Outcome</p>
+            <p class="m-0 text-[15.5px] font-medium leading-relaxed text-[var(--text-primary)]">
+              {mission.result}
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <div class="sr-card">
+            <p class="sr-eyebrow">Tech Used (Resume-Verified)</p>
+            <div class="flex flex-wrap gap-1.5">
+              {mission.techUsed.map((tech) => (
+                <span class="sr-tech-chip">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">Evidence &amp; Related Routes</p>
+            <ul class="m-0 space-y-2.5 text-[13.5px]">
+              {mission.evidenceLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    class="font-medium text-[var(--blueprint)] hover:underline"
+                  >
+                    {link.label} &rarr;
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-[8px] border border-[var(--amber-border)] bg-[var(--amber-bg)] p-5 space-y-2">
+            <p class="m-0 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--amber-text)] font-medium">
+              Confidentiality &amp; IP Notice
+            </p>
+            <p class="m-0 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              {mission.confidentialityNote}
+            </p>
+          </div>
+
+          <div class="sr-card">
+            <p class="sr-eyebrow">Need Similar Capabilities?</p>
+            <p class="m-0 text-[13.5px] text-[var(--text-secondary)]">
+              Share your vehicle, simulation setup, or onboarding timeline for scoped consulting.
+            </p>
+            <a href="/contact/" class="sr-btn-primary w-full justify-center">
+              Discuss a project &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="border-t border-[var(--border)] pt-8">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <p class="sr-eyebrow">Other Worked Programs</p>
+          <a href="/missions/" class="sr-btn-text">View all {AUTONOMY_MISSIONS.length} missions &rarr;</a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          {otherMissions.map((item) => (
+            <a href={`/missions/${item.slug}/`} class="sr-card group">
+              <span class="sr-eyebrow">{item.organization.split('·')[0].trim()}</span>
+              <h2 class="m-0 font-display text-[16.5px] font-bold text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+                {item.title}
+              </h2>
+              <span class="sr-btn-text mt-auto">Read mission brief &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

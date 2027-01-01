@@ -1,4 +1,6 @@
 ---
+import SrLogo from './SrLogo.astro';
+
 interface Props {
   currentPath?: string;
 }
@@ -6,34 +8,25 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
+  { label: 'Autonomy', href: '/autonomy/' },
+  { label: 'Missions', href: '/missions/' },
   { label: 'Services', href: '/freelance/' },
-  { label: 'Missions', href: '/#missions' },
-  { label: 'UAS Stack', href: '/aerial-robotics/' },
-  { label: 'Workbench', href: '/workbench/?tool=uav' },
-  { label: 'Explore', href: '/explore/' },
   { label: 'Resume & CV', href: '/about/' }
 ];
 
-const isActive = (href: string) => {
-  const clean = href.split('?')[0].split('#')[0] || '/';
-  if (href.includes('#')) return false;
-  return clean === '/' ? currentPath === '/' : currentPath.startsWith(clean);
-};
+const isActive = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
 <header
   id="site-header"
-  class="site-header fixed top-0 left-0 z-40 h-[58px] w-full"
+  class="sticky top-0 z-40 h-16 w-full border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md"
 >
-  <div class="sr-container flex h-full items-center justify-between gap-3">
-    <a
-      href="/"
-      class="font-display inline-flex items-center whitespace-nowrap text-[14.5px] lg:text-[15.5px] font-bold tracking-[-0.02em] text-[#0F172A] transition-colors hover:text-[#0369A1] dark:text-[#F1ECE4] dark:hover:text-[#22D3EE]"
-    >
-      <span>SARISA SAI DINESH</span><span class="text-[#B45309] dark:text-[#E8913C]" aria-hidden="true">.</span>
+  <div class="sr-container flex h-full items-center justify-between gap-4">
+    <a href="/" aria-label="SARISA Robotics Home">
+      <SrLogo />
     </a>
 
-    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2.5 xl:gap-4">
+    <nav aria-label="Primary Navigation" class="hidden min-[900px]:flex items-center gap-7">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
@@ -41,8 +34,8 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'nav-link-glass inline-flex min-h-[44px] items-center whitespace-nowrap px-2 transition-colors hover:text-[#0369A1] dark:hover:text-[#22D3EE]',
-              active ? 'text-[#0369A1] dark:text-[#22D3EE] font-semibold' : 'text-[#334155] dark:text-[#F1ECE4]/85'
+              'inline-flex min-h-[40px] items-center whitespace-nowrap text-[13.5px] font-medium transition-colors hover:text-[var(--text-primary)]',
+              active ? 'text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)]'
             ]}
           >
             {item.label}
@@ -51,41 +44,30 @@ const isActive = (href: string) => {
       })}
     </nav>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2.5">
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle light and dark theme"
-        title="Switch Light / Dark Mode"
-        class="inline-flex h-[34px] items-center gap-1.5 rounded-full border border-[rgba(15,23,42,0.14)] bg-white/75 px-3 font-sans text-[12px] font-medium text-[#0F172A] backdrop-blur-md transition-colors hover:border-[#0369A1] hover:text-[#0369A1] dark:border-[rgba(241,236,228,0.18)] dark:bg-[#0E1520]/75 dark:text-[#F1ECE4] dark:hover:border-[#22D3EE] dark:hover:text-[#22D3EE]"
+        aria-label="Switch light or dark theme"
+        class="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-card)] px-3 font-mono text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
       >
-        <svg class="hidden dark:block h-3.5 w-3.5 text-[#E8913C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="hidden dark:block h-3.5 w-3.5 text-[var(--amber)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
         </svg>
-        <svg class="block dark:hidden h-3.5 w-3.5 text-[#0369A1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="block dark:hidden h-3.5 w-3.5 text-[var(--blueprint)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span class="hidden sm:inline dark:hidden">Dark</span>
-        <span class="hidden dark:sm:inline">Light</span>
+        <span class="dark:hidden">DARK</span>
+        <span class="hidden dark:inline">LIGHT</span>
       </button>
 
       <a
-        href="/Sarisa_Sai_Dinesh_Resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-event="resume_pdf_click"
-        class="hidden xl:inline-flex h-[34px] items-center rounded-full border border-[rgba(3,105,161,0.32)] bg-white/60 px-3.5 font-sans text-[12.5px] font-medium text-[#0369A1] whitespace-nowrap backdrop-blur-md transition-colors hover:bg-[#0369A1]/10 dark:border-[rgba(34,211,238,0.32)] dark:bg-[#0E1520]/70 dark:text-[#22D3EE] dark:hover:bg-[#22D3EE]/12"
-      >
-        Resume PDF &nearr;
-      </a>
-
-      <a
-        href="/contact/?topic=freelance"
+        href="/contact/"
         data-track-event="hire_cta_header"
-        class="hidden sm:inline-flex h-[34px] items-center rounded-full bg-[#0F172A] px-3.5 lg:px-4 font-sans text-[12.5px] font-semibold tracking-[-0.01em] text-white whitespace-nowrap shadow-sm transition-colors hover:bg-[#B45309] dark:bg-[#F1ECE4] dark:text-[#070B11] dark:hover:bg-[#E8913C]"
+        class="hidden min-[900px]:inline-flex h-9 items-center justify-center rounded-md bg-[var(--cta-bg)] px-4 text-[13px] font-semibold text-[var(--cta-ink)] whitespace-nowrap hover:opacity-90 transition-opacity"
       >
-        Hire for UAV project
+        Hire me
       </a>
 
       <button
@@ -94,9 +76,9 @@ const isActive = (href: string) => {
         aria-label="Toggle navigation menu"
         aria-controls="mobile-nav-drawer"
         aria-expanded="false"
-        class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-[10px] border border-[rgba(15,23,42,0.16)] bg-white/60 text-[#0F172A] backdrop-blur-md hover:border-[#0369A1] hover:text-[#0369A1] dark:border-[rgba(241,236,228,0.2)] dark:bg-[#0E1520]/70 dark:text-[#F1ECE4] dark:hover:border-[#22D3EE] dark:hover:text-[#22D3EE]"
+        class="inline-flex min-[900px]:hidden h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
       >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
         </svg>
       </button>
@@ -105,9 +87,9 @@ const isActive = (href: string) => {
 
   <div
     id="mobile-nav-drawer"
-    class="hidden border-b border-[rgba(15,23,42,0.12)] bg-white/94 px-5 py-4 backdrop-blur-2xl transition-all duration-200 dark:border-[rgba(241,236,228,0.14)] dark:bg-[#070B11]/94 lg:hidden"
+    class="hidden border-b border-[var(--border)] bg-[var(--bg-page)] px-5 py-5 min-[900px]:hidden"
   >
-    <nav aria-label="Mobile Navigation" class="flex flex-col divide-y divide-[rgba(15,23,42,0.08)] dark:divide-[rgba(241,236,228,0.1)]">
+    <nav aria-label="Mobile Navigation" class="flex flex-col divide-y divide-[var(--border)]">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
@@ -115,8 +97,8 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'flex min-h-[44px] items-center justify-between font-sans text-[14.5px] font-medium transition-colors hover:text-[#0369A1] dark:hover:text-[#22D3EE]',
-              active ? 'text-[#0369A1] dark:text-[#22D3EE] font-semibold' : 'text-[#0F172A] dark:text-[#F1ECE4]'
+              'flex min-h-[44px] items-center justify-between font-display text-[16px] font-semibold transition-colors',
+              active ? 'text-[var(--blueprint)]' : 'text-[var(--text-primary)]'
             ]}
           >
             <span>{item.label}</span>
@@ -124,22 +106,13 @@ const isActive = (href: string) => {
           </a>
         );
       })}
-      <div class="pt-4 flex flex-wrap gap-2.5">
+      <div class="pt-4">
         <a
-          href="/contact/?topic=freelance"
+          href="/contact/"
           data-track-event="hire_cta_mobile"
-          class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-full bg-[#0F172A] px-4 font-sans text-[13.5px] font-semibold text-white hover:bg-[#B45309] dark:bg-[#F1ECE4] dark:text-[#070B11] dark:hover:bg-[#E8913C]"
+          class="sr-btn-primary w-full"
         >
-          Hire for UAV project
-        </a>
-        <a
-          href="/Sarisa_Sai_Dinesh_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="resume_pdf_click"
-          class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-full border border-[rgba(3,105,161,0.35)] px-4 font-sans text-[13.5px] font-medium text-[#0369A1] dark:border-[rgba(34,211,238,0.35)] dark:text-[#22D3EE]"
-        >
-          Resume PDF &nearr;
+          Hire me &rarr;
         </a>
       </div>
     </nav>
@@ -148,29 +121,19 @@ const isActive = (href: string) => {
 
 <script is:inline>
   (() => {
-    const headerEl = document.getElementById('site-header');
-    const syncScrollGlass = () => {
-      if (!headerEl) return;
-      headerEl.classList.toggle('is-scrolled', window.scrollY > 24);
-    };
-    syncScrollGlass();
-    window.addEventListener('scroll', syncScrollGlass, { passive: true });
-
     const themeBtn = document.getElementById('theme-toggle');
     const syncThemeButton = () => {
       if (!themeBtn) return;
       const isDark = document.documentElement.classList.contains('dark');
       themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      themeBtn.setAttribute(
-        'aria-label',
-        isDark ? 'Switch to Light mode' : 'Switch to Dark mode'
-      );
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to Light mode' : 'Switch to Dark mode');
     };
     syncThemeButton();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
         const nextIsDark = !document.documentElement.classList.contains('dark');
         document.documentElement.classList.toggle('dark', nextIsDark);
+        document.documentElement.classList.toggle('light', !nextIsDark);
         document.documentElement.style.colorScheme = nextIsDark ? 'dark' : 'light';
         try {
           localStorage.setItem('sr-theme', nextIsDark ? 'dark' : 'light');

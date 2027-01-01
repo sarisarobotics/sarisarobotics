@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import { AUTONOMY_MISSIONS, DOMAINS } from '../../content/autonomy';
+---
+
+<BaseLayout
+  title="Missions — Worked Robotics & Autonomy Programs"
+  description="Every verified robotics and UAV autonomy project worked on by Sarisa Sai Dinesh across Arka Aerospace, Skye Air Mobility, and GNA Autoignite."
+  canonicalPath="/missions/"
+>
+  <section class="sr-section">
+    <div class="sr-container">
+      <div class="max-w-3xl space-y-3">
+        <p class="sr-eyebrow">Engineering Missions Archive</p>
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)]">
+          Worked company &amp; university programs
+        </h1>
+        <p class="text-[16px] leading-relaxed text-[var(--text-secondary)]">
+          Filter real engineering missions by robotics domain. Each entry explicitly credits the employer or university team and limits details to non-confidential engineering scope verified in Sarisa Sai Dinesh&rsquo;s resume.
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filter missions by domain" id="mission-filter-bar">
+        <button
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          class="filter-chip sr-btn-primary !min-h-[36px] !px-3.5 !text-[12.5px]"
+        >
+          All ({AUTONOMY_MISSIONS.length})
+        </button>
+        {DOMAINS.map((domain) => {
+          const count = AUTONOMY_MISSIONS.filter((m) => m.domain === domain.slug).length;
+          return (
+            <button
+              type="button"
+              data-filter={domain.slug}
+              data-empty-copy={domain.unstartedCopy || 'Mission not started.'}
+              data-domain-name={domain.name}
+              aria-pressed="false"
+              class="filter-chip sr-btn-secondary !min-h-[36px] !px-3.5 !text-[12.5px]"
+            >
+              {domain.shortName} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="missions-grid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {AUTONOMY_MISSIONS.map((mission) => (
+          <a href={`/missions/${mission.slug}/`} data-domain={mission.domain} class="mission-card sr-card group">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="sr-eyebrow">{mission.organization.split('·')[0].trim()}</span>
+              <StatusBadge status={mission.status} />
+            </div>
+
+            <h2 class="m-0 font-display text-[18.5px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--blueprint)] transition-colors">
+              {mission.title}
+            </h2>
+
+            <p class="m-0 font-mono text-[11px] text-[var(--text-muted)]">
+              {mission.affiliationLabel}
+            </p>
+
+            <p class="m-0 text-[13.5px] leading-relaxed text-[var(--text-secondary)] flex-grow">
+              {mission.problem}
+            </p>
+
+            <div class="rounded-[5px] border border-[var(--border)] bg-[var(--bg-band)] px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]">
+              {mission.statusDetail}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              {mission.techUsed.slice(0, 4).map((tech) => (
+                <span class="sr-tech-chip">{tech}</span>
+              ))}
+            </div>
+
+            <span class="sr-btn-text mt-1">Inspect mission brief &rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <div id="missions-empty" class="hidden mt-8 rounded-[10px] border border-dashed border-[var(--border)] bg-[var(--bg-card)] p-8 max-w-xl space-y-3">
+        <StatusBadge status="not-started" detail="Mission not started" />
+        <h2 id="missions-empty-title" class="m-0 font-display text-[22px] font-bold text-[var(--text-primary)]"></h2>
+        <p id="missions-empty-copy" class="m-0 text-[15px] text-[var(--text-secondary)]"></p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('#mission-filter-bar .filter-chip'));
+      const cards = Array.from(document.querySelectorAll('#missions-grid .mission-card'));
+      const emptyBox = document.getElementById('missions-empty');
+      const emptyTitle = document.getElementById('missions-empty-title');
+      const emptyCopy = document.getElementById('missions-empty-copy');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-filter') || 'all';
+          buttons.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            other.classList.toggle('sr-btn-primary', active);
+            other.classList.toggle('sr-btn-secondary', !active);
+          });
+
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const show = target === 'all' || card.getAttribute('data-domain') === target;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          if (emptyBox && emptyTitle && emptyCopy) {
+            if (visibleCount === 0) {
+              emptyTitle.textContent = (btn.getAttribute('data-domain-name') || 'Domain') + ' — Mission not started';
+              emptyCopy.textContent = btn.getAttribute('data-empty-copy') || 'Mission not started.';
+              emptyBox.classList.remove('hidden');
+            } else {
+              emptyBox.classList.add('hidden');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
