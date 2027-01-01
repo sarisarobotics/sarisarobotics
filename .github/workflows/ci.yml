@@ -1,0 +1,31 @@
+name: Build, Verify & E2E
+
+on:
+  push:
+    branches: [main, 'rebuild/**']
+  pull_request:
+    branches: [main, 'rebuild/**']
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:links
+      - name: Check zero banned or unverified terms in HTML/JS output
+        run: |
+          if grep -rnEi 'sarisagpt|workbench|supabase|design note|hardware-tested|\bpx4\b|jetson|apriltag|tensorrt|24h.{0,8}sla|4.?idex|sdk-eval' dist/**/*.html dist/*.html dist/_astro/*.js dist/llms.txt; then
+            echo "Found forbidden legacy or unverified claim in dist/"
+            exit 1
+          fi
+      - run: npx playwright install chromium
+      - run: npm run test:e2e

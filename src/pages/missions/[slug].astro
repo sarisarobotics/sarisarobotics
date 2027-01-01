@@ -52,15 +52,19 @@ const otherMissions = AUTONOMY_MISSIONS.filter((m) => m.slug !== mission.slug).s
             <span class="sr-eyebrow">{mission.organization}</span>
             <span class="font-mono text-[11px] text-[var(--text-muted)]">&middot; {mission.dates}</span>
           </div>
-          <StatusBadge status={mission.status} detail={mission.statusDetail} />
+          <StatusBadge status={mission.status} />
         </div>
 
         <h1 class="font-display text-[30px] sm:text-[42px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)] max-w-4xl">
           {mission.title}
         </h1>
 
+        <p class="m-0 font-mono text-[12px] text-[var(--amber-text)]">
+          {mission.statusDetail}
+        </p>
+
         <div class="rounded-[8px] border border-[var(--border)] bg-[var(--bg-band)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div class="min-w-0">
             <span class="block font-mono text-[10.5px] uppercase tracking-[0.09em] text-[var(--blueprint)]">
               Program Attribution
             </span>
@@ -77,7 +81,7 @@ const otherMissions = AUTONOMY_MISSIONS.filter((m) => m.slug !== mission.slug).s
       <MissionPipeline pipeline={mission.pipeline} title={mission.title} />
 
       <div class="grid gap-6 lg:grid-cols-12">
-        <div class="lg:col-span-8 space-y-6">
+        <div class="min-w-0 lg:col-span-8 space-y-6">
           <div class="sr-card">
             <p class="sr-eyebrow">Problem &amp; Objective</p>
             <p class="m-0 text-[15.5px] leading-relaxed text-[var(--text-primary)]">
@@ -102,7 +106,7 @@ const otherMissions = AUTONOMY_MISSIONS.filter((m) => m.slug !== mission.slug).s
           </div>
         </div>
 
-        <aside class="lg:col-span-4 space-y-5">
+        <aside class="min-w-0 lg:col-span-4 space-y-5">
           <div class="sr-card">
             <p class="sr-eyebrow">Tech Used (Resume-Verified)</p>
             <div class="flex flex-wrap gap-1.5">

@@ -16,7 +16,7 @@ import { AUTONOMY_MISSIONS } from '../content/autonomy';
 >
   <section class="sr-section sr-section-band">
     <div class="sr-container grid gap-10 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-8 space-y-4">
+      <div class="lg:col-span-8 min-w-0 space-y-4">
         <p class="sr-eyebrow">Curriculum Vitae &middot; Engineering Dossier</p>
         <h1 class="font-display text-[36px] sm:text-[50px] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--text-primary)]">
           {FOUNDER_PROFILE.name}
@@ -60,13 +60,13 @@ import { AUTONOMY_MISSIONS } from '../content/autonomy';
         </div>
       </div>
 
-      <div class="lg:col-span-4 flex lg:justify-end">
+      <div class="lg:col-span-4 min-w-0 flex lg:justify-end">
         <div class="w-full max-w-[320px] overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--bg-card)]">
           <div class="aspect-square w-full overflow-hidden bg-[#09111E]">
             <picture>
               <source
                 type="image/webp"
-                srcset="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 1024w"
+                srcset="/images/dinesh-portrait-dark-720.webp 720w, /images/dinesh-portrait-dark.webp 960w"
                 sizes="320px"
               />
               <img
@@ -84,7 +84,7 @@ import { AUTONOMY_MISSIONS } from '../content/autonomy';
               <dd class="m-0 text-[var(--text-primary)] truncate">{FOUNDER_PROFILE.email}</dd>
             </div>
             <div class="flex justify-between gap-2 py-2.5">
-              <dt class="uppercase text-[var(--text-muted)]">Phones</dt>
+              <dt class="uppercase text-[var(--text-muted)]">Phone</dt>
               <dd class="m-0 text-[var(--text-primary)]">{FOUNDER_PROFILE.phones[0]}</dd>
             </div>
             <div class="flex justify-between gap-2 py-2.5">

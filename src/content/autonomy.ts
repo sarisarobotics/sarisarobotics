@@ -68,7 +68,7 @@ export const STATUS_LABELS: Record<AutonomyStatus, string> = {
 export const DOMAINS: DomainDefinition[] = [
   {
     slug: 'uas',
-    code: 'DOMAIN 01 · AERIAL',
+    code: '01 · AERIAL',
     name: 'Uncrewed Aerial Systems (UAS)',
     shortName: 'UAS (Aerial)',
     overview:
@@ -76,7 +76,7 @@ export const DOMAINS: DomainDefinition[] = [
   },
   {
     slug: 'agv',
-    code: 'DOMAIN 02 · GROUND',
+    code: '02 · GROUND',
     name: 'Autonomous Ground Vehicles (AGV)',
     shortName: 'AGV (Ground)',
     overview:
@@ -84,7 +84,7 @@ export const DOMAINS: DomainDefinition[] = [
   },
   {
     slug: 'space',
-    code: 'DOMAIN 03 · SPACE',
+    code: '03 · SPACE',
     name: 'Space Robotics & Orbital Autonomy',
     shortName: 'Space',
     overview: 'Orbital guidance, proximity operations, and planetary mobility work will be documented once the first program begins.',
@@ -92,7 +92,7 @@ export const DOMAINS: DomainDefinition[] = [
   },
   {
     slug: 'humanoid',
-    code: 'DOMAIN 04 · HUMANOID',
+    code: '04 · HUMANOID',
     name: 'Humanoid Locomotion & Whole-Body Control',
     shortName: 'Humanoid',
     overview: 'Bipedal balance, whole-body estimation, and locomotion pipelines have not been started yet.',
@@ -100,7 +100,7 @@ export const DOMAINS: DomainDefinition[] = [
   },
   {
     slug: 'manipulator',
-    code: 'DOMAIN 05 · MANIPULATOR',
+    code: '05 · MANIPULATOR',
     name: 'Robotic Arms & Mobile Manipulation',
     shortName: 'Manipulator',
     overview: 'Arm kinematics, grasp planning, and visual servoing missions have not been started yet.',
@@ -108,7 +108,7 @@ export const DOMAINS: DomainDefinition[] = [
   },
   {
     slug: 'diy',
-    code: 'DOMAIN 06 · DIY BENCH',
+    code: '06 · DIY BENCH',
     name: 'DIY Robotics & Experimental Bench Builds',
     shortName: 'DIY',
     overview: 'Personal hardware builds and open bench prototypes will be logged here once active.',
